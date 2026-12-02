@@ -9,7 +9,9 @@ import mimetypes
 import os
 from pathlib import Path
 import shutil
+from urllib.error import HTTPError
 from urllib.parse import unquote, urlsplit
+from urllib.request import Request, urlopen
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -40,6 +42,29 @@ def intercept_local(page, site, transform=None):
     page.route('**/*', respond)
 
 
+def use_system_ca(page, url):
+    """Render the named live HTTPS responses using the system CA on proxy-managed machines."""
+    origin = urlsplit(url)
+    if origin.scheme != 'https' or origin.username or origin.password:
+        raise ValueError('Live system-trust checks require a public HTTPS base URL')
+    def respond(route):
+        target = route.request.url
+        if not target.startswith(url):
+            route.abort()
+            return
+        request = Request(target, headers={'User-Agent':'NFL Matchup Context Lab acceptance', 'Cache-Control':'no-cache'})
+        try:
+            response = urlopen(request, timeout=35)
+        except HTTPError as error:
+            response = error
+        with response:
+            if not response.url.startswith(url):
+                raise RuntimeError('Hosted asset redirected outside the selected Pages project')
+            route.fulfill(status=response.status, content_type=response.headers.get('Content-Type', 'application/octet-stream'),
+                          body=response.read())
+    page.route('**/*', respond)
+
+
 def selected_records(page, expected):
     expect(page.locator('#result-count')).to_contain_text(f'{expected:,} matching')
 
@@ -57,6 +82,9 @@ def run(args):
         page.on('pageerror', lambda err: errors.append(str(err)))
         if not args.url:
             intercept_local(page, site)
+        elif args.system_ca:
+            use_system_ca(page, url)
+            print('Rendering live HTTPS responses verified with the system CA', flush=True)
         page.goto(url)
         expect(page.locator('h1')).to_have_text('Research dashboard')
         expect(page.locator('.mini tr').nth(1)).to_be_visible()
@@ -74,6 +102,13 @@ def run(args):
         expect(page.locator('.bar').first).to_be_visible()
         if args.screenshots:
             page.screenshot(path=args.screenshots/'dashboard-desktop.png')
+        preview_search=page.get_by_role('searchbox', name='Search matchup preview')
+        preview_search.fill(board[0]['player'])
+        expect(page.locator('.mini tbody tr').first).to_contain_text(board[0]['player'])
+        preview_search.fill('')
+        page.locator('[data-mini-sort="factor"]').click()
+        page.locator('[data-mini-sort="factor"]').click()
+        expect(page.locator('.mini th[aria-sort]')).to_have_attribute('aria-sort','descending')
         page.get_by_role('link', name='Explore player matchups').click()
         selected_records(page, len(board))
         expect(page.locator('#table-wrap tbody tr')).to_have_count(min(len(board), 30))
@@ -146,11 +181,17 @@ def run(args):
         }""")
         for dataset, section in routes:
             assert section, f'Published dataset has no route: {dataset}'
-            page.goto(url+'#/'+section+'?dataset='+dataset)
+            # These controls belong to the frozen 2026 study, including after a rollover.
+            frozen = '&season=2026' if dataset in ('accuracy','top_picks') else ''
+            page.goto(url+'#/'+section+'?dataset='+dataset+frozen)
             expect(page.locator('#result-count')).to_be_visible(timeout=25000)
             assert not page.locator('.load-error').count(), dataset
             if page.locator('#dataset-select').count():
                 assert page.locator('#dataset-select').input_value()==dataset
+            if dataset=='comparables':
+                peer_link=page.locator('#table-wrap tbody tr').first.locator('td').nth(2).locator('a')
+                expect(peer_link).to_be_visible()
+                assert 'player_id=' in peer_link.get_attribute('href')
             if dataset=='reliability':
                 expect(page.locator('.reliability-chart svg circle').first).to_be_visible()
                 options=page.locator('#plot-series option').count()
@@ -214,6 +255,7 @@ def run(args):
 if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--url', help='Base URL of the published Pages site')
+    parser.add_argument('--system-ca', action='store_true', help='Render live HTTPS responses verified via the host system trust store')
     parser.add_argument('--site', type=Path, default=ROOT/'site')
     parser.add_argument('--chromium', default=os.getenv('CHROMIUM_PATH'))
     parser.add_argument('--screenshots', type=Path)

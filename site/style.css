@@ -245,3 +245,10 @@ dialog::backdrop{background:#10242e99}
 @media(max-width:600px){.evidence-chart{margin:1rem .7rem .2rem;padding:.85rem}.method-bars>div{grid-template-columns:minmax(7rem,1.2fr) minmax(22px,1fr) 3.42rem;gap:.35rem}.plot-choice{align-items:flex-start;flex-direction:column}.ticket-cards{gap:.7rem}}
 .release-stamp{display:flex;align-items:center;gap:.45rem;line-height:1.4;font-size:.8rem;color:#486754;margin:0 1.45rem .75rem;overflow-wrap:anywhere}
 @media(max-width:720px){.release-stamp{margin-left:1rem;margin-right:1rem}}
+.board-controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.65rem;margin:.1rem 1.4rem 1rem}
+.board-controls .pos-tabs{margin:0}
+.mini-search{display:flex;align-items:center;gap:.35rem;border-bottom:1px solid #d5dedf;padding:.2rem 0;color:#60747a}
+.mini-search input{width:6.9rem;min-width:0;font:inherit;font-size:.81rem;background:transparent;border:0;padding:.2rem;outline:none}
+.mini-search:focus-within{border-color:#397348}
+.mini th:last-child button{margin-left:auto}
+@media(max-width:940px){.board-controls{margin-left:1rem;margin-right:1rem}}

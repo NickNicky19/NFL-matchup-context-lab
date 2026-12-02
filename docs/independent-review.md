@@ -20,6 +20,8 @@ python -m lab.export --cache "$lab_cache" --revision "$board_rev" --out "$lab_ca
 python -m lab.store --cache-revision "$lab_cache/$board_rev" --database "$lab_cache/ledger.sqlite3"
 ```
 
+For the matching checkout, add the verified study and monitoring partitions to the private ledger with `python -m lab.derived_store --database "$lab_cache/ledger.sqlite3" --data site/data`. The final 2026 checkpoint includes 13,649 archived points, 6,656 raw team summaries, 6,656 per-opportunity summaries and 28 scoped temperature/precipitation forecast values in this materialization.
+
 Compare the regenerated public pack to the checkpoint copy at the applicable Git commit. Later releases have different origins. The initial board git blob is `58414b695b8937d78ff6dcf582da21b23889bb3f`; the exact issue time is `2026-12-02T12:24:12.954391+00:00`. Commit, tree, path, SHA-256 and lengths for all 26 source files accompany the frozen release. [Origin receipts](../releases/2026/w13/6894e30222fd6523c31a4bcc726deadd91375fb3)
 
 - Workbook reconciliation uses three owner-supplied XLSX files. Independent cell readback, original workbook bytes, executable reconstruction and all 46 tab inventories are documented in the migration report. [Migration instructions](../reports/migration.md)

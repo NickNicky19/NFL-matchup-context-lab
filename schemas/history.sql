@@ -92,6 +92,10 @@ CREATE TABLE IF NOT EXISTS team_stat(
     position TEXT, basis TEXT CHECK(basis IN ('RAW_TOTAL','PER_OPPORTUNITY','SCHEDULE_ADJUSTED','CONTEXT_ADJUSTED')),
     numerator REAL, denominator REAL, estimate REAL, evidence_id INTEGER REFERENCES evidence_clock,
     PRIMARY KEY(team_id,season,week,category_id,position,basis,evidence_id));
+CREATE TABLE IF NOT EXISTS raw_team_production(
+    evidence_id INTEGER PRIMARY KEY REFERENCES evidence_clock, team_id TEXT REFERENCES team,
+    season INTEGER NOT NULL, week INTEGER NOT NULL, category_id TEXT REFERENCES category,
+    position TEXT NOT NULL, appearances INTEGER NOT NULL, known_outcomes INTEGER NOT NULL, allowed_mean REAL);
 CREATE TABLE IF NOT EXISTS quality_finding(
     source_id INTEGER REFERENCES source_file, locator TEXT, reason TEXT, PRIMARY KEY(source_id,locator,reason));
 CREATE INDEX IF NOT EXISTS schedule_week ON schedule(season,week,event_id);
