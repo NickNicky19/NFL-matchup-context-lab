@@ -74,7 +74,7 @@ function registerStatus() {
   if (!history.length) return;
   const ds = {
     id:'refreshes', title:'Source checks', description:'One record per retained source check. Issuance, collection and upstream execution are separate clocks.',
-    columns:['checked_at','state','lab_trigger','lab_run_url','issued_at','upstream_run_at','source_revision','detail'].map(key=>({key,label:words(key)})),
+    columns:['checked_at','state','lab_trigger','lab_schedule','lab_run_url','issued_at','upstream_run_at','source_revision','detail'].map(key=>({key,label:words(key)})),
     localRows:history, partitions:[{rows:history.length}], source_url:refresh.source_url, as_of:refresh.checked_at, status:refresh.state,
   };
   datasets.set(ds.id,ds);

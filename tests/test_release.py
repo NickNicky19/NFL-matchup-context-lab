@@ -52,6 +52,8 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(lab_execution(public)['lab_run_url'],
                          'https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/123')
         self.assertEqual(lab_execution(public)['lab_trigger'], 'schedule')
+        self.assertEqual(lab_execution(public | {'LAB_SCHEDULE_EXPRESSION': '37 6,8 * * *'})['lab_schedule'], '37 6,8 * * *')
+        self.assertIsNone(lab_execution(public | {'LAB_SCHEDULE_EXPRESSION': 'bad value'})['lab_schedule'])
         self.assertEqual(lab_execution(public | {'GITHUB_EVENT_NAME': 'workflow_dispatch'})['lab_trigger'],
                          'workflow_dispatch')
         for env in ({}, public | {'GITHUB_REPOSITORY': 'other/owner'}, public | {'GITHUB_RUN_ID': '1/2'},

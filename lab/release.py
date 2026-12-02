@@ -178,8 +178,10 @@ def lab_execution(environ):
     event = environ.get('GITHUB_EVENT_NAME', '')
     if (environ.get('GITHUB_REPOSITORY', '').casefold() == repo.casefold()
             and run.isascii() and run.isdecimal() and event in ('workflow_dispatch', 'schedule')):
-        return {'lab_trigger': event, 'lab_run_url': f'https://github.com/{repo}/actions/runs/{run}'}
-    return {'lab_trigger': None, 'lab_run_url': None}
+        expression = environ.get('LAB_SCHEDULE_EXPRESSION', '')
+        cron = expression if event == 'schedule' and re.fullmatch(r'(?:[0-9*,/\-]+ ){4}[0-9*,/\-]+', expression) else None
+        return {'lab_trigger': event, 'lab_schedule': cron, 'lab_run_url': f'https://github.com/{repo}/actions/runs/{run}'}
+    return {'lab_trigger': None, 'lab_schedule': None, 'lab_run_url': None}
 
 
 def append_status(previous, status):

@@ -40,6 +40,8 @@ jobs:
       - name: Refresh from the verified producer and preserve the first capture
         if: github.event_name != 'push'
         id: refresh
+        env:
+          LAB_SCHEDULE_EXPRESSION: ${{ github.event.schedule }}
         shell: bash
         run: |
           rc=0
