@@ -10,6 +10,7 @@ import sqlite3
 from .migrate_reconcile import provider_id, read_rows
 
 COMMIT = '6894e30222fd6523c31a4bcc726deadd91375fb3'
+CHECKPOINT_TREE = '6f6c9a49d399914446b1753aff59e76fbbfceb43'
 BOARD_BLOB = '58414b695b8937d78ff6dcf582da21b23889bb3f'
 
 
@@ -238,7 +239,9 @@ def offer_evidence(db, board):
 
 def run(database, source_dir, tree_path):
     tree = json.loads(tree_path.read_bytes())
-    if tree.get('sha') != COMMIT or tree.get('truncated') is not False:
+    # GitHub's commit-addressed tree response and the direct Git tree name both
+    # occur in the retained caches. This exact tree is the pinned commit's root.
+    if tree.get('sha') not in (COMMIT, CHECKPOINT_TREE) or tree.get('truncated') is not False:
         raise ValueError('A complete tree from the checkpoint revision is required')
     entries = {i['path']:i['sha'] for i in tree['tree'] if i['type']=='blob'}
     if entries.get('output/data/week.json') != BOARD_BLOB:

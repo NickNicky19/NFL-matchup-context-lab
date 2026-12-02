@@ -37,3 +37,11 @@ Report discrepancies with row identity, source hash, versioned procedure, event 
 The December 2 sensitivity registration was pushed before executing the comparison of four exposed W9–12 weeks. From the original v0 replay, pass its unchanged `native_diagnostic_cases.csv` to `python -m lab.stability /path/to/native_diagnostic_cases.csv --site /tmp/weekly-stability`. Compare stdout with the JSON report and the two resulting public files with `site/data/stability`. The owner package includes this input and pinned method. [Registered protocol](registrations/weekly-stability-v1.json) · [Results](../reports/weekly-stability.md)
 
 Run `python -m lab.check_operations` for read-only evidence of scheduled, manual and push runs, the actual Pages source commit and the producer’s artifact. Run `python tests/browser_deployment.py --ref <matching-source-commit>` to verify every public asset over HTTPS. Full live interface tests use `python tests/browser_ui.py --url https://nicknicky19.github.io/NFL-matchup-context-lab/`. Pass `--system-ca` when Chromium uses a different trust store from the host. The host then authenticates the live HTTPS responses before handing their actual bytes to the renderer. [Cutover report](../reports/cutover.md) · [Deployment receipt](../reports/deployment-readback.json)
+
+A single owner-only replay command verifies each package member, runs the Lab tests, reopens both Classic audits, checks all four original admission defects, validates peer identities, reconstructs the law and stability tables, rebuilds both workbook and multiseason databases, and reopens the exposed point and Top Picks studies. It uses a private temporary directory and the included source. Install the pinned workbook reader and use Python 3.12, SQLite and Git. The full run also compares the three-store catalog.
+
+```sh
+python docs/verify_owner_handoff.py /private/path/nfl-lab-owner-offline-audit-20261202.zip
+```
+
+The public source ZIP covers the released aggregates and software. The owner ZIP includes restricted inputs for authorized reviewers.
