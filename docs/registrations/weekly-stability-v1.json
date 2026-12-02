@@ -1,0 +1,12 @@
+{
+  "id":"v0-native-weekly-stability-01","state":"REGISTERED_EXPOSED_DEVELOPMENT","registered_date":"2026-12-02",
+  "source_sha256":"7ba235b8a139bb0118e09ca7e75b15a5a89ef69b5738c2b3acc7f8c707162c36",
+  "source":"exact supplied opportunity-rate-exploratory-v0 program native_diagnostic_cases.csv, locked Website inputs and literal provider panel",
+  "hypothesis":"The signed change in absolute error for v0 versus the literal raw point is stable across the four exposed weeks.",
+  "cohort":"All W9–12 source rows for all ten ordinary numerical categories. Record every missing outcome. Only literal, matched native known outcomes enter the error contrast. Retain raw fallback when the candidate abstains.",
+  "case_key":["week","game","player","category"],
+  "analysis":"Calculate candidate minus raw absolute error for each case, aggregate by week and category, and report full case-weighted MAE difference, individual weekly differences, range of the four leave-one-week-out differences, and counts of improving, tied and worsening weeks. Pair identical cases; no tuning, no trimming, no subset selection.",
+  "uncertainty":"Enumerate all 16 sign allocations of the four weekly error-difference sums. Use two-sided absolute case-weighted statistic and include ties with exact Decimal arithmetic. Report Holm step-down adjusted p-values across exactly ten prespecified categories as a symmetric-week null sensitivity only. If any week has no known cases, retain its missingness and skip inference for that category.",
+  "admission":"Development data already exposed. No predictive admission or numerical policy change from this study, regardless of result. Directional stability and familywise 0.05 are descriptive checks only. Dependence across weeks, selection and outcome coverage remain limitations.",
+  "models_fitted":false
+}
