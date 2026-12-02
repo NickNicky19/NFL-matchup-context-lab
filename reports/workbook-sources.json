@@ -1,0 +1,60 @@
+[
+  {
+    "role": "primary",
+    "source_modified_utc": "2026-12-02T21:28:09.943Z",
+    "live_tabs": [
+      "Read me",
+      "Current players",
+      "Player week history",
+      "Defense ranks",
+      "Team score ranks",
+      "Game context",
+      "Injury feed",
+      "Model validation",
+      "Coverage",
+      "Method and sources",
+      "Refresh log",
+      "Project context",
+      "Research player history",
+      "Team context splits",
+      "Environment evidence",
+      "Offer probabilities",
+      "Category status",
+      "Factor links",
+      "Reviewed strength",
+      "Context evidence"
+    ],
+    "export_tab_parity": "exact names and order",
+    "xlsx_sha256": "e598632477f258ab70066d93a80a8fe354f4209da033424cef69db9c620b60f8"
+  },
+  {
+    "role": "secondary",
+    "source_modified_utc": "2026-12-02T21:24:51.558Z",
+    "live_tabs": [
+      "Overview",
+      "Project Charter",
+      "Current Players",
+      "Player Factor History",
+      "Defense Rankings",
+      "Team Rankings",
+      "Game Context",
+      "Injury Watch",
+      "Model Validation",
+      "Coverage",
+      "Sources and Rules",
+      "Refresh Log",
+      "Player Game History",
+      "Team Context Splits",
+      "Passing Yards Pilot",
+      "Category Coverage",
+      "Saved Factors",
+      "Reviewed Provider",
+      "Pilot Evaluation",
+      "Environment Evidence",
+      "Top Picks Evidence",
+      "Team Injury Summary"
+    ],
+    "export_tab_parity": "exact names and order",
+    "xlsx_sha256": "23aeec39413b358c5ed37b863518ad99221f10581fb1f5f0e105e2c4f050e6a1"
+  }
+]

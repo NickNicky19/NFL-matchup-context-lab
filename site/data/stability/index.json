@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "season": 2026,
+  "revision": "dcbfd44fd18e49fa2ba913a51d78de7c27af9f2fbc069edb8a5b403acda8595d",
+  "datasets": [
+    {
+      "id": "weekly_stability",
+      "title": "V0 stability across exposed weeks",
+      "status": "Experimental",
+      "source_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/main/reports/weekly-stability.md",
+      "description": "2026 Weeks 9\u201312. Negative change means lower error. The range omits one week at a time. Four weeks provide only 16 whole-week sign allocations.",
+      "row_count": 10,
+      "columns": [
+        {
+          "key": "category",
+          "label": "Category"
+        },
+        {
+          "key": "known",
+          "label": "Known outcomes"
+        },
+        {
+          "key": "eligible",
+          "label": "Literal pairs"
+        },
+        {
+          "key": "delta_mae",
+          "label": "MAE change vs raw"
+        },
+        {
+          "key": "loo_min",
+          "label": "Lowest leave-week-out change"
+        },
+        {
+          "key": "loo_max",
+          "label": "Highest leave-week-out change"
+        },
+        {
+          "key": "weeks_improved",
+          "label": "Improving weeks (of 4)"
+        },
+        {
+          "key": "p_week_sign_flip",
+          "label": "Paired week sensitivity p"
+        },
+        {
+          "key": "p_holm",
+          "label": "Holm-adjusted p"
+        },
+        {
+          "key": "fallback_on_known",
+          "label": "Raw fallbacks among known"
+        },
+        {
+          "key": "model",
+          "label": "Model"
+        },
+        {
+          "key": "status",
+          "label": "Qualification"
+        },
+        {
+          "key": "season",
+          "label": "Season"
+        }
+      ],
+      "partitions": [
+        {
+          "path": "by-category.json",
+          "season": 2026,
+          "rows": 10,
+          "sha256": "ca8fc3286b3fecf5e3199d1e878ed9d4b87215625a569d39af6c7f7603373ee2"
+        }
+      ]
+    }
+  ]
+}

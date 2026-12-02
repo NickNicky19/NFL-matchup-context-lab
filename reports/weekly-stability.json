@@ -1,0 +1,390 @@
+{
+  "study": "v0-native-weekly-stability-01",
+  "input_sha256": "7ba235b8a139bb0118e09ca7e75b15a5a89ef69b5738c2b3acc7f8c707162c36",
+  "registration_sha256": "dcbfd44fd18e49fa2ba913a51d78de7c27af9f2fbc069edb8a5b403acda8595d",
+  "qualification": "Development-exposed sensitivity analysis",
+  "eligible": 5019,
+  "known": 2849,
+  "categories": [
+    {
+      "category": "pass_yd",
+      "eligible": 116,
+      "known": 112,
+      "fallback_on_known": 14,
+      "weeks": {
+        "9": {
+          "eligible": 30,
+          "known": 30,
+          "delta_mae": 4.099333333333333
+        },
+        "10": {
+          "eligible": 28,
+          "known": 28,
+          "delta_mae": -0.05892857142857143
+        },
+        "11": {
+          "eligible": 26,
+          "known": 25,
+          "delta_mae": 3.4928
+        },
+        "12": {
+          "eligible": 32,
+          "known": 29,
+          "delta_mae": 1.0941379310344828
+        }
+      },
+      "delta_mae": 2.14625,
+      "loo_range": [
+        1.4317073170731707,
+        2.8813095238095237
+      ],
+      "improving_weeks": 1,
+      "worsening_weeks": 3,
+      "tied_weeks": 0,
+      "p_week_sign_flip": 0.25,
+      "p_holm": 1
+    },
+    {
+      "category": "pass_td",
+      "eligible": 116,
+      "known": 80,
+      "fallback_on_known": 36,
+      "weeks": {
+        "9": {
+          "eligible": 30,
+          "known": 21,
+          "delta_mae": 0.049523809523809526
+        },
+        "10": {
+          "eligible": 28,
+          "known": 18,
+          "delta_mae": 0.03333333333333333
+        },
+        "11": {
+          "eligible": 26,
+          "known": 20,
+          "delta_mae": 0.013
+        },
+        "12": {
+          "eligible": 32,
+          "known": 21,
+          "delta_mae": 0.02761904761904762
+        }
+      },
+      "delta_mae": 0.031,
+      "loo_range": [
+        0.02440677966101695,
+        0.037
+      ],
+      "improving_weeks": 0,
+      "worsening_weeks": 4,
+      "tied_weeks": 0,
+      "p_week_sign_flip": 0.125,
+      "p_holm": 1
+    },
+    {
+      "category": "pass_cmp",
+      "eligible": 116,
+      "known": 112,
+      "fallback_on_known": 10,
+      "weeks": {
+        "9": {
+          "eligible": 30,
+          "known": 30,
+          "delta_mae": 0.09866666666666667
+        },
+        "10": {
+          "eligible": 28,
+          "known": 28,
+          "delta_mae": 0.055
+        },
+        "11": {
+          "eligible": 26,
+          "known": 25,
+          "delta_mae": -0.0748
+        },
+        "12": {
+          "eligible": 32,
+          "known": 29,
+          "delta_mae": -0.08482758620689655
+        }
+      },
+      "delta_mae": 0.0015178571428571428,
+      "loo_range": [
+        -0.03402439024390244,
+        0.031686746987951805
+      ],
+      "improving_weeks": 2,
+      "worsening_weeks": 2,
+      "tied_weeks": 0,
+      "p_week_sign_flip": 1.0,
+      "p_holm": 1
+    },
+    {
+      "category": "pass_att",
+      "eligible": 116,
+      "known": 112,
+      "fallback_on_known": 9,
+      "weeks": {
+        "9": {
+          "eligible": 30,
+          "known": 30,
+          "delta_mae": 0.10233333333333333
+        },
+        "10": {
+          "eligible": 28,
+          "known": 28,
+          "delta_mae": -0.4739285714285714
+        },
+        "11": {
+          "eligible": 26,
+          "known": 25,
+          "delta_mae": -0.4536
+        },
+        "12": {
+          "eligible": 32,
+          "known": 29,
+          "delta_mae": -0.06793103448275863
+        }
+      },
+      "delta_mae": -0.20991071428571428,
+      "loo_range": [
+        -0.32414634146341464,
+        -0.1219047619047619
+      ],
+      "improving_weeks": 3,
+      "worsening_weeks": 1,
+      "tied_weeks": 0,
+      "p_week_sign_flip": 0.375,
+      "p_holm": 1
+    },
+    {
+      "category": "pass_int",
+      "eligible": 116,
+      "known": 63,
+      "fallback_on_known": 55,
+      "weeks": {
+        "9": {
+          "eligible": 30,
+          "known": 17,
+          "delta_mae": 0.0
+        },
+        "10": {
+          "eligible": 28,
+          "known": 17,
+          "delta_mae": 0.0017647058823529412
+        },
+        "11": {
+          "eligible": 26,
+          "known": 12,
+          "delta_mae": 0.0033333333333333335
+        },
+        "12": {
+          "eligible": 32,
+          "known": 17,
+          "delta_mae": -0.0017647058823529412
+        }
+      },
+      "delta_mae": 0.0006349206349206349,
+      "loo_range": [
+        0.0,
+        0.0015217391304347826
+      ],
+      "improving_weeks": 1,
+      "worsening_weeks": 2,
+      "tied_weeks": 1,
+      "p_week_sign_flip": 0.75,
+      "p_holm": 1
+    },
+    {
+      "category": "rush_yd",
+      "eligible": 496,
+      "known": 343,
+      "fallback_on_known": 83,
+      "weeks": {
+        "9": {
+          "eligible": 121,
+          "known": 89,
+          "delta_mae": 0.398876404494382
+        },
+        "10": {
+          "eligible": 122,
+          "known": 87,
+          "delta_mae": -0.04057471264367816
+        },
+        "11": {
+          "eligible": 118,
+          "known": 74,
+          "delta_mae": -0.2847297297297297
+        },
+        "12": {
+          "eligible": 135,
+          "known": 93,
+          "delta_mae": 0.5753763440860215
+        }
+      },
+      "delta_mae": 0.18778425655976677,
+      "loo_range": [
+        0.0436,
+        0.3177695167286245
+      ],
+      "improving_weeks": 2,
+      "worsening_weeks": 2,
+      "tied_weeks": 0,
+      "p_week_sign_flip": 0.5,
+      "p_holm": 1
+    },
+    {
+      "category": "rush_att",
+      "eligible": 380,
+      "known": 248,
+      "fallback_on_known": 31,
+      "weeks": {
+        "9": {
+          "eligible": 91,
+          "known": 62,
+          "delta_mae": 0.038870967741935485
+        },
+        "10": {
+          "eligible": 94,
+          "known": 64,
+          "delta_mae": 0.0453125
+        },
+        "11": {
+          "eligible": 92,
+          "known": 54,
+          "delta_mae": -0.017962962962962962
+        },
+        "12": {
+          "eligible": 103,
+          "known": 68,
+          "delta_mae": 0.09720588235294117
+        }
+      },
+      "delta_mae": 0.04415322580645161,
+      "loo_range": [
+        0.02411111111111111,
+        0.06144329896907216
+      ],
+      "improving_weeks": 1,
+      "worsening_weeks": 3,
+      "tied_weeks": 0,
+      "p_week_sign_flip": 0.25,
+      "p_holm": 1
+    },
+    {
+      "category": "rec",
+      "eligible": 1387,
+      "known": 786,
+      "fallback_on_known": 477,
+      "weeks": {
+        "9": {
+          "eligible": 345,
+          "known": 196,
+          "delta_mae": -0.003163265306122449
+        },
+        "10": {
+          "eligible": 330,
+          "known": 193,
+          "delta_mae": -0.003678756476683938
+        },
+        "11": {
+          "eligible": 329,
+          "known": 189,
+          "delta_mae": -0.0006878306878306879
+        },
+        "12": {
+          "eligible": 383,
+          "known": 208,
+          "delta_mae": -0.006009615384615385
+        }
+      },
+      "delta_mae": -0.0034478371501272267,
+      "loo_range": [
+        -0.004321608040201005,
+        -0.0025259515570934254
+      ],
+      "improving_weeks": 4,
+      "worsening_weeks": 0,
+      "tied_weeks": 0,
+      "p_week_sign_flip": 0.125,
+      "p_holm": 1
+    },
+    {
+      "category": "rec_yd",
+      "eligible": 1387,
+      "known": 778,
+      "fallback_on_known": 428,
+      "weeks": {
+        "9": {
+          "eligible": 345,
+          "known": 193,
+          "delta_mae": 0.21523316062176165
+        },
+        "10": {
+          "eligible": 330,
+          "known": 190,
+          "delta_mae": 0.18289473684210528
+        },
+        "11": {
+          "eligible": 329,
+          "known": 189,
+          "delta_mae": 0.14153439153439154
+        },
+        "12": {
+          "eligible": 383,
+          "known": 206,
+          "delta_mae": 0.13388349514563108
+        }
+      },
+      "delta_mae": 0.16789203084832904,
+      "loo_range": [
+        0.15227350427350428,
+        0.18013986013986014
+      ],
+      "improving_weeks": 0,
+      "worsening_weeks": 4,
+      "tied_weeks": 0,
+      "p_week_sign_flip": 0.125,
+      "p_holm": 1
+    },
+    {
+      "category": "rush_rec_yd",
+      "eligible": 789,
+      "known": 215,
+      "fallback_on_known": 177,
+      "weeks": {
+        "9": {
+          "eligible": 196,
+          "known": 53,
+          "delta_mae": 0.011132075471698113
+        },
+        "10": {
+          "eligible": 197,
+          "known": 50,
+          "delta_mae": 0.3124
+        },
+        "11": {
+          "eligible": 182,
+          "known": 54,
+          "delta_mae": 0.003703703703703704
+        },
+        "12": {
+          "eligible": 214,
+          "known": 58,
+          "delta_mae": -0.043620689655172414
+        }
+      },
+      "delta_mae": 0.06455813953488372,
+      "loo_range": [
+        -0.010545454545454545,
+        0.10452229299363057
+      ],
+      "improving_weeks": 1,
+      "worsening_weeks": 3,
+      "tied_weeks": 0,
+      "p_week_sign_flip": 0.625,
+      "p_holm": 1
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# V0 forecast error across four exposed weeks
+
+The opportunity-rate diagnostic reduced passing-attempt MAE by **0.210 attempts** and reception MAE by **0.00345 receptions** relative to the literal raw provider baseline. The passing-attempt improvement persisted when any one week was omitted. Receptions improved in all four weeks by a small amount. Passing-yard MAE **increased by 2.146 yards**; omitting one week at a time gave increases from 1.432 to 2.881 yards.
+
+The new analysis used 2,849 matched known outcomes from 5,019 literal W9–12 comparisons and retained raw fallback when the estimator lacked support. A stable sign here gives little information about predictive reliability. The four weeks permit 16 sign allocations. The smallest attainable nonzero two-sided p-value is 0.125. All ten Holm-adjusted sensitivities were 1.0. These results preserve the explanatory scope of the historical replay and confer no model admission.
+
+The protocol was committed and pushed before this analysis. Prior aggregate errors and weekly outcomes were already exposed. The estimand is the case-weighted mean difference in paired absolute error. A symmetric-week null is a diagnostic assumption; players recur across weeks. The report preserves per-week counts, unknowns through eligible/known accounting, fallback counts, leave-one-week-out ranges and each contrast. [Registration](https://github.com/NickNicky19/NFL-matchup-context-lab/blob/4cddf48c45601bcd7e3810b9cbdfda5e76a02de4/docs/registrations/weekly-stability-v1.json) · [Machine results](weekly-stability.json)
+
+Run `python -m lab.stability /private/v0/native_diagnostic_cases.csv --site /tmp/weekly-stability` using the exact v0 case output described in the reproduction report. The runner verifies the registered input hash, identity uniqueness and literal fallback before scoring. [Source reproduction](reproduction.md)
