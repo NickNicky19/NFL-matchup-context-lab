@@ -6,7 +6,7 @@ export function pilotChart(rows) {
   const cohort = rows.filter(r=>r.model==='OAR-DIAG-v1' && r.category==='pass_yd' &&
     r.cohort==='W6–12 passing yards · matched pilot' && r.week==null);
   if (cohort.length!==4 || new Set(cohort.map(r=>r.arm)).size!==4 || new Set(cohort.map(r=>r.known)).size!==1) return '';
-  if (cohort.some(r=>!Object.hasOwn(controls,r.arm) || !Number.isFinite(r.mae) || r.mae<0)) return '';
+  if (cohort.some(r=>!Object.hasOwn(controls,r.arm) || !Number.isInteger(r.known) || !Number.isInteger(r.games) || !Number.isFinite(r.mae) || r.mae<0)) return '';
   const max=Math.max(...cohort.map(r=>r.mae));
   return '<figure class="evidence-chart"><figcaption><h3>Passing-yard pilot</h3><p>W6–12 mean absolute error in yards. Lower values indicate smaller errors. All four methods share '+nf.format(cohort[0].known)+' known outcomes across '+nf.format(cohort[0].games)+' games.</p></figcaption>'+
     '<div class="method-bars">'+cohort.map(r=>'<div><span>'+esc(controls[r.arm])+'</span><div class="method-track"><i style="width:'+String(max ? 100*r.mae/max : 0)+'%"></i></div><b>'+r.mae.toFixed(3)+'</b></div>').join('')+'</div><small>Development-exposed retrospective evaluation</small></figure>';
@@ -14,8 +14,11 @@ export function pilotChart(rows) {
 export function ticketSummary(rows,selectedSide) {
   const side=selectedSide==='over'?'over':'under';
   const sums=new Map();
-  for (const r of rows.filter(x=>x.side===side)) {
-    if (!Number.isInteger(r.week) || !Number.isInteger(r.hit) || !Number.isInteger(r.miss)) continue;
+  const cases=rows.filter(x=>x.side===side);
+  if (new Set(cases.map(r=>JSON.stringify([r.season,r.model]))).size!==1) return '';
+  for (const r of cases) {
+    const counts=[r.hit,r.miss,r.unresolved,r.push,r.dnp];
+    if (!Number.isInteger(r.week) || counts.some(n=>!Number.isInteger(n)||n<0)) return '';
     if (!sums.has(r.strength)) sums.set(r.strength,{weeks:new Set(),hit:0,miss:0,unknown:0,push:0,dnp:0,allHit:0,pending:0});
     const s=sums.get(r.strength);
     const event=[r.season,r.week,r.model].join('/');

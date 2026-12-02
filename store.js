@@ -44,7 +44,10 @@ export function words(value) {
 export function format(value) {
   if (value === null || value === undefined || value === '') return 'Unknown';
   if (typeof value === 'object') return JSON.stringify(value);
-  if (typeof value === 'number') return nf.format(value);
+  if (typeof value === 'number') {
+    if (value!==0 && Math.abs(value)<0.0001) return value.toPrecision(4);
+    return nf.format(value);
+  }
   if (typeof value === 'boolean') return value ? 'Yes' : 'No';
   return String(value);
 }

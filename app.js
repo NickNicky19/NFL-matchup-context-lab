@@ -139,7 +139,7 @@ async function overview(token) {
   try {
     const records=await loadRows(board,periods.parts);
     if (token!==seq) return;
-    dashboard={records,ds:board,position:'*'};
+    dashboard={records,ds:board,position:'*',query:'',sort:'',dir:'asc'};
     renderMiniBoard();
     const counts=new Map();
     for (const r of records) counts.set(r.category,(counts.get(r.category)||0)+1);
@@ -155,17 +155,30 @@ async function overview(token) {
   }
 }
 function renderMiniBoard() {
-  const {ds,records,position} = dashboard;
-  const positions=unique(records.map(r=>r.position));
-  const picked=records.filter(r=>position==='*'||r.position===position);
+  const {ds,records,position,query,sort,dir} = dashboard;
   const valueKeys=['factor','classic_factor','published_factor','multiplier','forecast','adjusted','full_adjusted','published_forecast','projection'];
   const key=valueKeys.find(k=>records.some(r=>r[k]!=null));
   const cols=['player','team','position','category',...(key?[key]:[])];
-  $('#board-summary').innerHTML='<div class="pos-tabs" role="group" aria-label="Board position">'+['*',...positions].map(p=>
-    '<button type="button" data-position="'+esc(p)+'" aria-pressed="'+String(p===position)+'">'+esc(p==='*'?'All positions':p)+'</button>').join('')+
-    '</div><div class="scroll-table"><table class="mini"><thead><tr>'+cols.map(k=>'<th>'+esc(ds.columns.find(c=>c.key===k)?.label||words(k))+'</th>').join('')+'</tr></thead><tbody>'+
-    picked.slice(0,6).map(r=>'<tr>'+cols.map(k=>'<td>'+cell(r,k)+'</td>').join('')+'</tr>').join('')+
-    '</tbody></table></div><div class="card-foot">'+icon('clock')+'<span>Source order · '+nf.format(picked.length)+' records</span></div>';
+  if (!$('#mini-results')) {
+    const positions=unique(records.map(r=>r.position));
+    const tabs=['*',...positions].map(p=>'<button type="button" data-position="'+esc(p)+'">'+esc(p==='*'?'All positions':p)+'</button>').join('');
+    $('#board-summary').innerHTML='<div class="board-controls"><div class="pos-tabs" role="group" aria-label="Board position">'+tabs+'</div>'+
+      '<label class="mini-search">'+icon('search')+'<input type="search" id="mini-query" aria-label="Search matchup preview" placeholder="Search board"></label></div><div id="mini-results"></div>';
+  }
+  $('#board-summary').querySelectorAll('[data-position]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.position===position)));
+  const needle=query.trim().toLocaleLowerCase();
+  const picked=records.filter(r=>(position==='*'||r.position===position) && (!needle || cols.some(k=>display(k,r[k]).toLocaleLowerCase().includes(needle))));
+  if (sort) picked.sort((a,b)=>compare(a[sort],b[sort],dir));
+  const headings=cols.map(k=>{
+    const label=ds.columns.find(c=>c.key===k)?.label || words(k);
+    const order=k===sort?' aria-sort="'+(dir==='asc'?'ascending':'descending')+'"':'';
+    return '<th scope="col"'+order+'><button type="button" data-mini-sort="'+esc(k)+'">'+esc(label)+icon('sort')+'</button></th>';
+  }).join('');
+  const body=picked.slice(0,6).map(r=>'<tr>'+cols.map(k=>'<td>'+cell(r,k)+'</td>').join('')+'</tr>').join('');
+  const caption=sort?words(sort)+' · '+(dir==='asc'?'ascending':'descending'):'Source order';
+  $('#mini-results').innerHTML='<div class="scroll-table"><table class="mini"><thead><tr>'+headings+'</tr></thead><tbody>'+body+'</tbody></table></div>'+
+    (picked.length?'':'<p class="empty">No matching board records</p>')+
+    '<div class="card-foot">'+icon('clock')+'<span>'+esc(caption)+' · '+nf.format(picked.length)+' records</span></div>';
 }
 
 function playerHref(row) {
@@ -178,6 +191,11 @@ function teamHref(row,key='team') {
 function cell(row,key) {
   const val=row[key];
   if (val===null || val===undefined || val==='') return '<span class="null" title="Unknown or unavailable">—</span>';
+  if (key==='peer' && row.peer_id!=null && row.peer_id!=='') {
+    const url=route('profiles',{player_id:row.peer_id,season:row.season,week:row.prior_week,event:row.prior_event});
+    return link(url,esc(val),'player-link');
+  }
+  if (key==='peer_team') return link(teamHref(row,key),esc(val),'team-code');
   if (key==='player' && playerHref(row)) return link(playerHref(row),esc(val),'player-link');
   if ((key==='team'||key==='opponent') && teamHref(row,key)) return link(teamHref(row,key),esc(val),'team-code');
   if (key==='status' || key==='qualification' || key==='state') return statusPill(val);
@@ -327,6 +345,8 @@ function drawResults() {
   };
   const pick=defaults[ds.id];
   const cols=view.all?ds.columns:pick?pick.map(k=>ds.columns.find(c=>c.key===k)).filter(Boolean):ds.columns.slice(0,7);
+  const statusColumn=ds.columns.find(c=>c.key==='status');
+  if (!view.all && statusColumn && !cols.includes(statusColumn)) cols.push(statusColumn);
   $('#result-count').textContent=nf.format(rowsMatched.length)+' matching '+(rowsMatched.length===1?'record':'records')+' · '+nf.format(rows.length)+' loaded';
   if (!visible.length) {
     $('#table-wrap').innerHTML='<div class="empty"><strong>No matching records</strong><p>Try a different selection or inspect the dataset coverage.</p></div>';
@@ -406,6 +426,13 @@ document.addEventListener('click',event=>{
   if (!el) return;
   if (el.matches('dialog a')) for (const d of document.querySelectorAll('dialog[open]')) d.close();
   if (el.hasAttribute('data-retry')) return location.reload();
+  if (el.dataset.miniSort && dashboard) {
+    const k=el.dataset.miniSort;
+    dashboard.dir=dashboard.sort===k && dashboard.dir==='asc'?'desc':'asc';
+    dashboard.sort=k; renderMiniBoard();
+    document.querySelector('[data-mini-sort="'+CSS.escape(k)+'"]')?.focus({preventScroll:true});
+    return;
+  }
   if (el.dataset.position && dashboard) {dashboard.position=el.dataset.position; return renderMiniBoard();}
   if (!view) return;
   if (el.hasAttribute('data-export')) return exportResults();
@@ -428,6 +455,11 @@ document.addEventListener('keydown',e=>{
   if (e.key==='Escape') for (const pop of document.querySelectorAll('.nav-group[open]')) {pop.open=false;pop.querySelector('summary').focus();}
 });
 document.addEventListener('input',e=>{
+  if (dashboard && e.target.id==='mini-query') {
+    dashboard.query=e.target.value;
+    renderMiniBoard();
+    return;
+  }
   if (!view || e.target.id!=='q') return;
   const q=e.target.value;
   if (q) view.params.set('q',q); else view.params.delete('q');
