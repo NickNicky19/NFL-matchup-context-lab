@@ -1,0 +1,769 @@
+{
+  "as_of": "2026-12-02T20:22:43.775504+00:00",
+  "board_cutoff": "2026-12-02T12:24:07.051918+00:00",
+  "board_issued": "2026-12-02T12:24:12.954391+00:00",
+  "board_sha256": "37e907a800133ccdb52f3a0794023746aea91eb28bef9dfda257e63f3301c133",
+  "context_completed": "2026-12-02T20:22:43.536649+00:00",
+  "datasets": [
+    {
+      "as_of": "2026-12-02T12:24:12.954391+00:00",
+      "columns": [
+        {
+          "key": "player",
+          "label": "Player",
+          "type": "text"
+        },
+        {
+          "key": "team",
+          "label": "Team",
+          "type": "text"
+        },
+        {
+          "key": "opponent",
+          "label": "Opponent",
+          "type": "text"
+        },
+        {
+          "key": "position",
+          "label": "Position",
+          "type": "text"
+        },
+        {
+          "key": "category",
+          "label": "Category",
+          "type": "text"
+        },
+        {
+          "key": "factor",
+          "label": "Classic factor",
+          "type": "number"
+        },
+        {
+          "key": "peer_entries",
+          "label": "Peer appearances",
+          "type": "number"
+        },
+        {
+          "key": "opponent_weeks",
+          "label": "Opponent weeks",
+          "type": "number"
+        },
+        {
+          "key": "actual_total",
+          "label": "Sum of peer actuals",
+          "type": "number"
+        },
+        {
+          "key": "expected_total",
+          "label": "Sum of other-game means",
+          "type": "number"
+        },
+        {
+          "key": "target_average",
+          "label": "Target history mean",
+          "type": "number"
+        },
+        {
+          "key": "known",
+          "label": "Known games",
+          "type": "number"
+        },
+        {
+          "key": "unknown",
+          "label": "Unknown games",
+          "type": "number"
+        },
+        {
+          "key": "missing_events",
+          "label": "Peers missing event ID",
+          "type": "number"
+        },
+        {
+          "key": "sensitivity_low",
+          "label": "Leave-one-week-out low",
+          "type": "number"
+        },
+        {
+          "key": "sensitivity_high",
+          "label": "Leave-one-week-out high",
+          "type": "number"
+        },
+        {
+          "key": "status",
+          "label": "Qualification",
+          "type": "text"
+        },
+        {
+          "key": "event",
+          "label": "Event ID",
+          "type": "text"
+        },
+        {
+          "key": "binding_id",
+          "label": "Target binding SHA-256",
+          "type": "text"
+        },
+        {
+          "key": "trace_id",
+          "label": "Factor trace SHA-256",
+          "type": "text"
+        }
+      ],
+      "denominator": "Each included player appearance is one shrinkage unit. The ratio divides summed peer actuals by summed other-game means.",
+      "description": "One row per saved target. Leave-one-week-out sensitivity removes each fixed-opponent week in turn with peer expectations held fixed. It measures influence. Predictive intervals remain unestimated.",
+      "id": "factor_support",
+      "partitions": [
+        {
+          "category": "pass_att",
+          "path": "factor_support/pass_att-1.json",
+          "rows": 49,
+          "season": 2026,
+          "sha256": "6d34c9b4f46e3ca034bbc0c6e71087f61a41ba38615104a8e070f1c3a6bdd265",
+          "week": 13
+        },
+        {
+          "category": "pass_cmp",
+          "path": "factor_support/pass_cmp-1.json",
+          "rows": 48,
+          "season": 2026,
+          "sha256": "53edf1a1f7c1f3ebbb37cbc3b414b864986b7bb3fd178f00d4e75fe6cf030612",
+          "week": 13
+        },
+        {
+          "category": "pass_int",
+          "path": "factor_support/pass_int-1.json",
+          "rows": 39,
+          "season": 2026,
+          "sha256": "be8cfd17b4990743495565e52391c97303d791b177d54e91ac2e608c37ab04bc",
+          "week": 13
+        },
+        {
+          "category": "pass_td",
+          "path": "factor_support/pass_td-1.json",
+          "rows": 41,
+          "season": 2026,
+          "sha256": "069feecd9c4099f0f62a753ab7ccc5d41866f15a0af27d1be077c5ad2091d681",
+          "week": 13
+        },
+        {
+          "category": "pass_yd",
+          "path": "factor_support/pass_yd-1.json",
+          "rows": 48,
+          "season": 2026,
+          "sha256": "a93a3d0665df6ace89c81f60be49594454fcf161f4d479b76b2e13925bb672a7",
+          "week": 13
+        },
+        {
+          "category": "rec",
+          "path": "factor_support/rec-1.json",
+          "rows": 395,
+          "season": 2026,
+          "sha256": "c4d7fa10f95653e38773bcf095caa29e7200101a506780f9e48a2ebcf4f1079a",
+          "week": 13
+        },
+        {
+          "category": "rec_yd",
+          "path": "factor_support/rec_yd-1.json",
+          "rows": 395,
+          "season": 2026,
+          "sha256": "eef9ee5b880f4bcd6ae89757d02763c886b4d694c97963d7c97668c2569df53e",
+          "week": 13
+        },
+        {
+          "category": "rush_att",
+          "path": "factor_support/rush_att-1.json",
+          "rows": 113,
+          "season": 2026,
+          "sha256": "9ef7561de92157082eda3f04d634f3b50454ba4438b22e5d85f2fd806a7958c5",
+          "week": 13
+        },
+        {
+          "category": "rush_rec_yd",
+          "path": "factor_support/rush_rec_yd-1.json",
+          "rows": 210,
+          "season": 2026,
+          "sha256": "28653d00a43bb1cf67db24e45b778ecbdd860f5d8efab1507d3b5dbf21e9e41c",
+          "week": 13
+        },
+        {
+          "category": "rush_yd",
+          "path": "factor_support/rush_yd-1.json",
+          "rows": 161,
+          "season": 2026,
+          "sha256": "12aa9d4a04a8cee17bce67de90167dd2c8eb0697367940199b375cf01cd49431",
+          "week": 13
+        }
+      ],
+      "rows": 1499,
+      "source_url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/6894e30222fd6523c31a4bcc726deadd91375fb3/data/history-admission-v1/runs/b4863d845c13061747ce8b81598db4113f63c443494e1d69a5e7345c1a851c4b.json.gz",
+      "status": "Published / retrospective sensitivity",
+      "title": "Player factor support"
+    },
+    {
+      "as_of": "2026-12-02T12:24:12.954391+00:00",
+      "columns": [
+        {
+          "key": "player",
+          "label": "Player",
+          "type": "text"
+        },
+        {
+          "key": "category",
+          "label": "Category",
+          "type": "text"
+        },
+        {
+          "key": "peer",
+          "label": "Comparable player",
+          "type": "text"
+        },
+        {
+          "key": "peer_team",
+          "label": "Prior team",
+          "type": "text"
+        },
+        {
+          "key": "prior_week",
+          "label": "Prior week",
+          "type": "number"
+        },
+        {
+          "key": "actual",
+          "label": "Recorded total",
+          "type": "number"
+        },
+        {
+          "key": "comparison",
+          "label": "Other-game mean",
+          "type": "number"
+        },
+        {
+          "key": "known",
+          "label": "Known games",
+          "type": "number"
+        },
+        {
+          "key": "unknown",
+          "label": "Unknown games",
+          "type": "number"
+        },
+        {
+          "key": "prior_event",
+          "label": "Prior event ID",
+          "type": "text"
+        },
+        {
+          "key": "peer_id",
+          "label": "Comparable player ID",
+          "type": "text"
+        },
+        {
+          "key": "team",
+          "label": "Team",
+          "type": "text"
+        },
+        {
+          "key": "opponent",
+          "label": "Opponent",
+          "type": "text"
+        },
+        {
+          "key": "position",
+          "label": "Position",
+          "type": "text"
+        },
+        {
+          "key": "status",
+          "label": "Qualification",
+          "type": "text"
+        },
+        {
+          "key": "event",
+          "label": "Event ID",
+          "type": "text"
+        },
+        {
+          "key": "trace_id",
+          "label": "Factor trace SHA-256",
+          "type": "text"
+        }
+      ],
+      "denominator": "One included appearance per target and category. A peer can contribute to several targets. Missing exact event IDs remain unknown.",
+      "description": "Same-position observations in the saved full-strength comparison. The prior result is paired with this peer\u2019s mean across other known games in the retained board history.",
+      "id": "comparables",
+      "partitions": [
+        {
+          "category": "pass_att",
+          "path": "comparables/pass_att-1.json",
+          "rows": 491,
+          "season": 2026,
+          "sha256": "db3412b3d130f871905b79b6074e9c86f52437da3d82b917d10de91c4fdd8c95",
+          "week": 13
+        },
+        {
+          "category": "pass_cmp",
+          "path": "comparables/pass_cmp-1.json",
+          "rows": 474,
+          "season": 2026,
+          "sha256": "765a59d4b5e6ff54a6e924a34974ffd0fc896fd4c033ea77cfe11ed68f8ae404",
+          "week": 13
+        },
+        {
+          "category": "pass_int",
+          "path": "comparables/pass_int-1.json",
+          "rows": 254,
+          "season": 2026,
+          "sha256": "ca1ac6dc847355964ae3d5131e78c863b047e44450ab51e389863254c9befad5",
+          "week": 13
+        },
+        {
+          "category": "pass_td",
+          "path": "comparables/pass_td-1.json",
+          "rows": 307,
+          "season": 2026,
+          "sha256": "22200dce51737210c990808cafa7f1bcbce4c0a0042f07356e15e4acbb7a11af",
+          "week": 13
+        },
+        {
+          "category": "pass_yd",
+          "path": "comparables/pass_yd-1.json",
+          "rows": 468,
+          "season": 2026,
+          "sha256": "3f1ce1058a7e4e99ab000453e63ae0b134f9a1a82f2efa1fc2e7a04192349c34",
+          "week": 13
+        },
+        {
+          "category": "rec",
+          "path": "comparables/rec-1.json",
+          "rows": 1000,
+          "season": 2026,
+          "sha256": "ecd212b11c62da89e170cf540ce072047847c5553ec06a01ff813e8314abfd02",
+          "week": 13
+        },
+        {
+          "category": "rec",
+          "path": "comparables/rec-2.json",
+          "rows": 1000,
+          "season": 2026,
+          "sha256": "58b5537aa054612b7a96687ae2630b04b208d10d6ce2c3250fb7a936e1392156",
+          "week": 13
+        },
+        {
+          "category": "rec",
+          "path": "comparables/rec-3.json",
+          "rows": 1000,
+          "season": 2026,
+          "sha256": "0c9d47f5a17e1291d6c011ac058575e329242d11713e5c94e717a8fad50711d7",
+          "week": 13
+        },
+        {
+          "category": "rec",
+          "path": "comparables/rec-4.json",
+          "rows": 1000,
+          "season": 2026,
+          "sha256": "229056d1436b4ce3aaeacf81898998600a8322f83aec7d676d4e0fc9809e7a05",
+          "week": 13
+        },
+        {
+          "category": "rec",
+          "path": "comparables/rec-5.json",
+          "rows": 1000,
+          "season": 2026,
+          "sha256": "a8f5f6f70c048d6aaa70cfedd65254cbd1ec2fdf10ea1fe56e1d45f56e3acf8d",
+          "week": 13
+        },
+        {
+          "category": "rec",
+          "path": "comparables/rec-6.json",
+          "rows": 1000,
+          "season": 2026,
+          "sha256": "db2416924fc88f818c5902568c38725b21d70b1d7536afcf28c4d7e58bb62650",
+          "week": 13
+        },
+        {
+          "category": "rec",
+          "path": "comparables/rec-7.json",
+          "rows": 872,
+          "season": 2026,
+          "sha256": "2b81f1ebefe0f21adfecd4565692dc07a1b03f2665ef78401b34f0b79330cd90",
+          "week": 13
+        },
+        {
+          "category": "rec_yd",
+          "path": "comparables/rec_yd-1.json",
+          "rows": 1000,
+          "season": 2026,
+          "sha256": "771295b1d4b287fa571f66e1dd7272edebee0d0f622d9682bc95ddc5a44203d0",
+          "week": 13
+        },
+        {
+          "category": "rec_yd",
+          "path": "comparables/rec_yd-2.json",
+          "rows": 1000,
+          "season": 2026,
+          "sha256": "8aa5d8633c16abea50b3096a6b2c9800b762fe7b45c74309ff8da1e311b6aa6d",
+          "week": 13
+        },
+        {
+          "category": "rec_yd",
+          "path": "comparables/rec_yd-3.json",
+          "rows": 1000,
+          "season": 2026,
+          "sha256": "6e5b1c281d772c0ccac9ae4452ff8831f26430f1c5176e11a5dea36aa8e312a7",
+          "week": 13
+        },
+        {
+          "category": "rec_yd",
+          "path": "comparables/rec_yd-4.json",
+          "rows": 1000,
+          "season": 2026,
+          "sha256": "f98dd7a550187093036892c8b3c63f3c7100c0077e6a066e13cfceef6a16ba51",
+          "week": 13
+        },
+        {
+          "category": "rec_yd",
+          "path": "comparables/rec_yd-5.json",
+          "rows": 1000,
+          "season": 2026,
+          "sha256": "048543b1353f7ac3bf248cb82d4205539bbcd6d42691d893a9bc021dc65c473c",
+          "week": 13
+        },
+        {
+          "category": "rec_yd",
+          "path": "comparables/rec_yd-6.json",
+          "rows": 1000,
+          "season": 2026,
+          "sha256": "a30be82f4393a195be8c9a8f94938d9d434f93a45e1750d4f7e34107030e2c96",
+          "week": 13
+        },
+        {
+          "category": "rec_yd",
+          "path": "comparables/rec_yd-7.json",
+          "rows": 34,
+          "season": 2026,
+          "sha256": "e8ce1c0d4e38804fea4ea1b50c7a322140a223852162caa8385da22166d8749f",
+          "week": 13
+        },
+        {
+          "category": "rush_att",
+          "path": "comparables/rush_att-1.json",
+          "rows": 1000,
+          "season": 2026,
+          "sha256": "8b254b164296f4f87767c7dd3d19935124c67675f6cccd965787a7c788911871",
+          "week": 13
+        },
+        {
+          "category": "rush_att",
+          "path": "comparables/rush_att-2.json",
+          "rows": 399,
+          "season": 2026,
+          "sha256": "583e71d706fa2875c911a90dc98edeae629f0b3d79cf51459b9c0426f36720de",
+          "week": 13
+        },
+        {
+          "category": "rush_rec_yd",
+          "path": "comparables/rush_rec_yd-1.json",
+          "rows": 1000,
+          "season": 2026,
+          "sha256": "1ebcca432738f0660c4f54dc07958011323b9a1efdb53cfe9f05dddcdef6a725",
+          "week": 13
+        },
+        {
+          "category": "rush_rec_yd",
+          "path": "comparables/rush_rec_yd-2.json",
+          "rows": 391,
+          "season": 2026,
+          "sha256": "89ec59327db9526149794944b656bb4cb7729305c15f3e78c5327c56f2f1de4a",
+          "week": 13
+        },
+        {
+          "category": "rush_yd",
+          "path": "comparables/rush_yd-1.json",
+          "rows": 1000,
+          "season": 2026,
+          "sha256": "d295fc5f1dda89855f3883134e475e1c83203d486213b9c684ec4a5308b6e4d5",
+          "week": 13
+        },
+        {
+          "category": "rush_yd",
+          "path": "comparables/rush_yd-2.json",
+          "rows": 531,
+          "season": 2026,
+          "sha256": "befb4bb0e380aa62216fd9c2b2081e37a96af78e21374bf4eafc502c093ddfc3",
+          "week": 13
+        }
+      ],
+      "rows": 19221,
+      "source_url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/6894e30222fd6523c31a4bcc726deadd91375fb3/data/history-admission-v1/runs/b4863d845c13061747ce8b81598db4113f63c443494e1d69a5e7345c1a851c4b.json.gz",
+      "status": "Retrospective diagnostic",
+      "title": "Comparable player evidence"
+    },
+    {
+      "as_of": "2026-12-02T20:22:43.775504+00:00",
+      "columns": [
+        {
+          "key": "team",
+          "label": "Team",
+          "type": "text"
+        },
+        {
+          "key": "opponent",
+          "label": "Opponent",
+          "type": "text"
+        },
+        {
+          "key": "venue",
+          "label": "Venue",
+          "type": "text"
+        },
+        {
+          "key": "status",
+          "label": "Qualification",
+          "type": "text"
+        },
+        {
+          "key": "source_gap",
+          "label": "Coverage gap",
+          "type": "text"
+        },
+        {
+          "key": "kickoff",
+          "label": "Kickoff (UTC)",
+          "type": "text"
+        },
+        {
+          "key": "roof",
+          "label": "Roof decision",
+          "type": "text"
+        },
+        {
+          "key": "exposure",
+          "label": "Field exposure",
+          "type": "text"
+        },
+        {
+          "key": "indoor_flag",
+          "label": "Venue indoor flag",
+          "type": "text"
+        },
+        {
+          "key": "neutral_site",
+          "label": "Neutral site",
+          "type": "text"
+        },
+        {
+          "key": "source_update",
+          "label": "NWS forecast update (UTC)",
+          "type": "text"
+        },
+        {
+          "key": "capture_time",
+          "label": "Collected (UTC)",
+          "type": "text"
+        },
+        {
+          "key": "observation_time",
+          "label": "Weather decision time (UTC)",
+          "type": "text"
+        },
+        {
+          "key": "event",
+          "label": "Event ID",
+          "type": "text"
+        }
+      ],
+      "denominator": "One event per scheduled game in this capture. Home and away are the schedule designations.",
+      "description": "The Website successor recorded these venue and forecast-availability facts after the Wednesday cutoff. Outdoor weather is a local grid forecast. Effective field conditions and roof decisions remain separate.",
+      "id": "weather_review",
+      "partitions": [
+        {
+          "path": "weather_review/events-1.json",
+          "rows": 14,
+          "season": 2026,
+          "sha256": "ce0bdfcb3ae6b4e9a6aee2462435d565e36c11f03f63532e5613d1c429cb56f6",
+          "week": 13
+        }
+      ],
+      "rows": 14,
+      "source_url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/tree/bef89b8c8ebab5c6d059b23de681014af7921160/reports/context-opportunity-shadow-v1/w13-capture",
+      "status": "Late-origin context",
+      "title": "Week 13 late weather coverage"
+    },
+    {
+      "as_of": "2026-12-02T20:22:43.775504+00:00",
+      "columns": [
+        {
+          "key": "team",
+          "label": "Team",
+          "type": "text"
+        },
+        {
+          "key": "opponent",
+          "label": "Opponent",
+          "type": "text"
+        },
+        {
+          "key": "venue",
+          "label": "Venue",
+          "type": "text"
+        },
+        {
+          "key": "starts",
+          "label": "Period start (UTC)",
+          "type": "text"
+        },
+        {
+          "key": "ends",
+          "label": "Period end (UTC)",
+          "type": "text"
+        },
+        {
+          "key": "sky",
+          "label": "Forecast",
+          "type": "text"
+        },
+        {
+          "key": "temperature",
+          "label": "Temperature",
+          "type": "number"
+        },
+        {
+          "key": "temperature_unit",
+          "label": "Temperature unit",
+          "type": "text"
+        },
+        {
+          "key": "wind",
+          "label": "Sustained wind",
+          "type": "text"
+        },
+        {
+          "key": "wind_direction",
+          "label": "Wind direction",
+          "type": "text"
+        },
+        {
+          "key": "precipitation",
+          "label": "Hourly precipitation chance (%)",
+          "type": "number"
+        },
+        {
+          "key": "humidity",
+          "label": "Relative humidity (%)",
+          "type": "number"
+        },
+        {
+          "key": "source_update",
+          "label": "NWS forecast update (UTC)",
+          "type": "text"
+        },
+        {
+          "key": "capture_time",
+          "label": "Collected (UTC)",
+          "type": "text"
+        },
+        {
+          "key": "event",
+          "label": "Event ID",
+          "type": "text"
+        }
+      ],
+      "denominator": "One forecast period per matched event. Each precipitation chance applies to its own period.",
+      "description": "NWS hourly periods overlapping the four-hour game window, as retained on December 2. Wind values preserve the reported range and unit. A null precipitation chance is unknown.",
+      "id": "weather_hourly",
+      "partitions": [
+        {
+          "path": "weather_hourly/events-1.json",
+          "rows": 36,
+          "season": 2026,
+          "sha256": "0a5b40620679497f55678bfb317047fedf79aa8dc5f976324934db10bf4d78a9",
+          "week": 13
+        }
+      ],
+      "rows": 36,
+      "source_url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/tree/bef89b8c8ebab5c6d059b23de681014af7921160/reports/context-opportunity-shadow-v1/w13-capture",
+      "status": "Late-origin context",
+      "title": "Kickoff-window hourly forecasts"
+    },
+    {
+      "as_of": "2026-12-02T20:22:43.775504+00:00",
+      "columns": [
+        {
+          "key": "team",
+          "label": "Team",
+          "type": "text"
+        },
+        {
+          "key": "opponent",
+          "label": "Opponent",
+          "type": "text"
+        },
+        {
+          "key": "venue",
+          "label": "Venue",
+          "type": "text"
+        },
+        {
+          "key": "variable",
+          "label": "Grid variable",
+          "type": "text"
+        },
+        {
+          "key": "value",
+          "label": "Grid value",
+          "type": "number"
+        },
+        {
+          "key": "unit",
+          "label": "NWS unit",
+          "type": "text"
+        },
+        {
+          "key": "valid_interval",
+          "label": "NWS validity interval",
+          "type": "text"
+        },
+        {
+          "key": "value_state",
+          "label": "Value state",
+          "type": "text"
+        },
+        {
+          "key": "capture_time",
+          "label": "Collected (UTC)",
+          "type": "text"
+        },
+        {
+          "key": "event",
+          "label": "Event ID",
+          "type": "text"
+        }
+      ],
+      "denominator": "One event, variable and NWS validity interval per observation.",
+      "description": "The grid series retain native units and duration. Accumulations apply to the stated interval.",
+      "id": "weather_grid",
+      "partitions": [
+        {
+          "path": "weather_grid/events-1.json",
+          "rows": 54,
+          "season": 2026,
+          "sha256": "c325e87c9cd38a8c806e0fea8c3883ca956ddb56fe449408eeed395706d91d8f",
+          "week": 13
+        }
+      ],
+      "rows": 54,
+      "source_url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/tree/bef89b8c8ebab5c6d059b23de681014af7921160/reports/context-opportunity-shadow-v1/w13-capture",
+      "status": "Late-origin context",
+      "title": "NWS gust and precipitation intervals"
+    }
+  ],
+  "forecast_capture_sha256": "823cd9e9867d039ef385086cd1d1b8695bb3cf4f801cab8ae025e4fecbc28331",
+  "nws_bodies_checked": 24,
+  "schema_version": 1,
+  "season": 2026,
+  "source_commits": {
+    "board": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+    "context": "bef89b8c8ebab5c6d059b23de681014af7921160"
+  },
+  "week": 13
+}

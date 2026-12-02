@@ -1,0 +1,416 @@
+import {groups, sections, extraNotes, icon} from './catalog.js';
+import {
+  datasets, manifests, sourceFailures, refresh, nf, rowsCount, esc, external, words, format,
+  issued, route, readRoute, compare, loadCatalogue, loadRows, unique, datasetPeriods, partitionUrl, originPart,
+} from './store.js';
+
+const $ = selector => document.querySelector(selector);
+const page = $('#page');
+const size = 30;
+const fields = ['season','week','position','category','team','opponent','player','event','model','context_type','status'];
+const commonFields = ['position','category','team'];
+const labels = {player_id:'Player ID', status:'Qualification', event:'Event', model:'Model version', context_type:'Context type'};
+const plural = {position:'positions', category:'categories', team:'teams', opponent:'opponents', player:'players', event:'events', model:'models', context_type:'context types', status:'statuses', season:'seasons', week:'weeks'};
+const repo = 'https://github.com/NickNicky19/NFL-matchup-context-lab';
+let seq = 0;
+let view;
+let dashboard;
+let lastSection;
+
+const categoryNames = {
+  pass_yd:'Passing yards', pass_yds:'Passing yards', pass_yards:'Passing yards', passing_yards:'Passing yards',
+  pass_td:'Passing touchdowns', pass_cmp:'Completions', pass_comp:'Completions', pass_att:'Passing attempts', pass_int:'Interceptions',
+  rush_yd:'Rushing yards', rush_yds:'Rushing yards', rush_att:'Rushing attempts', rec:'Receptions',
+  rec_yd:'Receiving yards', rec_yds:'Receiving yards', rush_rec_yd:'Rushing + receiving yards',
+  rush_rec_yds:'Rushing + receiving yards', anytime_td:'Anytime touchdown', fpts:'Fantasy points',
+};
+function display(key,value) {
+  if (key==='category' && value!=null) return categoryNames[value] || words(value);
+  return format(value);
+}
+const option = (value, title, selected) => '<option value="' + esc(value) + '"' + (String(value)===String(selected)?' selected':'') + '>' + esc(title) + '</option>';
+const link = (url, label, cls='') => '<a href="' + esc(url) + '" class="' + esc(cls) + '">' + label + '</a>';
+function sourceLink(url, text) {
+  const href=external(url);
+  return href ? link(href,esc(text),'text-link') : '';
+}
+function prettyStatus(value) {
+  return value == null || value==='' ? 'Unknown' : words(value);
+}
+function statusPill(value) {
+  const s=String(value || 'Unknown');
+  const kind = /unknown|missing|unverified|unavailable|unsupported|degrad|stale|withheld/i.test(s) ? 'muted' :
+    /experimental|research|shadow|retrospective|descriptive|development|diagnostic/i.test(s) ? 'amber' : 'blue';
+  return '<span class="pill ' + kind + '">' + esc(prettyStatus(s)) + '</span>';
+}
+const railLink = (id) => link(route(id), esc(sections[id][0]) + icon('right'), 'rail-link');
+function makeMenu() {
+  const menuItems = g => g.pages.map(id=>link(route(id),esc(sections[id][0]),'drop-item')).join('');
+  $('#topnav').innerHTML = link(route('overview'),'Overview','nav-overview') + groups.map(g=>
+    '<details class="nav-group"><summary data-group="' + esc(g.name) + '">' + esc(g.name) + icon('down') + '</summary><div class="nav-pop">' + menuItems(g) + '</div></details>').join('');
+  $('#menu-links').innerHTML = link(route('overview'),icon('overview')+' Overview','sheet-home') +
+    groups.map(g=>'<div class="sheet-group"><h3>'+icon(g.icon)+esc(g.name)+'</h3>'+menuItems(g)+'</div>').join('');
+}
+function currentMenus(name) {
+  $('.nav-overview')?.classList.toggle('selected',name==='overview');
+  document.querySelectorAll('.nav-group').forEach(el=>{
+    const group=groups.find(g=>g.name===el.querySelector('summary').dataset.group);
+    el.classList.toggle('selected',group.pages.includes(name) || name==='team' && group.name==='Teams');
+    el.open=false;
+  });
+  for (const a of document.querySelectorAll('#topnav a,#menu-links a')) {
+    if (a.hash === route(name)) a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  }
+}
+function registerStatus() {
+  let history = Array.isArray(refresh?.history) ? [...refresh.history] : [];
+  if (refresh) {
+    const latest=Object.fromEntries(Object.entries(refresh).filter(([k])=>k!=='history'));
+    if (!history.some(h=>h.checked_at===latest.checked_at && h.state===latest.state && h.source_revision===latest.source_revision)) history.unshift(latest);
+  }
+  if (!history.length) return;
+  const ds = {
+    id:'refreshes', title:'Source checks', description:'One record per retained source check. Issuance, collection and upstream execution are separate clocks.',
+    columns:['checked_at','state','issued_at','upstream_run_at','source_revision','detail'].map(key=>({key,label:words(key)})),
+    localRows:history, partitions:[{rows:history.length}], source_url:refresh.source_url, as_of:refresh.checked_at, status:refresh.state,
+  };
+  datasets.set(ds.id,ds);
+}
+function healthState() {
+  if (!refresh) return {text:'Status unknown',kind:'unknown'};
+  const state=String(refresh.state || 'unknown');
+  if (/stale|failed|degrad|error|reject/i.test(state)) return {text:words(state),kind:'warning'};
+  if (/qualified|healthy|success|current|fresh|unchanged|verified/i.test(state)) return {text:words(state),kind:'healthy'};
+  return {text:words(state),kind:'unknown'};
+}
+function sectionHeader(section,title,description) {
+  const group=groups.find(g=>g.pages.includes(section))?.name || 'Teams';
+  return '<div class="crumb">'+link(route('overview'),'Overview')+icon('right')+esc(group)+'</div>'+
+    '<div class="section-heading"><div><h1>'+esc(title)+'</h1><p>'+esc(description)+'</p></div></div>';
+}
+function directory() {
+  return '<section class="directory"><div class="section-line"><div class="eyebrow">Library</div><h2>Research directory</h2></div><div class="directory-grid">'+
+    groups.map(g=>'<div class="directory-card"><div class="dir-head">'+icon(g.icon)+'<h3>'+esc(g.name)+'</h3></div>'+g.pages.map(railLink).join('')+'</div>').join('')+'</div></section>';
+}
+function metric(label,value,href,symbol,detail) {
+  return '<a href="'+esc(route(href))+'" class="metric"><div class="metric-title">'+icon(symbol)+'<span>'+esc(label)+'</span></div><strong>'+esc(value===null||value===undefined?'—':nf.format(value))+'</strong><small>'+esc(detail)+'</small></a>';
+}
+function stagedStatus() {
+  const health=healthState();
+  if (health.kind!=='warning') return '';
+  return '<aside class="alert">'+icon('info')+'<span><b>'+esc(health.text)+'</b> '+esc(refresh.detail||'Displaying the most recent retained release.')+'</span>'+link(route('status'),'Refresh history','text-link')+'</aside>';
+}
+async function overview(token) {
+  const primary=manifests.get('research');
+  const base=primary || manifests.get('reviewed');
+  const season=base?.season, week=base?.week;
+  const summary=primary?.summary || {};
+  const board=datasets.get('players') || datasets.get('factor_support');
+  const numForecasts=summary.numerical_forecasts ?? (datasets.has('players') ? rowsCount(datasets.get('players')) : null);
+  const numGames=summary.retained_player_games;
+  const numOffers=summary.current_offers;
+  const numTeams=summary.num_teams;
+  const line=season && week ? season+' season · Week '+week : 'Retained research release';
+  page.innerHTML='<section class="hero"><div class="hero-inner"><div class="hero-meta"><span class="live-line"></span>'+esc(line)+'</div>'+
+    '<h1>Research dashboard</h1><p>Explore NFL player matchups, team rankings and the evidence behind each adjustment.</p><div class="hero-buttons">'+
+    link(route('players'),icon('grid')+'Explore player matchups','btn accent')+link(route('sources'),icon('source')+'Methodology','btn ghost')+
+    '</div></div></section>'+stagedStatus()+
+    '<section class="metrics" aria-label="Research coverage">'+metric('Numerical forecasts',numForecasts,'players','grid','Current player board')+
+    metric('Team coverage',numTeams,'defense','shield','Teams on the ranking board')+metric('Player-game history',numGames,'profiles','database','Retained player appearances')+
+    metric('Source offers',numOffers,'offers','layers','Current offer records')+'</section>'+
+    '<div class="overview-grid"><section class="panel board-panel"><div class="panel-heading"><div><div class="eyebrow">Player research</div><h2>Matchup board</h2></div>'+
+    link(route('players'),'Full board','btn small')+'</div><div id="board-summary" class="board-summary"><p class="loading">Loading board records…</p></div></section>'+
+    '<section class="panel mix-panel"><div class="panel-heading"><div><div class="eyebrow">Board composition</div><h2>Category coverage</h2></div>'+icon('chart')+
+    '</div><div id="mix-summary"><p class="loading">Loading category counts…</p></div></section></div>'+directory();
+  if (!board) {
+    $('#board-summary').innerHTML='<p class="empty">The public board index is unavailable.</p>';
+    $('#mix-summary').innerHTML='<p class="empty">Category counts are unavailable.</p>';
+    return;
+  }
+  const periods=datasetPeriods(board,new URLSearchParams());
+  try {
+    const records=await loadRows(board,periods.parts);
+    if (token!==seq) return;
+    dashboard={records,ds:board,position:'*'};
+    renderMiniBoard();
+    const counts=new Map();
+    for (const r of records) counts.set(r.category,(counts.get(r.category)||0)+1);
+    const sorted=[...counts].sort((a,b)=>b[1]-a[1] || compare(a[0],b[0]));
+    const max=sorted[0]?.[1] || 1;
+    $('#mix-summary').innerHTML='<p class="panel-sub">Largest categories by board records</p><div class="bars">'+sorted.slice(0,5).map(([k,n])=>
+      link(route('players',{category:k}),'<div class="bar-label"><span>'+esc(display('category',k))+'</span><b>'+nf.format(n)+'</b></div><span class="bar-track"><i style="width:'+String(100*n/max)+'%"></i></span>','bar')).join('')+'</div>'+
+      '<div class="mix-foot">'+icon('layers')+nf.format(sorted.length)+' categories on this board</div>';
+  } catch (err) {
+    if (token!==seq) return;
+    $('#board-summary').innerHTML=issue(err.message);
+    $('#mix-summary').innerHTML='<p class="empty">Category counts are unavailable for this release.</p>';
+  }
+}
+function renderMiniBoard() {
+  const {ds,records,position} = dashboard;
+  const positions=unique(records.map(r=>r.position));
+  const picked=records.filter(r=>position==='*'||r.position===position);
+  const valueKeys=['factor','classic_factor','published_factor','multiplier','forecast','adjusted','full_adjusted','published_forecast','projection'];
+  const key=valueKeys.find(k=>records.some(r=>r[k]!=null));
+  const cols=['player','team','position','category',...(key?[key]:[])];
+  $('#board-summary').innerHTML='<div class="pos-tabs" role="group" aria-label="Board position">'+['*',...positions].map(p=>
+    '<button type="button" data-position="'+esc(p)+'" aria-pressed="'+String(p===position)+'">'+esc(p==='*'?'All positions':p)+'</button>').join('')+
+    '</div><div class="scroll-table"><table class="mini"><thead><tr>'+cols.map(k=>'<th>'+esc(ds.columns.find(c=>c.key===k)?.label||words(k))+'</th>').join('')+'</tr></thead><tbody>'+
+    picked.slice(0,6).map(r=>'<tr>'+cols.map(k=>'<td>'+cell(r,k)+'</td>').join('')+'</tr>').join('')+
+    '</tbody></table></div><div class="card-foot">'+icon('clock')+'<span>Source order · '+nf.format(picked.length)+' records</span></div>';
+}
+
+function playerHref(row) {
+  if (row.player_id==null || row.player_id==='') return '';
+  return route('profiles',{player_id:row.player_id,season:row.season,label:row.player});
+}
+function teamHref(row,key='team') {
+  return row[key] ? route('team',{team:row[key],season:row.season}) : '';
+}
+function cell(row,key) {
+  const val=row[key];
+  if (val===null || val===undefined || val==='') return '<span class="null" title="Unknown or unavailable">—</span>';
+  if (key==='player' && playerHref(row)) return link(playerHref(row),esc(val),'player-link');
+  if ((key==='team'||key==='opponent') && teamHref(row,key)) return link(teamHref(row,key),esc(val),'team-code');
+  if (key==='status' || key==='qualification' || key==='state') return statusPill(val);
+  if (typeof val==='string' && external(val)) return sourceLink(val,'Open source');
+  return esc(display(key,val));
+}
+function issue(message) {
+  return '<div class="load-error" role="alert">'+icon('info')+'<div><strong>Data unavailable</strong><p>'+esc(message)+'</p></div><button class="btn small" type="button" data-retry>Retry</button></div>';
+}
+function statusHeader() {
+  if (!refresh) return '<div class="empty">A verified refresh receipt is unavailable.</div>';
+  const r=refresh;
+  return '<div class="status-grid"><div><small>Release status</small>'+statusPill(r.state)+'</div><div><small>Source check</small><b>'+esc(issued(r.checked_at))+'</b></div><div><small>Board issuance</small><b>'+esc(issued(r.issued_at))+'</b></div><div><small>Source revision</small><code title="'+esc(r.source_revision)+'">'+esc(r.source_revision?.slice(0,12)||'Unknown')+'</code></div></div>'+
+    '<p class="state-detail">'+esc(r.detail||'')+' '+sourceLink(r.upstream_run_url,'Upstream run')+'</p>';
+}
+function sourceNotes() {
+  return '<aside class="notes"><h3>Publication evidence</h3><p>Research exports expose the fields and qualification in each dataset. Original workbooks and restricted inputs remain in the private migration store.</p>'+
+    '<div class="note-links">'+link(repo+'/tree/main/reports','Audit reports','text-link')+
+    link(repo+'/tree/main/registry','Experiment & source registries','text-link')+'</div><details><summary>Site credits</summary><p>Dashboard photograph by Mtyson84, showing Lambeau Field in December 2016. Resized and tinted. '+
+    sourceLink('https://commons.wikimedia.org/wiki/File:Lambeau_Field_in_December_2016_during_a_game_versus_the_Seattle_Seahawks.jpg','Original photograph (CC0)')+
+    '. Barlow Condensed and Inter are licensed under the SIL Open Font License. '+link('./assets/CREDITS.md','Asset credits','text-link')+'</p></details></aside>';
+}
+function packErrors() {
+  return sourceFailures.length?'<div class="alert"><span>'+icon('info')+' Release index checks: '+esc(sourceFailures.join('. '))+'</span></div>':'';
+}
+function dimensionOptions(key,values,selected) {
+  return option('*','All '+(plural[key]||key),selected)+values.map(v=>option(v,display(key,v),selected)).join('');
+}
+function dimField(key, values, selected, isPeriod=false) {
+  const attr=isPeriod?'data-period':'data-filter';
+  return '<label class="control"><span>'+esc(labels[key]||words(key))+'</span><select '+attr+'="'+esc(key)+'">'+dimensionOptions(key,values,selected)+'</select></label>';
+}
+function exactMatches(row,params) {
+  return fields.every(k=>{
+    const v=params.get(k);
+    const partValue=(k==='season'||k==='week') ? originPart.get(row)?.[k] : null;
+    return !v || v==='*' || String(row[k]??partValue??'')===v;
+  }) && (!params.get('player_id') || String(row.player_id??'')===params.get('player_id'));
+}
+function syncURL(params) {
+  history.replaceState(null,'',route(view.name,Object.fromEntries(params)));
+}
+function activeGroup(name) {
+  return name==='team'?'Teams':(groups.find(g=>g.pages.includes(name))?.name || 'Research');
+}
+async function explorer(name,params,token) {
+  const [title, ids, description]=sections[name];
+  const candidates=(name==='status'?['refreshes']:ids).map(id=>datasets.get(id)).filter(Boolean);
+  const active=candidates.find(d=>d.id===params.get('dataset')) || candidates[0];
+  const isProfile=name==='profiles' && !!params.get('player_id');
+  const isTeam=name==='team' && !!params.get('team');
+  const titleText=isTeam ? params.get('team')+' team profile' : isProfile ? (params.get('label') || 'Player '+params.get('player_id')) : title;
+  const noteBlocks=(name==='sources'?sourceNotes():'')+(name==='coverage'||name==='status'?packErrors():'');
+  const identity=isProfile?'<div class="identity">'+icon('players')+'Sleeper player ID <code>'+esc(params.get('player_id'))+'</code></div>':'';
+  const header=sectionHeader(name,titleText,description)+identity+(name==='status'?statusHeader():'');
+  if (!active) {
+    page.innerHTML=header+'<section class="panel unavailable"><span class="eyebrow">Coverage</span><h2>No public dataset available</h2><p>'+esc(extraNotes[name] || 'Qualified records for this section are awaiting a public release.')+'</p>'+
+      link(route('coverage'),'Inspect coverage','btn small')+'</section>'+noteBlocks;
+    return;
+  }
+  const periods=datasetPeriods(active,params,name==='profiles'||name==='team');
+  const notes='<details class="source-details"><summary>'+icon('source')+'Source &amp; denominator</summary><div><p>'+esc(active.denominator || 'See the row fields and linked source for the measurement definition.')+'</p>'+
+    '<dl class="metadata"><div><dt>Qualification</dt><dd>'+esc(prettyStatus(active.status))+'</dd></div><div><dt>Source timestamp</dt><dd>'+esc(active.as_of || 'Unknown')+'</dd></div><div><dt>Release size</dt><dd>'+nf.format(rowsCount(active))+' records</dd></div></dl>'+
+    '<div class="note-links">'+sourceLink(active.source_url,'Versioned source')+(active.manifestUrl?link(active.manifestUrl,'Release index (JSON)','text-link'):'')+'</div></div></details>';
+  const tabs=candidates.length>1?'<label class="dataset-choice"><span>Dataset</span><select id="dataset-select">'+candidates.map(d=>option(d.id,d.title,active.id)).join('')+'</select></label>':'';
+  page.innerHTML=header+'<section class="panel workspace"><div class="workspace-head"><div><div class="eyebrow">'+esc(activeGroup(name))+'</div><h2>'+esc(active.title)+'</h2></div>'+tabs+'</div><p class="dataset-desc">'+esc(active.description || description)+'</p>'+notes+
+    '<div id="explorer-body"><p class="loading">Loading selected research records…</p></div></section>'+
+    (extraNotes[name]?'<p class="scope-note">'+icon('info')+esc(extraNotes[name])+'</p>':'')+noteBlocks;
+  // Dataset selection remains available even if a partition fails verification.
+  view={name,params,ds:active,periods,rows:[],page:1,all:false,filtered:[]};
+  try {
+    const rows=active.localRows || await loadRows(active,periods.parts);
+    if (token!==seq) return;
+    view.rows=rows;
+    initializeControls();
+    drawResults();
+  } catch (err) {
+    if (token!==seq) return;
+    $('#explorer-body').innerHTML=issue(err.message);
+  }
+}
+function initializeControls() {
+  const {ds,rows,params,periods}=view;
+  const keys=new Set(rows.flatMap(r=>Object.keys(r)));
+  const periodControls=[];
+  const dims=new Map();
+  for (const key of fields) {
+    if (key==='season' && periods.seasons.length) {
+      periodControls.push(dimField(key,periods.seasons,periods.season,true));
+    } else if (key==='week' && periods.weeks.length) {
+      periodControls.push(dimField(key,periods.weeks,periods.week,true));
+    } else if (keys.has(key)) {
+      const values=unique(rows.map(r=>r[key]));
+      if (values.length) dims.set(key,dimField(key,values,params.get(key)||'*'));
+    }
+  }
+  const primary=[...periodControls,...commonFields.filter(k=>dims.has(k)).map(k=>dims.get(k))];
+  const secondary=[...dims].filter(([k])=>!commonFields.includes(k)).map(([,v])=>v);
+  const expanded=secondary.some(x=>x.includes(' selected')&&!x.includes('value="*" selected'));
+  const links=!ds.localRows && periods.parts.length?'<details class="partition-links"><summary>'+icon('download')+'Partition downloads</summary><ul>'+periods.parts.map(p=>'<li>'+link(partitionUrl(ds,p),esc(p.path))+' <small>('+nf.format(p.rows)+' records)</small></li>').join('')+'</ul></details>':'';
+  $('#explorer-body').innerHTML='<div class="filters"><div class="search-row"><label class="searchbox">'+icon('search')+'<input id="q" type="search" autocomplete="off" aria-label="Search selected records" placeholder="Search selected records" value="'+esc(params.get('q')||'')+'"></label>'+
+    '<button type="button" class="btn small" data-reset>Reset filters</button></div><div class="filter-row">'+primary.join('')+'</div>'+
+    (secondary.length?'<details class="more-filters"'+(expanded?' open':'')+'><summary>'+icon('filter')+'More filters</summary><div class="filter-row">'+secondary.join('')+'</div></details>':'')+'</div>'+
+    '<div class="result-tools"><span id="result-count" role="status"></span><div><label class="show-columns"><input type="checkbox" id="columns"> All columns</label><button class="btn small" type="button" data-export>'+icon('download')+'Export results</button></div></div>'+
+    '<div id="table-wrap"></div><div id="pager" class="pager"></div>'+links;
+}
+function drawResults() {
+  if (!view || !$('#table-wrap')) return;
+  const {ds,rows,params}=view;
+  const query=(params.get('q')||'').trim().toLocaleLowerCase();
+  const rowsMatched=rows.filter(r=>exactMatches(r,params)&&(!query||Object.values(r).some(v=>v!=null && String(v).toLocaleLowerCase().includes(query))));
+  const sort=params.get('sort'), dir=params.get('dir')==='desc'?'desc':'asc';
+  if (sort && ds.columns.some(c=>c.key===sort)) rowsMatched.sort((a,b)=>compare(a[sort],b[sort],dir));
+  view.filtered=rowsMatched;
+  const last=Math.max(1,Math.ceil(rowsMatched.length/size));
+  view.page=Math.min(Math.max(1,view.page),last);
+  const start=(view.page-1)*size;
+  const visible=rowsMatched.slice(start,start+size);
+  const cols=view.all?ds.columns:ds.columns.slice(0,7);
+  $('#result-count').textContent=nf.format(rowsMatched.length)+' matching '+(rowsMatched.length===1?'record':'records')+' · '+nf.format(rows.length)+' loaded';
+  if (!visible.length) {
+    $('#table-wrap').innerHTML='<div class="empty"><strong>No matching records</strong><p>Try a different selection or inspect the dataset coverage.</p></div>';
+    $('#pager').innerHTML='';
+    return;
+  }
+  $('#table-wrap').innerHTML='<div class="scroll-table" role="region" tabindex="0" aria-label="Scrollable research results"><table><thead><tr>'+cols.map(c=>
+    '<th scope="col"'+(c.key===sort?' aria-sort="'+(dir==='desc'?'descending':'ascending')+'"':'')+'><button type="button" data-sort="'+esc(c.key)+'">'+esc(c.label||words(c.key))+icon('sort')+'</button></th>').join('')+
+    '<th scope="col" class="open-cell">Evidence</th></tr></thead><tbody>'+visible.map((row,i)=>'<tr>'+cols.map(c=>
+      '<td class="'+(typeof row[c.key]==='number'?'num':'')+'">'+cell(row,c.key)+'</td>').join('')+'<td class="open-cell"><button type="button" class="detail-open" data-record="'+String(start+i)+'" aria-label="Inspect record '+String(start+i+1)+'">'+icon('source')+'View</button></td></tr>').join('')+'</tbody></table></div>';
+  $('#pager').innerHTML='<span>'+nf.format(start+1)+'–'+nf.format(start+visible.length)+' of '+nf.format(rowsMatched.length)+'</span><div><button type="button" class="btn small" data-pg="prev"'+(view.page===1?' disabled':'')+'>'+icon('left')+'Previous</button><span>Page '+nf.format(view.page)+' / '+nf.format(last)+'</span><button type="button" class="btn small" data-pg="next"'+(view.page===last?' disabled':'')+'>Next'+icon('right')+'</button></div>';
+}
+function detail(row) {
+  const ds=view.ds;
+  $('#detail-heading').textContent=row.player || ds.title;
+  const tableFields=new Map(ds.columns.map(c=>[c.key,c.label||words(c.key)]));
+  for (const key of Object.keys(row)) if (!tableFields.has(key)) tableFields.set(key,labels[key]||words(key));
+  $('#detail-content').innerHTML='<div class="detail-intro"><span>'+esc(ds.title)+'</span>'+statusPill(row.status||ds.status)+'</div><dl class="record-fields">'+
+    [...tableFields].map(([key,label])=>'<div><dt>'+esc(label)+'</dt><dd>'+(row[key]==null?'Unknown':cell(row,key))+'</dd></div>').join('')+'</dl><div class="detail-notes"><h3>Evidence</h3><p>'+
+    esc(ds.denominator||ds.description||'No denominator supplied.')+'</p><p>Source timestamp · '+esc(ds.as_of||'Unknown')+'</p>'+sourceLink(originPart.get(row)?.source_url || ds.source_url,'Versioned source')+'</div>'+
+    '<div class="detail-links">'+(playerHref(row)?link(playerHref(row),'Player profile','btn small'):'')+(teamHref(row)?link(teamHref(row),'Team evidence','btn small'):'')+'</div>';
+  $('#detail').showModal();
+}
+function exportResults() {
+  if (!view) return;
+  const {ds,params,filtered}=view;
+  const exportObject={dataset:ds.id,source_url:ds.source_url || null,as_of:ds.as_of || null,denominator:ds.denominator || null,
+    qualification:ds.status || null,selected_period:{season:view.periods.season,week:view.periods.week},filters:Object.fromEntries(params),
+    records:filtered};
+  const href=URL.createObjectURL(new Blob([JSON.stringify(exportObject)],{type:'application/json'}));
+  const a=document.createElement('a');
+  a.href=href; a.download='nfl-lab-'+ds.id+'.json'; a.click();
+  setTimeout(()=>URL.revokeObjectURL(href),1000);
+}
+async function render() {
+  const {name,params}=readRoute();
+  const token=++seq;
+  for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close();
+  currentMenus(name);
+  if (lastSection!==name) {
+    window.scrollTo(0,0);
+    if (lastSection) $('#content').focus({preventScroll:true});
+  }
+  lastSection=name;
+  view=null; dashboard=null;
+  const title=name==='overview'?'Research dashboard':sections[name]?.[0]||'Section unavailable';
+  document.title=title+' · NFL Matchup & Context Lab';
+  if (name==='overview') return overview(token);
+  if (sections[name]) return explorer(name,params,token);
+  page.innerHTML=sectionHeader(name,'Section unavailable','This research section could not be found.')+link(route('overview'),'Research dashboard','btn primary');
+}
+function runRender() {
+  render().catch(err=>{page.innerHTML=issue(err.message);});
+}
+document.addEventListener('click',event=>{
+  const el=event.target.closest('button,a,summary');
+  if (el?.matches('.skip')) {event.preventDefault(); $('#content').focus(); return;}
+  for (const pop of document.querySelectorAll('.nav-group[open]')) {
+    if (!pop.contains(event.target)) pop.open=false;
+  }
+  if (el?.id==='menu-toggle') return $('#menu').showModal();
+  if (el?.dataset.close) return document.getElementById(el.dataset.close)?.close();
+  if (event.target.tagName==='DIALOG') {
+    const rect=event.target.getBoundingClientRect();
+    if (event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom) event.target.close();
+  }
+  if (!el) return;
+  if (el.matches('dialog a')) for (const d of document.querySelectorAll('dialog[open]')) d.close();
+  if (el.hasAttribute('data-retry')) return location.reload();
+  if (el.dataset.position && dashboard) {dashboard.position=el.dataset.position; return renderMiniBoard();}
+  if (!view) return;
+  if (el.hasAttribute('data-export')) return exportResults();
+  if (el.hasAttribute('data-record')) return detail(view.filtered[Number(el.dataset.record)]);
+  if (el.dataset.pg) {view.page+=el.dataset.pg==='next'?1:-1; return drawResults();}
+  if (el.dataset.sort) {
+    const key=el.dataset.sort;
+    const dir=view.params.get('sort')===key && view.params.get('dir')!=='desc'?'desc':'asc';
+    view.params.set('sort',key); view.params.set('dir',dir); view.page=1;
+    syncURL(view.params); drawResults();
+    document.querySelector('[data-sort="'+CSS.escape(key)+'"]')?.focus({preventScroll:true});
+  }
+  if (el.hasAttribute('data-reset')) {
+    const params=new URLSearchParams();
+    for (const k of ['dataset',...(view.name==='profiles'?['player_id','label']:[]),...(view.name==='team'?['team']:[])]) if (view.params.get(k)) params.set(k,view.params.get(k));
+    syncURL(params); runRender();
+  }
+});
+document.addEventListener('keydown',e=>{
+  if (e.key==='Escape') for (const pop of document.querySelectorAll('.nav-group[open]')) {pop.open=false;pop.querySelector('summary').focus();}
+});
+document.addEventListener('input',e=>{
+  if (!view || e.target.id!=='q') return;
+  const q=e.target.value;
+  if (q) view.params.set('q',q); else view.params.delete('q');
+  view.page=1; syncURL(view.params); drawResults();
+});
+document.addEventListener('change',e=>{
+  if (!view) return;
+  const el=e.target;
+  if (el.id==='columns') {view.all=el.checked;return drawResults();}
+  if (el.id==='dataset-select') {
+    const p=new URLSearchParams();
+    p.set('dataset',el.value);
+    for (const key of ['player_id','label',...(view.name==='team'?['team']:[])]) if (view.params.has(key)) p.set(key,view.params.get(key));
+    syncURL(p); return runRender();
+  }
+  if (el.dataset.period) {
+    view.params.set(el.dataset.period,el.value);
+    if (el.dataset.period==='season') view.params.delete('week');
+    syncURL(view.params); return runRender();
+  }
+  if (el.dataset.filter) {
+    if (el.value==='*') view.params.delete(el.dataset.filter); else view.params.set(el.dataset.filter,el.value);
+    view.page=1; syncURL(view.params); drawResults();
+  }
+});
+makeMenu();
+await loadCatalogue();
+registerStatus();
+const health=healthState();
+$('#health-dot').className='health-dot '+health.kind;
+$('#mast-status').textContent=health.kind==='warning'?health.text:'System status';
+window.addEventListener('hashchange',runRender);
+runRender();

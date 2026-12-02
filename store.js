@@ -1,0 +1,161 @@
+const indices = [
+  ['research', './data/research/manifest.json'],
+  ['studies', './data/studies/index.json'],
+  ['monitoring', './data/monitoring/index.json'],
+  ['reviewed', './data/reviewed/manifest.json'],
+  ['environment', './data/environment/index.json'],
+];
+export const datasets = new Map();
+export const manifests = new Map();
+export const sourceFailures = [];
+export let refresh = null;
+
+export const nf = new Intl.NumberFormat('en-US', {maximumFractionDigits: 4});
+const sortText = new Intl.Collator('en-US', {numeric: true, sensitivity: 'base'});
+const cache = new Map();
+export const originPart = new WeakMap();
+const inFlight = new Map();
+let cacheBytes = 0;
+const cacheLimit = 24 * 1024 * 1024;
+export const rowsCount = ds => ds.partitions.reduce((n, p) => n + p.rows, 0);
+
+export function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
+}
+export function external(value) {
+  try {
+    const u = new URL(value);
+    return u.protocol === 'https:' && !u.username && !u.password ? u.href : '';
+  } catch {return '';}
+}
+function internal(path, base) {
+  const u = new URL(path, base);
+  if (u.origin !== location.origin || !u.href.startsWith(new URL('.', base).href)) throw Error('Invalid research partition path');
+  return u.href;
+}
+export function partitionUrl(ds, part) {
+  return internal(part.path, ds.manifestUrl);
+}
+export function words(value) {
+  return String(value ?? '').replace(/_/g,' ').replace(/^./, c => c.toUpperCase());
+}
+export function format(value) {
+  if (value === null || value === undefined || value === '') return 'Unknown';
+  if (typeof value === 'object') return JSON.stringify(value);
+  if (typeof value === 'number') return nf.format(value);
+  if (typeof value === 'boolean') return value ? 'Yes' : 'No';
+  return String(value);
+}
+export function issued(value) {
+  if (!value) return 'Unknown';
+  const date = new Date(value);
+  return Number.isNaN(+date) ? String(value) : date.toLocaleString('en-US', {timeZone:'America/Chicago',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
+}
+export function route(name, params = {}) {
+  const query = new URLSearchParams(Object.entries(params).filter(([, v])=>v !== undefined && v !== null && v !== ''));
+  return '#/' + name + (query.size ? '?' + query.toString() : '');
+}
+export function readRoute() {
+  const hash = location.hash.replace(/^#\/?/, '');
+  const split = hash.indexOf('?');
+  const name = split < 0 ? hash : hash.slice(0,split);
+  return {name:name || 'overview', params:new URLSearchParams(split < 0 ? '' : hash.slice(split+1))};
+}
+export function compare(a, b, dir = 'asc') {
+  if (a == null || a === '') return b == null || b === '' ? 0 : 1;
+  if (b == null || b === '') return -1;
+  const decimal = /^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/;
+  const bothNumeric = [a,b].every(x => typeof x === 'number' || decimal.test(String(x)));
+  const sign = bothNumeric ? Number(a) - Number(b) : sortText.compare(String(a),String(b));
+  return dir === 'asc' ? sign : -sign;
+}
+async function loadManifest(kind, path) {
+  const url = new URL(path, document.baseURI);
+  const response = await fetch(url, {cache:'no-cache'});
+  if (!response.ok) throw Error(kind + ' index returned HTTP ' + response.status);
+  const index = await response.json();
+  if (!Array.isArray(index.datasets)) throw Error(kind + ' index has no dataset list');
+  const checked = [];
+  for (const ds of index.datasets) {
+    if (!ds.id || !Array.isArray(ds.partitions) || !Array.isArray(ds.columns)) throw Error('Incomplete dataset in ' + kind);
+    if (checked.some(entry=>entry.id===ds.id) || datasets.has(ds.id)) throw Error('Duplicate public dataset ID ' + ds.id);
+    for (const part of ds.partitions) {
+      if (!Number.isSafeInteger(part.rows) || part.rows < 0) throw Error('Invalid partition count in ' + ds.id);
+      internal(part.path, url);
+    }
+    const columns = ds.columns.map(c=> typeof c === 'string' ? {key:c,label:words(c)} : c);
+    if (columns.some(c=>typeof c.key !== 'string' || !c.key)) throw Error('Invalid column definition in ' + ds.id);
+    checked.push({...ds, columns, manifestUrl:url.href, pack:kind, as_of:ds.as_of || index.as_of});
+  }
+  for (const ds of checked) datasets.set(ds.id, ds);
+  manifests.set(kind, {...index, url:url.href});
+}
+export async function loadCatalogue() {
+  const outcomes = await Promise.allSettled(indices.map(([name,path]) => loadManifest(name,path)));
+  outcomes.forEach((result,i) => {
+    if (result.status === 'rejected') sourceFailures.push(indices[i][0] + ': ' + result.reason.message);
+  });
+  try {
+    const r=await fetch('./data/status.json',{cache:'no-cache'});
+    if (r.ok) refresh=await r.json();
+  } catch { /* Missing update evidence is shown explicitly in the status view. */ }
+}
+
+async function readPartition(ds, part, key) {
+  const response = await fetch(key);
+  if (!response.ok) throw Error('The ' + ds.title + ' partition returned HTTP ' + response.status);
+  const bytes = await response.arrayBuffer();
+  if (part.sha256 && crypto.subtle) {
+    const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+    if (hash !== part.sha256) throw Error('The partition checksum differs from the release index');
+  }
+  const records = JSON.parse(new TextDecoder().decode(bytes));
+  if (!Array.isArray(records) || records.length !== part.rows || records.some(r=>r == null || typeof r !== 'object' || Array.isArray(r))) {
+    throw Error('The partition schema or count differs from the release index');
+  }
+  for (const row of records) originPart.set(row,part);
+  if (bytes.byteLength <= cacheLimit) {
+    while (cacheBytes + bytes.byteLength > cacheLimit && cache.size) {
+      const oldest = cache.keys().next().value;
+      cacheBytes -= cache.get(oldest).size;
+      cache.delete(oldest);
+    }
+    cache.set(key, {records,size:bytes.byteLength});
+    cacheBytes += bytes.byteLength;
+  }
+  return records;
+}
+async function onePartition(ds, part) {
+  const key = partitionUrl(ds,part);
+  if (cache.has(key)) {
+    const hit = cache.get(key);
+    cache.delete(key); cache.set(key,hit);
+    return hit.records;
+  }
+  if (!inFlight.has(key)) inFlight.set(key,readPartition(ds,part,key).finally(()=>inFlight.delete(key)));
+  return inFlight.get(key);
+}
+export async function loadRows(ds, parts) {
+  const chunks = new Array(parts.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < parts.length) {
+      const i = next++;
+      chunks[i] = await onePartition(ds,parts[i]);
+    }
+  };
+  await Promise.all(Array.from({length:Math.min(4,parts.length)}, worker));
+  return chunks.flat();
+}
+export function unique(values) {
+  return [...new Set(values.filter(x=>x!==null && x!==undefined && x!=='').map(String))].sort(compare);
+}
+export function datasetPeriods(ds, params, history=false) {
+  const seasons = unique(ds.partitions.map(p=>p.season));
+  const season = params.get('season') || seasons.at(-1) || '*';
+  const forSeason = ds.partitions.filter(p => season==='*' || p.season==null || String(p.season)===season);
+  const weeks = unique(forSeason.map(p=>p.week));
+  const week = params.get('week') || (history ? '*' : weeks.at(-1)) || '*';
+  const parts = forSeason.filter(p=>week==='*' || p.week==null || String(p.week)===week);
+  return {seasons,season,weeks,week,parts};
+}

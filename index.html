@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102632">
+  <meta name="description" content="Explore versioned NFL player matchups, team context, and reproducible forecast research.">
+  <title>NFL Matchup &amp; Context Lab</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/field-mark.svg">
+  <link rel="preload" as="font" type="font/woff" href="./assets/barlowcondensed.woff" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="mast">
+    <div class="mast-inner">
+      <a href="#/overview" class="brand" aria-label="NFL Matchup &amp; Context Lab overview">
+        <img src="./assets/field-mark.svg" width="38" height="38" alt="">
+        <span>NFL MATCHUP<span class="brand-sub">&amp; CONTEXT LAB</span></span>
+      </a>
+      <nav id="topnav" class="topnav" aria-label="Primary"></nav>
+      <div class="mast-actions">
+        <a class="system-link" href="#/status"><span id="health-dot" class="health-dot"></span><span id="mast-status">System status</span></a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Browse all research sections"><span aria-hidden="true">☰</span> Menu</button>
+      </div>
+    </div>
+  </header>
+  <main id="content" tabindex="-1"><div id="page" aria-live="off"><p class="loading">Loading research index…</p></div></main>
+  <footer><div class="foot-inner"><a class="foot-brand" href="#/overview">NFL Matchup &amp; Context Lab</a><nav aria-label="Footer"><a href="#/sources">Sources &amp; methodology</a><a href="#/coverage">Coverage</a><a href="#/status">Refresh history</a><a href="https://github.com/NickNicky19/NFL-matchup-context-lab">GitHub</a></nav></div></footer>
+  <dialog id="menu" aria-labelledby="menu-heading"><div class="dialog-head"><h2 id="menu-heading">Research sections</h2><button type="button" class="icon-button" data-close="menu" aria-label="Close menu">×</button></div><div id="menu-links"></div></dialog>
+  <dialog id="detail" aria-labelledby="detail-heading"><div class="dialog-head"><h2 id="detail-heading">Record evidence</h2><button type="button" class="icon-button" data-close="detail" aria-label="Close record">×</button></div><div id="detail-content"></div></dialog>
+  <noscript><p>Enable JavaScript to search and explore the research tables. <a href="./data/research/manifest.json">Download the public data index</a>.</p></noscript>
+</body>
+</html>
