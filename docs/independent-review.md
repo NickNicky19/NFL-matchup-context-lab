@@ -31,3 +31,9 @@ Compare the regenerated public pack to the checkpoint copy at the applicable Git
 - Query across the three stores with the read-only catalog. Rerun forward grading only on the original captured point cohort and versioned outcome receipt. Match tested law, period, threshold, price time, presence/action and venue before scoring any exact-offer probabilities. [Architecture and contracts](architecture.md)
 
 Report discrepancies with row identity, source hash, versioned procedure, event and cutoff, and observed versus expected value. Preserve unresolved cases. This handoff does not grant authority to issue a production forecast or change the upstream W14–18 study.
+
+## Later operational verification
+
+The December 2 sensitivity registration was pushed before executing the comparison of four exposed W9–12 weeks. From the original v0 replay, pass its unchanged `native_diagnostic_cases.csv` to `python -m lab.stability /path/to/native_diagnostic_cases.csv --site /tmp/weekly-stability`. Compare stdout with the JSON report and the two resulting public files with `site/data/stability`. The owner package includes this input and pinned method. [Registered protocol](registrations/weekly-stability-v1.json) · [Results](../reports/weekly-stability.md)
+
+Run `python -m lab.check_operations` for read-only evidence of scheduled, manual and push runs, the actual Pages source commit and the producer’s artifact. Run `python tests/browser_deployment.py --ref <matching-source-commit>` to verify every public asset over HTTPS. Full live interface tests use `python tests/browser_ui.py --url https://nicknicky19.github.io/NFL-matchup-context-lab/`. Pass `--system-ca` when Chromium uses a different trust store from the host. The host then authenticates the live HTTPS responses before handing their actual bytes to the renderer. [Cutover report](../reports/cutover.md) · [Deployment receipt](../reports/deployment-readback.json)

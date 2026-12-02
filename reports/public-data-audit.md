@@ -14,3 +14,11 @@
 The automated scanner detects the specified byte patterns. The field and provenance review covered the released data products, the two weather capture packets and their source hashes. The value-level scope matters for future releases. A current individual price feed, fitted model file or a new third-party source would require its own publication review. [Source and offer audit](sources-publication.md) · [Asset and data credits](../site/assets/CREDITS.md)
 
 [FAA publication terms](https://www.arcgis.com/sharing/rest/content/items/67af16061c014365ae9218c489a321be?f=json) · [NWS information use](https://www.weather.gov/disclaimer) · [Iowa Environmental Mesonet disclaimer](https://mesonet.agron.iastate.edu/disclaimer.php) · [nflverse data license](https://github.com/nflverse/nflverse-data/blob/main/LICENSE.md)
+
+## December 2 publication updates
+
+The four-week stability supplement adds ten aggregate category summaries and its partition manifest. The exact underlying 5,019 comparison rows stay in the owner review material. The forward-grading export gained separate outcome-file identifiers and rollover provenance, and the refresh history can link to the public Lab workflow that performed a check. Restricted provider bytes, individual offer prices, private workbook exports and credentials remain outside those fields.
+
+The updated scan visited 533 distinct Git blobs and compared 74 unique intake digests, including archive containers. Both byte matches were public NWS JSON responses. The scan found zero flagged inputs. [Scan receipt](public-boundary-readback.json)
+
+The eight-pack publication check independently recomputed every partition digest and row count. The linked deployment receipt records a separate full HTTPS comparison of every served asset against the selected Git tree. [Complete byte readback](deployment-readback.json) · [Source and schedule evidence](operations.json)

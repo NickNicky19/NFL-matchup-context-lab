@@ -23,5 +23,5 @@ Open the served URL to use the static research application. Hash routes and rela
 - [Architecture, private databases and export contracts](docs/architecture.md)
 - [Workbook migration](reports/migration.md) and [source admission audit](reports/handoff-review.md)
 - [Reproduced studies](reports/reproduction.md) and [existing probability assets](reports/probability-asset-inventory.md)
-- [Deployment and recurring workflow](docs/deployment.md)
+- [Deployment and recurring workflow](docs/deployment.md) and [verified cutover status](reports/cutover.md)
 - [Independent audit and reproduction](docs/independent-review.md)
