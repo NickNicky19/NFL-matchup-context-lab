@@ -1,3 +1,4 @@
+import {pilotChart, ticketSummary, reliabilityChart} from './charts.js';
 import {groups, sections, extraNotes, icon} from './catalog.js';
 import {
   datasets, manifests, sourceFailures, refresh, nf, rowsCount, esc, external, words, format,
@@ -7,10 +8,10 @@ import {
 const $ = selector => document.querySelector(selector);
 const page = $('#page');
 const size = 30;
-const fields = ['season','week','position','category','team','opponent','player','event','model','context_type','status'];
+const fields = ['season','week','position','category','team','opponent','player','event','model','context_type','status','side','arm','strength','cohort','period','book'];
 const commonFields = ['position','category','team'];
 const labels = {player_id:'Player ID', status:'Qualification', event:'Event', model:'Model version', context_type:'Context type'};
-const plural = {position:'positions', category:'categories', team:'teams', opponent:'opponents', player:'players', event:'events', model:'models', context_type:'context types', status:'statuses', season:'seasons', week:'weeks'};
+const plural = {position:'positions', category:'categories', team:'teams', opponent:'opponents', player:'players', event:'events', model:'models', context_type:'context types', status:'statuses', season:'seasons', week:'weeks', side:'sides',arm:'arms',strength:'strengths',cohort:'cohorts',period:'periods',book:'books'};
 const repo = 'https://github.com/NickNicky19/NFL-matchup-context-lab';
 let seq = 0;
 let view;
@@ -84,6 +85,9 @@ function healthState() {
   if (/stale|failed|degrad|error|reject/i.test(state)) return {text:words(state),kind:'warning'};
   const lastCheck=Date.parse(refresh.checked_at);
   if (Number.isFinite(lastCheck) && Date.now()-lastCheck>36*60*60*1000) return {text:'Refresh overdue',kind:'warning'};
+  const issuance=Date.parse(refresh.issued_at);
+  if (Number.isFinite(issuance) && Date.now()-issuance>36*60*60*1000) return {text:'Source issuance stale',kind:'warning'};
+  if (!Number.isFinite(lastCheck)) return {text:'Status unverified',kind:'unknown'};
   if (/qualified|healthy|success|current|fresh|unchanged|verified/i.test(state)) return {text:words(state),kind:'healthy'};
   return {text:words(state),kind:'unknown'};
 }
@@ -102,7 +106,7 @@ function metric(label,value,href,symbol,detail) {
 function stagedStatus() {
   const health=healthState();
   if (health.kind!=='warning') return '';
-  return '<aside class="alert">'+icon('info')+'<span><b>'+esc(health.text)+'</b> '+esc(health.text==='Refresh overdue'?'The last verified source check was more than 36 hours ago.':refresh.detail||'Displaying the most recent retained release.')+'</span>'+link(route('status'),'Refresh history','text-link')+'</aside>';
+  return '<aside class="alert">'+icon('info')+'<span><b>'+esc(health.text)+'</b> '+esc(health.text==='Refresh overdue'?'The last verified source check was more than 36 hours ago.':health.text==='Source issuance stale'?'The latest board was issued more than 36 hours ago.':refresh.detail||'Displaying the most recent retained release.')+'</span>'+link(route('status'),'Refresh history','text-link')+'</aside>';
 }
 async function overview(token) {
   const primary=manifests.get('research');
@@ -186,7 +190,7 @@ function issue(message) {
 function statusHeader() {
   if (!refresh) return '<div class="empty">A verified refresh receipt is unavailable.</div>';
   const r=refresh;
-  const overdue=healthState().text==='Refresh overdue' ? stagedStatus() : '';
+  const overdue=['Refresh overdue','Source issuance stale'].includes(healthState().text) ? stagedStatus() : '';
   return overdue+'<div class="status-grid"><div><small>Release status</small>'+statusPill(r.state)+'</div><div><small>Source check</small><b>'+esc(issued(r.checked_at))+'</b></div><div><small>Board issuance</small><b>'+esc(issued(r.issued_at))+'</b></div><div><small>Source revision</small><code title="'+esc(r.source_revision)+'">'+esc(r.source_revision?.slice(0,12)||'Unknown')+'</code></div></div>'+
     '<p class="state-detail">'+esc(r.detail||'')+' '+sourceLink(r.upstream_run_url,'Upstream run')+'</p>';
 }
@@ -198,7 +202,7 @@ function sourceNotes() {
     '. Barlow Condensed and Inter are licensed under the SIL Open Font License. '+link('./assets/CREDITS.md','Asset credits','text-link')+'</p></details></aside>';
 }
 function packErrors() {
-  return sourceFailures.length?'<div class="alert"><span>'+icon('info')+' Release index checks: '+esc(sourceFailures.join('. '))+'</span></div>':'';
+  return sourceFailures.length?'<div class="alert"><span>'+icon('info')+' Release index checks · '+esc(sourceFailures.join('. '))+'</span></div>':'';
 }
 function dimensionOptions(key,values,selected) {
   return option('*','All '+(plural[key]||key),selected)+values.map(v=>option(v,display(key,v),selected)).join('');
@@ -218,12 +222,24 @@ function exactMatches(row,params) {
 function syncURL(params) {
   history.replaceState(null,'',route(view.name,Object.fromEntries(params)));
 }
+function releaseStamp(ds) {
+  const m=manifests.get(ds.pack);
+  if (!m) return '';
+  const name={research:'Producer board',studies:'Pinned research study',reviewed:'Pinned reviewed evidence',
+    monitoring:'Issued-board monitoring',environment:'Pinned environmental research',laws:'Pinned probability study',
+    weather_live:'Operational weather'}[ds.pack];
+  const seasons=unique(ds.partitions.map(p=>p.season));
+  const weeks=unique(ds.partitions.map(p=>p.week));
+  const range=(values,unit)=>values.length?unit+' '+values[0]+(values.length>1?'–'+values.at(-1):''):'';
+  const components=[name,range(seasons,'Season'),range(weeks,'Week'),ds.as_of?issued(ds.as_of):'',m.revision?'Rev '+String(m.revision).slice(0,8):''].filter(Boolean);
+  return '<div class="release-stamp">'+icon('layers')+esc(components.join(' · '))+'</div>';
+}
 function activeGroup(name) {
   return name==='team'?'Teams':(groups.find(g=>g.pages.includes(name))?.name || 'Research');
 }
 async function explorer(name,params,token) {
   const [title, ids, description]=sections[name];
-  const candidates=(name==='status'?['refreshes']:ids).map(id=>datasets.get(id)).filter(Boolean);
+  const candidates=(name==='status'?['refreshes','weather_status']:ids).map(id=>datasets.get(id)).filter(Boolean);
   const active=candidates.find(d=>d.id===params.get('dataset')) || candidates[0];
   const isProfile=name==='profiles' && !!params.get('player_id');
   const isTeam=name==='team' && !!params.get('team');
@@ -236,12 +252,12 @@ async function explorer(name,params,token) {
       link(route('coverage'),'Inspect coverage','btn small')+'</section>'+noteBlocks;
     return;
   }
-  const periods=datasetPeriods(active,params,name==='profiles' && active.id==='history');
+  const periods=datasetPeriods(active,params,(name==='profiles' && active.id==='history') || active.id==='top_picks');
   const notes='<details class="source-details"><summary>'+icon('source')+'Source &amp; denominator</summary><div><p>'+esc(active.denominator || 'See the row fields and linked source for the measurement definition.')+'</p>'+
     '<dl class="metadata"><div><dt>Qualification</dt><dd>'+esc(prettyStatus(active.status))+'</dd></div><div><dt>Source timestamp</dt><dd>'+esc(active.as_of || 'Unknown')+'</dd></div><div><dt>Release size</dt><dd>'+nf.format(rowsCount(active))+' records</dd></div></dl>'+
     '<div class="note-links">'+sourceLink(active.source_url,'Versioned source')+(active.manifestUrl?link(active.manifestUrl,'Release index (JSON)','text-link'):'')+'</div></div></details>';
   const tabs=candidates.length>1?'<label class="dataset-choice"><span>Dataset</span><select id="dataset-select">'+candidates.map(d=>option(d.id,d.title,active.id)).join('')+'</select></label>':'';
-  page.innerHTML=header+'<section class="panel workspace"><div class="workspace-head"><div><div class="eyebrow">'+esc(activeGroup(name))+'</div><h2>'+esc(active.title)+'</h2></div>'+tabs+'</div><p class="dataset-desc">'+esc(active.description || description)+'</p>'+notes+
+  page.innerHTML=header+'<section class="panel workspace"><div class="workspace-head"><div><div class="eyebrow">'+esc(activeGroup(name))+'</div><h2>'+esc(active.title)+'</h2></div>'+tabs+'</div><p class="dataset-desc">'+esc(active.description || description)+'</p>'+releaseStamp(active)+notes+
     '<div id="explorer-body"><p class="loading">Loading selected research records…</p></div></section>'+
     (extraNotes[name]?'<p class="scope-note">'+icon('info')+esc(extraNotes[name])+'</p>':'')+noteBlocks;
   // Dataset selection remains available even if a partition fails verification.
@@ -288,7 +304,7 @@ function initializeControls() {
   $('#explorer-body').innerHTML='<div class="filters"><div class="search-row"><label class="searchbox">'+icon('search')+'<input id="q" type="search" autocomplete="off" aria-label="Search selected records" placeholder="Search selected records" value="'+esc(params.get('q')||'')+'"></label>'+
     '<button type="button" class="btn small" data-reset>Reset filters</button></div><div class="filter-row">'+primary.join('')+'</div>'+
     (secondary.length?'<details class="more-filters"'+(expanded?' open':'')+'><summary>'+icon('filter')+'More filters</summary><div class="filter-row">'+secondary.join('')+'</div></details>':'')+'</div>'+
-    '<div class="result-tools"><span id="result-count" role="status"></span><div><label class="show-columns"><input type="checkbox" id="columns"> All columns</label><button class="btn small" type="button" data-export>'+icon('download')+'Export results</button></div></div>'+
+    '<div id="study-visual"></div><div class="result-tools"><span id="result-count" role="status"></span><div><label class="show-columns"><input type="checkbox" id="columns"> All columns</label><button class="btn small" type="button" data-export>'+icon('download')+'Export results</button></div></div>'+
     '<div id="table-wrap"></div><div id="pager" class="pager"></div>'+links;
 }
 function drawResults() {
@@ -299,11 +315,18 @@ function drawResults() {
   const sort=params.get('sort'), dir=params.get('dir')==='desc'?'desc':'asc';
   if (sort && ds.columns.some(c=>c.key===sort)) rowsMatched.sort((a,b)=>compare(a[sort],b[sort],dir));
   view.filtered=rowsMatched;
+  drawStudyVisual();
   const last=Math.max(1,Math.ceil(rowsMatched.length/size));
   view.page=Math.min(Math.max(1,view.page),last);
   const start=(view.page-1)*size;
   const visible=rowsMatched.slice(start,start+size);
-  const cols=view.all?ds.columns:ds.columns.slice(0,7);
+  const defaults={
+    players:['rank','player','position','team','opponent','category','factor','point'],
+    rate_factors:['player','team','opponent','category','model','factor','peer_games','status'],
+    forward_grading:['week','category','eligible','known','unknown','late','mae','status'],
+  };
+  const pick=defaults[ds.id];
+  const cols=view.all?ds.columns:pick?pick.map(k=>ds.columns.find(c=>c.key===k)).filter(Boolean):ds.columns.slice(0,7);
   $('#result-count').textContent=nf.format(rowsMatched.length)+' matching '+(rowsMatched.length===1?'record':'records')+' · '+nf.format(rows.length)+' loaded';
   if (!visible.length) {
     $('#table-wrap').innerHTML='<div class="empty"><strong>No matching records</strong><p>Try a different selection or inspect the dataset coverage.</p></div>';
@@ -315,6 +338,13 @@ function drawResults() {
     '<th scope="col" class="open-cell">Evidence</th></tr></thead><tbody>'+visible.map((row,i)=>'<tr>'+cols.map(c=>
       '<td class="'+(typeof row[c.key]==='number'?'num':'')+'">'+cell(row,c.key)+'</td>').join('')+'<td class="open-cell"><button type="button" class="detail-open" data-record="'+String(start+i)+'" aria-label="Inspect record '+String(start+i+1)+'">'+icon('source')+'View</button></td></tr>').join('')+'</tbody></table></div>';
   $('#pager').innerHTML='<span>'+nf.format(start+1)+'–'+nf.format(start+visible.length)+' of '+nf.format(rowsMatched.length)+'</span><div><button type="button" class="btn small" data-pg="prev"'+(view.page===1?' disabled':'')+'>'+icon('left')+'Previous</button><span>Page '+nf.format(view.page)+' / '+nf.format(last)+'</span><button type="button" class="btn small" data-pg="next"'+(view.page===last?' disabled':'')+'>Next'+icon('right')+'</button></div>';
+}
+function drawStudyVisual() {
+  const el=$('#study-visual');
+  if (!el || !view) return;
+  if (view.ds.id==='accuracy') el.innerHTML=pilotChart(view.filtered);
+  if (view.ds.id==='top_picks') el.innerHTML=ticketSummary(view.filtered,view.params.get('side'));
+  if (view.ds.id==='reliability') el.innerHTML=reliabilityChart(view.filtered,view.plotSeries);
 }
 function detail(row) {
   const ds=view.ds;
@@ -406,6 +436,7 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{
   if (!view) return;
   const el=e.target;
+  if (el.id==='plot-series') {view.plotSeries=el.value; drawStudyVisual(); $('#plot-series')?.focus({preventScroll:true}); return;}
   if (el.id==='columns') {view.all=el.checked;return drawResults();}
   if (el.id==='dataset-select') {
     const p=new URLSearchParams();
