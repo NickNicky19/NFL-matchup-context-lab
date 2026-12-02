@@ -19,6 +19,6 @@ The automated scanner detects the specified byte patterns. The field and provena
 
 The four-week stability supplement adds ten aggregate category summaries and its partition manifest. The exact underlying 5,019 comparison rows stay in the owner review material. The forward-grading export gained separate outcome-file identifiers and rollover provenance, and the refresh history can link to the public Lab workflow that performed a check. Restricted provider bytes, individual offer prices, private workbook exports and credentials remain outside those fields.
 
-The updated scan visited 533 distinct Git blobs and compared 74 unique intake digests, including archive containers. Both byte matches were public NWS JSON responses. The scan found zero flagged inputs. [Scan receipt](public-boundary-readback.json)
+The updated scan visited 563 distinct Git blobs and compared 74 unique intake digests, including archive containers. Both byte matches were public NWS JSON responses. The scan found zero flagged inputs. [Scan receipt](public-boundary-readback.json)
 
 The eight-pack publication check independently recomputed every partition digest and row count. The linked deployment receipt records a separate full HTTPS comparison of every served asset against the selected Git tree. [Complete byte readback](deployment-readback.json) · [Source and schedule evidence](operations.json)

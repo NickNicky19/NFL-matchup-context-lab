@@ -1,8 +1,8 @@
 {
-  "observed_at": "2026-12-02T22:58:52.465345+00:00",
-  "main_commit": "efaf5456e4b43d1745a8f9652e3119d535c66605",
+  "observed_at": "2026-12-02T23:25:04.056543+00:00",
+  "main_commit": "2fe64a8ce114502b05c20ab414bfba941c29b3c1",
   "input_digests": 74,
-  "git_blobs_scanned": 533,
+  "git_blobs_scanned": 563,
   "privacy_issues": [],
   "byte_matches": [
     "evidence-public/weather/live/nws/3d50431f992f2523f3526c6744f2af8c9cdbd2a61dd45d08072a45fe99d3f26b.json",

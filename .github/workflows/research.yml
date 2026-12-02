@@ -8,9 +8,6 @@ on:
       timezone: America/Chicago
     - cron: '17 11,12,14,15,17,18,20,21 * * 0,1,4'
       timezone: America/Chicago
-    # Temporary December 2 lab commissioning check. Uses the normal single writer.
-    - cron: '11 17 2 12 *'
-      timezone: America/Chicago
   workflow_dispatch:
 permissions: {}
 concurrency:
