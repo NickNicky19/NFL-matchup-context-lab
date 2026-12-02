@@ -48,11 +48,11 @@ def open_store(path):
     return db
 
 
-def clock(db, source, locator, scope, kickoff, persisted, cutoff=None, issued=None):
+def clock(db, source, locator, scope, kickoff, persisted, cutoff=None, issued=None, collected=None):
     # The local first persistence clock proves only availability here, from this instant.
     return db.execute('''INSERT INTO evidence_clock
         (source_id,locator,scope,event_time,collected_at,cutoff,issued_at,persisted_at)
-        VALUES(?,?,?,?,?,?,?,?)''', (source, locator, scope, kickoff, persisted, cutoff, issued, persisted)).lastrowid
+        VALUES(?,?,?,?,?,?,?,?)''', (source, locator, scope, kickoff, collected, cutoff, issued, persisted)).lastrowid
 
 
 def native_actual(stats, category, played):
@@ -67,7 +67,7 @@ def native_actual(stats, category, played):
     return (value, 'NATIVE_KNOWN') if finite(value) else (None, 'FIELD_UNREPORTED')
 
 
-def write_board(db, data, source, persisted, current):
+def write_board(db, data, source, persisted, current, collected=None):
     season, week = int(data['season']), int(data['week'])
     scope = 'PUBLISHED_SOURCE_REVISION' if current else 'LATER_RETAINED_WEEK'
     issued = data.get('generated_at') if current else None
@@ -90,7 +90,7 @@ def write_board(db, data, source, persisted, current):
         stadium = 'website-name:'+venue if venue else None
         if stadium:
             db.execute('INSERT OR IGNORE INTO stadium VALUES(?,?)', (stadium,venue))
-        ev = clock(db, source, f'/games/{i}', scope, ko, persisted, cutoff, issued)
+        ev = clock(db, source, f'/games/{i}', scope, ko, persisted, cutoff, issued, collected)
         db.execute('INSERT INTO schedule VALUES(?,?,?,?,?,?,?,?,?,?,?)',
                    (key,season,week,home,away,ko,stadium,game.get('home_score'),game.get('away_score'),game.get('state'),ev))
     seen = set()
@@ -108,7 +108,7 @@ def write_board(db, data, source, persisted, current):
         seen.add(identity)
         key = 'sleeper:'+pid
         db.execute('INSERT OR IGNORE INTO player VALUES(?)', (key,))
-        ev = clock(db, source, locator, scope, game[3], persisted, cutoff, issued)
+        ev = clock(db, source, locator, scope, game[3], persisted, cutoff, issued, collected)
         db.execute('INSERT INTO player_identity VALUES(?,?,?,?)', ('sleeper',pid,key,ev))
         if player.get('espn_id'):
             db.execute('INSERT INTO player_identity VALUES(?,?,?,?)', ('espn',str(player['espn_id']),key,ev))
@@ -171,7 +171,11 @@ def build(db, cache_revision, persisted=None):
             source = db.execute('INSERT INTO source_file(repository,revision,path,blob,sha256,bytes) VALUES(?,?,?,?,?,?)',
                                 (*key,blob,digest,len(data))).lastrowid
             if path == 'output/data/week.json' or path.startswith('output/data/weeks/'):
-                write_board(db,json.loads(data),source,persisted,path=='output/data/week.json')
+                stamp = cache_revision/'capture'/(hashlib.sha256(path.encode()).hexdigest()+'.json')
+                capture = json.loads(stamp.read_bytes()) if stamp.exists() else {}
+                if capture and (capture.get('git_blob'),capture.get('path')) != (blob,path):
+                    raise ValueError('collection receipt does not bind input')
+                write_board(db,json.loads(data),source,persisted,path=='output/data/week.json',capture.get('collected_at'))
     return {t: db.execute(f'SELECT COUNT(*) FROM {t}').fetchone()[0] for t in
             ('source_file','event','schedule','team','player','membership','participation','actual','forecast','player_factor','offer','injury','quality_finding')}
 

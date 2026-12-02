@@ -46,11 +46,27 @@ jobs:
           else
             exit "$rc"
           fi
+      - name: Capture upcoming venue weather at its own observation time
+        id: weather
+        if: github.event_name != 'push' && steps.refresh.outputs.degraded != 'true'
+        shell: bash
+        run: |
+          rc=0
+          python -m lab.environment_refresh --cache "$RUNNER_TEMP/qualified-inputs" || rc=$?
+          if [ "$rc" = 2 ]; then
+            echo "degraded=true" >> "$GITHUB_OUTPUT"
+          else
+            exit "$rc"
+          fi
+      - name: Check each dataset, Pages subpath, mobile widths and browser interactions
+        run: |
+          python -m pip install playwright==1.62.0
+          python tests/browser_ui.py --chromium "$(command -v google-chrome)"
       - name: Verify publication and persist only research outputs
         id: persist
         shell: bash
         run: |
-          git add site/data releases
+          git add site/data releases evidence-public/weather/live
           python -m lab.publication --tracked
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -66,5 +82,5 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: python -m lab.pages
       - name: Surface degraded upstream health after publishing retained research
-        if: steps.refresh.outputs.degraded == 'true'
+        if: steps.refresh.outputs.degraded == 'true' || steps.weather.outputs.degraded == 'true'
         run: exit 1

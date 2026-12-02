@@ -87,6 +87,25 @@ def workbook_parity(database, tables, panel, inputs):
                    "pilot_factor":"Rate factor", "native":"Known outcome", "base_state":"Base state"})
     result["oar_literal_pilot"] = compare([r for r in pilot if r["base_state"] == "ok"], [r for r in panel if r["category"] == "pass_yd"],
                                           ["none", "half", "full", "pilot", "pilot_factor", "native"], key[:3])
+    study_cells = [dict(r) for r in db.execute("select * from wb_primary_model_validation")
+                   if r["Scope"] == "Native-only outcomes; exposed diagnostic"]
+    cells = {(r["Week"] if isinstance(r["Week"], (int, float)) else None, r["Stat"]): r for r in study_cells}
+    deviations = []
+    checked = 0
+    for score in tables["accuracy"]:
+        if not score["cohort"].startswith("v0"):
+            continue
+        stored = cells[(score["week"], score["category"])]
+        label = {"none":"No extra", "half":"Half", "full":"Classic", "v0":"Rate candidate"}[score["arm"]]
+        for metric in ("mae", "rmse"):
+            checked += 1
+            replay, saved = score[metric], stored[label + " " + metric.upper()]
+            half_unit = .0005 if score["week"] is None else .00005
+            if abs(replay-saved) > half_unit + 1e-11:
+                deviations.append(dict(week=score["week"], category=score["category"], arm=score["arm"],
+                                       metric=metric, recomputed=replay, saved=saved))
+    result["v0_scored_diagnostic"] = dict(rounded_metric_cells_checked=checked,
+                                          beyond_displayed_rounding=deviations)
     result["same_event_row_order_diagnostic"] = investigate_primary_history(inputs, history)
     db.close()
     return result

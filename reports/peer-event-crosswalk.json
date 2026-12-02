@@ -1,0 +1,79 @@
+{
+  "board_commit": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+  "comparison_detail_sha256": "02d6baf577f69fff059af17f5b4b3d9dd9e9101eeef73aae993ae1472cfd5dd7",
+  "forecast_week": 13,
+  "inputs": {
+    "1232eaebe2f1151e4c7193f729b6a6fde6d98b46.csv": {
+      "bytes": 2193751,
+      "git_blob": "1232eaebe2f1151e4c7193f729b6a6fde6d98b46",
+      "sha256": "772e86b6d22e0810b89977f36e3758b7794699202960d072fa15e0b628f385af",
+      "source_url": "https://api.github.com/repos/nflverse/nfldata/git/blobs/1232eaebe2f1151e4c7193f729b6a6fde6d98b46"
+    },
+    "playerids.csv": {
+      "bytes": 2643804,
+      "git_blob": "2ad09669fc90bac3ac170111feb00421d2f3c257",
+      "sha256": "e511ecb282c1e5a42d27c4d4398c6be45355d8f4ea29371bf329283d668d3dcd",
+      "url": "https://raw.githubusercontent.com/dynastyprocess/data/a606ce394a06ff2fe65e708a074388a0e1aaa3a6/files/db_playerids.csv"
+    },
+    "players.csv.gz": {
+      "asset_id": 820818088,
+      "bytes": 2628992,
+      "sha256": "b9769e24682296eee80c8309b61540c851003246e82e161c354e250ab2cd588b",
+      "updated_at": "2026-12-02T05:46:19Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/players/players.csv.gz"
+    },
+    "stats_player_week_2026.csv.gz": {
+      "asset_id": 821648638,
+      "bytes": 806550,
+      "sha256": "9965441e498f196037fba1493bd58739d9f8df87364f2db717a2ccfe21d3914e",
+      "tag": "stats_player",
+      "updated_at": "2026-12-02T10:03:08Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv.gz"
+    }
+  },
+  "native_peer_sha256": "b8df6c6e2280f316ea6f749b22ce2abb0614c4f710451906a454360dc889cc47",
+  "schema_version": 1,
+  "season": 2026,
+  "state": "LATER_RECONCILIATION_ONLY",
+  "strata": {
+    "explicit_event": {
+      "box_states": {
+        "No unique player-game row": 8,
+        "Role differs": 7,
+        "Statistic agrees": 6239
+      },
+      "distinct_candidate_games": 148,
+      "distinct_players": 441,
+      "event_states": {
+        "Agrees with original": 6254
+      },
+      "peer_category_rows": 6254,
+      "player_key_states": {
+        "Both ID paths": 3350,
+        "Conflicting player IDs": 2,
+        "Missing player ID": 6,
+        "One ID path": 2896
+      }
+    },
+    "missing_event": {
+      "box_states": {
+        "No unique player-game row": 6,
+        "Role differs": 2,
+        "Statistic agrees": 1123
+      },
+      "distinct_candidate_games": 29,
+      "distinct_players": 271,
+      "event_states": {
+        "Later schedule candidate": 1131
+      },
+      "peer_category_rows": 1131,
+      "player_key_states": {
+        "Both ID paths": 656,
+        "Conflicting player IDs": 2,
+        "Missing player ID": 4,
+        "One ID path": 469
+      }
+    }
+  },
+  "study": "w13-peer-event-crosswalk-v1"
+}

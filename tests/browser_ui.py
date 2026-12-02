@@ -9,7 +9,7 @@ import mimetypes
 import os
 from pathlib import Path
 import shutil
-from urllib.parse import quote, unquote, urlsplit
+from urllib.parse import unquote, urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -132,9 +132,36 @@ def run(args):
         for section in SECTIONS:
             page.goto(url + '#/' + section)
             expect(page.locator('.section-heading h1')).to_be_visible()
-            # Contract accepts a pending public dataset, with an explicit coverage view.
-            page.wait_for_selector('#result-count, .unavailable', timeout=25000)
+            expect(page.locator('#result-count')).to_be_visible(timeout=25000)
             assert page.locator('.load-error').count() == 0, section
+        # Follow every dataset registered in the published manifests through a real section.
+        routes=page.evaluate("""async () => {
+          const {sections}=await import('./catalog.js');
+          const {datasets,sourceFailures}=await import('./store.js');
+          if (sourceFailures.length) throw Error(sourceFailures.join('. '));
+          return [...datasets.keys()].map(id=>{
+            const found=Object.entries(sections).find(([,entry])=>entry[1].includes(id));
+            return [id,(found && found[0]) || (id==='refreshes'?'status':'')];
+          })
+        }""")
+        for dataset, section in routes:
+            assert section, f'Published dataset has no route: {dataset}'
+            page.goto(url+'#/'+section+'?dataset='+dataset)
+            expect(page.locator('#result-count')).to_be_visible(timeout=25000)
+            assert not page.locator('.load-error').count(), dataset
+            if page.locator('#dataset-select').count():
+                assert page.locator('#dataset-select').input_value()==dataset
+            if dataset=='reliability':
+                expect(page.locator('.reliability-chart svg circle').first).to_be_visible()
+                options=page.locator('#plot-series option').count()
+                assert options>1
+                page.locator('#plot-series').select_option(index=options-1)
+                expect(page.locator('.reliability-chart small')).to_contain_text('observations')
+            if dataset=='accuracy':
+                expect(page.locator('.method-bars')).to_contain_text('54.870')
+            if dataset=='top_picks':
+                expect(page.locator('.ticket-cards')).to_contain_text('36–9')
+        print(f'Exercised {len(routes)} registered tables, including the matched pilot, reliability diagram and frozen ticket controls.')
         if args.screenshots:
             page.goto(url + '#/players')
             expect(page.locator('#result-count')).to_be_visible()
@@ -165,6 +192,19 @@ def run(args):
             expect(damaged.get_by_role('alert')).to_contain_text('checksum differs')
             assert not damaged.locator('#table-wrap tbody tr').count()
             damaged.close()
+            stale=browser.new_page()
+            def old_status(suffix,data):
+                if suffix!='data/status.json':
+                    return data
+                receipt=json.loads(data)
+                receipt.update({'checked_at':'2000-01-01T00:00:00Z','state':'Current'})
+                return json.dumps(receipt).encode()
+            intercept_local(stale,site,transform=old_status)
+            stale.goto(url)
+            expect(stale.locator('.alert')).to_contain_text('Refresh overdue')
+            expect(stale.locator('.mini tbody tr').first).to_be_visible()
+            stale.close()
+
         assert not errors, errors
         browser.close()
         print(f'Passed Chromium desktop and 320/390/768px checks on {season} W{week} ({len(board):,} real forecasts).')

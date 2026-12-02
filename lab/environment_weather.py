@@ -11,6 +11,7 @@ import math
 from pathlib import Path
 import re
 import time
+from urllib.error import HTTPError
 from urllib.parse import urlparse
 
 from .environment_io import REGISTRY, encoded, get, obtain, rows, sealed, sha, timestamp
@@ -138,11 +139,19 @@ class AcquisitionBudget:
     def __init__(self):
         self.started = time.monotonic()
         self.used = 0
+        self.limited = False
 
     def read(self, url):
+        if self.limited:
+            raise OSError("Source requested rate limit")
         if time.monotonic() - self.started > 100:
             raise TimeoutError("Context acquisition time budget exhausted")
-        raw = get(url)
+        try:
+            raw = get(url)
+        except HTTPError as exc:
+            if exc.code == 429:
+                self.limited = True
+            raise
         self.used += len(raw)
         if self.used > 50 * 1024 * 1024:
             raise ValueError("Context acquisition byte budget exhausted")
@@ -252,6 +261,7 @@ def collect(cache, board_path, schedule_path, board_hash, schedule_hash, dest, f
                        weather=weather, status=weather["status"])
         except (ValueError, OSError, KeyError, TypeError) as exc:
             rec["reason"] = str(exc)
+            rec["fetch_failed"] = isinstance(exc, OSError) and getattr(exc, "code", None) != 404
     packet = dict(schema="nfl-context-lab-area-weather-v1", events=records,
                   scope="Separate collection origin; NWS area forecast only",
                   season=board["season"], week=board["week"], collected_from=started,

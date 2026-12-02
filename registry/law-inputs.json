@@ -1,0 +1,146 @@
+{
+  "a_result": {
+    "bytes": 47725,
+    "git_blob": "9351f83275ee596225fbf073589673448fd919f0",
+    "owner": "A",
+    "path": "reports/anytime-calibration-v1/PUBLIC_RESULTS.json",
+    "repo": "NickNicky19/NFL-forecasting",
+    "revision": "cae6121e2d4dd0fc5a6c7d2217a93cd242533de7",
+    "sha256": "a650338de2a6958c0cb533cb83df33d544f0ffeca091a757bddf3e01ba7d42eb"
+  },
+  "a_review": {
+    "bytes": 1984,
+    "git_blob": "620bb4b39cfebbef8600835694b61e6b7f94cf17",
+    "owner": "A",
+    "path": "reports/anytime-calibration-v1/INDEPENDENT_ACCEPTANCE.md",
+    "repo": "NickNicky19/NFL-forecasting",
+    "revision": "cae6121e2d4dd0fc5a6c7d2217a93cd242533de7",
+    "sha256": "5a1133b5d140efaf48b4e0fb82e92b906abcd61ee4a9a9382733e08f76320eaf"
+  },
+  "b_bins": {
+    "bytes": 1947471,
+    "git_blob": "87d1f942207aea4cf797e8d49e94245b3ced877d",
+    "owner": "B",
+    "path": "reports/baselines-coverage-20261031h/probability/w5-w7-cumulative-v1/CALIBRATION_AND_DISCRIMINATION.json",
+    "repo": "NickNicky19/NFL-forecasting-V2",
+    "revision": "1319f60e62a23e97c3ffb9737f0a5dcd18b82ea2",
+    "sha256": "488a36efef99a9488c94904084d9cffc71daf1bc3fb6e6958eaa69f16e62b0d1"
+  },
+  "b_receipt": {
+    "bytes": 570,
+    "git_blob": "738c21f642e50e6bd39fd23d3a4672e06650139b",
+    "owner": "B",
+    "path": "reports/baselines-coverage-20261031h/probability/w5-w7-cumulative-v1/RUN_RECEIPT.json",
+    "repo": "NickNicky19/NFL-forecasting-V2",
+    "revision": "1319f60e62a23e97c3ffb9737f0a5dcd18b82ea2",
+    "sha256": "d6a8917dd46a3b0cda8c04379340be0e89f269819ef1d80034e9cf34faa6107a"
+  },
+  "b_score": {
+    "bytes": 34106,
+    "git_blob": "47f28c9827591e36d569e0e814b149c3f31f3de0",
+    "owner": "B",
+    "path": "reports/baselines-coverage-20261031h/probability/w5-w7-cumulative-v1/PRIMARY_PROBABILITY_TABLE.csv",
+    "repo": "NickNicky19/NFL-forecasting-V2",
+    "revision": "1319f60e62a23e97c3ffb9737f0a5dcd18b82ea2",
+    "sha256": "b93da6de86c3556953d6c78a758dcf1ad03a646b60f635c0f3231d25e6247a08"
+  },
+  "c_contracts": {
+    "bytes": 3784,
+    "git_blob": "3506cbf49ecd5ac3023d4f05abec7e5ba83ea03f",
+    "owner": "C",
+    "path": "src/contracts_v2.py",
+    "repo": "NickNicky19/NFL-forecasting-NGS-C",
+    "revision": "07afdb8db45b99516ad19744671663015822ae7b",
+    "sha256": "9321d35ba5c7d7af59684784cbf92322849e968097ab7c01a2990493d061a77a"
+  },
+  "c_forecasts": {
+    "bytes": 6860,
+    "git_blob": "161e621591cecf5b6f2b79a52fcd60fece72c0d8",
+    "owner": "C",
+    "path": "prospective/runs/C-C06-20261112-W10-CURRENT-P1-01/FORECASTS.json.xz",
+    "repo": "NickNicky19/NFL-forecasting-NGS-C",
+    "revision": "07afdb8db45b99516ad19744671663015822ae7b",
+    "sha256": "8f7b505452ad74ba0ecf8194e429ab400ff9296e8c17a8014067e4c66f3ebfbc"
+  },
+  "c_grades": {
+    "bytes": 8093,
+    "git_blob": "b0aa5020c8cbf4b0396a10d64eb3cdd52a17b451",
+    "owner": "C",
+    "path": "prospective/grades/C-NATIVE-GRADE-20261114-WASNYG-01-C-C06-20261112-W10-CURRENT-P1-01.json",
+    "repo": "NickNicky19/NFL-forecasting-NGS-C",
+    "revision": "07afdb8db45b99516ad19744671663015822ae7b",
+    "sha256": "93b0466c3fc1ba0190adbca862bd13b9266c484a8ca57158100d216850c3f8df"
+  },
+  "c_offer_scope": {
+    "bytes": 1265,
+    "git_blob": "6ccc6413a2a3dae739345f14bb91bf1ca0220f25",
+    "owner": "C",
+    "path": "reports/actual-offers-v5/SOURCE_GATE_RESULTS.json",
+    "repo": "NickNicky19/NFL-forecasting-NGS-C",
+    "revision": "07afdb8db45b99516ad19744671663015822ae7b",
+    "sha256": "dc2368c62c74e65ba3c244c256cb4eb1d22ebee6ae530f42b0f12a759bffa639"
+  },
+  "c_protocol": {
+    "bytes": 9502,
+    "git_blob": "6d1d8bffa09c23fb3f5ed5d66963213fe30a997e",
+    "owner": "C",
+    "path": "protocol/PROSPECTIVE_V4.json",
+    "repo": "NickNicky19/NFL-forecasting-NGS-C",
+    "revision": "07afdb8db45b99516ad19744671663015822ae7b",
+    "sha256": "ac1a5ab12026cf8dc1ecb69ab96434b07785c56edf0570b1fb442c5c2f6706cb"
+  },
+  "c_query": {
+    "bytes": 32415,
+    "git_blob": "5ad782ebb5d3f8f8db4faa2e0f289476611ac774",
+    "owner": "C",
+    "path": "src/prospective_v4.py",
+    "repo": "NickNicky19/NFL-forecasting-NGS-C",
+    "revision": "07afdb8db45b99516ad19744671663015822ae7b",
+    "sha256": "304cbd7a9b646d443d158ef732cc6535b186f3cf57e58e3f209741ef442d565e"
+  },
+  "c_readiness": {
+    "bytes": 4717,
+    "git_blob": "e351992a622ed5e9d33e2ca0e17e22f04fe170ce",
+    "owner": "C",
+    "path": "reports/abc-championship/weekly-forecast-20261201/owner-binding-v2/W13_READINESS_20261202.json",
+    "repo": "NickNicky19/NFL-forecasting-NGS-C",
+    "revision": "07afdb8db45b99516ad19744671663015822ae7b",
+    "sha256": "a7607d3e4cbe82aad80c1308ffc5ec2b4da34a8ce2e9707e3b42d60b07c74a1f"
+  },
+  "c_roster": {
+    "bytes": 81307,
+    "git_blob": "a9a93aea122543ee905da8b2448b7f2ba1d1c15b",
+    "owner": "C",
+    "path": "reports/abc-championship/weekly-forecast-20261201/owner-binding-v2/WEEKLY_ROSTER.json",
+    "repo": "NickNicky19/NFL-forecasting-NGS-C",
+    "revision": "07afdb8db45b99516ad19744671663015822ae7b",
+    "sha256": "4cbf3373dddaeeb99db767c2e6077436697b997d4192d5fd14e8fcb7ac4ffc6c"
+  },
+  "c_run": {
+    "bytes": 6738,
+    "git_blob": "c75040fee0141493b3c38bf957fd5123a7620f9f",
+    "owner": "C",
+    "path": "prospective/runs/C-C06-20261112-W10-CURRENT-P1-01/RUN.json",
+    "repo": "NickNicky19/NFL-forecasting-NGS-C",
+    "revision": "07afdb8db45b99516ad19744671663015822ae7b",
+    "sha256": "9846fc48c86b795bbcbb62f215a33332012eed43c523500a0a6699c9dacfeead"
+  },
+  "c_server": {
+    "bytes": 892,
+    "git_blob": "f2fa32a6c6ce097e5d9f382b4c135de7c1a2df37",
+    "owner": "C",
+    "path": "prospective/receipts/C-C06-20261112-W10-CURRENT-P1-01-server.json",
+    "repo": "NickNicky19/NFL-forecasting-NGS-C",
+    "revision": "07afdb8db45b99516ad19744671663015822ae7b",
+    "sha256": "6f485a3a65382a6accb179886642d7295da20473a1328395735184820513c924"
+  },
+  "c_status": {
+    "bytes": 6425,
+    "git_blob": "81d2b4790d76277c650c081ad59c41c95b33d790",
+    "owner": "C",
+    "path": "reports/abc-championship/weekly-forecast-20261201/owner-binding-v2/W13_STATUS.csv",
+    "repo": "NickNicky19/NFL-forecasting-NGS-C",
+    "revision": "07afdb8db45b99516ad19744671663015822ae7b",
+    "sha256": "e65d11041faa4068f99c8762938350800502da638395b0c1e7ff0f92d8f30f55"
+  }
+}

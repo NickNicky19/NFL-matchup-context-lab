@@ -5,6 +5,7 @@ const indices = [
   ['laws', './data/laws/manifest.json'],
   ['reviewed', './data/reviewed/manifest.json'],
   ['environment', './data/environment/index.json'],
+  ['weather_live', './data/weather_live/index.json'],
 ];
 export const datasets = new Map();
 export const manifests = new Map();
@@ -75,6 +76,7 @@ async function loadManifest(kind, path) {
   const response = await fetch(url, {cache:'no-cache'});
   if (!response.ok) throw Error(kind + ' index returned HTTP ' + response.status);
   const index = await response.json();
+  if (index.schema_version!==1) throw Error(kind + ' index schema is unsupported');
   if (!Array.isArray(index.datasets)) throw Error(kind + ' index has no dataset list');
   const checked = [];
   for (const ds of index.datasets) {
@@ -106,7 +108,8 @@ async function readPartition(ds, part, key) {
   const response = await fetch(key);
   if (!response.ok) throw Error('The ' + ds.title + ' partition returned HTTP ' + response.status);
   const bytes = await response.arrayBuffer();
-  if (part.sha256 && crypto.subtle) {
+  if (part.sha256) {
+    if (!globalThis.crypto?.subtle) throw Error('A secure connection is required to verify this research partition');
     const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
     if (hash !== part.sha256) throw Error('The partition checksum differs from the release index');
   }

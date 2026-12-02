@@ -1,0 +1,31 @@
+# Independent research audit handoff
+
+Start from a pinned commit of this repository. Each independent reviewer can run the following in an isolated checkout without executing another program's production workflow. The downloadable handoff is a source archive of this Lab with its versioned public evidence, tests and report manifests. Use the supplied private workbook handoff separately when authorized to inspect workbook source records.
+
+```sh
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python -m lab.publication
+python -m pip install playwright==1.62.0
+python tests/browser_ui.py --chromium /path/to/chromium
+```
+
+To reconstruct the point board and private Website ledger, choose a fresh directory outside the checkout.
+
+```sh
+lab_cache=/path/to/private/cache
+board_rev=6894e30222fd6523c31a4bcc726deadd91375fb3
+python -m lab.sources --cache "$lab_cache" --revision "$board_rev"
+python -m lab.export --cache "$lab_cache" --revision "$board_rev" --out "$lab_cache/rebuilt-public"
+python -m lab.store --cache-revision "$lab_cache/$board_rev" --database "$lab_cache/ledger.sqlite3"
+```
+
+Compare the regenerated public pack to the checkpoint copy at the applicable Git commit. Later releases have different origins. The initial board git blob is `58414b695b8937d78ff6dcf582da21b23889bb3f`; the exact issue time is `2026-12-02T12:24:12.954391+00:00`. Commit, tree, path, SHA-256 and lengths for all 26 source files accompany the frozen release. [Origin receipts](../releases/2026/w13/6894e30222fd6523c31a4bcc726deadd91375fb3)
+
+- Workbook reconciliation uses three owner-supplied XLSX files. Independent cell readback, original workbook bytes, executable reconstruction and all 46 tab inventories are documented in the migration report. [Migration instructions](../reports/migration.md)
+- Source admission and Classic factor reconstruction reopen the original source graph in an isolated read-only Git object store. The report contains the exact fetch and replay commands, probe outcomes and repair status. [Handoff audit](../reports/handoff-review.md)
+- Opportunity and selection research uses 35 locked source files and the reviewed provider artifact. Reproduce the published aggregates, original v0 input execution, OAR diagnostic, exposed pilot and historical display defect using the replay entry point. [Reproduction report](../reports/reproduction.md)
+- For the multiseason environmental study, run `python -m lab.environment --cache "$lab_cache/environment" --website-cache "$lab_cache/$board_rev" --out "$lab_cache/environment-site" --receipt "$lab_cache/environment-receipt.json" --fetch` with the pinned Website inputs already collected. Compare counts, registered effects, NWS packet hashes and timetable. A third-party release that has changed must pass its original content check. [Environmental source registry](../registry/environment-sources.json)
+- Query across the three stores with the read-only catalog. Rerun forward grading only on the original captured point cohort and versioned outcome receipt. Match tested law, period, threshold, price time, presence/action and venue before scoring any exact-offer probabilities. [Architecture and contracts](architecture.md)
+
+Report discrepancies with row identity, source hash, versioned procedure, event and cutoff, and observed versus expected value. Preserve unresolved cases. This handoff does not grant authority to issue a production forecast or change the upstream W14–18 study.

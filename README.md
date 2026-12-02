@@ -1,7 +1,27 @@
 # NFL Matchup & Context Lab
 
-A reproducible research companion to the existing NFL forecasting programs. The initial checkpoint covers the 2026 regular season through the Week 13 board issued on December 2. The Lab tracks how matchup, workload, personnel and environment relate to player and team performance. Experimental products carry their own identities, denominators and evidence limits.
+[Open the live research site](https://nicknicky19.github.io/NFL-matchup-context-lab/)
 
-The public release contains research derivatives and coverage reports. Original workbooks and source-level records belong in a private local evidence directory. The operational research reference has 20 tabs and the historical evidence reference has 22. Their opportunity-rate methods have distinct support rules. Original Weeks 1–3 saved factors remain unrecovered.
+Explore NFL player matchups, sortable team rankings, comparable player games, forecast histories, injuries, weather and study results. The Lab follows the December 2, 2026 checkpoint and preserves the original Website, A, B and C programs as independent forecasting owners. All new predictive products have research or shadow status.
 
-[Research charter](docs/charter.md) · [GitHub Pages](https://nicknicky19.github.io/NFL-matchup-context-lab/)
+The initial Week 13 board contains 1,499 numerical forecasts and 837 source-reported offers. The two workbook methods qualify 656 and 919 targets under different rules. No calibrated exact-offer probability qualified. Original Weeks 1–3 saved factors remain unrecovered. The earlier-season research database supports player workload and team/environment studies across 2017–2026.
+
+## Run locally
+
+```sh
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python -m lab.publication
+python -m http.server 3000 --directory site
+```
+
+Open the served URL to use the static research application. Hash routes and relative assets work both locally and at the GitHub Pages project subpath. The checked-in site works without a Google Sheets, odds or model-serving account.
+
+## Research and operations
+
+- [Master charter](docs/charter.md) and [research program](docs/research-program.md)
+- [Architecture, private databases and export contracts](docs/architecture.md)
+- [Workbook migration](reports/migration.md) and [source admission audit](reports/handoff-review.md)
+- [Reproduced studies](reports/reproduction.md) and [existing probability assets](reports/probability-asset-inventory.md)
+- [Deployment and recurring workflow](docs/deployment.md)
+- [Independent audit and reproduction](docs/independent-review.md)

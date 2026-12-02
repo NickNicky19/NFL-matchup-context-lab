@@ -130,6 +130,23 @@ def compute(inputs):
     rank(cases)
     rank(defense)
     counts = Counter(r["model"] for r in cases if r["week"] == CURRENT and r["factor"] is not None)
+    current_pair = defaultdict(dict)
+    for case in cases:
+        if case["week"] == CURRENT:
+            current_pair[case["event"], case["player_id"], case["category"]][case["model"]] = case
+    rejection = defaultdict(Counter)
+    overlaps = Counter()
+    for pair in current_pair.values():
+        oar, v0 = pair[SECONDARY], pair[PRIMARY]
+        if oar["factor"] is not None and v0["factor"] is not None:
+            overlaps["both"] += 1
+            overlaps["different_values_when_both"] += oar["factor"] != v0["factor"]
+        elif oar["factor"] is not None:
+            rejection["v0_rejection_when_only_oar_supported"][v0["status"]] += 1
+        elif v0["factor"] is not None:
+            rejection["oar_rejection_when_only_v0_supported"][oar["status"]] += 1
+        else:
+            overlaps["neither"] += 1
     public = dict(rate_factors=cases, adjusted_defense=defense, adjustment_comparison=comparisons, oar_comparables=comps)
     facts = dict(season=SEASON, checkpoint_week=CURRENT, source_issue_utc=BOARD_ISSUE, manifest_cutoff=manifest["cutoff"],
                  admitted_current_v0_int_zeros=int_zeros, current_targets=len(target_props), current_supported=dict(counts),
@@ -137,7 +154,7 @@ def compute(inputs):
                  retained_player_games=sum(map(len, historical.values())),
                  history_targets_per_model=sum(r["week"] < CURRENT and r["model"] == SECONDARY for r in cases),
                  defense_rows_per_model=sum(r["model"] == SECONDARY for r in defense),
-                 w13_oar_peer_uses=len(comps))
+                 w13_oar_peer_uses=len(comps), w13_overlap=dict(overlaps), w13_disagreement_reasons=dict(rejection))
     return public, lookup, facts
 
 

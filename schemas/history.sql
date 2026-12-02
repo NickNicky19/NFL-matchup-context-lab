@@ -1,4 +1,5 @@
 PRAGMA foreign_keys = ON;
+PRAGMA recursive_triggers = ON;
 CREATE TABLE IF NOT EXISTS schema_version(version INTEGER PRIMARY KEY CHECK(version=1));
 INSERT OR IGNORE INTO schema_version VALUES (1);
 -- A revision identifies immutable bytes. NULL clocks always mean unknown.

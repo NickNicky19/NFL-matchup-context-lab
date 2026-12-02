@@ -59,20 +59,29 @@ def main():
     if tree!=git('rev-parse','origin/gh-pages^{tree}'):
         deployment = git('commit-tree',tree,'-p',parent,'-m',f'Render research release {current}')
         git('push','origin',deployment+':refs/heads/gh-pages')
-    # Pushes by GITHUB_TOKEN do not trigger an additional automatic Pages build.
-    # An explicit native build uses the configured branch and its own protected environment.
-    try:
-        build = api('/pages/builds','POST')
-        print('Requested Pages build',build.get('url',deployment),flush=True)
-    except HTTPError as error:
-        if error.code!=409:
-            raise
-        print('GitHub is already building this branch. Checking its result.',flush=True)
+    # Some branch pushes launch a native build. Request one only if GitHub has
+    # not already picked up this exact commit or its earlier build failed.
+    for check in range(4):
+        latest = api('/pages/builds/latest')
+        if latest.get('commit') == deployment and latest.get('status') in ('queued','building','built'):
+            break
+        if check < 3:
+            time.sleep(4)
+    else:
+        try:
+            build = api('/pages/builds','POST')
+            print('Requested Pages build',build.get('url',deployment),flush=True)
+        except HTTPError as error:
+            if error.code!=409:
+                raise
     for attempt in range(32):
         try:
             count=verify(ROOT/'site',deployment)
             live=api('/pages/builds/latest')
             if live['commit']==deployment and live['status']=='built':
+                remote = {ref:sha for sha,ref in (line.split() for line in git('ls-remote','origin','refs/heads/main','refs/heads/gh-pages').splitlines())}
+                if remote!={'refs/heads/main':current,'refs/heads/gh-pages':deployment}:
+                    raise RuntimeError('Canonical source advanced during publication')
                 print(f'Published {deployment} from {current}. Verified {count} live files at {PUBLIC}')
                 return
             if live['commit']==deployment and live['status']=='errored':

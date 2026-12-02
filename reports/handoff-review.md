@@ -54,3 +54,17 @@ diff -qr site/data/reviewed "$scratch_dir/reviewed"
 ```
 
 A filtered fetch retrieves objects on first use. The same audits can replay offline after these objects are present. The private intake verification runs with `python -m lab.audit_archives /path/to/six/attachments`. Compare its stdout with [the recorded receipt](handoff-integrity.json). Raw spreadsheets and the underlying unpublished handoff files stay outside the public repository.
+
+## Later peer-to-event reconciliation
+
+All 6,254 source peer/category rows with an exact event ID agreed with the pinned nflverse regular-season schedule on season, week and both teams. All 1,131 rows missing an original event ID had one schedule candidate, spanning 29 games and 271 players. A subsequent provider-ID and game-stat comparison corroborated 1,123 of these missing-event rows through the exact GSIS player, game, team, opponent, position and statistic. Six rows lacked a unique player link and two had conflicting position labels. Among the 6,254 explicit-event rows, 6,239 also passed the player, role and statistic check, eight lacked a unique player row and seven had a position discrepancy. These are peer-category records. A player can contribute to several categories. [Source hashes, eligibility and discrepancies](peer-event-crosswalk.json)
+
+The check reconciles the retained Sleeper ID through a published GSIS crosswalk and, where available, through the board’s ESPN ID and nflverse player registry. A disagreement leaves the GSIS player unresolved. No name or current-team matching is used. Combined yards require both components, and blank components remain unknown. The row-specific companion preserves the original null event ID and records the candidate schedule ID and later evidence separately. This is a later reconstruction with no effect on original study membership or forecast cutoffs.
+
+```bash
+python -m lab.peer_identity --repo "$scratch_dir/objects" --cache /private/research-cache \
+    --fetch --private-rows /private/research-cache/peer-crosswalk-v1.json > "$scratch_dir/peer-audit.json"
+diff reports/peer-event-crosswalk.json "$scratch_dir/peer-audit.json"
+```
+
+The archived source hashes are required on every read. If a mutable public release changes or disappears, supply the original locked file in the private cache.

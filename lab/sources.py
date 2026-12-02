@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+from datetime import datetime, timezone
 import hashlib
 import json
 import os
@@ -89,7 +90,10 @@ def checked_payload(root, path, expected):
 
 def collect(cache, revision):
     revision = immutable_revision(revision)
-    root = Path(cache) / revision
+    cache = Path(cache)
+    if cache.resolve().is_relative_to(Path(__file__).resolve().parents[1]):
+        raise ValueError("Store raw provider artifacts outside the public repository")
+    root = cache / revision
     commit_file = root / "commit.json"
     if not commit_file.exists():
         commit = json.loads(read_url(f"{API_ROOT}/git/commits/{revision}"))
@@ -121,7 +125,23 @@ def collect(cache, revision):
             data = read_url(f"{RAW_ROOT}/{revision}/{path}")
             if git_blob(data) != entries[path]:
                 raise ValueError(f"Downloaded Git blob mismatch for {path}")
+            observed = datetime.now(timezone.utc).isoformat()
             immutable_write(target, data)
+            capture_dir = root / "capture"
+            capture_dir.mkdir(exist_ok=True)
+            # The first completed acquisition has an observation clock. An older
+            # cache without this sidecar retains its unknown collection time.
+            receipt = {"path":path,"git_blob":entries[path],"collected_at":observed}
+            with tempfile.NamedTemporaryFile(dir=capture_dir, delete=False) as stream:
+                stamp = Path(stream.name)
+                stream.write(json.dumps(receipt,sort_keys=True).encode())
+            try:
+                try:
+                    os.link(stamp,capture_dir/(hashlib.sha256(path.encode()).hexdigest()+".json"))
+                except FileExistsError:
+                    pass
+            finally:
+                stamp.unlink()
         data = checked_payload(root, path, entries[path])
         return {"path": path, "git_blob": entries[path], "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)}
 
