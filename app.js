@@ -245,7 +245,7 @@ function releaseStamp(ds) {
   if (!m) return '';
   const name={research:'Producer board',studies:'Pinned research study',reviewed:'Pinned reviewed evidence',
     monitoring:'Issued-board monitoring',environment:'Pinned environmental research',laws:'Pinned probability study',
-    weather_live:'Operational weather'}[ds.pack];
+    stability:'Exposed week-block sensitivity',weather_live:'Operational weather'}[ds.pack];
   const seasons=unique(ds.partitions.map(p=>p.season));
   const weeks=unique(ds.partitions.map(p=>p.week));
   const range=(values,unit)=>values.length?unit+' '+values[0]+(values.length>1?'–'+values.at(-1):''):'';

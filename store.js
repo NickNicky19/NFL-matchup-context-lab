@@ -1,5 +1,6 @@
 const indices = [
   ['research', './data/research/manifest.json'],
+  ['stability', './data/stability/index.json'],
   ['studies', './data/studies/index.json'],
   ['monitoring', './data/monitoring/index.json'],
   ['laws', './data/laws/manifest.json'],
