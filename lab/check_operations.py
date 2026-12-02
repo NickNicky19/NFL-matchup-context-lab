@@ -1,14 +1,17 @@
 """Read-only cutover evidence from GitHub and the deployed Pages site."""
 import json
+import os
 from datetime import datetime,timezone
-from pathlib import Path
 from urllib.request import Request,urlopen
 
 from .pages import API, PUBLIC
 
 
 def get(url):
-    with urlopen(Request(url,headers={'User-Agent':'NFL-context-lab audit'}),timeout=30) as response:
+    headers = {'User-Agent': 'NFL-context-lab audit'}
+    if url.startswith(API+'/') and os.environ.get('GITHUB_TOKEN'):
+        headers['Authorization'] = 'Bearer '+os.environ['GITHUB_TOKEN']
+    with urlopen(Request(url, headers=headers), timeout=30) as response:
         return json.load(response)
 
 
