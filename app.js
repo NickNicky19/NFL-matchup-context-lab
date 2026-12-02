@@ -25,6 +25,7 @@ const categoryNames = {
   rush_rec_yds:'Rushing + receiving yards', anytime_td:'Anytime touchdown', fpts:'Fantasy points',
 };
 function display(key,value) {
+  if (key==='week' && value==='~') return 'Pooled / unspecified';
   if (key==='category' && value!=null) return categoryNames[value] || words(value);
   return format(value);
 }
@@ -81,6 +82,8 @@ function healthState() {
   if (!refresh) return {text:'Status unknown',kind:'unknown'};
   const state=String(refresh.state || 'unknown');
   if (/stale|failed|degrad|error|reject/i.test(state)) return {text:words(state),kind:'warning'};
+  const lastCheck=Date.parse(refresh.checked_at);
+  if (Number.isFinite(lastCheck) && Date.now()-lastCheck>36*60*60*1000) return {text:'Refresh overdue',kind:'warning'};
   if (/qualified|healthy|success|current|fresh|unchanged|verified/i.test(state)) return {text:words(state),kind:'healthy'};
   return {text:words(state),kind:'unknown'};
 }
@@ -99,7 +102,7 @@ function metric(label,value,href,symbol,detail) {
 function stagedStatus() {
   const health=healthState();
   if (health.kind!=='warning') return '';
-  return '<aside class="alert">'+icon('info')+'<span><b>'+esc(health.text)+'</b> '+esc(refresh.detail||'Displaying the most recent retained release.')+'</span>'+link(route('status'),'Refresh history','text-link')+'</aside>';
+  return '<aside class="alert">'+icon('info')+'<span><b>'+esc(health.text)+'</b> '+esc(health.text==='Refresh overdue'?'The last verified source check was more than 36 hours ago.':refresh.detail||'Displaying the most recent retained release.')+'</span>'+link(route('status'),'Refresh history','text-link')+'</aside>';
 }
 async function overview(token) {
   const primary=manifests.get('research');
@@ -115,7 +118,7 @@ async function overview(token) {
   page.innerHTML='<section class="hero"><div class="hero-inner"><div class="hero-meta"><span class="live-line"></span>'+esc(line)+'</div>'+
     '<h1>Research dashboard</h1><p>Explore NFL player matchups, team rankings and the evidence behind each adjustment.</p><div class="hero-buttons">'+
     link(route('players'),icon('grid')+'Explore player matchups','btn accent')+link(route('sources'),icon('source')+'Methodology','btn ghost')+
-    '</div></div></section>'+stagedStatus()+
+    '</div></div>'+(base?.as_of?'<div class="hero-stamp">'+icon('clock')+'Board issued · '+esc(issued(base.board_issued||base.as_of))+'</div>':'')+'</section>'+stagedStatus()+
     '<section class="metrics" aria-label="Research coverage">'+metric('Numerical forecasts',numForecasts,'players','grid','Current player board')+
     metric('Team coverage',numTeams,'defense','shield','Teams on the ranking board')+metric('Player-game history',numGames,'profiles','database','Retained player appearances')+
     metric('Source offers',numOffers,'offers','layers','Current offer records')+'</section>'+
@@ -163,7 +166,7 @@ function renderMiniBoard() {
 
 function playerHref(row) {
   if (row.player_id==null || row.player_id==='') return '';
-  return route('profiles',{player_id:row.player_id,season:row.season,label:row.player});
+  return route('profiles',{player_id:row.player_id,season:row.season});
 }
 function teamHref(row,key='team') {
   return row[key] ? route('team',{team:row[key],season:row.season}) : '';
@@ -183,7 +186,8 @@ function issue(message) {
 function statusHeader() {
   if (!refresh) return '<div class="empty">A verified refresh receipt is unavailable.</div>';
   const r=refresh;
-  return '<div class="status-grid"><div><small>Release status</small>'+statusPill(r.state)+'</div><div><small>Source check</small><b>'+esc(issued(r.checked_at))+'</b></div><div><small>Board issuance</small><b>'+esc(issued(r.issued_at))+'</b></div><div><small>Source revision</small><code title="'+esc(r.source_revision)+'">'+esc(r.source_revision?.slice(0,12)||'Unknown')+'</code></div></div>'+
+  const overdue=healthState().text==='Refresh overdue' ? stagedStatus() : '';
+  return overdue+'<div class="status-grid"><div><small>Release status</small>'+statusPill(r.state)+'</div><div><small>Source check</small><b>'+esc(issued(r.checked_at))+'</b></div><div><small>Board issuance</small><b>'+esc(issued(r.issued_at))+'</b></div><div><small>Source revision</small><code title="'+esc(r.source_revision)+'">'+esc(r.source_revision?.slice(0,12)||'Unknown')+'</code></div></div>'+
     '<p class="state-detail">'+esc(r.detail||'')+' '+sourceLink(r.upstream_run_url,'Upstream run')+'</p>';
 }
 function sourceNotes() {
@@ -207,6 +211,7 @@ function exactMatches(row,params) {
   return fields.every(k=>{
     const v=params.get(k);
     const partValue=(k==='season'||k==='week') ? originPart.get(row)?.[k] : null;
+    if (k==='week' && v==='~') return row.week==null && partValue==null;
     return !v || v==='*' || String(row[k]??partValue??'')===v;
   }) && (!params.get('player_id') || String(row.player_id??'')===params.get('player_id'));
 }
@@ -222,7 +227,7 @@ async function explorer(name,params,token) {
   const active=candidates.find(d=>d.id===params.get('dataset')) || candidates[0];
   const isProfile=name==='profiles' && !!params.get('player_id');
   const isTeam=name==='team' && !!params.get('team');
-  const titleText=isTeam ? params.get('team')+' team profile' : isProfile ? (params.get('label') || 'Player '+params.get('player_id')) : title;
+  const titleText=isTeam ? params.get('team')+' team profile' : isProfile ? ('Player '+params.get('player_id')) : title;
   const noteBlocks=(name==='sources'?sourceNotes():'')+(name==='coverage'||name==='status'?packErrors():'');
   const identity=isProfile?'<div class="identity">'+icon('players')+'Sleeper player ID <code>'+esc(params.get('player_id'))+'</code></div>':'';
   const header=sectionHeader(name,titleText,description)+identity+(name==='status'?statusHeader():'');
@@ -231,7 +236,7 @@ async function explorer(name,params,token) {
       link(route('coverage'),'Inspect coverage','btn small')+'</section>'+noteBlocks;
     return;
   }
-  const periods=datasetPeriods(active,params,name==='profiles'||name==='team');
+  const periods=datasetPeriods(active,params,name==='profiles' && active.id==='history');
   const notes='<details class="source-details"><summary>'+icon('source')+'Source &amp; denominator</summary><div><p>'+esc(active.denominator || 'See the row fields and linked source for the measurement definition.')+'</p>'+
     '<dl class="metadata"><div><dt>Qualification</dt><dd>'+esc(prettyStatus(active.status))+'</dd></div><div><dt>Source timestamp</dt><dd>'+esc(active.as_of || 'Unknown')+'</dd></div><div><dt>Release size</dt><dd>'+nf.format(rowsCount(active))+' records</dd></div></dl>'+
     '<div class="note-links">'+sourceLink(active.source_url,'Versioned source')+(active.manifestUrl?link(active.manifestUrl,'Release index (JSON)','text-link'):'')+'</div></div></details>';
@@ -244,7 +249,14 @@ async function explorer(name,params,token) {
   try {
     const rows=active.localRows || await loadRows(active,periods.parts);
     if (token!==seq) return;
-    view.rows=rows;
+    if (isProfile) {
+      view.rows=rows.filter(r=>String(r.player_id??'')===params.get('player_id'));
+      if (view.rows.some(r=>r.player)) $('.section-heading h1').textContent=view.rows.find(r=>r.player).player;
+    } else if (isTeam) {
+      view.rows=rows.filter(r=>String(r.team??'')===params.get('team'));
+    } else {
+      view.rows=rows;
+    }
     initializeControls();
     drawResults();
   } catch (err) {
@@ -254,10 +266,12 @@ async function explorer(name,params,token) {
 }
 function initializeControls() {
   const {ds,rows,params,periods}=view;
-  const keys=new Set(rows.flatMap(r=>Object.keys(r)));
+  const keys=new Set(fields.filter(k=>rows.some(r=>r[k]!=null)));
   const periodControls=[];
   const dims=new Map();
   for (const key of fields) {
+    if (key==='team' && view.name==='team' && params.get('team')) continue;
+    if (key==='player' && view.name==='profiles' && params.get('player_id')) continue;
     if (key==='season' && periods.seasons.length) {
       periodControls.push(dimField(key,periods.seasons,periods.season,true));
     } else if (key==='week' && periods.weeks.length) {
@@ -304,12 +318,14 @@ function drawResults() {
 }
 function detail(row) {
   const ds=view.ds;
+  const part=originPart.get(row);
+  const evidenceFile=part?'<p>'+link(partitionUrl(ds,part),'Public source partition','text-link')+'</p><p class="digest">SHA-256 · '+esc(part.sha256||'Unknown')+'</p>':'';
   $('#detail-heading').textContent=row.player || ds.title;
   const tableFields=new Map(ds.columns.map(c=>[c.key,c.label||words(c.key)]));
   for (const key of Object.keys(row)) if (!tableFields.has(key)) tableFields.set(key,labels[key]||words(key));
   $('#detail-content').innerHTML='<div class="detail-intro"><span>'+esc(ds.title)+'</span>'+statusPill(row.status||ds.status)+'</div><dl class="record-fields">'+
     [...tableFields].map(([key,label])=>'<div><dt>'+esc(label)+'</dt><dd>'+(row[key]==null?'Unknown':cell(row,key))+'</dd></div>').join('')+'</dl><div class="detail-notes"><h3>Evidence</h3><p>'+
-    esc(ds.denominator||ds.description||'No denominator supplied.')+'</p><p>Source timestamp · '+esc(ds.as_of||'Unknown')+'</p>'+sourceLink(originPart.get(row)?.source_url || ds.source_url,'Versioned source')+'</div>'+
+    esc(ds.denominator||ds.description||'No denominator supplied.')+'</p><p>Source timestamp · '+esc(ds.as_of||'Unknown')+'</p>'+sourceLink(part?.source_url || ds.source_url,'Versioned source')+evidenceFile+'</div>'+
     '<div class="detail-links">'+(playerHref(row)?link(playerHref(row),'Player profile','btn small'):'')+(teamHref(row)?link(teamHref(row),'Team evidence','btn small'):'')+'</div>';
   $('#detail').showModal();
 }
@@ -317,6 +333,7 @@ function exportResults() {
   if (!view) return;
   const {ds,params,filtered}=view;
   const exportObject={dataset:ds.id,source_url:ds.source_url || null,as_of:ds.as_of || null,denominator:ds.denominator || null,
+    partitions:ds.localRows ? [] : view.periods.parts.map(p=>({path:p.path,sha256:p.sha256||null,source_url:p.source_url||ds.source_url||null})),
     qualification:ds.status || null,selected_period:{season:view.periods.season,week:view.periods.week},filters:Object.fromEntries(params),
     records:filtered};
   const href=URL.createObjectURL(new Blob([JSON.stringify(exportObject)],{type:'application/json'}));
@@ -373,7 +390,7 @@ document.addEventListener('click',event=>{
   }
   if (el.hasAttribute('data-reset')) {
     const params=new URLSearchParams();
-    for (const k of ['dataset',...(view.name==='profiles'?['player_id','label']:[]),...(view.name==='team'?['team']:[])]) if (view.params.get(k)) params.set(k,view.params.get(k));
+    for (const k of ['dataset',...(view.name==='profiles'?['player_id']:[]),...(view.name==='team'?['team']:[])]) if (view.params.get(k)) params.set(k,view.params.get(k));
     syncURL(params); runRender();
   }
 });
@@ -393,7 +410,7 @@ document.addEventListener('change',e=>{
   if (el.id==='dataset-select') {
     const p=new URLSearchParams();
     p.set('dataset',el.value);
-    for (const key of ['player_id','label',...(view.name==='team'?['team']:[])]) if (view.params.has(key)) p.set(key,view.params.get(key));
+    for (const key of ['player_id',...(view.name==='team'?['team']:[])]) if (view.params.has(key)) p.set(key,view.params.get(key));
     syncURL(p); return runRender();
   }
   if (el.dataset.period) {
