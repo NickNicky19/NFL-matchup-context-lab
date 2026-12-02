@@ -1,0 +1,19 @@
+# Source evidence and private stores belong outside the public checkout.
+/private/
+/cache/
+/evidence/
+/build/
+/dist/
+*.sqlite*
+*.db
+*.parquet
+*.xlsx
+*.csv
+*.zip
+*.gz
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
