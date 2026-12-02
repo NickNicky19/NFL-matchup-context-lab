@@ -74,7 +74,7 @@ function registerStatus() {
   if (!history.length) return;
   const ds = {
     id:'refreshes', title:'Source checks', description:'One record per retained source check. Issuance, collection and upstream execution are separate clocks.',
-    columns:['checked_at','state','issued_at','upstream_run_at','source_revision','detail'].map(key=>({key,label:words(key)})),
+    columns:['checked_at','state','lab_trigger','lab_run_url','issued_at','upstream_run_at','source_revision','detail'].map(key=>({key,label:words(key)})),
     localRows:history, partitions:[{rows:history.length}], source_url:refresh.source_url, as_of:refresh.checked_at, status:refresh.state,
   };
   datasets.set(ds.id,ds);
@@ -210,7 +210,7 @@ function statusHeader() {
   const r=refresh;
   const overdue=['Refresh overdue','Source issuance stale'].includes(healthState().text) ? stagedStatus() : '';
   return overdue+'<div class="status-grid"><div><small>Release status</small>'+statusPill(r.state)+'</div><div><small>Source check</small><b>'+esc(issued(r.checked_at))+'</b></div><div><small>Board issuance</small><b>'+esc(issued(r.issued_at))+'</b></div><div><small>Source revision</small><code title="'+esc(r.source_revision)+'">'+esc(r.source_revision?.slice(0,12)||'Unknown')+'</code></div></div>'+
-    '<p class="state-detail">'+esc(r.detail||'')+' '+sourceLink(r.upstream_run_url,'Upstream run')+'</p>';
+    '<p class="state-detail">'+esc(r.detail||'')+' '+(r.lab_run_url ? sourceLink(r.lab_run_url,'Lab refresh')+' · ' : '')+sourceLink(r.upstream_run_url,'Upstream run')+'</p>';
 }
 function sourceNotes() {
   return '<aside class="notes"><h3>Publication evidence</h3><p>Research exports expose the fields and qualification in each dataset. Original workbooks and restricted inputs remain in the private migration store.</p>'+
