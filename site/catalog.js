@@ -1,0 +1,66 @@
+// The section IDs are stable hash routes. One section can compare several source products.
+export const groups = [
+  {name: 'Players', icon: 'players', pages: ['players', 'profiles', 'factors', 'comparables', 'workload']},
+  {name: 'Teams', icon: 'shield', pages: ['defense', 'offense', 'splits']},
+  {name: 'Game context', icon: 'stadium', pages: ['injuries', 'weather', 'offers']},
+  {name: 'Evaluation', icon: 'chart', pages: ['adjustments', 'accuracy', 'picks', 'experiments']},
+  {name: 'Operations', icon: 'database', pages: ['sources', 'coverage', 'status']},
+];
+
+export const sections = {
+  players: ['Player matchups', ['players'], 'Explore numerical forecasts by player, opponent, position and statistical category.'],
+  profiles: ['Player profiles', ['history', 'players', 'factors', 'rate_factors', 'factor_support', 'workload', 'comparables', 'oar_comparables'], 'Trace a player’s retained appearances, forecasts, workload and matchup evidence.'],
+  factors: ['Historical factors', ['factors', 'rate_factors', 'factor_support'], 'Inspect saved factors and later experimental calculations with their original attribution.'],
+  comparables: ['Comparable players', ['comparables', 'oar_comparables'], 'Inspect peer games, role, opportunity denominators and support for individual comparisons.'],
+  workload: ['Workload & opportunity', ['workload', 'workload_history'], 'Inspect observed opportunity, participation and role-specific rates. An injury-shortened appearance retains its actual outcome.'],
+  defense: ['Defensive rankings', ['defense', 'adjusted_defense'], 'Compare teams within the same week, position, category and defensive metric.'],
+  offense: ['Offensive rankings', ['offense'], 'Inspect team offensive production and the scoring context of each ranking.'],
+  splits: ['Team context splits', ['splits', 'context_splits'], 'Explore home, away and environmental splits with the games and denominators behind them.'],
+  injuries: ['Injuries & personnel', ['injuries', 'injury_revisions', 'personnel', 'personnel_reports'], 'Inspect reported availability and personnel evidence with its source and observation time.'],
+  weather: ['Weather & stadiums', ['games', 'environment', 'weather_review', 'weather_hourly', 'weather_grid', 'weather_forecasts', 'station_observations', 'environment_results', 'event_identity'], 'Review venue exposure, roof evidence and the timing of forecasts and observed weather.'],
+  offers: ['Offers & probabilities', ['offers', 'probability_research'], 'Inspect exact-offer coverage and qualification for Over, Under, push and action probabilities.'],
+  adjustments: ['Adjustment comparison', ['adjustment_comparison'], 'Compare no, half and full Classic adjustments within the same source and forecast origin.'],
+  accuracy: ['Historical accuracy', ['accuracy', 'forward_grading'], 'Inspect error and coverage on matched, graded cohorts. Development-exposed results remain retrospective.'],
+  picks: ['Top Picks performance', ['top_picks'], 'Review ranked selections, unresolved outcomes and whole-ticket results by side, week and adjustment.'],
+  experiments: ['Model experiments', ['experiments', 'probability_research', 'forward_grading'], 'Inspect registered models, evaluation cohorts, admission status and unresolved scientific questions.'],
+  sources: ['Sources & methodology', ['sources'], 'Follow versioned source evidence, contract definitions and publication boundaries.'],
+  coverage: ['Coverage & quality', ['coverage', 'event_identity'], 'Inspect matched, missing and unsupported evidence in each published research release.'],
+  status: ['Refresh history', [], 'Inspect source issuance, collection and publication checks for the retained release.'],
+  team: ['Team profile', ['defense', 'offense', 'players', 'splits', 'context_splits', 'injuries', 'history'], 'Inspect player and team evidence tied to an exact team identifier.'],
+};
+
+export const extraNotes = {
+  comparables: 'Qualified comparable records require traceable peer games, player identities and opportunity denominators.',
+  workload: 'Pregame estimates require opportunity inputs available at the cutoff. Historical observed workload supports descriptive analysis.',
+  offers: 'A numerical forecast or line alone cannot supply a calibrated Over/Under probability. Probability publication requires an exact offer, settlement contract and validated model.',
+  adjustments: 'Classic strength comparisons exclude anytime touchdown. Chart-PPR requires the inherited scoring and participation contract.',
+  defense: 'Interceptions allowed indicate interception pressure. Rank direction and denominator depend on the selected metric.',
+  weather: 'Roof design alone cannot establish the game-time roof state. Observed weather and archived pregame forecasts have different uses.',
+  accuracy: 'Unknown outcomes and abstentions require separate coverage accounting. Correlated player-category observations can share the same game.',
+  experiments: 'Research candidates retain their registered status until independent evaluation and admission.',
+};
+
+export const glyphs = {
+  overview: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  players: '<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m2-15a3 3 0 0 1 0 6m1 3a5 5 0 0 1 3 4v2"/>',
+  shield: '<path d="m12 3 8 3v6c0 4-3 7-8 10-5-3-8-6-8-10V6z"/><path d="m8 12 3 3 5-6"/>',
+  stadium: '<ellipse cx="12" cy="10" rx="9" ry="4"/><path d="m3 10 2 7c2 3 12 3 14 0l2-7M7 14l1 4m8-4-1 4M8 8V4m8 4V4"/>',
+  chart: '<path d="M3 3v17h18M7 15l4-5 4 2 6-7"/>',
+  database: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5m-16 7c0 4 16 4 16 0"/>',
+  grid: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18m-11 0v10"/>',
+  source: '<path d="M3 5c4-2 7-1 9 1 2-2 5-3 9-1v14c-4-2-7-1-9 1-2-2-5-3-9-1zM12 6v14"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  down: '<path d="m6 9 6 6 6-6"/>', right: '<path d="m9 5 7 7-7 7"/>', left: '<path d="m15 5-7 7 7 7"/>',
+  search: '<circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/>',
+  filter: '<path d="M3 6h18M6 12h12m-9 6h6"/>',
+  download: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
+  sort: '<path d="m7 10 4-4 4 4m-8 4 4 4 4-4"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v5m10-5v5M3 11h18"/>',
+  layers: '<path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5m-18 5 9 5 9-5"/>',
+  pulse: '<path d="M2 13h5l3-9 4 16 3-7h5"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.5"/>',
+  link: '<path d="m10 14 4-4m-5 7-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m0 8a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-1 1"/>',
+};
+export function icon(name) {
+  return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (glyphs[name] || glyphs.grid) + '</svg>';
+}

@@ -1,0 +1,18 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema","title":"Exact-offer probability research v1","type":"object","additionalProperties":false,
+  "required":["contract","source_revision","season","week","event","player","category","book","line","period","settlement_rules","price_over","price_under","price_format","quote_time","cutoff","issued_at","base","point","model","calibration","conditional_on_action","p_appearance","p_action","unconditional","uncertainty","state"],
+  "properties":{
+    "contract":{"const":"exact-offer-v1"},"source_revision":{"type":"string"},"season":{"type":"integer"},"week":{"type":"integer"},
+    "event":{"type":"string"},"player":{"type":"string"},"category":{"type":"string"},"book":{"type":"string"},"line":{"type":"string","pattern":"^-?[0-9]+(\\.[0-9]+)?$"},
+    "period":{"type":"string"},"settlement_rules":{"type":["string","null"]},
+    "price_over":{"type":["number","null"]},"price_under":{"type":["number","null"]},"price_format":{"type":["string","null"]},
+    "quote_time":{"type":["string","null"],"format":"date-time"},"cutoff":{"type":["string","null"],"format":"date-time"},"issued_at":{"type":["string","null"],"format":"date-time"},
+    "base":{"type":["number","null"]},"point":{"type":["number","null"]},"model":{"type":["string","null"]},"calibration":{"type":["string","null"]},
+    "conditional_on_action":{"oneOf":[{"type":"null"},{"type":"object","required":["over","under","push"],"additionalProperties":false,"properties":{"over":{"$ref":"#/$defs/p"},"under":{"$ref":"#/$defs/p"},"push":{"$ref":"#/$defs/p"}}}]},
+    "p_appearance":{"$ref":"#/$defs/optionalP"},"p_action":{"$ref":"#/$defs/optionalP"},
+    "unconditional":{"type":["object","null"],"required":["over","under","push","void"],"properties":{"over":{"$ref":"#/$defs/p"},"under":{"$ref":"#/$defs/p"},"push":{"$ref":"#/$defs/p"},"void":{"$ref":"#/$defs/p"}}},
+    "uncertainty":{"type":["object","null"]},"state":{"enum":["UNSUPPORTED","UNCALIBRATED","SHADOW","INDEPENDENTLY_VALIDATED"]}
+  },
+  "$defs":{"p":{"type":"number","minimum":0,"maximum":1},"optionalP":{"oneOf":[{"$ref":"#/$defs/p"},{"type":"null"}]}},
+  "$comment":"Runtime requires normalized Over/Under/push to absolute tolerance 1e-9. Appearance alone cannot establish venue action. Nonaction needs a bound settlement disposition. See lab/evaluate.py."
+}

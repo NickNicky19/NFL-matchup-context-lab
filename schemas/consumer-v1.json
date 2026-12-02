@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema", "title":"Lab contextual research exchange v1",
+  "type":"object","additionalProperties":false,
+  "required":["contract","status","consumer","source_revision","origin","identity","product","value","uncertainty","provenance","qualification"],
+  "properties":{
+    "contract":{"const":"nfl-context-research-v1"},"status":{"enum":["RESEARCH","SHADOW","UNSUPPORTED"]},
+    "consumer":{"enum":["Website","A","B","C"]},"source_revision":{"type":"string","pattern":"^[0-9a-f]{40}$"},
+    "origin":{"type":"object","required":["cutoff","issued_at","availability"],"properties":{"cutoff":{"type":["string","null"],"format":"date-time"},"issued_at":{"type":["string","null"],"format":"date-time"},"availability":{"enum":["VERIFIED_AT_ORIGIN","LATER_RETAINED","UNKNOWN"]}}},
+    "identity":{"type":"object","required":["season","week","event","player","category","provider_namespace"],"properties":{"season":{"type":"integer"},"week":{"type":"integer","minimum":1},"event":{"type":"string"},"player":{"type":"string"},"category":{"type":"string"},"provider_namespace":{"type":"string"}}},
+    "product":{"type":"object","required":["model_id","version","kind"],"properties":{"model_id":{"type":"string"},"version":{"type":"string"},"kind":{"enum":["point","factor","feature","offer_law","ticket_law"]}}},
+    "value":{"type":["number","object","null"]},"uncertainty":{"type":["object","null"]},
+    "provenance":{"type":"object","required":["sha256","source_url","denominator","sample_size"],"properties":{"sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},"source_url":{"type":"string","format":"uri"},"denominator":{"type":["string","null"]},"sample_size":{"type":["integer","null"],"minimum":0}}},
+    "qualification":{"type":"string"}
+  }
+}
