@@ -13,9 +13,8 @@ import tempfile
 from urllib.parse import urlencode
 
 from . import export, sources
-from .evaluate import instant, numerical_scores
-from .export_history import observed_stats, participation
-from .store import native_actual
+from .evaluate import instant
+from .forward import grade_origins
 from .reproduce_rates import current_factors
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -150,7 +149,7 @@ def latest_factors(board, cache, revision):
     return current_factors(board,weeks,raw),provenance
 
 
-def staged_monitoring(out, manifest, cache, origins, factors):
+def staged_monitoring(out, manifest, cache, origins, factors, checked_at, previous_grades=()):
     out.mkdir(parents=True,exist_ok=True)
     datasets = []
     def add(key, title, desc, rows):
@@ -161,41 +160,7 @@ def staged_monitoring(out, manifest, cache, origins, factors):
                          'source_url':manifest['source_url'],'columns':[{'key':k,'label':k.replace('_',' ').capitalize()} for k in columns],
                          'partitions':[{'path':key+'.json','rows':len(rows),'sha256':hashlib.sha256(raw).hexdigest()}]})
     add('live_factors','Current opportunity diagnostics','Recomputed for the source issuance from strictly earlier weeks. V0 can use the board-bound verified history manifest. OAR numerical pilot is restricted to passing yards. Inputs have later-retained research provenance.', factors['rows'])
-    grades, saved = [], {}
-    for origin in sorted(origins,key=lambda o:(o['season'],o['week'],o['first_captured_at'])):
-        season, week = origin['season'], origin['week']
-        if (season,week) not in saved:
-            file = cache / f'output/data/weeks/{season}_w{week:02}.json'
-            saved[(season,week)] = {}
-            if file.is_file():
-                batch = json.loads(file.read_bytes())
-                if (batch['season'],batch['week']) != (season,week):
-                    raise ValueError('Mislabeled grading source')
-                final = {str(g['id']) for g in batch['games'] if g.get('state')=='post'}
-                for p in batch['players']:
-                    event = str(p['game_id'])
-                    if event in final:
-                        k = event,str(p['id'])
-                        if k in saved[(season,week)]:
-                            raise ValueError('Duplicate grading source identity')
-                        saved[(season,week)][k] = observed_stats(p)
-        group = {}
-        for event,pid,category,point,kickoff,scope in origin['points']:
-            s = group.setdefault(category,{'pairs':[], 'late':0})
-            if scope!='OBSERVED_PREGAME':
-                s['late'] += 1
-                continue
-            st = saved[(season,week)].get((event,pid),{})
-            y,_ = native_actual(st,category,participation(st)=='Positive appearance evidence')
-            s['pairs'].append((point,y))
-        for cat,s in sorted(group.items()):
-            result = numerical_scores(s['pairs'])
-            grades.append({'season':season,'week':week,'category':cat,'model':origin['model'],
-                           'source_revision':origin['revision'],'first_capture':origin['first_captured_at'],
-                           'issued_at':origin['issued_at'],'eligible':len(s['pairs']),'known':result['n'],
-                           'unknown':len(s['pairs'])-result['n'],'late':s['late'],'mae':result['mae'],
-                           'rmse':result['rmse'],'signed_bias':result['signed_bias'],
-                           'status':'Observed outcomes' if result['n'] else 'Awaiting known outcomes'})
+    grades = grade_origins(origins, cache, manifest['revision'], checked_at, previous_grades)
     add('forward_grading','Observed pregame boards','Each source issuance is a separate cohort. Only points captured by the Lab before kickoff can be graded. The Wednesday study has a different origin.',grades)
     summary = manifest['summary']
     p = [{'season':manifest['season'],'week':manifest['week'],'model':'exact-offer-probability-01',
@@ -243,7 +208,11 @@ def refresh(root, cache_root, checked_at=None):
                 origin = frozen_origin(archive,manifest,board,src,now)
                 others = [json.loads(p.read_bytes()) for p in (root/'releases').glob('*/*/*/origin.json') if p.parent!=archive]
                 factors, factor_source = latest_factors(board,cache,revision)
-                staged_monitoring(stage/'monitoring',manifest,cache,others+[origin],factors)
+                previous_grades = []
+                if (data/'monitoring/index.json').is_file():
+                    validate_pack(data/'monitoring/index.json')
+                    previous_grades = json.loads((data/'monitoring/forward_grading.json').read_bytes())
+                staged_monitoring(stage/'monitoring',manifest,cache,others+[origin],factors,now,previous_grades)
                 validate_pack(stage/'monitoring/index.json')
                 if archive.exists() and (archive/'sources.json').read_bytes()!=encoded(proof):
                     raise ValueError('Conflicting immutable source manifest')
