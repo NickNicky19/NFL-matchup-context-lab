@@ -35,7 +35,7 @@ def snapshot():
     return {'checked_at':now.isoformat(),'repository':'NickNicky19/NFL-matchup-context-lab','heads':heads,
             'pages':{'url':pages['html_url'],'build_type':pages['build_type'],'source':pages['source'],
                      'status':deployed['status'],'matches_main_site':served==tree and deployed['status']=='built'},
-            'upstream':{k:status.get(k) for k in ('state','checked_at','source_revision','issued_at','upstream_run_url',
+            'upstream':{k:status.get(k) for k in ('state','checked_at','lab_trigger','lab_run_url','source_revision','issued_at','upstream_run_url',
                        'upstream_run_at','upstream_artifacts')},'github_workflow_evidence':history}
 
 

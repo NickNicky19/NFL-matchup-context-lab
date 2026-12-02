@@ -171,6 +171,17 @@ def staged_monitoring(out, manifest, cache, origins, factors, checked_at, previo
     put(out/'index.json',{'schema_version':1,'as_of':manifest['as_of'],'datasets':datasets})
 
 
+def lab_execution(environ):
+    """Attach the public run that actually performed this check, when available."""
+    repo = 'NickNicky19/NFL-matchup-context-lab'
+    run = environ.get('GITHUB_RUN_ID', '')
+    event = environ.get('GITHUB_EVENT_NAME', '')
+    if (environ.get('GITHUB_REPOSITORY', '').casefold() == repo.casefold()
+            and run.isascii() and run.isdecimal() and event in ('workflow_dispatch', 'schedule')):
+        return {'lab_trigger': event, 'lab_run_url': f'https://github.com/{repo}/actions/runs/{run}'}
+    return {'lab_trigger': None, 'lab_run_url': None}
+
+
 def append_status(previous, status):
     history = list(previous.get('history', []))
     if not history or history[-1] != status:
@@ -239,7 +250,7 @@ def refresh(root, cache_root, checked_at=None):
                             backup.rename(target)
                     raise
                 state = 'Stale' if instant(now) - instant(manifest['as_of']) > timedelta(hours=36) else 'Current'
-                status = {**src,'state':state,'checked_at':now,'issued_at':manifest['as_of'],'season':season,'week':week,
+                status = {**src,**lab_execution(os.environ),'state':state,'checked_at':now,'issued_at':manifest['as_of'],'season':season,'week':week,
                           'source_url':manifest['source_url'],'detail':'Verified Website source commit, producer run and all public research partitions.'}
         except Exception as exc:
             # Workflow publishes status only after re-verifying a sound last-good data release.
@@ -247,7 +258,7 @@ def refresh(root, cache_root, checked_at=None):
                 raise
             validate_pack(data/'research/manifest.json')
             status = {k:v for k,v in previous.items() if k!='history'}
-            status.update(state='Degraded',checked_at=checked_at or datetime.now(timezone.utc).isoformat(),
+            status.update(**lab_execution(os.environ),state='Degraded',checked_at=checked_at or datetime.now(timezone.utc).isoformat(),
                           detail=f'Source refresh failed ({type(exc).__name__}). Showing the previous qualified release. See the workflow log.')
             put(status_file,append_status(previous,status))
             print(f'Source refresh failed: {type(exc).__name__}: {exc}')

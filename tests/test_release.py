@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from lab.release import encoded, frozen_origin, put, refresh, rejection, single_writer, validate_pack
+from lab.release import encoded, frozen_origin, lab_execution, put, refresh, rejection, single_writer, validate_pack
 from lab.publication import inspect
 
 
@@ -45,6 +45,18 @@ class ReleaseTests(unittest.TestCase):
             self.assertEqual(frozen_origin(path,m,board,src,'2026-12-04T13:00Z'),frozen)
             with self.assertRaises(ValueError):frozen_origin(path,m|{'board_blob':'changed'},board,src,'2026-12-04T13:00Z')
             with self.assertRaises(ValueError):rejection({'issued_at':'2026-12-03T12:00Z'},m)
+
+    def test_lab_refresh_event_is_distinct_from_producer_and_local_replay(self):
+        public = {'GITHUB_REPOSITORY': 'NickNicky19/NFL-matchup-context-lab', 'GITHUB_RUN_ID': '123',
+                  'GITHUB_EVENT_NAME': 'schedule'}
+        self.assertEqual(lab_execution(public)['lab_run_url'],
+                         'https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/123')
+        self.assertEqual(lab_execution(public)['lab_trigger'], 'schedule')
+        self.assertEqual(lab_execution(public | {'GITHUB_EVENT_NAME': 'workflow_dispatch'})['lab_trigger'],
+                         'workflow_dispatch')
+        for env in ({}, public | {'GITHUB_REPOSITORY': 'other/owner'}, public | {'GITHUB_RUN_ID': '1/2'},
+                    public | {'GITHUB_EVENT_NAME': 'pull_request'}):
+            self.assertIsNone(lab_execution(env)['lab_run_url'])
 
     def test_lock_rejects_concurrent_writer(self):
         with tempfile.TemporaryDirectory() as tmp:
