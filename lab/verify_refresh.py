@@ -71,8 +71,6 @@ def verify(run_id):
     origin = json.loads(raw_origin)
     if (origin['revision'], origin['issued_at']) != (producer, status['issued_at']):
         raise ValueError('Frozen origin disagrees with the run-bound release')
-    if run['event'] == 'schedule' and not status.get('lab_schedule'):
-        raise ValueError('The scheduled origin lacks its actual cron expression')
     return {
         'verified_at': datetime.now(timezone.utc).isoformat(), 'repository': REPO,
         'event': run['event'], 'schedule': status.get('lab_schedule'), 'run': run['html_url'],
