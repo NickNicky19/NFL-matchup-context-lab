@@ -1,0 +1,28 @@
+{
+  "reader": "openpyxl",
+  "reader_version": "3.1.5",
+  "verified": [
+    {
+      "formula_strings": 59,
+      "nonempty_rows": 1571,
+      "sha256": "c85e4a874914fe02ebca6bc365d69d3c05dfaae371d546657ae275cda8681e0b",
+      "tabs": 4,
+      "value_or_formula_cells": 33278,
+      "workbook": "audit"
+    },
+    {
+      "nonempty_rows": 53271,
+      "sha256": "e598632477f258ab70066d93a80a8fe354f4209da033424cef69db9c620b60f8",
+      "tabs": 20,
+      "value_or_formula_cells": 789753,
+      "workbook": "primary"
+    },
+    {
+      "nonempty_rows": 57571,
+      "sha256": "23aeec39413b358c5ed37b863518ad99221f10581fb1f5f0e105e2c4f050e6a1",
+      "tabs": 22,
+      "value_or_formula_cells": 931348,
+      "workbook": "secondary"
+    }
+  ]
+}

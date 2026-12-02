@@ -1,0 +1,17 @@
+{
+  "version": "environment-descriptive-v1",
+  "status": "RESEARCH",
+  "population": "Retained completed regular-season games, 2017-2025. Later-vintage injury and workload evidence is available separately for 2017-2026 W12. W13 includes scheduled events and reported availability only.",
+  "inputs": "Use the environment_study schedule for original comparisons, the checkpoint schedule for database linkage and the later revision only to enumerate source differences.",
+  "estimands": [
+    "Mean combined points on outdoors/open rows with reported wind >=15 mph minus 0-7 mph inclusive, and the same difference in actual minus source-reported total line.",
+    "Mean combined points for dome/closed source codes minus outdoors, and the same difference in actual minus source-reported total line.",
+    "Within a season and unordered team pair with one non-neutral completed regular-season fixture at each team's venue, mean signed home margin over both fixtures.",
+    "Within-team home minus away points per game on non-neutral completed 2023-2025 regular seasons, then mean across team-seasons."
+  ],
+  "uncertainty": "Reported intervals resample whole seasons with replacement, 10,000 draws, Python random seed 20261202, nearest-order 2.5% and 97.5% quantiles. Both groups, teams and fixtures in a season move together. Nine seasons for 2017-25; three seasons for 2023-25. Wide sampling uncertainty and team/venue confounding limit interpretation.",
+  "workload": "Group by source-observed player position and team-season. Sum yards on player-game rows with known yards and positive known matched opportunity, divided by sum of attempts, carries or targets on those rows. Count known zero-opportunity, incomplete and excluded rows. Roles reflect game-level provider positions; alignment, standby and expected workload remain unknown.",
+  "injury": "Retain eligible weekly report rows by source revision and row number, including differing statuses and missing GSIS identity. Report counts are counts of records; designation and practice status are observations, not DNP, full workload, early exit or health.",
+  "admission": "Descriptive only. No model fit, tuning, ranking-policy change or predictive acceptance.",
+  "history": "The direction and magnitude of the four workbook comparisons were exposed during prior development. These are replications and sensitivity checks."
+}

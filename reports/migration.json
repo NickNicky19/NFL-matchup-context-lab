@@ -1,0 +1,1148 @@
+{
+  "comparisons": {
+    "archived_factor": {
+      "counts": {
+        "distinct_assertions_agree": 13649
+      },
+      "differing_field_counts": {},
+      "key_fields": [
+        "season",
+        "week",
+        "event_provider_id",
+        "player_provider_id",
+        "category",
+        "archive_timestamp"
+      ],
+      "missing_key_rows": {}
+    },
+    "category_current": {
+      "counts": {
+        "same_compared_fields": 12
+      },
+      "differing_field_counts": {},
+      "key_fields": [
+        "season",
+        "week",
+        "category",
+        "board_blob"
+      ],
+      "missing_key_rows": {}
+    },
+    "current_classic": {
+      "counts": {
+        "field_conflict": 85,
+        "same_compared_fields": 1414
+      },
+      "differing_field_counts": {
+        "base": 85
+      },
+      "key_fields": [
+        "season",
+        "week",
+        "event_provider_id",
+        "player_provider_id",
+        "category",
+        "board_blob",
+        "issue_utc",
+        "model"
+      ],
+      "missing_key_rows": {}
+    },
+    "current_rate": {
+      "counts": {
+        "distinct_assertions_agree": 357,
+        "distinct_assertions_differ": 1142
+      },
+      "differing_field_counts": {
+        "factor": 798,
+        "forecast": 617,
+        "peer_games": 537,
+        "target_history": 26
+      },
+      "key_fields": [
+        "season",
+        "week",
+        "event_provider_id",
+        "player_provider_id",
+        "category",
+        "reference_board_blob",
+        "reference_issue_utc"
+      ],
+      "missing_key_rows": {}
+    },
+    "defensive_index": {
+      "counts": {
+        "distinct_assertions_agree": 2073,
+        "distinct_assertions_differ": 4583
+      },
+      "differing_field_counts": {
+        "games": 1271,
+        "index": 2262,
+        "peer_entries": 2540,
+        "rank": 2759,
+        "ratio": 4488
+      },
+      "key_fields": [
+        "season",
+        "week",
+        "defense",
+        "position",
+        "category"
+      ],
+      "missing_key_rows": {}
+    },
+    "environment_studies": {
+      "counts": {
+        "comparison_only": 6,
+        "distinct_assertions_agree": 4,
+        "primary_only": 3
+      },
+      "differing_field_counts": {},
+      "key_fields": [
+        "source_period",
+        "comparison_definition"
+      ],
+      "missing_key_rows": {}
+    },
+    "factor_trace": {
+      "counts": {
+        "same_compared_fields": 1499
+      },
+      "differing_field_counts": {},
+      "key_fields": [
+        "target_binding_sha256",
+        "manifest_binding_sha256",
+        "player_provider_id",
+        "category"
+      ],
+      "missing_key_rows": {}
+    },
+    "games": {
+      "counts": {
+        "distinct_assertions_agree": 193
+      },
+      "differing_field_counts": {},
+      "key_fields": [
+        "season",
+        "week",
+        "event_provider_id",
+        "away",
+        "home"
+      ],
+      "missing_key_rows": {}
+    },
+    "historical_native": {
+      "counts": {
+        "field_conflict": 12,
+        "same_compared_fields": 16268
+      },
+      "differing_field_counts": {
+        "actual": 12
+      },
+      "key_fields": [
+        "season",
+        "week",
+        "event_provider_id",
+        "player_provider_id",
+        "category",
+        "weekly_blob"
+      ],
+      "missing_key_rows": {
+        "primary": 6258
+      }
+    },
+    "historical_rate": {
+      "counts": {
+        "distinct_assertions_agree": 10844,
+        "distinct_assertions_differ": 5436
+      },
+      "differing_field_counts": {
+        "factor": 3878,
+        "peer_games": 4478
+      },
+      "key_fields": [
+        "season",
+        "week",
+        "event_provider_id",
+        "player_provider_id",
+        "category",
+        "weekly_blob"
+      ],
+      "missing_key_rows": {}
+    },
+    "injuries": {
+      "counts": {
+        "same_compared_fields": 680
+      },
+      "differing_field_counts": {},
+      "key_fields": [
+        "season",
+        "week",
+        "event_provider_id",
+        "player_provider_id",
+        "board_blob",
+        "issue_utc"
+      ],
+      "missing_key_rows": {}
+    },
+    "reviewed_ablation": {
+      "counts": {
+        "field_conflict": 1,
+        "same_compared_fields": 9
+      },
+      "differing_field_counts": {
+        "none_mae": 1
+      },
+      "key_fields": [
+        "season",
+        "cohort",
+        "category",
+        "review_commit"
+      ],
+      "missing_key_rows": {}
+    },
+    "selection_controls": {
+      "counts": {
+        "same_compared_fields": 9
+      },
+      "differing_field_counts": {},
+      "key_fields": [
+        "season",
+        "cohort",
+        "product",
+        "strength",
+        "review_commit"
+      ],
+      "missing_key_rows": {}
+    },
+    "situational_splits": {
+      "counts": {
+        "comparison_only": 256,
+        "distinct_assertions_agree": 96,
+        "primary_only": 2400
+      },
+      "differing_field_counts": {},
+      "key_fields": [
+        "season",
+        "as_of_week",
+        "team",
+        "condition_definition"
+      ],
+      "missing_key_rows": {}
+    },
+    "team_scoring": {
+      "counts": {
+        "distinct_assertions_agree": 352,
+        "distinct_assertions_differ": 64
+      },
+      "differing_field_counts": {
+        "defense_index": 64,
+        "defense_rank": 64,
+        "offense_index": 64,
+        "offense_rank": 64
+      },
+      "key_fields": [
+        "season",
+        "week",
+        "team"
+      ],
+      "missing_key_rows": {}
+    },
+    "weekly_coverage": {
+      "counts": {
+        "distinct_assertions_agree": 4,
+        "distinct_assertions_differ": 9
+      },
+      "differing_field_counts": {
+        "ranked_defenses": 8,
+        "rate_support": 9
+      },
+      "key_fields": [
+        "season",
+        "week"
+      ],
+      "missing_key_rows": {}
+    }
+  },
+  "current_rate_support": {
+    "ALL": {
+      "both": 542,
+      "neither": 466,
+      "primary_numerical_challenger": 656,
+      "primary_only": 114,
+      "same_supported_factor": 235,
+      "secondary_numerical_challenger": 45,
+      "secondary_only": 377,
+      "targets": 1499
+    },
+    "pass_att": {
+      "both": 45,
+      "neither": 2,
+      "primary_numerical_challenger": 46,
+      "primary_only": 1,
+      "same_supported_factor": 39,
+      "secondary_numerical_challenger": 0,
+      "secondary_only": 1,
+      "targets": 49
+    },
+    "pass_cmp": {
+      "both": 45,
+      "neither": 2,
+      "primary_numerical_challenger": 46,
+      "primary_only": 1,
+      "same_supported_factor": 44,
+      "secondary_numerical_challenger": 0,
+      "targets": 48
+    },
+    "pass_int": {
+      "both": 10,
+      "neither": 14,
+      "primary_numerical_challenger": 14,
+      "primary_only": 4,
+      "same_supported_factor": 0,
+      "secondary_numerical_challenger": 0,
+      "secondary_only": 11,
+      "targets": 39
+    },
+    "pass_td": {
+      "both": 22,
+      "neither": 9,
+      "primary_numerical_challenger": 22,
+      "same_supported_factor": 22,
+      "secondary_numerical_challenger": 0,
+      "secondary_only": 10,
+      "targets": 41
+    },
+    "pass_yd": {
+      "both": 43,
+      "neither": 2,
+      "primary_numerical_challenger": 44,
+      "primary_only": 1,
+      "same_supported_factor": 41,
+      "secondary_numerical_challenger": 45,
+      "secondary_only": 2,
+      "targets": 48
+    },
+    "rec": {
+      "both": 89,
+      "neither": 128,
+      "primary_numerical_challenger": 121,
+      "primary_only": 32,
+      "same_supported_factor": 1,
+      "secondary_numerical_challenger": 0,
+      "secondary_only": 146,
+      "targets": 395
+    },
+    "rec_yd": {
+      "both": 105,
+      "neither": 128,
+      "primary_numerical_challenger": 141,
+      "primary_only": 36,
+      "same_supported_factor": 13,
+      "secondary_numerical_challenger": 0,
+      "secondary_only": 126,
+      "targets": 395
+    },
+    "rush_att": {
+      "both": 69,
+      "neither": 21,
+      "primary_numerical_challenger": 85,
+      "primary_only": 16,
+      "same_supported_factor": 27,
+      "secondary_numerical_challenger": 0,
+      "secondary_only": 7,
+      "targets": 113
+    },
+    "rush_rec_yd": {
+      "both": 21,
+      "neither": 127,
+      "primary_numerical_challenger": 24,
+      "primary_only": 3,
+      "same_supported_factor": 15,
+      "secondary_numerical_challenger": 0,
+      "secondary_only": 59,
+      "targets": 210
+    },
+    "rush_yd": {
+      "both": 93,
+      "neither": 33,
+      "primary_numerical_challenger": 113,
+      "primary_only": 20,
+      "same_supported_factor": 33,
+      "secondary_numerical_challenger": 0,
+      "secondary_only": 15,
+      "targets": 161
+    }
+  },
+  "saved_pilot_evaluation": {
+    "counts": {
+      "known_literal_outcomes": 193,
+      "literal_pairs": 201,
+      "matched_supported_known": 165,
+      "opportunities": 298
+    },
+    "distinct_matched_games": 98,
+    "population": "Matched W6–12 literal passing-yard pairs with a known outcome and four saved point values.",
+    "scores": {
+      "Alpha .5": {
+        "mae": 56.57897,
+        "rmse": 69.769286,
+        "signed_bias": -0.581758
+      },
+      "Alpha 0": {
+        "mae": 54.869939,
+        "rmse": 68.095741,
+        "signed_bias": -0.269212
+      },
+      "Alpha 1": {
+        "mae": 58.912545,
+        "rmse": 72.330604,
+        "signed_bias": -0.854121
+      },
+      "Pilot forecast": {
+        "mae": 57.292606,
+        "rmse": 70.892357,
+        "signed_bias": 0.122545
+      }
+    },
+    "w9_w12_all_known_literal_raw": {
+      "mae_decimal": "54.8275",
+      "n": 112
+    }
+  },
+  "schema_version": 1,
+  "sheets": [
+    {
+      "destination": "wb_primary_read_me",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 0,
+      "nonempty_rows": 19,
+      "records_sha256": "3531dbc3e5f5c5aaa6d6256066a5633183fe38a6c13bf6d720228c7de24791d6",
+      "rows_after_header": 19,
+      "tab": "Read me",
+      "with_nonempty_cache": 0,
+      "workbook": "primary",
+      "xml_sha256": "d4673a3f12109b9a4bd217e4d8400699cb9fa4f9ece8db3e66ff1ded9c289c84"
+    },
+    {
+      "destination": "wb_primary_current_players",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 1500,
+      "records_sha256": "946205964a50edcce7834784c0f60b7fb4c327f0870b0242010046750d811393",
+      "rows_after_header": 1499,
+      "tab": "Current players",
+      "with_nonempty_cache": 0,
+      "workbook": "primary",
+      "xml_sha256": "78baefcf97b9154cbf14c27bfb3131f75c6406ed979ab7feeeaa8825be1d1134"
+    },
+    {
+      "destination": "wb_primary_player_week_history",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 22539,
+      "records_sha256": "f0b098df0ca1c237eb126147c9e02ff4c9616374b86ec74f117518d863308407",
+      "rows_after_header": 22538,
+      "tab": "Player week history",
+      "with_nonempty_cache": 0,
+      "workbook": "primary",
+      "xml_sha256": "a174beb5f689a923487c268538a818f458f11fe27a189bf51e5a6f560c9520fd"
+    },
+    {
+      "destination": "wb_primary_defense_ranks",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 6657,
+      "records_sha256": "77c6e85150c273334bf6ef514998a531ac125b8193c5d2e4ee75e97cf4176a93",
+      "rows_after_header": 6656,
+      "tab": "Defense ranks",
+      "with_nonempty_cache": 0,
+      "workbook": "primary",
+      "xml_sha256": "82e2f7a6c350bc74c6a2f9a3304a8b43429f4905804d7b69974c984ce0a91a63"
+    },
+    {
+      "destination": "wb_primary_team_score_ranks",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 417,
+      "records_sha256": "7934e327cc561a55f4b1aff02bf00cc56ad6f7a602109bca8ea7710bffaeca5b",
+      "rows_after_header": 416,
+      "tab": "Team score ranks",
+      "with_nonempty_cache": 0,
+      "workbook": "primary",
+      "xml_sha256": "0d93eb7badd4ed93c7040219547941e892bd120cf22bc02a11e1d9df75d39d50"
+    },
+    {
+      "destination": "wb_primary_game_context",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 194,
+      "records_sha256": "75017963b7ebeda833bc25d2a8959c0e78623cd69422cb5ba1ca5b44ed85582f",
+      "rows_after_header": 193,
+      "tab": "Game context",
+      "with_nonempty_cache": 0,
+      "workbook": "primary",
+      "xml_sha256": "7b5a2c6b0753ea0cef18779d79dac21ed531a2c06f4988a4e292c6f92a6d838a"
+    },
+    {
+      "destination": "wb_primary_injury_feed",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 681,
+      "records_sha256": "191682d75f00f5af32e0461cabab28cff0a8a5d49126c5a2cdc4263ddf17f61d",
+      "rows_after_header": 680,
+      "tab": "Injury feed",
+      "with_nonempty_cache": 0,
+      "workbook": "primary",
+      "xml_sha256": "e457a24ad21b712bc728fde13f11718633a2682b96f7940073311041a983c024"
+    },
+    {
+      "destination": "wb_primary_model_validation",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 51,
+      "records_sha256": "57a1babe5693ba36d70b7b9b9182c4ca644dae26c23ba51f1facf2eda6a53c92",
+      "rows_after_header": 50,
+      "tab": "Model validation",
+      "with_nonempty_cache": 0,
+      "workbook": "primary",
+      "xml_sha256": "cde97dc2abbc9caead7bcb19e3d873a8f65f84208b5ebbb6b7bc524bc5767ba5"
+    },
+    {
+      "destination": "wb_primary_coverage",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 14,
+      "records_sha256": "d9385abb26f34be8b44a4ff1eef3b49045fa58313b8e6b7aeac2c21305ea512f",
+      "rows_after_header": 13,
+      "tab": "Coverage",
+      "with_nonempty_cache": 0,
+      "workbook": "primary",
+      "xml_sha256": "2161b6c35ffe7b53d4cd8938ead9808560c5f2524904893b95f8baa4623d86ab"
+    },
+    {
+      "destination": "wb_primary_method_and_sources",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 17,
+      "records_sha256": "b7c6fea13adda7dd126d6c670db67c229ee24478541ce264888cbb733fffc34f",
+      "rows_after_header": 16,
+      "tab": "Method and sources",
+      "with_nonempty_cache": 0,
+      "workbook": "primary",
+      "xml_sha256": "621f2067c5da38fd80e82cf311274475ef6b516dfa394fc4549b90c98ff8d540"
+    },
+    {
+      "destination": "wb_primary_refresh_log",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 6,
+      "records_sha256": "d3b8f80edf5597426b49944324011d23543d622d1d71751bb06d6e701bdfda07",
+      "rows_after_header": 5,
+      "tab": "Refresh log",
+      "with_nonempty_cache": 0,
+      "workbook": "primary",
+      "xml_sha256": "ead0dbfec8a75d80909a16f793c680d6b1b956625f937b2c768074640cc4400b"
+    },
+    {
+      "destination": "wb_primary_project_context",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 20,
+      "records_sha256": "f7bbe50ef323c7602103f39a9f21e07166ede4771914b19e069bcee2f8b371fd",
+      "rows_after_header": 19,
+      "tab": "Project context",
+      "with_nonempty_cache": 0,
+      "workbook": "primary",
+      "xml_sha256": "2da2af7fc23f044e0801512834fe86b527783cc32c09def8f6c2d7b2e00c8e66"
+    },
+    {
+      "destination": "wb_primary_research_player_history",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 16281,
+      "records_sha256": "58e89999f26b925495f7f0957e8f8cffdaf0ddb80ed5d125d5117ca9d42965f5",
+      "rows_after_header": 16280,
+      "tab": "Research player history",
+      "with_nonempty_cache": 0,
+      "workbook": "primary",
+      "xml_sha256": "80428fae8e2bf79d8c93b46df6afec185989fb7f9c790f378c7249676d6a3d43"
+    },
+    {
+      "destination": "wb_primary_team_context_splits",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 2497,
+      "records_sha256": "441b0611cf37066725453739172cb9582e8998c1c42b015da62f9c5661f05eee",
+      "rows_after_header": 2496,
+      "tab": "Team context splits",
+      "with_nonempty_cache": 0,
+      "workbook": "primary",
+      "xml_sha256": "52a49b425e6b9e84fed78d53970d7a3add7be6db7250a189070bc95d8882f2bf"
+    },
+    {
+      "destination": "wb_primary_environment_evidence",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 8,
+      "records_sha256": "78ad5974c1f4d0f5671e8bff6e2dc31eb1123f477f834564d8bcd93719197517",
+      "rows_after_header": 7,
+      "tab": "Environment evidence",
+      "with_nonempty_cache": 0,
+      "workbook": "primary",
+      "xml_sha256": "bad95d093a2e7f36bf6e3933503ea2ecb560d0ca4afb013886099bed549bfa1e"
+    },
+    {
+      "destination": "wb_primary_offer_probabilities",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 838,
+      "records_sha256": "6e8141cb0f97202fab66630354e1f4d1f4d9480289aef34d59710a6d468f437d",
+      "rows_after_header": 837,
+      "tab": "Offer probabilities",
+      "with_nonempty_cache": 0,
+      "workbook": "primary",
+      "xml_sha256": "849a10135264d40449bbe20a8f23bb56f6525ba9fdc00d42a38e2fb1cb29aca3"
+    },
+    {
+      "destination": "wb_primary_category_status",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 13,
+      "records_sha256": "ed09556b07ba0fd6ef8fbe92d0d0e7683851afd2e852674165ff3500df3f7391",
+      "rows_after_header": 12,
+      "tab": "Category status",
+      "with_nonempty_cache": 0,
+      "workbook": "primary",
+      "xml_sha256": "6f3c753e2835ac3fdc47204564e37fab834e50305a3489abd69f85e22f0726dd"
+    },
+    {
+      "destination": "wb_primary_factor_links",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 1500,
+      "records_sha256": "7b20f36b67f8bf821c8dcf8cdb98dc862ab8db1759129cde3c228df8609aeeca",
+      "rows_after_header": 1499,
+      "tab": "Factor links",
+      "with_nonempty_cache": 0,
+      "workbook": "primary",
+      "xml_sha256": "ab1d34adf5750b62693e1d4bc63e5bb66e2f70d87ab983bb192acb38d3b228f2"
+    },
+    {
+      "destination": "wb_primary_reviewed_strength",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 14,
+      "records_sha256": "2b095a08a5a5e2551c71ff2925d9821b9924c4fecdc51c958283db22fdbe5251",
+      "rows_after_header": 13,
+      "tab": "Reviewed strength",
+      "with_nonempty_cache": 0,
+      "workbook": "primary",
+      "xml_sha256": "75a186b458380fd82650f707a70bcb4582246e0d39375c73f2a08f224f7a70fe"
+    },
+    {
+      "destination": "wb_primary_context_evidence",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 5,
+      "records_sha256": "3b72955d2c05ca0ad846262708f8735331b2916e31de1ab7302c6954b5e31a11",
+      "rows_after_header": 4,
+      "tab": "Context evidence",
+      "with_nonempty_cache": 0,
+      "workbook": "primary",
+      "xml_sha256": "d5f15545ca640514d328a3756260df17feb3093c5f877c689ad3991f93d581cd"
+    },
+    {
+      "destination": "wb_secondary_overview",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 18,
+      "records_sha256": "c8da02964750defaffb411225c9d29f1eeceee5a3f4ccaad63b3fddab686a3a4",
+      "rows_after_header": 17,
+      "tab": "Overview",
+      "with_nonempty_cache": 0,
+      "workbook": "secondary",
+      "xml_sha256": "0c4e0420f40b9783c31a98db6a2693a1e640b40780f800de6bee96dde6ad3c91"
+    },
+    {
+      "destination": "wb_secondary_project_charter",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 21,
+      "records_sha256": "5ca92fea932028547b70c6e04fff8741c90c4f3b63fe273a9405ba76f186d49c",
+      "rows_after_header": 20,
+      "tab": "Project Charter",
+      "with_nonempty_cache": 0,
+      "workbook": "secondary",
+      "xml_sha256": "9aa4ca63639e5affdb1629af36e5f44515690e62faa7898d0c0b81fb855bd0c2"
+    },
+    {
+      "destination": "wb_secondary_current_players",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 1500,
+      "records_sha256": "0fa0ba982ef61b7d3eab6a0aca8d1c16dbb597a1d36c40efe95b289ff5c79f24",
+      "rows_after_header": 1499,
+      "tab": "Current Players",
+      "with_nonempty_cache": 0,
+      "workbook": "secondary",
+      "xml_sha256": "557a7461543ec1b0e89d154e4f55057d5fb8c893cb54ffd326146bf03bf3632d"
+    },
+    {
+      "destination": "wb_secondary_player_factor_history",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 17780,
+      "records_sha256": "b50eab2cd8cf4ee5e86349e86f68f9bf0d45f0b03b518495fec3bf762bb9c413",
+      "rows_after_header": 17779,
+      "tab": "Player Factor History",
+      "with_nonempty_cache": 0,
+      "workbook": "secondary",
+      "xml_sha256": "dc83740525be0e57e5fcea88653d146a69510a73d4cdea9fb0ccffe4aa75b035"
+    },
+    {
+      "destination": "wb_secondary_defense_rankings",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 6657,
+      "records_sha256": "461565d0dbbd6671fbbc6d8ecd9b2d724a4b6f365e6c673a94ba1a46c6c8b22b",
+      "rows_after_header": 6656,
+      "tab": "Defense Rankings",
+      "with_nonempty_cache": 0,
+      "workbook": "secondary",
+      "xml_sha256": "dd71fd1d6aa10bdb720273b3837563a327e65e33d93e64ef98f7489438967c17"
+    },
+    {
+      "destination": "wb_secondary_team_rankings",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 417,
+      "records_sha256": "c2de6ca0816922ae006f76ec99f9db76ff6c1151a4b95d35e52b1c7969e9315b",
+      "rows_after_header": 416,
+      "tab": "Team Rankings",
+      "with_nonempty_cache": 0,
+      "workbook": "secondary",
+      "xml_sha256": "5aa569d6e0ca31b1f823d7710e20d33759e19a59e6c94ac91dae259a9d7a179a"
+    },
+    {
+      "destination": "wb_secondary_game_context",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 194,
+      "records_sha256": "e5d5b2e87b17bce04b5d1d2ad44be860e486442ea5f801fe91900492ff3aa446",
+      "rows_after_header": 193,
+      "tab": "Game Context",
+      "with_nonempty_cache": 0,
+      "workbook": "secondary",
+      "xml_sha256": "d4bcb0093e865b5f53481aeb9bf5e0c815c5767f0293a0263d7c4516b6284efc"
+    },
+    {
+      "destination": "wb_secondary_injury_watch",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 681,
+      "records_sha256": "e06d950ccca42170fa703559dc3676ff769d94d479e2f56dddd21de88b76c683",
+      "rows_after_header": 680,
+      "tab": "Injury Watch",
+      "with_nonempty_cache": 0,
+      "workbook": "secondary",
+      "xml_sha256": "6ee8d40428dcd38cc9e465823c56f9c648ceaf5535ffd1c5236117263d3f8315"
+    },
+    {
+      "destination": "wb_secondary_model_validation",
+      "exact_repeated_rows": 10,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 110,
+      "records_sha256": "2aecbe6258b78753eeca0532ee900fd2308a50b81329e41b18986ac2731cd86f",
+      "rows_after_header": 109,
+      "tab": "Model Validation",
+      "with_nonempty_cache": 0,
+      "workbook": "secondary",
+      "xml_sha256": "d2acf80d44a5cd0e2868ab8a56a018085ec86209e4b99265c818ef15a3c93ec9"
+    },
+    {
+      "destination": "wb_secondary_coverage",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 14,
+      "records_sha256": "5b9cc8bc033580e5f998cc89c4f7968f29f17d29faa0bc7c1aa2536f3c86b517",
+      "rows_after_header": 13,
+      "tab": "Coverage",
+      "with_nonempty_cache": 0,
+      "workbook": "secondary",
+      "xml_sha256": "390b84c1c37d2623d6270b458696461da511e29932f8aeade2dcecac9ae79635"
+    },
+    {
+      "destination": "wb_secondary_sources_and_rules",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 15,
+      "records_sha256": "22d1dc8e8df5217214f41ef104db4d914a5cf56004fb14d5d29dab9b20f9d376",
+      "rows_after_header": 14,
+      "tab": "Sources and Rules",
+      "with_nonempty_cache": 0,
+      "workbook": "secondary",
+      "xml_sha256": "c0908bfb11e4a25ee71420f27da72c7d17c920c998f0911eeb7633175e34ee9e"
+    },
+    {
+      "destination": "wb_secondary_refresh_log",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 7,
+      "records_sha256": "1921347e8fa806290d916e3c13a2edf5fde8b8cf1024d82381bbe26069c0a64a",
+      "rows_after_header": 6,
+      "tab": "Refresh Log",
+      "with_nonempty_cache": 0,
+      "workbook": "secondary",
+      "xml_sha256": "e1c37201405d78420c45e2e80cca97a12a279b10a203d515da3ae5bd55deca9f"
+    },
+    {
+      "destination": "wb_secondary_player_game_history",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 4647,
+      "records_sha256": "6ed2d84db4a7cf2817bef8a80c3f28338bc29a98561708a645f745176e0f7c8a",
+      "rows_after_header": 4646,
+      "tab": "Player Game History",
+      "with_nonempty_cache": 0,
+      "workbook": "secondary",
+      "xml_sha256": "11dab18eaa33898163fd7934b68ebafa55d366d218896e2432421370305448a2"
+    },
+    {
+      "destination": "wb_secondary_team_context_splits",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 353,
+      "records_sha256": "a6d2806f831c54ac3b065de614cb9b1cd19298d8f9f2449bcde153375e98bbd9",
+      "rows_after_header": 352,
+      "tab": "Team Context Splits",
+      "with_nonempty_cache": 0,
+      "workbook": "secondary",
+      "xml_sha256": "d147fb2d4f3e9c3d5696d9164c6f9d38bad3326292838d9f03b5aa4db25f97aa"
+    },
+    {
+      "destination": "wb_secondary_passing_yards_pilot",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 483,
+      "records_sha256": "871ce453278aabd872d0130fc636b7c46868d3e34f71895156306a5ff3428687",
+      "rows_after_header": 482,
+      "tab": "Passing Yards Pilot",
+      "with_nonempty_cache": 0,
+      "workbook": "secondary",
+      "xml_sha256": "9c45f8dfca2eaa6ceba204d739382f4beb7e8966976fe22a8156d180887d67ed"
+    },
+    {
+      "destination": "wb_secondary_category_coverage",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 157,
+      "records_sha256": "5d1f5f0dbc102350e2afc06f90d039a9e0093bbd67879029c3767353badf42c6",
+      "rows_after_header": 156,
+      "tab": "Category Coverage",
+      "with_nonempty_cache": 0,
+      "workbook": "secondary",
+      "xml_sha256": "7144ba0d0949cd37020862b7dbc3c2aeab51d321336b8de23b64b74623142519"
+    },
+    {
+      "destination": "wb_secondary_saved_factors",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 13650,
+      "records_sha256": "be6ccd80fb5ce940c10728c4ca5d94f983089cf7c148314c38dba06cc97d5c59",
+      "rows_after_header": 13649,
+      "tab": "Saved Factors",
+      "with_nonempty_cache": 0,
+      "workbook": "secondary",
+      "xml_sha256": "276cbe7972780bf4c5ebf5b133426afd76cfdab2dfe1b68565142ade385b8842"
+    },
+    {
+      "destination": "wb_secondary_reviewed_provider",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 10518,
+      "records_sha256": "df1a1f525f4ea73dc3d6a56cff6fc63a7948b479050cd4571a95bb4def0dff84",
+      "rows_after_header": 10517,
+      "tab": "Reviewed Provider",
+      "with_nonempty_cache": 0,
+      "workbook": "secondary",
+      "xml_sha256": "b150627126a21be331e8e43e26a3eee5906dfcedbbcb1f3187934c9f5a106f46"
+    },
+    {
+      "destination": "wb_secondary_pilot_evaluation",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 299,
+      "records_sha256": "eff283d1159a9cf887b060d89ad109cad1edd00d7eaf30954831c3e4b6d1f396",
+      "rows_after_header": 298,
+      "tab": "Pilot Evaluation",
+      "with_nonempty_cache": 0,
+      "workbook": "secondary",
+      "xml_sha256": "f7794a5a81e9a48ec56c1b3bbf70eea392c63e01300b4e3c46ceee3744f15461"
+    },
+    {
+      "destination": "wb_secondary_environment_evidence",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 11,
+      "records_sha256": "2f9904d753e943657d324f1f06e772cb0909f0d84090a0462bd5882f3618a3b7",
+      "rows_after_header": 10,
+      "tab": "Environment Evidence",
+      "with_nonempty_cache": 0,
+      "workbook": "secondary",
+      "xml_sha256": "6b38f29e3a793d8332d02938054925384b2b4e1c2180bf852f61ce6aa7d9362f"
+    },
+    {
+      "destination": "wb_secondary_top_picks_evidence",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 10,
+      "records_sha256": "6a595047fa7939bde3b4f785f8af047600342ee91e5ebfeb5db1aa8d03773357",
+      "rows_after_header": 9,
+      "tab": "Top Picks Evidence",
+      "with_nonempty_cache": 0,
+      "workbook": "secondary",
+      "xml_sha256": "b0eebc049fd7463e277bf722800d42cb92787eee1908d0631ae965e49611fab5"
+    },
+    {
+      "destination": "wb_secondary_team_injury_summary",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 1,
+      "nonempty_rows": 29,
+      "records_sha256": "85ff73eb3af39054e029a26e7d74af32150a53b446631be79d254adf43815edb",
+      "rows_after_header": 28,
+      "tab": "Team Injury Summary",
+      "with_nonempty_cache": 0,
+      "workbook": "secondary",
+      "xml_sha256": "755ef030fb1c57a3009928b923b5dc6583f52cb22c7bab316b21d9cc96087ef0"
+    },
+    {
+      "destination": "wb_audit_overview",
+      "exact_repeated_rows": 0,
+      "formula_cells": 56,
+      "header_row": 0,
+      "nonempty_rows": 26,
+      "records_sha256": "0a8cdfe8abd6164b53747358e70ea8fda4a4982b5e9f0c9a417afe4ad70b29ea",
+      "rows_after_header": 26,
+      "tab": "Overview",
+      "with_nonempty_cache": 56,
+      "workbook": "audit",
+      "xml_sha256": "7684af695c56895459fd007cf4288854fbc3cd50aa3c8e5f3c90ffab3bc36b13"
+    },
+    {
+      "destination": "wb_audit_player_factors",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 7,
+      "nonempty_rows": 1504,
+      "records_sha256": "e4f117287aa5805fb32ebf851aa400612fc115f8177560577de6ec7399dd6e17",
+      "rows_after_header": 1499,
+      "tab": "Player factors",
+      "with_nonempty_cache": 0,
+      "workbook": "audit",
+      "xml_sha256": "624fade5cb6aeb11bb26cda9e9cae6ccfa4a18c2d729611908c3780dd0497471"
+    },
+    {
+      "destination": "wb_audit_dart_case",
+      "exact_repeated_rows": 0,
+      "formula_cells": 3,
+      "header_row": 0,
+      "nonempty_rows": 25,
+      "records_sha256": "761ec4d6ffc6c39daf3e30dbc897a02756a1a9f01bcf4d9a85b97d965ce8e3fb",
+      "rows_after_header": 25,
+      "tab": "Dart case",
+      "with_nonempty_cache": 3,
+      "workbook": "audit",
+      "xml_sha256": "cb0d3f3f5cedb732d2a735cca88b4a6459e7aea944dfadc57460cd6f3b66a3c5"
+    },
+    {
+      "destination": "wb_audit_conditions",
+      "exact_repeated_rows": 0,
+      "formula_cells": 0,
+      "header_row": 7,
+      "nonempty_rows": 16,
+      "records_sha256": "5fb99f68aac44e07a909fd36cf55053d28d3679f9bdc11f5355af56e39fceef1",
+      "rows_after_header": 13,
+      "tab": "Conditions",
+      "with_nonempty_cache": 0,
+      "workbook": "audit",
+      "xml_sha256": "80387fdb255f4962df37bc7d821c82a069b07d18f9c4ab33d5a35628c4cbb8b4"
+    }
+  ],
+  "source_coverage": {
+    "archive_by_week": [
+      {
+        "records": 1556,
+        "week": 4,
+        "with_base": 1275
+      },
+      {
+        "records": 1537,
+        "week": 5,
+        "with_base": 1232
+      },
+      {
+        "records": 1511,
+        "week": 6,
+        "with_base": 1154
+      },
+      {
+        "records": 1533,
+        "week": 7,
+        "with_base": 1174
+      },
+      {
+        "records": 1591,
+        "week": 8,
+        "with_base": 1223
+      },
+      {
+        "records": 1468,
+        "week": 9,
+        "with_base": 1209
+      },
+      {
+        "records": 1410,
+        "week": 10,
+        "with_base": 1179
+      },
+      {
+        "records": 1359,
+        "week": 11,
+        "with_base": 1138
+      },
+      {
+        "records": 1684,
+        "week": 12,
+        "with_base": 1347
+      }
+    ],
+    "formula_cache_type": [
+      {
+        "cache_present": 1,
+        "cells": 59,
+        "value_type": "n"
+      }
+    ],
+    "injury_report_states": {
+      "board_flag": 144,
+      "records": 680,
+      "report_time": 341,
+      "reported_status": 341
+    },
+    "matched_game_coverage": [
+      {
+        "linkage": "MATCHED_ID_WEEK_TEAMS",
+        "records": 193,
+        "with_away_score": 179,
+        "with_kickoff_utc": 193,
+        "with_temperature_and_wind": 45
+      }
+    ],
+    "offers": [
+      {
+        "book": "dk",
+        "offers": 427,
+        "with_action_probability": 0,
+        "with_over_price": 0,
+        "with_over_probability": 0,
+        "with_push_probability": 0,
+        "with_under_price": 0
+      },
+      {
+        "book": "sleeper",
+        "offers": 410,
+        "with_action_probability": 0,
+        "with_over_price": 410,
+        "with_over_probability": 0,
+        "with_push_probability": 0,
+        "with_under_price": 410
+      }
+    ],
+    "player_games": [
+      {
+        "identity_state": "EVENT_TEAM_OPP_MATCH",
+        "participation_state": "PARTICIPATION_UNKNOWN",
+        "records": 190
+      },
+      {
+        "identity_state": "EVENT_TEAM_OPP_MATCH",
+        "participation_state": "POSITIVE_PARTICIPATION_EVIDENCE",
+        "records": 4456
+      }
+    ],
+    "provider_panel": [
+      {
+        "records": 1853,
+        "state": "not_literal_pair"
+      },
+      {
+        "records": 8664,
+        "state": "ok"
+      }
+    ],
+    "repeated_offer_identities": {
+      "excess_rows": 0,
+      "groups_count": 0
+    }
+  },
+  "workbooks": [
+    {
+      "role": "audit",
+      "sha256": "c85e4a874914fe02ebca6bc365d69d3c05dfaae371d546657ae275cda8681e0b",
+      "title": "NFL matchup context audit"
+    },
+    {
+      "role": "primary",
+      "sha256": "e598632477f258ab70066d93a80a8fe354f4209da033424cef69db9c620b60f8",
+      "title": "NFL Matchup Research Lab — 2026 | Player & Team Rankings"
+    },
+    {
+      "role": "secondary",
+      "sha256": "23aeec39413b358c5ed37b863518ad99221f10581fb1f5f0e105e2c4f050e6a1",
+      "title": "NFL Matchup Research Lab — 2026"
+    }
+  ]
+}

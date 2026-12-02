@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "checkpoint": "2026-12-02",
+  "records": [
+    {
+      "owner": "website",
+      "repo": "NickNicky19/nicks-expert-nfl-picks",
+      "revision": "bef89b8c8ebab5c6d059b23de681014af7921160",
+      "path": "tools/context_shadow/context_evidence.py",
+      "purpose": "Context qualifier v2",
+      "sha256": "2bbf40fbb11fed1a4771a218d5fc468da8d0f59d1fada7839f6473c09ceb5964",
+      "bytes": 24376,
+      "git_blob": "a71d5158f88f712fedfa1e072e969d0c8b859db7",
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/bef89b8c8ebab5c6d059b23de681014af7921160/tools/context_shadow/context_evidence.py"
+    },
+    {
+      "owner": "website",
+      "repo": "NickNicky19/nicks-expert-nfl-picks",
+      "revision": "bef89b8c8ebab5c6d059b23de681014af7921160",
+      "path": "tools/context_shadow/factor_audit_v2.py",
+      "purpose": "Versioned factor cross-binding audit",
+      "sha256": "4f55834c4be393ec723b7abaa1a2368d11b6b08b8945922118093fdc78a1e4d9",
+      "bytes": 35056,
+      "git_blob": "a12725a67e7a00e22f07d87b43e7233a2e318a70",
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/bef89b8c8ebab5c6d059b23de681014af7921160/tools/context_shadow/factor_audit_v2.py"
+    },
+    {
+      "owner": "website",
+      "repo": "NickNicky19/nicks-expert-nfl-picks",
+      "revision": "bef89b8c8ebab5c6d059b23de681014af7921160",
+      "path": "reports/context-opportunity-shadow-v1/PROTOCOL.md",
+      "purpose": "Registered O1 vs O0 study",
+      "sha256": "63bfb80919863238131a2b62b7805eacee0a8bf2527dfbb78d9be39983f2e5d5",
+      "bytes": 6013,
+      "git_blob": "78cb490e0580199a9c1e416befd8d6c5c00bf798",
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/bef89b8c8ebab5c6d059b23de681014af7921160/reports/context-opportunity-shadow-v1/PROTOCOL.md"
+    },
+    {
+      "owner": "website",
+      "repo": "NickNicky19/nicks-expert-nfl-picks",
+      "revision": "bef89b8c8ebab5c6d059b23de681014af7921160",
+      "path": "reports/context-opportunity-shadow-v1/EXECUTION.json",
+      "purpose": "Successor run receipt",
+      "sha256": "ba3e4ee5babbe30260320ea7aaf28e881fc3b6a3d33e9209a4c9e31bdce20a68",
+      "bytes": 11783,
+      "git_blob": "c32732eeab1c40ee4a85a5e9fbd096c0db84165d",
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/bef89b8c8ebab5c6d059b23de681014af7921160/reports/context-opportunity-shadow-v1/EXECUTION.json"
+    },
+    {
+      "owner": "website",
+      "repo": "NickNicky19/nicks-expert-nfl-picks",
+      "revision": "bef89b8c8ebab5c6d059b23de681014af7921160",
+      "path": "reports/context-opportunity-shadow-v1/w13-capture/RECEIPT.json",
+      "purpose": "Late packet capture receipt",
+      "sha256": "45d76932127e9c0e426155e51402acdf55d8678d7b186cc00954a0cf35c9d73f",
+      "bytes": 653,
+      "git_blob": "06297605d9cd581be312a6ad2268d49759c5a362",
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/bef89b8c8ebab5c6d059b23de681014af7921160/reports/context-opportunity-shadow-v1/w13-capture/RECEIPT.json"
+    },
+    {
+      "owner": "b-context",
+      "repo": "NickNicky19/NFL-forecasting-V2",
+      "revision": "1319f60e62a23e97c3ffb9737f0a5dcd18b82ea2",
+      "path": "reports/website-context-review-20261202/B/README.md",
+      "purpose": "Independent B qualification disposition",
+      "sha256": "481f0e8b0b48d58194abaf3da88e6aab2c92d8383ca7762600438dade3de8a99",
+      "bytes": 18091,
+      "git_blob": "5a85e09626bfefaaed54c68d99b75a13002c5fc7",
+      "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/1319f60e62a23e97c3ffb9737f0a5dcd18b82ea2/reports/website-context-review-20261202/B/README.md"
+    },
+    {
+      "owner": "b-context",
+      "repo": "NickNicky19/NFL-forecasting-V2",
+      "revision": "1319f60e62a23e97c3ffb9737f0a5dcd18b82ea2",
+      "path": "reports/website-context-review-20261202/B/REVIEW_V1.json",
+      "purpose": "Independent B machine receipt",
+      "sha256": "3a14cf36e4006ce1639a354a54026d61e783cfe5f864b429434d66b3cf804dde",
+      "bytes": 100871,
+      "git_blob": "183a07cd491a3ecc000786a5122b72af9c124f96",
+      "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/1319f60e62a23e97c3ffb9737f0a5dcd18b82ea2/reports/website-context-review-20261202/B/REVIEW_V1.json"
+    },
+    {
+      "owner": "b-context",
+      "repo": "NickNicky19/NFL-forecasting-V2",
+      "revision": "1319f60e62a23e97c3ffb9737f0a5dcd18b82ea2",
+      "path": "nfl_v2/typed_leaf_adapter.py",
+      "purpose": "Authenticated Leaf point adapter for mean and lower median",
+      "sha256": "9078e01bf47efd731923f900da431773a5c87d501164d16894254ca1aacfe76c",
+      "bytes": 3524,
+      "git_blob": "efc01466508fa7c6c92d4c2183da70e96e83d0e8",
+      "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/1319f60e62a23e97c3ffb9737f0a5dcd18b82ea2/nfl_v2/typed_leaf_adapter.py"
+    },
+    {
+      "owner": "b-context",
+      "repo": "NickNicky19/NFL-forecasting-V2",
+      "revision": "1319f60e62a23e97c3ffb9737f0a5dcd18b82ea2",
+      "path": "nfl_v2/distribution_laws.py",
+      "purpose": "Lattice and count law definitions",
+      "sha256": "14f034249f38cd12d5a0ea36b05e64086e0859cc4209f83a55c913cda5742f4d",
+      "bytes": 7334,
+      "git_blob": "384779cfe4a8a3d24669986338ab4aa1157080bd",
+      "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/1319f60e62a23e97c3ffb9737f0a5dcd18b82ea2/nfl_v2/distribution_laws.py"
+    },
+    {
+      "owner": "b-context",
+      "repo": "NickNicky19/NFL-forecasting-V2",
+      "revision": "1319f60e62a23e97c3ffb9737f0a5dcd18b82ea2",
+      "path": "reports/baselines-coverage-20261031h/probability/w5-w7-cumulative-v1/README.md",
+      "purpose": "Retained W5\u20137 probability study",
+      "sha256": "b1727c5129b31dae78709e14802963da7e3a9d776b77577108f1271be93d3ba9",
+      "bytes": 5850,
+      "git_blob": "0246b75964dc45fa48982b074935f083b6d93210",
+      "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/1319f60e62a23e97c3ffb9737f0a5dcd18b82ea2/reports/baselines-coverage-20261031h/probability/w5-w7-cumulative-v1/README.md"
+    },
+    {
+      "owner": "b-strength",
+      "repo": "NickNicky19/NFL-forecasting-V2",
+      "revision": "0cca3ab3b330489fba671c765f330d7e541c4738",
+      "path": "reports/website-w1w12-strength-review-20261202/B/provider-v1/README.md",
+      "purpose": "Provider and list review",
+      "sha256": "e0bee75b4fe890d1a9486c87e3ddb55b5a63ffaa7fc8190e017b0c162ebabb29",
+      "bytes": 9537,
+      "git_blob": "4f694359ea34e9bc07ea20ea9d7f35271113d83e",
+      "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/0cca3ab3b330489fba671c765f330d7e541c4738/reports/website-w1w12-strength-review-20261202/B/provider-v1/README.md"
+    },
+    {
+      "owner": "a",
+      "repo": "NickNicky19/NFL-forecasting",
+      "revision": "9c90b5d4043bb881cdbd73b76bd85aaed3a0abbf",
+      "path": "docs/passing-and-model-engine.md",
+      "purpose": "Typed full-game distributions, participation and fallback",
+      "sha256": "b1afaa84a6c2cb48f92651274cb5d135add748987bc580715c1374b7a0b1aeb4",
+      "bytes": 9416,
+      "git_blob": "b7be2f90fe4f991f053c25f6b954ec469b307dae",
+      "url": "https://github.com/NickNicky19/NFL-forecasting/blob/9c90b5d4043bb881cdbd73b76bd85aaed3a0abbf/docs/passing-and-model-engine.md"
+    },
+    {
+      "owner": "a",
+      "repo": "NickNicky19/NFL-forecasting",
+      "revision": "9c90b5d4043bb881cdbd73b76bd85aaed3a0abbf",
+      "path": "config/research.json",
+      "purpose": "A target and loss registration",
+      "sha256": "7d30b4a1a50cc45ec575b11ca1e023dd8d1c64376cd31677e018ad12dfb5e406",
+      "bytes": 3461,
+      "git_blob": "95c08805f3829141320dc937b2c35134af4c73f6",
+      "url": "https://github.com/NickNicky19/NFL-forecasting/blob/9c90b5d4043bb881cdbd73b76bd85aaed3a0abbf/config/research.json"
+    },
+    {
+      "owner": "a",
+      "repo": "NickNicky19/NFL-forecasting",
+      "revision": "9c90b5d4043bb881cdbd73b76bd85aaed3a0abbf",
+      "path": "README.md",
+      "purpose": "A research checkpoint",
+      "sha256": "bb16d1dc4813c4f8bd597c09277d139cca94c21feaee95a6f6edc3a824b24065",
+      "bytes": 5351,
+      "git_blob": "db56be67b9d39eb5a67671bf19d3f9bff0143fee",
+      "url": "https://github.com/NickNicky19/NFL-forecasting/blob/9c90b5d4043bb881cdbd73b76bd85aaed3a0abbf/README.md"
+    },
+    {
+      "owner": "c",
+      "repo": "NickNicky19/NFL-forecasting-NGS-C",
+      "revision": "b76e800146ba46dd5adec2d59cdfc578a1680539",
+      "path": "reports/all12-v2.1/README.md",
+      "purpose": "Native twelve-category probability and direct-threshold checkpoint",
+      "sha256": "e64104f2570b9662e18a1d2b0afb8b3599e65af71df97c8c912827eb10125733",
+      "bytes": 14716,
+      "git_blob": "384c572549cd34b1afe2cb67ce205f92d337fd50",
+      "url": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/blob/b76e800146ba46dd5adec2d59cdfc578a1680539/reports/all12-v2.1/README.md"
+    },
+    {
+      "owner": "c",
+      "repo": "NickNicky19/NFL-forecasting-NGS-C",
+      "revision": "b76e800146ba46dd5adec2d59cdfc578a1680539",
+      "path": "src/laws_v2.py",
+      "purpose": "Discrete empirical-leaf and monotone-threshold implementations",
+      "sha256": "70251578ac1f431c7da63cd14760386eef5c38ce1915a40a4520340189ffce7c",
+      "bytes": 6656,
+      "git_blob": "bb627b66ee92f23c68e7057fcaf2006dc9b00def",
+      "url": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/blob/b76e800146ba46dd5adec2d59cdfc578a1680539/src/laws_v2.py"
+    },
+    {
+      "owner": "c",
+      "repo": "NickNicky19/NFL-forecasting-NGS-C",
+      "revision": "b76e800146ba46dd5adec2d59cdfc578a1680539",
+      "path": "reports/player-context-matchup-01/acceptance-v1/README.md",
+      "purpose": "Actual offer timing and scope audit",
+      "sha256": "e08abadd3d42d1fd70e76fe3923f592c01659c3aae0dc125509698e98d295fe8",
+      "bytes": 13670,
+      "git_blob": "4330c8a8b08c34911b096b465ffd1143ee81fbeb",
+      "url": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/blob/b76e800146ba46dd5adec2d59cdfc578a1680539/reports/player-context-matchup-01/acceptance-v1/README.md"
+    },
+    {
+      "owner": "c",
+      "repo": "NickNicky19/NFL-forecasting-NGS-C",
+      "revision": "b76e800146ba46dd5adec2d59cdfc578a1680539",
+      "path": "reports/player-context-matchup-01/completion-decision-v1/README.md",
+      "purpose": "Context follow-through and integration scope",
+      "sha256": "c82f3e027444a4dc7edb0c6bc72c8349b2441f5af9e73f984abae51183919689",
+      "bytes": 12902,
+      "git_blob": "80bc0c8b56073a068cdb081e0a8836c309fe9659",
+      "url": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/blob/b76e800146ba46dd5adec2d59cdfc578a1680539/reports/player-context-matchup-01/completion-decision-v1/README.md"
+    },
+    {
+      "owner": "b-context",
+      "repo": "NickNicky19/NFL-forecasting-V2",
+      "revision": "1319f60e62a23e97c3ffb9737f0a5dcd18b82ea2",
+      "path": "nfl_v2/saved_leaf_law_lookup.py",
+      "purpose": "Restore stored discrete laws from leaf histograms",
+      "sha256": "92ae287426b298a745f53a7caa1c700f39419afa301109e8968b133f1f1d8a1b",
+      "bytes": 1618,
+      "git_blob": "e31fcbade42ca531374abac88ba1695cb9dcaa05",
+      "url": "https://github.com/NickNicky19/NFL-forecasting-V2/blob/1319f60e62a23e97c3ffb9737f0a5dcd18b82ea2/nfl_v2/saved_leaf_law_lookup.py"
+    },
+    {
+      "owner": "c-coordination",
+      "repo": "NickNicky19/NFL-forecasting-NGS-C",
+      "revision": "07afdb8db45b99516ad19744671663015822ae7b",
+      "path": "reports/shared-game-sim-01/saved-method-follow-through-v1/CURRENT_DELIVERY_V2.md",
+      "purpose": "Owner delivery and forecast functional for C reception mean",
+      "sha256": "f8c5d4e67609d0d95a8ec66a94c2f3cafc158f12572bed61adcdac9f1b008ade",
+      "bytes": 7387,
+      "git_blob": "0ffd91d9855406c63ef0d5165920fe32ff194126",
+      "url": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/blob/07afdb8db45b99516ad19744671663015822ae7b/reports/shared-game-sim-01/saved-method-follow-through-v1/CURRENT_DELIVERY_V2.md"
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "archived": {
+    "counts": {
+      "matched_targets": 13649,
+      "source_factor_records_outside_mirror": 2193
+    },
+    "differing_fields": {},
+    "outside_by_category": {
+      "fpts": 2193
+    },
+    "weeks": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "commit": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+  "conflicting_native_outcomes": {
+    "counts": {
+      "conflict_rows": 12,
+      "offensive_snap_count_absent": 12,
+      "primary_value_null": 12,
+      "secondary_matches_literal_stat": 12
+    },
+    "distinct_event_player_pairs": 6
+  },
+  "current_board": {
+    "primary": {
+      "differing_field_counts": {},
+      "largest_absolute_numeric_differences": {},
+      "matched_targets": 1499,
+      "missing_mirror": 0,
+      "unmatched_mirror": 0
+    },
+    "secondary": {
+      "differing_field_counts": {
+        "base": 85
+      },
+      "largest_absolute_numeric_differences": {
+        "base": 6.536993168992922e-13
+      },
+      "matched_targets": 1499,
+      "missing_mirror": 0,
+      "unmatched_mirror": 0
+    }
+  },
+  "inputs": [
+    {
+      "git_blob": "e71d045155c94cea448b2cc0cc58eb33eb0e3e0f",
+      "path": "output/data/archive/2026_w04.json",
+      "sha256": "05029ddae8aa7da3ce05a640c6fd96ee6eab7fd008ceed08487818ac70e67802"
+    },
+    {
+      "git_blob": "6a75ac606a95a09f2b84ef114226df1ed67b21a4",
+      "path": "output/data/archive/2026_w05.json",
+      "sha256": "6eaa1900be68bec5b274e7da96d91d6969d7113e5e3c99a50e8efb86ce76e6a7"
+    },
+    {
+      "git_blob": "a9ed6c7e9704bb0987d57bc033964362f8dcb137",
+      "path": "output/data/archive/2026_w06.json",
+      "sha256": "5cdc487f196801b7f087d8e4dc3a9def18f95d0bec2140dfe37db96c76f5bda1"
+    },
+    {
+      "git_blob": "bc0e0e69e23d686ce1081bc7f2b5ce5bdf3b8588",
+      "path": "output/data/archive/2026_w07.json",
+      "sha256": "a4c409ebaeca593ad2d63093129109fded281a3c9323358f0e9c87f328be8a2f"
+    },
+    {
+      "git_blob": "ee68886991e3d4f26d7839ffc5216aa5b17ba2c5",
+      "path": "output/data/archive/2026_w08.json",
+      "sha256": "41a46ce4262e5193d534ac155c16d847bf6d7ff017e07be7ea2ee72c2c5623b4"
+    },
+    {
+      "git_blob": "72b74fb67c7c2ed901c5dc166884fb113f939f41",
+      "path": "output/data/archive/2026_w09.json",
+      "sha256": "e6c2c7a9a7fb215eb7f7c5fbc8213f5bd4e83f1581ee61bae398b0bca6e06a60"
+    },
+    {
+      "git_blob": "94a2f796ab5244e3c94e8cba21632f4f5e05fb41",
+      "path": "output/data/archive/2026_w10.json",
+      "sha256": "97499eea3aff621c3a2b635952ae0287714868bb48c99ef2a4bf51b9bc6c15f2"
+    },
+    {
+      "git_blob": "52ca8fd2e061e8dc6bd6ebe223c6ac7510170806",
+      "path": "output/data/archive/2026_w11.json",
+      "sha256": "bc098be22713866595e0855104c60c20a323525fbeb151a5b92a6badc837e944"
+    },
+    {
+      "git_blob": "30ce61bf10880b3fe0dfb93dbdad86f51a10a7b1",
+      "path": "output/data/archive/2026_w12.json",
+      "sha256": "a56658a6c61cb68898465ce015e02e055adb3f3a42b4802afff0f8ff313c0a78"
+    },
+    {
+      "git_blob": "58414b695b8937d78ff6dcf582da21b23889bb3f",
+      "path": "output/data/week.json",
+      "sha256": "37e907a800133ccdb52f3a0794023746aea91eb28bef9dfda257e63f3301c133"
+    },
+    {
+      "git_blob": "9528a5ae8c23897909e3a525480c0b68edf1caa8",
+      "path": "output/data/weeks/2026_w01.json",
+      "sha256": "1ddef45576ba8f17f8718b7463440c6de488b041172f4552ba40ff468bba022c"
+    },
+    {
+      "git_blob": "18af8e4dfd758dd497302d28188ec1ad25da2233",
+      "path": "output/data/weeks/2026_w02.json",
+      "sha256": "df10ec6f8fd277893fb2e74df3b787b06feb9cf16480922ae0a3b1a604cd7d6b"
+    },
+    {
+      "git_blob": "9dadea45d41010065357e4ea0bec8639d876eb2e",
+      "path": "output/data/weeks/2026_w03.json",
+      "sha256": "0cef9e2f49d3a5b70fa3a669800eb83937df470149d54cba5279fb5dbfb1f020"
+    },
+    {
+      "git_blob": "ad4b6da47cb212bd3b285f8d2f090d9c8002f847",
+      "path": "output/data/weeks/2026_w04.json",
+      "sha256": "d887bd954022e332a8c2a58360149ef8a219ede6c67d042cffa200caea7d5dfc"
+    },
+    {
+      "git_blob": "9e871f275660040560edfd77c1155ac2370a4e87",
+      "path": "output/data/weeks/2026_w05.json",
+      "sha256": "49dc7e3b8ec0dba0d15938159a4b35a0816e5e8aaec8389d9fd5a1649d9bb661"
+    },
+    {
+      "git_blob": "b74d2d338723db2bfc9ca6991f4d38a646ffbee4",
+      "path": "output/data/weeks/2026_w06.json",
+      "sha256": "308bf8700430b27f90baba1330fdecc97469f848790070744277d5a6fefa5fc1"
+    },
+    {
+      "git_blob": "ee18c4d5e7ab71788c9d12e658189fb1b4b2443d",
+      "path": "output/data/weeks/2026_w07.json",
+      "sha256": "2b25deff14708af77665835752d1e14d80f0b549edf95fa8f6a88c7828afdb35"
+    },
+    {
+      "git_blob": "b655e7bef63151be9899d100b6d7ec53464f7211",
+      "path": "output/data/weeks/2026_w08.json",
+      "sha256": "7f85ef26a1c2cdca36adeb5820eb730eafdc79c494cc3109372f7cb809bdca30"
+    },
+    {
+      "git_blob": "5438abf7c047dc96010061a77b2b109d852df43f",
+      "path": "output/data/weeks/2026_w09.json",
+      "sha256": "b23f1430341daad913ba7dd96557101a46b92259d982aae73ba656e41e175d7a"
+    },
+    {
+      "git_blob": "6d465aee7950347ba208a96f9ddf973cdbb31d98",
+      "path": "output/data/weeks/2026_w10.json",
+      "sha256": "d60697dee028d96f842bace5aa68c054f864bdb4e1c89a0243c27d1156a88da2"
+    },
+    {
+      "git_blob": "7bb92048c8a16691812131d81fa5c6a80a9669cf",
+      "path": "output/data/weeks/2026_w11.json",
+      "sha256": "1a595a263795e47cd125199f231b069f4d2fed85c3f731913069795584fd5fdd"
+    },
+    {
+      "git_blob": "527980d5928856232d81a92017d86afdfe000764",
+      "path": "output/data/weeks/2026_w12.json",
+      "sha256": "d1d6b1f24c3dce87c3b0eb7a59a447f337c89eb296e350cfacd59a9e875fd2e3"
+    }
+  ],
+  "offers": {
+    "counts": {
+      "matched_reported_offers": 837,
+      "missing_quote_time": 837,
+      "missing_venue_rule_revision": 837,
+      "price_pair_differences": 0,
+      "source_scope_outside_mirror": 0
+    }
+  },
+  "player_games": {
+    "counts": {
+      "absent_or_null_cells": 43068,
+      "literal_numeric_cells": 21976,
+      "matched_player_games": 4646,
+      "nonempty_provider_ppr_cells": 1540,
+      "source_skill_rows_outside_mirror": 0
+    },
+    "differing_fields": {}
+  }
+}

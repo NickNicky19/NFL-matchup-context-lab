@@ -1,0 +1,90 @@
+{
+  "board_commit": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+  "context_package_sha256": "2420941d16284c0879674a739d71fc98308de86468e9ca454cc6f1ba4a8ecf74",
+  "factor_audits": {
+    "linked": {
+      "board_generated_at": "2026-12-02T12:24:12.954391+00:00",
+      "current_numeric_targets": 1499,
+      "distinct_peer_observations_missing_event_id": 1131,
+      "forecast_base_sources": {
+        "provider_projection": 1226,
+        "qualified_history_average": 273
+      },
+      "forecast_cutoff_utc": "2026-12-02T12:24:07.051918+00:00",
+      "input_graph_files_hash_checked": 26,
+      "membership_exclusions": {
+        "CONFLICT_RETAINED_ROLE_OR_EVENT": 1,
+        "PARTICIPATION_UNKNOWN": 3087,
+        "UNKNOWN_POSITION": 1051
+      },
+      "mismatches": 0,
+      "stable_summary_sha256": "f859dbb14bf0a94a1b9820b5095e4219259482101ce983dd39fcc4489e5fe464",
+      "stable_table_sha256": {
+        "current_target_factor_audit.csv": "8dbb3afd8098fd70723e082c9da3dd21733de97068c5d7d2ac0262f79f05c5ea",
+        "current_target_factor_audit.json": "df1fda68634be3b27c464e520f66f73ddb12856c270f86ed18917b00461a4a60",
+        "dart_w2_current_forecast_exposure.json": "00fe7b64c3f53de9d5f2ce0400b34c15dc0cb84b3a2b5fd9d937d0f2fdd9b735",
+        "factor_audit_mismatches.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "mahomes_dart_example.json": "c934fa9eddedf9b179eac5fa9b091a7a3f8c23cd7cfef344528a74f0908e148d",
+        "native_to_feature_changes.json": "fb0a2876bca3fee37cb7bf8e8cb53c3abcc69e7d63ed5992015668af4c5e4a37",
+        "unique_factor_diagnostics.csv": "0871cac272dc13d00648e96835b8febb86f8acb2047f6e55c317d0ebd6bc3c61",
+        "unique_included_peer_diagnostics.csv": "b8df6c6e2280f316ea6f749b22ce2abb0614c4f710451906a454360dc889cc47"
+      },
+      "target_trace_identities_checked": 1499,
+      "unique_factor_traces": 1424
+    },
+    "original": {
+      "board_generated_at": "2026-12-02T12:24:12.954391+00:00",
+      "current_numeric_targets": 1499,
+      "forecast_base_sources": {
+        "provider_projection": 1226,
+        "qualified_history_average": 273
+      },
+      "forecast_cutoff_utc": "2026-12-02T12:24:07.051918+00:00",
+      "input_graph_files_hash_checked": 26,
+      "membership_exclusions": {
+        "CONFLICT_RETAINED_ROLE_OR_EVENT": 1,
+        "PARTICIPATION_UNKNOWN": 3087,
+        "UNKNOWN_POSITION": 1051
+      },
+      "mismatches": 0,
+      "stable_summary_sha256": "d463cc8ecc47e60eae6fc941fd601d1fdb3d4c562ad35e25b421f479a7850c1a",
+      "stable_table_sha256": {
+        "current_target_factor_audit.csv": "8dbb3afd8098fd70723e082c9da3dd21733de97068c5d7d2ac0262f79f05c5ea",
+        "current_target_factor_audit.json": "df1fda68634be3b27c464e520f66f73ddb12856c270f86ed18917b00461a4a60",
+        "dart_w2_current_forecast_exposure.json": "00fe7b64c3f53de9d5f2ce0400b34c15dc0cb84b3a2b5fd9d937d0f2fdd9b735",
+        "factor_audit_mismatches.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "mahomes_dart_example.json": "c934fa9eddedf9b179eac5fa9b091a7a3f8c23cd7cfef344528a74f0908e148d",
+        "native_to_feature_changes.json": "fb0a2876bca3fee37cb7bf8e8cb53c3abcc69e7d63ed5992015668af4c5e4a37",
+        "unique_factor_diagnostics.csv": "0871cac272dc13d00648e96835b8febb86f8acb2047f6e55c317d0ebd6bc3c61",
+        "unique_included_peer_diagnostics.csv": "b8df6c6e2280f316ea6f749b22ce2abb0614c4f710451906a454360dc889cc47"
+      },
+      "unique_factor_traces": 1424
+    }
+  },
+  "original_probes": [
+    {
+      "case": "injury_relation_not_bound_to_forecast_player",
+      "reproduced": true
+    },
+    {
+      "case": "neutral_site_conflicts_with_bound_event",
+      "reproduced": true
+    },
+    {
+      "case": "raw_weather_revision_after_earliest_capture",
+      "reproduced": true
+    },
+    {
+      "case": "appearance_actuals_binding_is_passthrough",
+      "reproduced": true
+    }
+  ],
+  "original_software_tests": 28,
+  "sample_output_sha256": {
+    "dart_appearance": "3531049d5adae4d00e9b3657003d4dfc67875f61605bf82b3146836b31cd82d2",
+    "metlife_context": "a5cc0e0176b0ac8a15384d9a0c4fb2799097293bbe2d922e6ea62a7b73dcf0d3"
+  },
+  "schema_version": 1,
+  "successor_commit": "bef89b8c8ebab5c6d059b23de681014af7921160",
+  "workbook_sha256": "c85e4a874914fe02ebca6bc365d69d3c05dfaae371d546657ae275cda8681e0b"
+}

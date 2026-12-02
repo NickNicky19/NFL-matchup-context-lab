@@ -1,0 +1,24 @@
+{
+  "database_bytes": 100589568,
+  "database_visibility": "private",
+  "foreign_key_violations": 0,
+  "identical_build_count": 2,
+  "independent_read_comparison": "all_nonempty_cells_and_formulas",
+  "integrity_check": "ok",
+  "migration_database_sha256": "f4d512969ecedcd26eb55c8c7d029ff57d853eae27c9fc1f5e9aef414a825146",
+  "python_version": "3.12.14",
+  "report_sha256": {
+    "migration-cell-audit.json": "af2ece5ba0de257cae22bfdd5bbbde43233d09069f333fdc58515d9322c52d66",
+    "migration-verification.json": "96b04c68c954ddc22e00809b1c3a276e6de2689dd59476888afe2fa9b759b542",
+    "migration.json": "67f92cc2bacba80ce2282571586959ec6ba99e05348e437cf79440f59dd41d5e"
+  },
+  "rows_by_table": {
+    "formula_cell": 59,
+    "reconciliation": 61460,
+    "sheet": 46,
+    "source_assertion": 126513,
+    "source_row": 112413,
+    "workbook": 3
+  },
+  "sqlite_version": "3.53.1"
+}

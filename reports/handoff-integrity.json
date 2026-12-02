@@ -1,0 +1,92 @@
+{
+  "artifacts": {
+    "audit_workbook": {
+      "bytes": 307581,
+      "sha256": "c85e4a874914fe02ebca6bc365d69d3c05dfaae371d546657ae275cda8681e0b",
+      "tab_count": 4,
+      "zip_members": 16
+    },
+    "context_package": {
+      "audit_table_counts": {
+        "current_target_factor_audit": 1499,
+        "team_category_factor_summary": 448,
+        "unique_factor_diagnostics": 1424,
+        "unique_included_peer_diagnostics": 7385
+      },
+      "bytes": 1373031,
+      "manifest_entries": 53,
+      "nested_workbook_sha256": "c85e4a874914fe02ebca6bc365d69d3c05dfaae371d546657ae275cda8681e0b",
+      "sha256": "2420941d16284c0879674a739d71fc98308de86468e9ca454cc6f1ba4a8ecf74",
+      "source_receipts": {
+        "excluded_bodies": 9,
+        "included_bodies": 4,
+        "receipts": 13
+      },
+      "zip_members": 54
+    },
+    "historical_workbook": {
+      "bytes": 4529707,
+      "sha256": "23aeec39413b358c5ed37b863518ad99221f10581fb1f5f0e105e2c4f050e6a1",
+      "tab_count": 22,
+      "zip_members": 74
+    },
+    "lab_handoff": {
+      "bytes": 16110,
+      "files": [
+        {
+          "bytes": 3750,
+          "name": "CODEX_CONTINUATION.txt",
+          "sha256": "ecfe6e64077dcffa302c96c862ed22c47e68e59fd94b01e0d6628c7712b32a78"
+        },
+        {
+          "bytes": 1980,
+          "name": "DASHBOARD_RECEIPT.json",
+          "sha256": "bcd3e7dc7fb60a1ed875bdc4904feda93bd03f82db8098f69403ca6eff7cc4ac"
+        },
+        {
+          "bytes": 11028,
+          "name": "PROJECT_CONTEXT.md",
+          "sha256": "0d500c7f0f7f887c313e920e74d7bdb91ccb0846162a64d2876ed458141b1e88"
+        },
+        {
+          "bytes": 1863,
+          "name": "README.md",
+          "sha256": "6bf7c78d239f8d492bd4a22aed2d5a9431a465c5a8bdc0439bbb233cdc1461d5"
+        },
+        {
+          "bytes": 722,
+          "name": "TEST_RESULTS.txt",
+          "sha256": "a2195db0e52f207b1ccbe5796257bddf576060f3c1121497e479d95d4617d836"
+        },
+        {
+          "bytes": 13192,
+          "name": "rate_candidate_v0.py",
+          "sha256": "3ee6e0307d3695f18a957df873728119910da17614e84a8682a3dedf9e840f19"
+        },
+        {
+          "bytes": 2513,
+          "name": "tests/test_rate_candidate_v0.py",
+          "sha256": "14d2f2e3c68bdc3ba00abafb5149196d27d9f2978a1bb9b50f47af0818a1843c"
+        }
+      ],
+      "independent_manifest": false,
+      "sha256": "79b4866dc0f84b169f2dd08a6116d4cb84775fb5543e76b3455ea319460db550",
+      "zip_members": 7
+    },
+    "operational_workbook": {
+      "bytes": 4019443,
+      "sha256": "e598632477f258ab70066d93a80a8fe354f4209da033424cef69db9c620b60f8",
+      "tab_count": 20,
+      "zip_members": 68
+    },
+    "reviewed_handoff": {
+      "bytes": 1386586,
+      "manifest_entries": 8,
+      "nested_context_sha256": "2420941d16284c0879674a739d71fc98308de86468e9ca454cc6f1ba4a8ecf74",
+      "sha256": "90343e9a95b88cf053c0478925068355f71350c68cfdbedf583ea33e01cdc7e9",
+      "zip_members": 9
+    }
+  },
+  "checkpoint": "2026-12-02",
+  "schema_version": 1
+}

@@ -1,0 +1,283 @@
+{
+  "context": {
+    "context.json.gz": {
+      "bytes": 10547,
+      "sha256": "823cd9e9867d039ef385086cd1d1b8695bb3cf4f801cab8ae025e4fecbc28331",
+      "url": "https://raw.githubusercontent.com/NickNicky19/nicks-expert-nfl-picks/bef89b8c8ebab5c6d059b23de681014af7921160/reports/context-opportunity-shadow-v1/w13-capture/context.json.gz"
+    },
+    "faa-all.json": {
+      "bytes": 62481,
+      "item": "https://www.arcgis.com/home/item.html?id=67af16061c014365ae9218c489a321be",
+      "sha256": "f94ef8b78ec31d0eb08be89e68e856d7e8a83e26ffa71a38ac2467f21122724d",
+      "source": "Federal Aviation Administration, Aeronautical Information Services. Visual geographic center of the venue. Public-use dataset, published cycle Oct 29-Nov 26 2026.",
+      "url": "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/arcgis/rest/services/Stadiums/FeatureServer/0/query?where=1%3D1&outFields=%2A&outSR=4326&resultRecordCount=4000&f=json"
+    },
+    "reviewed-weather.py": {
+      "bytes": 24376,
+      "sha256": "2bbf40fbb11fed1a4771a218d5fc468da8d0f59d1fada7839f6473c09ceb5964",
+      "url": "https://raw.githubusercontent.com/NickNicky19/nicks-expert-nfl-picks/bef89b8c8ebab5c6d059b23de681014af7921160/tools/context_shadow/context_evidence.py"
+    },
+    "stadium_coordinates.csv": {
+      "bytes": 3253,
+      "git_blob": "98165e83f956d51a4f52e8dca8f32ef0a7530925",
+      "sha256": "785f5a9dc3cd4602ba28771f1e30011909d4b98509478eecf6012cd6ac877e64",
+      "url": "https://api.github.com/repos/ThompsonJamesBliss/WeatherData/git/blobs/98165e83f956d51a4f52e8dca8f32ef0a7530925"
+    },
+    "teb.csv": {
+      "bytes": 153549,
+      "collected_at": "2026-12-02T22:18:10.891618+00:00",
+      "sha256": "4d766157274ea8d9589248398e703512d89128c0cac2628f16751a52ecb0641d",
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=TEB&data=tmpf&data=feel&data=relh&data=sknt&data=gust&data=drct&data=p01i&data=wxcodes&year1=2026&month1=9&day1=9&year2=2026&month2=12&day2=1&tz=Etc%2FUTC&format=onlycomma&latlon=yes&elev=no&missing=M&trace=T&direct=no&report_type=3"
+    }
+  },
+  "releases": {
+    "injuries_2017.csv": {
+      "asset_id": 72691309,
+      "bytes": 665280,
+      "sha256": "0d5139fbf41b0866517bd2bd5fd85bb20dbd4dd9bc36a706fed030a88731de6f",
+      "tag": "injuries",
+      "updated_at": "2022-07-26T05:23:09Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2017.csv"
+    },
+    "injuries_2018.csv": {
+      "asset_id": 72691318,
+      "bytes": 665119,
+      "sha256": "4724e1f37cc3076f564e997fbf269190e7dbe795a39315b903788e0a9c40065e",
+      "tag": "injuries",
+      "updated_at": "2022-07-26T05:23:16Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2018.csv"
+    },
+    "injuries_2019.csv": {
+      "asset_id": 72691329,
+      "bytes": 700757,
+      "sha256": "daddfe8e04ddc3a29bce14f362e774fbadfb274c807f1f0fde7b5bf32aaf6cdf",
+      "tag": "injuries",
+      "updated_at": "2022-07-26T05:23:22Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2019.csv"
+    },
+    "injuries_2020.csv": {
+      "asset_id": 72691338,
+      "bytes": 737474,
+      "sha256": "706cca82824214f6b73ba0c6e537d3ee39766a50c644b8974b9fc28d7518de90",
+      "tag": "injuries",
+      "updated_at": "2022-07-26T05:23:28Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2020.csv"
+    },
+    "injuries_2021.csv": {
+      "asset_id": 76393253,
+      "bytes": 737083,
+      "sha256": "1049fb9ff0fe7cfcf3ba8bfe1f5a35d3aba985c461c8fb7bf5201735b6d34254",
+      "tag": "injuries",
+      "updated_at": "2022-08-31T07:37:30Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2021.csv"
+    },
+    "injuries_2022.csv": {
+      "asset_id": 123900172,
+      "bytes": 752433,
+      "sha256": "5f0d60324e597edd1a2ced8540b04e40b51dd440591dd1df11b8d96343387c9e",
+      "tag": "injuries",
+      "updated_at": "2023-08-31T07:14:24Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2022.csv"
+    },
+    "injuries_2023.csv.gz": {
+      "asset_id": 190301560,
+      "bytes": 140729,
+      "sha256": "fc8468eeeaff24151ee94d5d718116cee2baceee07b3ee151c4d42a6aec763e2",
+      "tag": "injuries",
+      "updated_at": "2024-09-04T07:15:42Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2023.csv.gz"
+    },
+    "injuries_2024.csv.gz": {
+      "asset_id": 228754157,
+      "bytes": 157383,
+      "sha256": "7fe70c7b1ec165e2fcdf57f29034f8ec104875071600e30eafdb1849591e2a45",
+      "tag": "injuries",
+      "updated_at": "2025-02-13T07:16:35Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2024.csv.gz"
+    },
+    "injuries_2025.csv.gz": {
+      "asset_id": 548747650,
+      "bytes": 127360,
+      "sha256": "6f1a882aa738b685dac09f15f67bc1f891c9bc258148c98138f8589c9b08300b",
+      "tag": "injuries",
+      "updated_at": "2026-09-07T12:23:41Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2025.csv.gz"
+    },
+    "injuries_2026.csv.gz": {
+      "asset_id": 821042679,
+      "bytes": 83278,
+      "sha256": "b41230e5a28a1c18a89c27eb964078e98ccfa183183f6486da3a4f2c8da37980",
+      "tag": "injuries",
+      "updated_at": "2026-12-02T07:01:03Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.csv.gz"
+    },
+    "stats_player_week_2017.csv.gz": {
+      "asset_id": 805701488,
+      "bytes": 1156726,
+      "sha256": "e9e59b3bceedccb294ec81ca60ca9c95acd07dfdfd1aaf8b5a77df387fae410d",
+      "tag": "stats_player",
+      "updated_at": "2026-11-28T19:18:32Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2017.csv.gz"
+    },
+    "stats_player_week_2018.csv.gz": {
+      "asset_id": 805702446,
+      "bytes": 1155980,
+      "sha256": "12b8966faaa29a4a353d5ec3cd8d014f6ed8431a14c6eb5bc8fd491f630452c5",
+      "tag": "stats_player",
+      "updated_at": "2026-11-28T19:18:46Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2018.csv.gz"
+    },
+    "stats_player_week_2019.csv.gz": {
+      "asset_id": 805702914,
+      "bytes": 1155399,
+      "sha256": "992bd198a5f85df4b347b037dd80f9aed412cdd635c46e54347a17230e1e556d",
+      "tag": "stats_player",
+      "updated_at": "2026-11-28T19:18:56Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2019.csv.gz"
+    },
+    "stats_player_week_2020.csv.gz": {
+      "asset_id": 805702906,
+      "bytes": 1176513,
+      "sha256": "0bb3d1b8e7ad6c7f43823e616de1dd487a05c1cd752be7d645fcc9cea4eb3282",
+      "tag": "stats_player",
+      "updated_at": "2026-11-28T19:18:56Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2020.csv.gz"
+    },
+    "stats_player_week_2021.csv.gz": {
+      "asset_id": 805705590,
+      "bytes": 1254533,
+      "sha256": "7b80342d3670f599399bc9ab9a03b56ea321008a2e2580ee65ee4bd07b430907",
+      "tag": "stats_player",
+      "updated_at": "2026-11-28T19:19:50Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2021.csv.gz"
+    },
+    "stats_player_week_2022.csv.gz": {
+      "asset_id": 805706302,
+      "bytes": 1241341,
+      "sha256": "5bf1f77871155a56ff829c762531eb3ffef419810fc298f2dc8fe144d64a61bd",
+      "tag": "stats_player",
+      "updated_at": "2026-11-28T19:20:04Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2022.csv.gz"
+    },
+    "stats_player_week_2023.csv.gz": {
+      "asset_id": 805706854,
+      "bytes": 1237767,
+      "sha256": "ed7482041afbde3bd9cdda625db8def301b340e360aa88788101332649a10905",
+      "tag": "stats_player",
+      "updated_at": "2026-11-28T19:20:17Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2023.csv.gz"
+    },
+    "stats_player_week_2024.csv.gz": {
+      "asset_id": 805706598,
+      "bytes": 1244206,
+      "sha256": "88d19db72f496f554c4b6c0229441b83aee88661053efd961be54da52f1a0fd1",
+      "tag": "stats_player",
+      "updated_at": "2026-11-28T19:20:12Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2024.csv.gz"
+    },
+    "stats_player_week_2025.csv.gz": {
+      "asset_id": 805709216,
+      "bytes": 1262292,
+      "sha256": "ad847cdaa9bccb89b70116ab0174bf57c6f75abc1268885009e106ca98955b76",
+      "tag": "stats_player",
+      "updated_at": "2026-11-28T19:21:12Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2025.csv.gz"
+    },
+    "stats_player_week_2026.csv.gz": {
+      "asset_id": 821648638,
+      "bytes": 806550,
+      "sha256": "9965441e498f196037fba1493bd58739d9f8df87364f2db717a2ccfe21d3914e",
+      "tag": "stats_player",
+      "updated_at": "2026-12-02T10:03:08Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv.gz"
+    }
+  },
+  "schedule_blobs": {
+    "checkpoint": {
+      "bytes": 2193751,
+      "git_blob": "1232eaebe2f1151e4c7193f729b6a6fde6d98b46",
+      "sha256": "772e86b6d22e0810b89977f36e3758b7794699202960d072fa15e0b628f385af",
+      "source_url": "https://api.github.com/repos/nflverse/nfldata/git/blobs/1232eaebe2f1151e4c7193f729b6a6fde6d98b46"
+    },
+    "environment_study": {
+      "bytes": 2193752,
+      "git_blob": "38c10b88a1781e3d5546d768d7c4f095d8e35cb7",
+      "sha256": "eb371bed592c243228b6e51cdd618e23bf8034a87d7b30c3cab6b7abd901190f",
+      "source_url": "https://api.github.com/repos/nflverse/nfldata/git/blobs/38c10b88a1781e3d5546d768d7c4f095d8e35cb7"
+    },
+    "revision_check": {
+      "bytes": 2193751,
+      "git_blob": "e53118da456317b45d6ab1444e0f776b8a3004c9",
+      "sha256": "02abc24b13d31ad826b0f5ccb712f946588298001b34ff8b8e3eb37b380abe52",
+      "source_url": "https://api.github.com/repos/nflverse/nfldata/git/blobs/e53118da456317b45d6ab1444e0f776b8a3004c9"
+    }
+  },
+  "schema_version": 1,
+  "website": {
+    "output/data/week.json": {
+      "bytes": 5351570,
+      "sha256": "37e907a800133ccdb52f3a0794023746aea91eb28bef9dfda257e63f3301c133",
+      "url": "https://raw.githubusercontent.com/NickNicky19/nicks-expert-nfl-picks/6894e30222fd6523c31a4bcc726deadd91375fb3/output/data/week.json"
+    },
+    "output/data/weeks/2026_w01.json": {
+      "bytes": 108539,
+      "sha256": "1ddef45576ba8f17f8718b7463440c6de488b041172f4552ba40ff468bba022c",
+      "url": "https://raw.githubusercontent.com/NickNicky19/nicks-expert-nfl-picks/6894e30222fd6523c31a4bcc726deadd91375fb3/output/data/weeks/2026_w01.json"
+    },
+    "output/data/weeks/2026_w02.json": {
+      "bytes": 108615,
+      "sha256": "df10ec6f8fd277893fb2e74df3b787b06feb9cf16480922ae0a3b1a604cd7d6b",
+      "url": "https://raw.githubusercontent.com/NickNicky19/nicks-expert-nfl-picks/6894e30222fd6523c31a4bcc726deadd91375fb3/output/data/weeks/2026_w02.json"
+    },
+    "output/data/weeks/2026_w03.json": {
+      "bytes": 108552,
+      "sha256": "0cef9e2f49d3a5b70fa3a669800eb83937df470149d54cba5279fb5dbfb1f020",
+      "url": "https://raw.githubusercontent.com/NickNicky19/nicks-expert-nfl-picks/6894e30222fd6523c31a4bcc726deadd91375fb3/output/data/weeks/2026_w03.json"
+    },
+    "output/data/weeks/2026_w04.json": {
+      "bytes": 106929,
+      "sha256": "d887bd954022e332a8c2a58360149ef8a219ede6c67d042cffa200caea7d5dfc",
+      "url": "https://raw.githubusercontent.com/NickNicky19/nicks-expert-nfl-picks/6894e30222fd6523c31a4bcc726deadd91375fb3/output/data/weeks/2026_w04.json"
+    },
+    "output/data/weeks/2026_w05.json": {
+      "bytes": 102190,
+      "sha256": "49dc7e3b8ec0dba0d15938159a4b35a0816e5e8aaec8389d9fd5a1649d9bb661",
+      "url": "https://raw.githubusercontent.com/NickNicky19/nicks-expert-nfl-picks/6894e30222fd6523c31a4bcc726deadd91375fb3/output/data/weeks/2026_w05.json"
+    },
+    "output/data/weeks/2026_w06.json": {
+      "bytes": 95424,
+      "sha256": "308bf8700430b27f90baba1330fdecc97469f848790070744277d5a6fefa5fc1",
+      "url": "https://raw.githubusercontent.com/NickNicky19/nicks-expert-nfl-picks/6894e30222fd6523c31a4bcc726deadd91375fb3/output/data/weeks/2026_w06.json"
+    },
+    "output/data/weeks/2026_w07.json": {
+      "bytes": 261514,
+      "sha256": "2b25deff14708af77665835752d1e14d80f0b549edf95fa8f6a88c7828afdb35",
+      "url": "https://raw.githubusercontent.com/NickNicky19/nicks-expert-nfl-picks/6894e30222fd6523c31a4bcc726deadd91375fb3/output/data/weeks/2026_w07.json"
+    },
+    "output/data/weeks/2026_w08.json": {
+      "bytes": 265833,
+      "sha256": "7f85ef26a1c2cdca36adeb5820eb730eafdc79c494cc3109372f7cb809bdca30",
+      "url": "https://raw.githubusercontent.com/NickNicky19/nicks-expert-nfl-picks/6894e30222fd6523c31a4bcc726deadd91375fb3/output/data/weeks/2026_w08.json"
+    },
+    "output/data/weeks/2026_w09.json": {
+      "bytes": 283515,
+      "sha256": "b23f1430341daad913ba7dd96557101a46b92259d982aae73ba656e41e175d7a",
+      "url": "https://raw.githubusercontent.com/NickNicky19/nicks-expert-nfl-picks/6894e30222fd6523c31a4bcc726deadd91375fb3/output/data/weeks/2026_w09.json"
+    },
+    "output/data/weeks/2026_w10.json": {
+      "bytes": 269863,
+      "sha256": "d60697dee028d96f842bace5aa68c054f864bdb4e1c89a0243c27d1156a88da2",
+      "url": "https://raw.githubusercontent.com/NickNicky19/nicks-expert-nfl-picks/6894e30222fd6523c31a4bcc726deadd91375fb3/output/data/weeks/2026_w10.json"
+    },
+    "output/data/weeks/2026_w11.json": {
+      "bytes": 410382,
+      "sha256": "1a595a263795e47cd125199f231b069f4d2fed85c3f731913069795584fd5fdd",
+      "url": "https://raw.githubusercontent.com/NickNicky19/nicks-expert-nfl-picks/6894e30222fd6523c31a4bcc726deadd91375fb3/output/data/weeks/2026_w11.json"
+    },
+    "output/data/weeks/2026_w12.json": {
+      "bytes": 501884,
+      "sha256": "d1d6b1f24c3dce87c3b0eb7a59a447f337c89eb296e350cfacd59a9e875fd2e3",
+      "url": "https://raw.githubusercontent.com/NickNicky19/nicks-expert-nfl-picks/6894e30222fd6523c31a4bcc726deadd91375fb3/output/data/weeks/2026_w12.json"
+    }
+  }
+}

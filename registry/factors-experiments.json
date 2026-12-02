@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "registration_type": "reproduction of previously exposed historical studies",
+  "fit_authority": "no new fits",
+  "admission": "descriptive or shadow only",
+  "site_results": [
+    {
+      "model": "sleeper-matchup-classic-verified-history-v3",
+      "context_type": "Current strength arithmetic",
+      "cohort": "Week 13 numerical board",
+      "outcome": "Exact full-strength point parity",
+      "finding": "All 1,499 published full points reproduced using exact provider and fallback bases.",
+      "status": "published reference"
+    },
+    {
+      "model": "opportunity-rate-exploratory-v0",
+      "context_type": "Rate and workload diagnostic",
+      "cohort": "W13 current board and exposed W9–12 literal provider subset",
+      "outcome": "MAE and RMSE on explicit native outcomes",
+      "finding": "656 supported W13 targets. Passing attempts MAE 6.455 versus 6.665 raw. Receptions MAE 1.333 versus 1.337 raw.",
+      "status": "development-exposed"
+    },
+    {
+      "model": "OAR-DIAG-v1",
+      "context_type": "Opportunity-conditioned diagnostics",
+      "cohort": "W13 board and matched W6–12 passing-yard pilot",
+      "outcome": "MAE, RMSE and signed bias",
+      "finding": "919 current diagnostic factors. The supported pilot increased passing-yard MAE by 2.423 yards over raw on 165 games played by individual passers in 98 NFL games.",
+      "status": "shadow"
+    },
+    {
+      "model": "sleeper-matchup-classic-presence-strict-v2",
+      "context_type": "Scaled-gap selection controls",
+      "cohort": "W9–12 original common pre-slate boards",
+      "outcome": "Own-list Top 12 and ordered first-six statistical grades",
+      "finding": "Full-strength Top Unders graded 36–9 with three unresolved. Each strength had one all-hit first-six Under week out of four.",
+      "status": "development-exposed"
+    }
+  ],
+  "specifications": {
+    "opportunity-rate-exploratory-v0": {"target_rate": "positive pooled rate from two or more earlier eligible games", "target_peer_prior_rate_band": [0.5,2], "known_fraction_min": 0.8, "distinct_peer_games_min": 3, "shrinkage_prior_games": 8, "bounds": [0.75,1.25], "factor_decimal_places": 3, "week_13_supplement": "only matched admitted interception zeros at bound manifest cutoff", "historical_fallback": "literal provider point if experimental factor unavailable", "numerical_scope": "ten ordinary categories"},
+    "OAR-DIAG-v1": {"target_rate": "positive pooled rate from at least two known games with minimum cumulative exposure", "minimum_exposure": {"pass_att":30,"QB off_snp":60,"RB off_snp":40,"rush_att":10,"rec_tgt":10,"rush_att+rec_tgt":10}, "target_peer_prior_rate_band":[0.5,2], "distinct_peer_games_min":3, "shrinkage_prior_games":8,"bounds":[0.75,1.25],"factor_decimal_places":3,"missingness":"known valid exposure/outcome pairs only; denominator coverage remains incomplete","numerical_scope":"passing yards only","evaluation":"literal provider + supported rate + known native passing yards"},
+    "classic-alpha": {"alpha":[0,0.5,1],"base":"literal source point or separately labeled source-proven exact base", "factor_rounding":"binary64, CPython round to 3 decimals after clipping", "point_rounding":"binary64, CPython round to 2 decimals", "historical_attribution":{"W6-7":"unknown tag; build e691985174387ed0dc6ecdda1f35b55c1012499c","W8":"sleeper-matchup-classic-fg-identity-v1","W9-12":"sleeper-matchup-classic-presence-strict-v2","W13":"sleeper-matchup-classic-verified-history-v3"}}
+  },
+  "prospective_study": "Existing W14–18 registered opportunity study retains its separate Wednesday 08:30 Chicago cutoff and 10:00 issuance.",
+  "decision_rule": "No model, policy or selection promotion from any reproduced historical cohort. New challengers require a distinct version and prospective admission."
+}

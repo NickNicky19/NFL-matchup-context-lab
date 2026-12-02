@@ -293,3 +293,34 @@ def current_factors(board, weeks, feature_manifest_bytes=None):
                                 status="exploratory" if e.factor is not None else "insufficient support"))
     return {"rows": out, "source_issue": board["generated_at"], "current_targets": len(seen),
             "verified_int_zeros": zeros, "primary_input_scope": scope, "pregame_events": len(allowed)}
+
+
+def omit_one_game_range(state, opponent, position, category, target_rate):
+    """Conditional-factor sensitivity over eligible leave-one-peer-game-out replays.
+
+    A range requires every one-game deletion to leave a qualified estimate.
+    This descriptive range conditions on the historical peer cohort and prior
+    rates. It measures sensitivity to individual peer games.
+    """
+    by_game = defaultdict(lambda: [0, 0, 0.0, 0.0])
+    for peer in state.comparable_rows(opponent, position, category, target_rate):
+        group = by_game[peer.event]
+        group[0] += 1
+        if peer.observed is not None and peer.workload is not None and peer.workload > 0:
+            group[1] += 1
+            group[2] += peer.observed
+            group[3] += peer.prior_rate * peer.workload
+    total = [sum(x[i] for x in by_game.values()) for i in range(4)]
+    usable_game_count = sum(x[1] > 0 for x in by_game.values())
+    factors = []
+    for eligible, known, measured, expected in by_game.values():
+        n = usable_game_count - (known > 0)
+        remain_expected = total[3] - expected
+        if n < 3 or remain_expected <= 0:
+            return None, None
+        if state.primary and total[1] - known < .8 * (total[0] - eligible):
+            return None, None
+        ratio = (total[2] - measured) / remain_expected
+        val = max(.75, min(1.25, 1 + (ratio - 1) * n / (n + 8)))
+        factors.append(round(val, 3) if state.primary else math.floor(val * 1000 + .5) / 1000)
+    return (min(factors), max(factors)) if factors else (None, None)

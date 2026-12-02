@@ -2,6 +2,7 @@ const indices = [
   ['research', './data/research/manifest.json'],
   ['studies', './data/studies/index.json'],
   ['monitoring', './data/monitoring/index.json'],
+  ['laws', './data/laws/manifest.json'],
   ['reviewed', './data/reviewed/manifest.json'],
   ['environment', './data/environment/index.json'],
 ];
@@ -155,7 +156,9 @@ export function datasetPeriods(ds, params, history=false) {
   const season = params.get('season') || seasons.at(-1) || '*';
   const forSeason = ds.partitions.filter(p => season==='*' || p.season==null || String(p.season)===season);
   const weeks = unique(forSeason.map(p=>p.week));
-  const week = params.get('week') || (history ? '*' : weeks.at(-1)) || '*';
-  const parts = forSeason.filter(p=>week==='*' || p.week==null || String(p.week)===week);
+  const hasPooled = weeks.length && forSeason.some(p=>p.week===null);
+  const week = params.get('week') || (history ? '*' : hasPooled ? '~' : weeks.at(-1)) || '*';
+  const parts = forSeason.filter(p=>week==='*' || p.week===undefined || (week==='~' ? p.week===null : String(p.week)===week));
+  if (hasPooled) weeks.unshift('~');
   return {seasons,season,weeks,week,parts};
 }

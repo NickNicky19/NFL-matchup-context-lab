@@ -1,0 +1,180 @@
+"""Exercise the real built Pages tree in Chromium. Requires Playwright and Chromium.
+
+Run: python tests/browser_ui.py
+Use --url to repeat the same checks against a deployed project Pages subpath.
+"""
+import argparse
+import json
+import mimetypes
+import os
+from pathlib import Path
+import shutil
+from urllib.parse import quote, unquote, urlsplit
+
+from playwright.sync_api import expect, sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+SUBPATH = '/NFL-matchup-context-lab/'
+LOCAL = 'https://nfl-lab.test' + SUBPATH
+SECTIONS = ('players', 'defense', 'offense', 'profiles', 'factors', 'adjustments', 'comparables',
+            'workload', 'injuries', 'weather', 'splits', 'offers', 'accuracy', 'picks',
+            'experiments', 'sources', 'coverage', 'status')
+
+
+def intercept_local(page, site, transform=None):
+    """Serve exact disk bytes in a secure browser origin without exposing a local server."""
+    def respond(request):
+        parsed = urlsplit(request.request.url)
+        if parsed.hostname != 'nfl-lab.test' or not parsed.path.startswith(SUBPATH):
+            request.fulfill(status=404, body='Outside the Pages project path')
+            return
+        suffix = unquote(parsed.path.removeprefix(SUBPATH)) or 'index.html'
+        path = (site / suffix).resolve()
+        if site not in path.parents or not path.is_file():
+            request.fulfill(status=404, body='File missing')
+            return
+        data = path.read_bytes()
+        if transform:
+            data = transform(suffix, data)
+        request.fulfill(status=200, body=data, content_type=mimetypes.guess_type(path)[0] or 'application/octet-stream')
+    page.route('**/*', respond)
+
+
+def selected_records(page, expected):
+    expect(page.locator('#result-count')).to_contain_text(f'{expected:,} matching')
+
+
+def run(args):
+    site = args.site.resolve()
+    url = args.url.rstrip('/') + '/' if args.url else LOCAL
+    if args.screenshots:
+        args.screenshots.mkdir(parents=True, exist_ok=True)
+    browser_path = args.chromium or shutil.which('chromium') or shutil.which('google-chrome')
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=browser_path, headless=True)
+        page = browser.new_page(viewport={'width': 1440, 'height': 1050}, device_scale_factor=1)
+        errors = []
+        page.on('pageerror', lambda err: errors.append(str(err)))
+        if not args.url:
+            intercept_local(page, site)
+        page.goto(url)
+        expect(page.locator('h1')).to_have_text('Research dashboard')
+        expect(page.locator('.mini tr').nth(1)).to_be_visible()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        # For the remote check read the actual published release; newer boards remain valid.
+        board, season, week = page.evaluate("""async () => {
+          const m=await (await fetch('./data/research/manifest.json')).json();
+          const ds=m.datasets.find(d=>d.id==='players');
+          const parts=ds.partitions.filter(p=>p.season===m.season && p.week===m.week);
+          const rows=await Promise.all(parts.map(async p=>(await fetch('./data/research/'+p.path)).json()));
+          return [rows.flat(),m.season,m.week]
+        }""")
+        assert board
+        expect(page.locator('.metric').first).to_contain_text(f'{len(board):,}')
+        expect(page.locator('.bar').first).to_be_visible()
+        if args.screenshots:
+            page.screenshot(path=args.screenshots/'dashboard-desktop.png')
+        page.get_by_role('link', name='Explore player matchups').click()
+        selected_records(page, len(board))
+        expect(page.locator('#table-wrap tbody tr')).to_have_count(min(len(board), 30))
+        if len(board) > 30:
+            page.locator('[data-pg="next"]').click()
+            expect(page.locator('#pager')).to_contain_text('Page 2')
+            page.locator('[data-pg="prev"]').click()
+        value = board[0]['category']
+        page.locator('[data-filter="category"]').select_option(value)
+        category_rows = [r for r in board if r['category'] == value]
+        selected_records(page, len(category_rows))
+        name = category_rows[0]['player']
+        page.get_by_role('searchbox').fill(name)
+        matched = [r for r in category_rows if any(name.casefold() in str(v).casefold() for v in r.values())]
+        selected_records(page, len(matched))
+        page.get_by_role('searchbox').fill('unmatched-xyz-no-record')
+        expect(page.locator('#table-wrap')).to_contain_text('No matching records')
+        page.get_by_role('button', name='Reset filters').first.click()
+        selected_records(page, len(board))
+        page.locator('[data-sort="rank"]').click()
+        expect(page.locator('th[aria-sort]')).to_have_attribute('aria-sort', 'ascending')
+        assert int(page.locator('#table-wrap tbody td').first.inner_text()) == min(r['rank'] for r in board)
+        page.locator('[data-sort="rank"]').click()
+        assert int(page.locator('#table-wrap tbody td').first.inner_text()) == max(r['rank'] for r in board)
+        page.locator('#columns').check()
+        expect(page.locator('[data-sort="player_id"]')).to_be_visible()
+        page.locator('[data-record="0"]').click()
+        expect(page.locator('#detail')).to_be_visible()
+        expect(page.locator('#detail-content')).to_contain_text('Sleeper ID')
+        page.get_by_role('button', name='Close record').click()
+        page.locator('[data-filter="team"]').select_option(board[0]['team'])
+        expected_team = [r for r in board if r['team'] == board[0]['team']]
+        selected_records(page, len(expected_team))
+        with page.expect_download() as result:
+            page.get_by_role('button', name='Export results').click()
+        payload = json.loads(Path(result.value.path()).read_text())
+        assert len(payload['records']) == len(expected_team) and payload['dataset'] == 'players'
+        assert all(r['team'] == board[0]['team'] for r in payload['records'])
+        # Real player IDs survive deep-link reload; matching a rendered name is insufficient.
+        link = page.locator('#table-wrap a.player-link').first
+        player_url = link.get_attribute('href')
+        assert 'player_id=' in player_url
+        link.click()
+        expect(page.locator('.identity')).to_contain_text('Sleeper player ID')
+        page.reload()
+        expect(page.locator('.identity')).to_be_visible()
+        page.locator('#dataset-select').select_option('players')
+        expect(page.locator('#table-wrap tbody tr').first).to_be_visible()
+        target_id = page.evaluate("new URLSearchParams(location.hash.split('?')[1]).get('player_id')")
+        selected_records(page, sum(str(r['player_id']) == target_id for r in board))
+        team_link=page.locator('#table-wrap a.team-code').first
+        team_name=team_link.inner_text()
+        team_link.click()
+        expect(page.locator('h1')).to_have_text(team_name + ' team profile')
+        expect(page.locator('#result-count')).to_be_visible()
+        for section in SECTIONS:
+            page.goto(url + '#/' + section)
+            expect(page.locator('.section-heading h1')).to_be_visible()
+            # Contract accepts a pending public dataset, with an explicit coverage view.
+            page.wait_for_selector('#result-count, .unavailable', timeout=25000)
+            assert page.locator('.load-error').count() == 0, section
+        if args.screenshots:
+            page.goto(url + '#/players')
+            expect(page.locator('#result-count')).to_be_visible()
+            page.screenshot(path=args.screenshots/'players-desktop.png')
+        for width in (320, 390, 768):
+            page.set_viewport_size({'width':width,'height':844})
+            page.goto(url + '#/overview')
+            expect(page.locator('.mini tbody tr').first).to_be_visible()
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+            page.get_by_role('button',name='Browse all research sections').click()
+            expect(page.locator('#menu')).to_be_visible()
+            page.locator('#menu a[href="#/defense"]').click()
+            expect(page.locator('#result-count')).to_be_visible()
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+            if width == 390 and args.screenshots:
+                page.screenshot(path=args.screenshots/'defense-mobile.png')
+                page.goto(url + '#/overview')
+                expect(page.locator('.mini tbody tr').first).to_be_visible()
+                page.screenshot(path=args.screenshots/'dashboard-mobile.png', full_page=True)
+        if not args.url:
+            damaged = browser.new_page()
+            def corrupt(suffix, data):
+                if suffix.startswith('data/research/players/') and suffix.endswith('.json'):
+                    return data + b' '
+                return data
+            intercept_local(damaged, site, transform=corrupt)
+            damaged.goto(url+'#/players')
+            expect(damaged.get_by_role('alert')).to_contain_text('checksum differs')
+            assert not damaged.locator('#table-wrap tbody tr').count()
+            damaged.close()
+        assert not errors, errors
+        browser.close()
+        print(f'Passed Chromium desktop and 320/390/768px checks on {season} W{week} ({len(board):,} real forecasts).')
+        print('Checked 19 sections, project subpath, player/team deep links, sorting, filtering, pagination, downloads, evidence dialogs and page errors.')
+
+
+if __name__ == '__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--url', help='Base URL of the published Pages site')
+    parser.add_argument('--site', type=Path, default=ROOT/'site')
+    parser.add_argument('--chromium', default=os.getenv('CHROMIUM_PATH'))
+    parser.add_argument('--screenshots', type=Path)
+    run(parser.parse_args())

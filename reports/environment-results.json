@@ -1,0 +1,479 @@
+{
+  "database_generation": "context-history-861f182bfcc82c70.sqlite",
+  "input_lock_sha256": "e9d733e103f05105fa0e783ba61ea93b5663ef2a78d93c8b2b12434e9d1ebaa0",
+  "linked_website_events": 193,
+  "registered_results": [
+    {
+      "category": "Combined points",
+      "comparison": "Wind of 15+ vs 0\u20137 mph",
+      "denominator": "Completed regular-season games",
+      "difference": -4.267,
+      "lower_95": -7.002,
+      "sample_a": 171,
+      "sample_b": 760,
+      "season_blocks": 9,
+      "seasons": "2017\u20132025",
+      "status": "Retrospective",
+      "upper_95": -1.427
+    },
+    {
+      "category": "Score minus reported total line",
+      "comparison": "Wind of 15+ vs 0\u20137 mph",
+      "denominator": "Completed regular-season games",
+      "difference": -3.173,
+      "lower_95": -5.712,
+      "sample_a": 171,
+      "sample_b": 760,
+      "season_blocks": 9,
+      "seasons": "2017\u20132025",
+      "status": "Retrospective",
+      "upper_95": -0.634
+    },
+    {
+      "category": "Combined points",
+      "comparison": "Dome or closed vs outdoors code",
+      "denominator": "Completed regular-season games",
+      "difference": 3.402,
+      "lower_95": 1.96,
+      "sample_a": 699,
+      "sample_b": 1638,
+      "season_blocks": 9,
+      "seasons": "2017\u20132025",
+      "status": "Retrospective",
+      "upper_95": 4.842
+    },
+    {
+      "category": "Score minus reported total line",
+      "comparison": "Dome or closed vs outdoors code",
+      "denominator": "Completed regular-season games",
+      "difference": 1.619,
+      "lower_95": 0.628,
+      "sample_a": 699,
+      "sample_b": 1638,
+      "season_blocks": 9,
+      "seasons": "2017\u20132025",
+      "status": "Retrospective",
+      "upper_95": 2.59
+    },
+    {
+      "category": "Home margin points",
+      "comparison": "Home margin in reverse fixtures",
+      "denominator": "Matched same-season home-and-away pairs",
+      "difference": 1.531,
+      "lower_95": 0.798,
+      "sample_a": 425,
+      "sample_b": null,
+      "season_blocks": 9,
+      "seasons": "2017\u20132025",
+      "status": "Retrospective",
+      "upper_95": 2.138
+    },
+    {
+      "category": "Team points per game",
+      "comparison": "Within-team home minus away",
+      "denominator": "Team-seasons, games at home or away",
+      "difference": 2.201,
+      "lower_95": 1.682,
+      "sample_a": 96,
+      "sample_b": null,
+      "season_blocks": 3,
+      "seasons": "2023\u20132025",
+      "status": "Retrospective",
+      "upper_95": 2.673
+    }
+  ],
+  "schedule_revision_diff": {
+    "checkpoint_to_newer": {
+      "added_events": 0,
+      "changed_events": 18,
+      "changed_fields": {
+        "away_moneyline": 15,
+        "away_spread_odds": 2,
+        "home_moneyline": 16,
+        "home_spread_odds": 1,
+        "over_odds": 4,
+        "under_odds": 2
+      },
+      "removed_events": 0
+    },
+    "exposed_study_to_checkpoint": {
+      "added_events": 0,
+      "changed_events": 10,
+      "changed_fields": {
+        "away_moneyline": 8,
+        "home_moneyline": 8,
+        "over_odds": 1,
+        "total_line": 1,
+        "under_odds": 1
+      },
+      "removed_events": 0
+    }
+  },
+  "snapshot": "2026-12-02",
+  "source_counts": [
+    {
+      "label": "injuries_2017.csv",
+      "measure": "linked_injury_rows",
+      "records": 4949
+    },
+    {
+      "label": "injuries_2017.csv",
+      "measure": "outside_cohort",
+      "records": 155
+    },
+    {
+      "label": "injuries_2017.csv",
+      "measure": "source_rows",
+      "records": 5104
+    },
+    {
+      "label": "injuries_2018.csv",
+      "measure": "linked_injury_rows",
+      "records": 4961
+    },
+    {
+      "label": "injuries_2018.csv",
+      "measure": "outside_cohort",
+      "records": 172
+    },
+    {
+      "label": "injuries_2018.csv",
+      "measure": "source_rows",
+      "records": 5133
+    },
+    {
+      "label": "injuries_2019.csv",
+      "measure": "linked_injury_rows",
+      "records": 5202
+    },
+    {
+      "label": "injuries_2019.csv",
+      "measure": "outside_cohort",
+      "records": 190
+    },
+    {
+      "label": "injuries_2019.csv",
+      "measure": "source_rows",
+      "records": 5392
+    },
+    {
+      "label": "injuries_2020.csv",
+      "measure": "linked_injury_rows",
+      "records": 5414
+    },
+    {
+      "label": "injuries_2020.csv",
+      "measure": "outside_cohort",
+      "records": 247
+    },
+    {
+      "label": "injuries_2020.csv",
+      "measure": "source_rows",
+      "records": 5661
+    },
+    {
+      "label": "injuries_2021.csv",
+      "measure": "linked_injury_rows",
+      "records": 5348
+    },
+    {
+      "label": "injuries_2021.csv",
+      "measure": "outside_cohort",
+      "records": 239
+    },
+    {
+      "label": "injuries_2021.csv",
+      "measure": "source_rows",
+      "records": 5587
+    },
+    {
+      "label": "injuries_2022.csv",
+      "measure": "linked_injury_rows",
+      "records": 5433
+    },
+    {
+      "label": "injuries_2022.csv",
+      "measure": "outside_cohort",
+      "records": 232
+    },
+    {
+      "label": "injuries_2022.csv",
+      "measure": "source_rows",
+      "records": 5682
+    },
+    {
+      "label": "injuries_2022.csv",
+      "measure": "unlinked_injury_rows",
+      "records": 17
+    },
+    {
+      "label": "injuries_2023.csv.gz",
+      "measure": "linked_injury_rows",
+      "records": 5451
+    },
+    {
+      "label": "injuries_2023.csv.gz",
+      "measure": "outside_cohort",
+      "records": 148
+    },
+    {
+      "label": "injuries_2023.csv.gz",
+      "measure": "source_rows",
+      "records": 5599
+    },
+    {
+      "label": "injuries_2024.csv.gz",
+      "measure": "linked_injury_rows",
+      "records": 5954
+    },
+    {
+      "label": "injuries_2024.csv.gz",
+      "measure": "outside_cohort",
+      "records": 261
+    },
+    {
+      "label": "injuries_2024.csv.gz",
+      "measure": "source_rows",
+      "records": 6215
+    },
+    {
+      "label": "injuries_2025.csv.gz",
+      "measure": "linked_injury_rows",
+      "records": 5783
+    },
+    {
+      "label": "injuries_2025.csv.gz",
+      "measure": "outside_cohort",
+      "records": 285
+    },
+    {
+      "label": "injuries_2025.csv.gz",
+      "measure": "source_rows",
+      "records": 6068
+    },
+    {
+      "label": "injuries_2026.csv.gz",
+      "measure": "linked_injury_rows",
+      "records": 3857
+    },
+    {
+      "label": "injuries_2026.csv.gz",
+      "measure": "source_rows",
+      "records": 3857
+    },
+    {
+      "label": "stats_player_week_2017.csv.gz",
+      "measure": "Missing player ID",
+      "records": 17
+    },
+    {
+      "label": "stats_player_week_2017.csv.gz",
+      "measure": "accepted_player_games",
+      "records": 16769
+    },
+    {
+      "label": "stats_player_week_2017.csv.gz",
+      "measure": "outside_cohort",
+      "records": 691
+    },
+    {
+      "label": "stats_player_week_2017.csv.gz",
+      "measure": "source_rows",
+      "records": 17477
+    },
+    {
+      "label": "stats_player_week_2018.csv.gz",
+      "measure": "Missing player ID",
+      "records": 17
+    },
+    {
+      "label": "stats_player_week_2018.csv.gz",
+      "measure": "accepted_player_games",
+      "records": 16711
+    },
+    {
+      "label": "stats_player_week_2018.csv.gz",
+      "measure": "outside_cohort",
+      "records": 686
+    },
+    {
+      "label": "stats_player_week_2018.csv.gz",
+      "measure": "source_rows",
+      "records": 17414
+    },
+    {
+      "label": "stats_player_week_2019.csv.gz",
+      "measure": "Missing player ID",
+      "records": 17
+    },
+    {
+      "label": "stats_player_week_2019.csv.gz",
+      "measure": "accepted_player_games",
+      "records": 16646
+    },
+    {
+      "label": "stats_player_week_2019.csv.gz",
+      "measure": "outside_cohort",
+      "records": 699
+    },
+    {
+      "label": "stats_player_week_2019.csv.gz",
+      "measure": "source_rows",
+      "records": 17362
+    },
+    {
+      "label": "stats_player_week_2020.csv.gz",
+      "measure": "Missing player ID",
+      "records": 17
+    },
+    {
+      "label": "stats_player_week_2020.csv.gz",
+      "measure": "accepted_player_games",
+      "records": 16757
+    },
+    {
+      "label": "stats_player_week_2020.csv.gz",
+      "measure": "outside_cohort",
+      "records": 828
+    },
+    {
+      "label": "stats_player_week_2020.csv.gz",
+      "measure": "source_rows",
+      "records": 17602
+    },
+    {
+      "label": "stats_player_week_2021.csv.gz",
+      "measure": "Missing player ID",
+      "records": 18
+    },
+    {
+      "label": "stats_player_week_2021.csv.gz",
+      "measure": "accepted_player_games",
+      "records": 18110
+    },
+    {
+      "label": "stats_player_week_2021.csv.gz",
+      "measure": "outside_cohort",
+      "records": 841
+    },
+    {
+      "label": "stats_player_week_2021.csv.gz",
+      "measure": "source_rows",
+      "records": 18969
+    },
+    {
+      "label": "stats_player_week_2022.csv.gz",
+      "measure": "Missing player ID",
+      "records": 18
+    },
+    {
+      "label": "stats_player_week_2022.csv.gz",
+      "measure": "accepted_player_games",
+      "records": 17963
+    },
+    {
+      "label": "stats_player_week_2022.csv.gz",
+      "measure": "outside_cohort",
+      "records": 850
+    },
+    {
+      "label": "stats_player_week_2022.csv.gz",
+      "measure": "source_rows",
+      "records": 18831
+    },
+    {
+      "label": "stats_player_week_2023.csv.gz",
+      "measure": "Missing player ID",
+      "records": 18
+    },
+    {
+      "label": "stats_player_week_2023.csv.gz",
+      "measure": "accepted_player_games",
+      "records": 17788
+    },
+    {
+      "label": "stats_player_week_2023.csv.gz",
+      "measure": "outside_cohort",
+      "records": 837
+    },
+    {
+      "label": "stats_player_week_2023.csv.gz",
+      "measure": "source_rows",
+      "records": 18643
+    },
+    {
+      "label": "stats_player_week_2024.csv.gz",
+      "measure": "Missing player ID",
+      "records": 18
+    },
+    {
+      "label": "stats_player_week_2024.csv.gz",
+      "measure": "accepted_player_games",
+      "records": 18112
+    },
+    {
+      "label": "stats_player_week_2024.csv.gz",
+      "measure": "outside_cohort",
+      "records": 853
+    },
+    {
+      "label": "stats_player_week_2024.csv.gz",
+      "measure": "source_rows",
+      "records": 18983
+    },
+    {
+      "label": "stats_player_week_2025.csv.gz",
+      "measure": "Missing player ID",
+      "records": 18
+    },
+    {
+      "label": "stats_player_week_2025.csv.gz",
+      "measure": "accepted_player_games",
+      "records": 18522
+    },
+    {
+      "label": "stats_player_week_2025.csv.gz",
+      "measure": "outside_cohort",
+      "records": 882
+    },
+    {
+      "label": "stats_player_week_2025.csv.gz",
+      "measure": "source_rows",
+      "records": 19422
+    },
+    {
+      "label": "stats_player_week_2026.csv.gz",
+      "measure": "Missing player ID",
+      "records": 12
+    },
+    {
+      "label": "stats_player_week_2026.csv.gz",
+      "measure": "accepted_player_games",
+      "records": 12433
+    },
+    {
+      "label": "stats_player_week_2026.csv.gz",
+      "measure": "source_rows",
+      "records": 12445
+    }
+  ],
+  "station_fills": 7,
+  "station_observations": 11,
+  "tables": {
+    "athletes": 5428,
+    "games": 2576,
+    "injury_report": 52369,
+    "player_game": 169811,
+    "schedule_weather": 2576,
+    "unresolved": 170,
+    "website_event": 193
+  },
+  "weather": {
+    "completion": "2026-12-02T22:23:06.823253+00:00",
+    "coordinates": "FAA center matched by facility name, city, state; ESPN and nflverse identity",
+    "events": 14,
+    "nws_bodies": 42,
+    "packet": "26ca04ad9a7f3b7b731de9a99b301f6dd7b9662c24ff2dc58c023a1c0ab5ae4e",
+    "qualified": 14
+  }
+}

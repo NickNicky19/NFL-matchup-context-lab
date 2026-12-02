@@ -5,6 +5,7 @@ import argparse
 from collections import Counter, defaultdict
 import hashlib
 import json
+import math
 from pathlib import Path
 
 from .export_history import (
@@ -22,6 +23,9 @@ TABLES = {
     "players": ("Player matchup rankings",
                 "Season/week board snapshot. Within a position and category, rank 1 means the lowest Classic multiplier, except interceptions where higher means more pressure. The point and peer count are the source’s published outputs. A neutral multiplier may reflect inadequate evidence.",
                 "rank player position team opponent category factor point peer_games base_source status season week event player_id model"),
+    "td_events": ("Anytime touchdown event estimates",
+                  "The published Website event output is 1 − exp(−max(expected rushing and receiving touchdowns, 0)), rounded to three decimals. Its action and calibration at individual sportsbook offers remain unestablished. Missing projections stay missing.",
+                  "player team opponent position category event_estimate status model season week event player_id"),
     "history": ("Player game histories",
                 "QB, RB, WR and TE native observations. Known opportunities and derived yards per attempt, carry or target describe the played game. Empty cells retain missing fields. A low snap share alone cannot establish injury or a DNP.",
                 "player team opponent position week snap_share pass_opportunities pass_yd_rate rush_opportunities rush_yd_rate receiving_opportunities rec_yd_rate participation status event player_id season"),
@@ -206,7 +210,7 @@ def exact_offers(prop):
 def build_current(snap, board, tables):
     season, week, issued = board["season"], board["week"], timestamp(board["generated_at"])
     games = event_map(board["games"])
-    players, workload, injuries = [], [], []
+    players, workload, injuries, td_events = [], [], [], []
     offers = defaultdict(list)
     props_by_category, numerical, offer_counts = Counter(), Counter(), Counter()
     seen, player_keys = set(), set()
@@ -246,6 +250,15 @@ def build_current(snap, board, tables):
             for book, _ in sorted(exact_offers(prop)):
                 offers[ident["team"], ident["opponent"], event, category, book].append(ident["player_id"])
                 offer_counts[category] += 1
+            if category == "anytime_td":
+                estimate, expected = prop.get("td_chance"), prop.get("proj")
+                if number(expected):
+                    if estimate != round(1 - math.exp(-max(expected, 0)), 3):
+                        raise ValueError("Producer TD event estimate differs from its declared law")
+                elif estimate is not None:
+                    raise ValueError("Event estimate lacks a finite event count")
+                td_events.append({**ident, "category": category, "event_estimate": estimate, "model": MODEL,
+                                  "status": "Published event estimate" if estimate is not None else "Missing"})
             factor, point = prop.get("mf"), prop.get("adj")
             if factor is None and point is None:
                 continue
@@ -263,6 +276,7 @@ def build_current(snap, board, tables):
     rank(players, ("position", "category"), "factor", "rank", descending=lambda row: row["category"] == "pass_int")
     players.sort(key=lambda r: (r["category"], r["position"], r["rank"], r["player_id"]))
     tables.add("players", week, players)
+    tables.add("td_events", week, td_events)
     tables.add("games", week, game_rows(games, season, week))
     tables.add("workload", week, workload)
     tables.add("injuries", week, injuries)
@@ -274,13 +288,14 @@ def build_current(snap, board, tables):
     tables.add("offers", week, rows)
     rows = []
     for cat in sorted(CATEGORY_SET):
-        status = ("Event model required" if cat == "anytime_td" else "Scoring contract unresolved" if cat == "fpts"
+        status = ("See TD event estimates" if cat == "anytime_td" else "Scoring contract unresolved" if cat == "fpts"
                   else "Published" if numerical[cat] else "Missing")
         rows.append({"season": season, "week": week, "category": cat, "numerical_forecasts": numerical[cat],
                      "board_rows": props_by_category[cat], "offers": offer_counts[cat], "qualified_probabilities": 0,
                      "status": status})
     tables.add("coverage", week, rows)
     return {"numerical_forecasts": len(players), "current_offers": sum(offer_counts.values()),
+            "published_td_events": sum(r["event_estimate"] is not None for r in td_events),
             "qualified_probabilities": 0, "num_teams": 32, "board_player_entries": len(player_keys),
             "forecast_cutoff_utc": board["history_admission"]["forecast_cutoff_utc"]}
 

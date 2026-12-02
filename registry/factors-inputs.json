@@ -1,0 +1,293 @@
+{
+  "version": 1,
+  "inputs": [
+    {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+      "path": "data/history-admission-v1/inputs/26ef7990f0264f7eb35596bdc2e3d6f61b4d1ca0e713b02fe29e118b7a8cd655.json",
+      "blob": "b3df6705c8fe6837631aa0ba81e4b0f9a6b3005c",
+      "bytes": 1942391,
+      "sha256": "26ef7990f0264f7eb35596bdc2e3d6f61b4d1ca0e713b02fe29e118b7a8cd655"
+    },
+    {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+      "path": "output/data/week.json",
+      "blob": "58414b695b8937d78ff6dcf582da21b23889bb3f",
+      "bytes": 5351570,
+      "sha256": "37e907a800133ccdb52f3a0794023746aea91eb28bef9dfda257e63f3301c133"
+    },
+    {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+      "path": "output/data/weeks/2026_w01.json",
+      "blob": "9528a5ae8c23897909e3a525480c0b68edf1caa8",
+      "bytes": 108539,
+      "sha256": "1ddef45576ba8f17f8718b7463440c6de488b041172f4552ba40ff468bba022c"
+    },
+    {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+      "path": "output/data/weeks/2026_w02.json",
+      "blob": "18af8e4dfd758dd497302d28188ec1ad25da2233",
+      "bytes": 108615,
+      "sha256": "df10ec6f8fd277893fb2e74df3b787b06feb9cf16480922ae0a3b1a604cd7d6b"
+    },
+    {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+      "path": "output/data/weeks/2026_w03.json",
+      "blob": "9dadea45d41010065357e4ea0bec8639d876eb2e",
+      "bytes": 108552,
+      "sha256": "0cef9e2f49d3a5b70fa3a669800eb83937df470149d54cba5279fb5dbfb1f020"
+    },
+    {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+      "path": "output/data/weeks/2026_w04.json",
+      "blob": "ad4b6da47cb212bd3b285f8d2f090d9c8002f847",
+      "bytes": 106929,
+      "sha256": "d887bd954022e332a8c2a58360149ef8a219ede6c67d042cffa200caea7d5dfc"
+    },
+    {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+      "path": "output/data/weeks/2026_w05.json",
+      "blob": "9e871f275660040560edfd77c1155ac2370a4e87",
+      "bytes": 102190,
+      "sha256": "49dc7e3b8ec0dba0d15938159a4b35a0816e5e8aaec8389d9fd5a1649d9bb661"
+    },
+    {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+      "path": "output/data/weeks/2026_w06.json",
+      "blob": "b74d2d338723db2bfc9ca6991f4d38a646ffbee4",
+      "bytes": 95424,
+      "sha256": "308bf8700430b27f90baba1330fdecc97469f848790070744277d5a6fefa5fc1"
+    },
+    {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+      "path": "output/data/weeks/2026_w07.json",
+      "blob": "ee18c4d5e7ab71788c9d12e658189fb1b4b2443d",
+      "bytes": 261514,
+      "sha256": "2b25deff14708af77665835752d1e14d80f0b549edf95fa8f6a88c7828afdb35"
+    },
+    {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+      "path": "output/data/weeks/2026_w08.json",
+      "blob": "b655e7bef63151be9899d100b6d7ec53464f7211",
+      "bytes": 265833,
+      "sha256": "7f85ef26a1c2cdca36adeb5820eb730eafdc79c494cc3109372f7cb809bdca30"
+    },
+    {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+      "path": "output/data/weeks/2026_w09.json",
+      "blob": "5438abf7c047dc96010061a77b2b109d852df43f",
+      "bytes": 283515,
+      "sha256": "b23f1430341daad913ba7dd96557101a46b92259d982aae73ba656e41e175d7a"
+    },
+    {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+      "path": "output/data/weeks/2026_w10.json",
+      "blob": "6d465aee7950347ba208a96f9ddf973cdbb31d98",
+      "bytes": 269863,
+      "sha256": "d60697dee028d96f842bace5aa68c054f864bdb4e1c89a0243c27d1156a88da2"
+    },
+    {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+      "path": "output/data/weeks/2026_w11.json",
+      "blob": "7bb92048c8a16691812131d81fa5c6a80a9669cf",
+      "bytes": 410382,
+      "sha256": "1a595a263795e47cd125199f231b069f4d2fed85c3f731913069795584fd5fdd"
+    },
+    {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+      "path": "output/data/weeks/2026_w12.json",
+      "blob": "527980d5928856232d81a92017d86afdfe000764",
+      "bytes": 501884,
+      "sha256": "d1d6b1f24c3dce87c3b0eb7a59a447f337c89eb296e350cfacd59a9e875fd2e3"
+    },
+    {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "84e165b1ee2ccb422a53f3a0354c12850376ccaa",
+      "path": "reports/matchup-strength-2026-w1-w12-v1/provider-check/MANIFEST.json",
+      "blob": "fc3c792d3c17266decd57c9cf46a1c16aca2dfa9",
+      "bytes": 2402,
+      "sha256": "56a2b614800c85329bf64cf6b511c908356f46dbfa654152acf8645c5d5185d3"
+    },
+    {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "84e165b1ee2ccb422a53f3a0354c12850376ccaa",
+      "path": "reports/matchup-strength-2026-w1-w12-v1/provider-check/OUTCOME_BINDINGS.json",
+      "blob": "3588f4cde71dcb4c0117d8fd0d3cdd34503e83cd",
+      "bytes": 22868,
+      "sha256": "08202b72d954d66603126fc4cdcb54ffa49ce27ae682df2dc714dda24c1a83be"
+    },
+    {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "84e165b1ee2ccb422a53f3a0354c12850376ccaa",
+      "path": "reports/matchup-strength-2026-w1-w12-v1/provider-check/W06_NATIVE.json",
+      "blob": "69fab54bd6811e08a954b094cf6b05687b3a3580",
+      "bytes": 78457,
+      "sha256": "be3eec487299aa52b1bb1e07f13d92bc8c232946b6ed62a2928ae286dad96b57"
+    },
+    {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "84e165b1ee2ccb422a53f3a0354c12850376ccaa",
+      "path": "reports/matchup-strength-2026-w1-w12-v1/provider-check/W06_POINTS.json",
+      "blob": "57752fa2e4bd5700502af4eb3166ba0d7d6eb2c8",
+      "bytes": 112912,
+      "sha256": "84450f23db6ef135a139741abc65a2a7036d7c96b1d43f6d7ee47522f0a65950"
+    },
+    {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "84e165b1ee2ccb422a53f3a0354c12850376ccaa",
+      "path": "reports/matchup-strength-2026-w1-w12-v1/provider-check/W07_NATIVE.json",
+      "blob": "288f9e99cbad1ce8c0643826ca4338ae0cd6b3b1",
+      "bytes": 82226,
+      "sha256": "7a223d1e73dd5b415090e8c175aae32c6d2632b6a4a58178c4f04be1c5f91666"
+    },
+    {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "84e165b1ee2ccb422a53f3a0354c12850376ccaa",
+      "path": "reports/matchup-strength-2026-w1-w12-v1/provider-check/W07_POINTS.json",
+      "blob": "2737ab2595d96f834b9add55a7bf98dcda3005cd",
+      "bytes": 117108,
+      "sha256": "c6bd12348ae75627428cc0bd8f4de35ad1bf11cd4d250e47930590c07699eeb2"
+    },
+    {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "84e165b1ee2ccb422a53f3a0354c12850376ccaa",
+      "path": "reports/matchup-strength-2026-w1-w12-v1/provider-check/W08_NATIVE.json",
+      "blob": "86c3443b89573015fce084d05796f6b56e651554",
+      "bytes": 85209,
+      "sha256": "7e36683279625b25649fa0f465e3c25a200935c38899645cecbfd698f251d96f"
+    },
+    {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "84e165b1ee2ccb422a53f3a0354c12850376ccaa",
+      "path": "reports/matchup-strength-2026-w1-w12-v1/provider-check/W08_POINTS.json",
+      "blob": "8c321734cef46b476751daca1b5e8da313810189",
+      "bytes": 120903,
+      "sha256": "48b94801cec00f35f8dd0909eec949b2607c6aeebd98f9fbea41b440dd621032"
+    },
+    {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "84e165b1ee2ccb422a53f3a0354c12850376ccaa",
+      "path": "reports/matchup-strength-2026-w1-w12-v1/provider-check/W09_NATIVE.json",
+      "blob": "ad9f03bdac9f2e08d98fc11e001d4b47156760db",
+      "bytes": 79696,
+      "sha256": "74eff9ec910783dfce4c57a0aeac204411fca5fb449f52dd12a13d4606cf1846"
+    },
+    {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "84e165b1ee2ccb422a53f3a0354c12850376ccaa",
+      "path": "reports/matchup-strength-2026-w1-w12-v1/provider-check/W09_POINTS.json",
+      "blob": "3cb9247555328a676c134f78c5cc8fcd7d0cb815",
+      "bytes": 111243,
+      "sha256": "21ddc628ff46b1b22376cd9a66f473d3bcd1c2061ebed5a799de11b755733c7f"
+    },
+    {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "84e165b1ee2ccb422a53f3a0354c12850376ccaa",
+      "path": "reports/matchup-strength-2026-w1-w12-v1/provider-check/W10_NATIVE.json",
+      "blob": "ee5cb2433c3a852ad8e6a4b9d1422eed0598bd0f",
+      "bytes": 76718,
+      "sha256": "2cb2c41acc9676da84c5f66070fa5af31c57c981f0b57532f75a38dd0e06b4b2"
+    },
+    {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "84e165b1ee2ccb422a53f3a0354c12850376ccaa",
+      "path": "reports/matchup-strength-2026-w1-w12-v1/provider-check/W10_POINTS.json",
+      "blob": "d3b869a5cb5004d2f47f860c02d2b77ff0427db1",
+      "bytes": 106840,
+      "sha256": "1d9c4b353462d761c170056b9f1cf1eb78ea5dae0593572c6e9885941766bcc1"
+    },
+    {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "84e165b1ee2ccb422a53f3a0354c12850376ccaa",
+      "path": "reports/matchup-strength-2026-w1-w12-v1/provider-check/W11_NATIVE.json",
+      "blob": "7b9d67ab6769785a162e890989fe45d76a254426",
+      "bytes": 74265,
+      "sha256": "ad6adf003673da323e43bf26685c0e6436154abf8768d1a462d3cb8070075ca8"
+    },
+    {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "84e165b1ee2ccb422a53f3a0354c12850376ccaa",
+      "path": "reports/matchup-strength-2026-w1-w12-v1/provider-check/W11_POINTS.json",
+      "blob": "3b968b4b69324b1013dbe3e7cee571969ca14894",
+      "bytes": 102611,
+      "sha256": "2acb186ffa3d258166434690b4869d2f34f8cce50d230e57249416fec5980dc6"
+    },
+    {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "84e165b1ee2ccb422a53f3a0354c12850376ccaa",
+      "path": "reports/matchup-strength-2026-w1-w12-v1/provider-check/W12_NATIVE.json",
+      "blob": "fbf738210f3bbd4612cf96965cdccb9b055bd9c0",
+      "bytes": 89721,
+      "sha256": "2d29a4d795bf1776274877dee011fddbe660974e5c266e43e6d82d2253381251"
+    },
+    {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "84e165b1ee2ccb422a53f3a0354c12850376ccaa",
+      "path": "reports/matchup-strength-2026-w1-w12-v1/provider-check/W12_POINTS.json",
+      "blob": "29e3fa48143cced324c27e0f18dc1cafa09d9c98",
+      "bytes": 126848,
+      "sha256": "4eb1f739ad2183b51d1e8a5476987bc54ca2b1da81477ba1e1c5377d519d3693"
+    },
+    {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "84e165b1ee2ccb422a53f3a0354c12850376ccaa",
+      "path": "tools/historical_strength_2026.py",
+      "blob": "3b9b994ef2a03333fab7f04be7a1fb5ca6394aeb",
+      "bytes": 26239,
+      "sha256": "590ee869afeadbc74772740fc5632579493b4eafb4d29e5202da2c302adbdf97"
+    },
+    {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "84e165b1ee2ccb422a53f3a0354c12850376ccaa",
+      "path": "tools/matchup_strength_study_v1.py",
+      "blob": "00492554119dc071bc13024e5b4a86af61174883",
+      "bytes": 37692,
+      "sha256": "f4388c6ebe1ce34c17fc28fe23732e5c7c4e6734f7ac77c97c043ab725a0af65"
+    },
+    {
+      "repo": "NFL-forecasting-V2",
+      "commit": "0cca3ab3b330489fba671c765f330d7e541c4738",
+      "path": "reports/website-w1w12-strength-review-20261202/B/provider-v1/NATIVE_LIST_REVIEW.json",
+      "blob": "b53f98a96ff3a3b64769a4e15a87e70be5531342",
+      "bytes": 157756,
+      "sha256": "e68fd9d455f53de527759b76d1b339e5caa6ec02c5cc85732457066344652e4c"
+    },
+    {
+      "repo": "NFL-forecasting-V2",
+      "commit": "0cca3ab3b330489fba671c765f330d7e541c4738",
+      "path": "reports/website-w1w12-strength-review-20261202/B/provider-v1/README.md",
+      "blob": "4f694359ea34e9bc07ea20ea9d7f35271113d83e",
+      "bytes": 9537,
+      "sha256": "e0bee75b4fe890d1a9486c87e3ddb55b5a63ffaa7fc8190e017b0c162ebabb29"
+    },
+    {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "84e165b1ee2ccb422a53f3a0354c12850376ccaa",
+      "path": "reports/matchup-strength-2026-w1-w12-v1/provider-check/ADJUDICATED_METRICS.json",
+      "blob": "b06d8b3617dfb37b4d00b31c5efe129814f65e45",
+      "bytes": 333053,
+      "sha256": "342aca61bdc0ec21088bcf7b4134666a0b1c73bd54def40fd9c09ed1ab9f4de3"
+    }
+  ],
+  "reviewed_workflow_artifact": {
+    "repository": "NickNicky19/nicks-expert-nfl-picks",
+    "workflow_run_id": 46937095569,
+    "artifact_id": 15638770626,
+    "sha256": "dfbb533920cf8c1974dae65b59f30a4da98ea95d93840a15194f0949b208729f",
+    "bytes": 5239984
+  },
+  "supplied_v0_script_sha256": "3ee6e0307d3695f18a957df873728119910da17614e84a8682a3dedf9e840f19"
+}
