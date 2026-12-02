@@ -1,0 +1,29 @@
+{
+  "commit": "5b0fa0ddbe872afbccab8b13faefa506d877e65f",
+  "tag": "2026-w13-audit-v1.1",
+  "release": "https://github.com/NickNicky19/NFL-matchup-context-lab/releases/tag/2026-w13-audit-v1.1",
+  "release_id": 467021961,
+  "tag_zip": "https://github.com/NickNicky19/NFL-matchup-context-lab/archive/refs/tags/2026-w13-audit-v1.1.zip",
+  "files_equal": 528,
+  "local_zip_sha256": "c402e56221e70eef06157ff94f80f493f3f5a604dc2c84df797e90ccc59568a9",
+  "github_zip_sha256": "7e107db04268407cb8cb62cf5a9fe4c30c0041cb7074f320feabab898006ac9c",
+  "owner_offline": {
+    "file": "nfl-lab-owner-offline-audit-20261202.zip",
+    "bytes": 95122091,
+    "sha256": "4c991872478d08b407e17b7a27f925d530fab65fd44da27dfd62a21ccf177b99",
+    "verified_payloads": 195,
+    "archive_repeated_identical": true,
+    "cold_replay": "pass",
+    "lab_unit_tests_passed": 79,
+    "independent_checks": [
+      "intake checksums and nested archives",
+      "two historical Classic audits and four admission defect probes",
+      "later peer and event identities",
+      "frozen law and four-week stability products",
+      "workbook database byte identity, independent cell comparison and parity",
+      "opportunity and strength study partitions, historical display defect, Top Picks membership",
+      "multi-season database byte identity and environmental research partitions",
+      "three private database integrity and foreign-key checks, joined catalog"
+    ]
+  }
+}

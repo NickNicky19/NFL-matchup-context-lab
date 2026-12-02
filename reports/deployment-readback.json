@@ -1,8 +1,8 @@
 {
-  "observed_at": "2026-12-02T23:00:26.195252+00:00",
+  "observed_at": "2026-12-02T23:08:12.396629+00:00",
   "website": "https://nicknicky19.github.io/NFL-matchup-context-lab/",
-  "source_commit": "72f4e1e654fa294781534d72cf8de2235dbd41e2",
+  "source_commit": "6067290b6129ca1dc45296ec00ab82255064a7bb",
   "verified_files": 290,
-  "verified_bytes": 45942537,
-  "site_sha256": "393bf4d21e6556462fe4d25e137625e51c5430c0e3e1d0bee76de1569b2c8691"
+  "verified_bytes": 45942552,
+  "site_sha256": "9d3177f0f448a6b63f004795592e11ed2e152d1ba62526e902439d4ed1026636"
 }

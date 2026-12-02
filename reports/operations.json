@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-02T23:01:16.503273+00:00",
+  "checked_at": "2026-12-02T23:19:24.115142+00:00",
   "repository": "NickNicky19/NFL-matchup-context-lab",
   "heads": {
-    "main": "72f4e1e654fa294781534d72cf8de2235dbd41e2",
-    "main_site_tree": "5b30562eead362723ead8e57f66b178df47842fe",
-    "pages_commit": "084bf83372e0732cfae5c2d1dfd36dde0cf8f012",
-    "pages_tree": "5b30562eead362723ead8e57f66b178df47842fe"
+    "main": "6067290b6129ca1dc45296ec00ab82255064a7bb",
+    "main_site_tree": "bfc439fe1cbf9fc00d11a7b2cb34e2bc6877a8d5",
+    "pages_commit": "539d75d8eef5f90cb70bfd624b67dd4a893e3c27",
+    "pages_tree": "bfc439fe1cbf9fc00d11a7b2cb34e2bc6877a8d5"
   },
   "pages": {
     "url": "https://nicknicky19.github.io/NFL-matchup-context-lab/",
@@ -21,6 +21,7 @@
     "state": "Current",
     "checked_at": "2026-12-02T22:58:27.071133+00:00",
     "lab_trigger": "workflow_dispatch",
+    "lab_schedule": null,
     "lab_run_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/46990173970",
     "source_revision": "6894e30222fd6523c31a4bcc726deadd91375fb3",
     "issued_at": "2026-12-02T12:24:12.954391+00:00",
@@ -66,26 +67,26 @@
       }
     },
     "push": {
-      "total_runs_reported": 7,
+      "total_runs_reported": 9,
       "latest": {
-        "id": 46989936846,
+        "id": 46991368792,
         "event": "push",
-        "head_sha": "efaf5456e4b43d1745a8f9652e3119d535c66605",
+        "head_sha": "6067290b6129ca1dc45296ec00ab82255064a7bb",
         "status": "completed",
         "conclusion": "success",
-        "run_started_at": "2026-12-02T22:56:38Z",
-        "updated_at": "2026-12-02T22:57:45Z",
-        "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/46989936846"
+        "run_started_at": "2026-12-02T23:05:40Z",
+        "updated_at": "2026-12-02T23:07:01Z",
+        "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/46991368792"
       },
       "successful_in_window": {
-        "id": 46989936846,
+        "id": 46991368792,
         "event": "push",
-        "head_sha": "efaf5456e4b43d1745a8f9652e3119d535c66605",
+        "head_sha": "6067290b6129ca1dc45296ec00ab82255064a7bb",
         "status": "completed",
         "conclusion": "success",
-        "run_started_at": "2026-12-02T22:56:38Z",
-        "updated_at": "2026-12-02T22:57:45Z",
-        "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/46989936846"
+        "run_started_at": "2026-12-02T23:05:40Z",
+        "updated_at": "2026-12-02T23:07:01Z",
+        "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/46991368792"
       }
     }
   }
