@@ -1,0 +1,11 @@
+{
+  "registration": "period-opportunity-defense-prospective-w13-v1",
+  "method_registration_commit": "fa6954bf38fb07d429fc4847fa53af70be610a27",
+  "method_registration": "reports/ranking-supplement/period-registration.json",
+  "method_sha256": "857c3e3a7ed8e3a557c3b06fcf44266d030f5b7fc10e4374d199e005611927cd",
+  "frozen_predecessor": {
+    "reports/audit4/expanded-w13-issue.json": "90837597545974a8273f07f9f5275122a3df7e9914156ffb0a67785d81fbcdec",
+    "owner_body_sha256": "cbb263e6d88fc1845574889e9e466b8324412098fcb47df27826c6604295625a"
+  },
+  "scope": "All fixed registered arms without regard to retrospective results, immutable Week 13 2026 issue. Bind the actual creation timestamp, source hours, earliest kickoff, 14 games, previously issued QB/RB target membership, and all scheduled team sides; retain explicit unsupported targets. No earlier Wednesday issuance attribution. No target-week final, realized opportunity or feature revisions. Do not grade until separately authenticated final sources. Archive owner case forecast, method and identity hashes and seek independent upstream persistence before first kickoff."
+}
