@@ -1,0 +1,38 @@
+{
+  "cases": [
+    {
+      "case": "normalized_negative_multiclass",
+      "corrected": {
+        "disposition": "REJECTED",
+        "reason": "Invalid frozen half-count classes"
+      },
+      "input": {
+        "halves_100_joint": [
+          -0.1,
+          0.6,
+          0.5
+        ]
+      },
+      "original": {
+        "disposition": "ACCEPTED",
+        "graded_components": 4
+      }
+    },
+    {
+      "case": "above_one_binary",
+      "corrected": {
+        "disposition": "REJECTED",
+        "reason": "Invalid frozen binary event probability"
+      },
+      "input": {
+        "h1_ge100": 1.2
+      },
+      "original": {
+        "disposition": "ACCEPTED",
+        "graded_components": 2
+      }
+    }
+  ],
+  "original": "820ea95885c53cb35ffe8e3cce0bc2a408a37976",
+  "recipients": "Supplied synthetic counterexamples for software integrity; no original Week 13 forecasts were altered."
+}

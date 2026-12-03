@@ -13,5 +13,13 @@
       "state": "active",
       "last_run_utc": "2026-12-03T21:07:52.210180+00:00"
     }
-  ]
+  ],
+  "subsequent_verification": {
+    "observed_utc": "2026-12-03T21:57:36.989549+00:00",
+    "receipt_notification": "Paused after the first verified schedule success was reported to the owner, under its existing single-receipt instruction.",
+    "sheets_monitor": "Active",
+    "independent_github_workflow": "Enabled and separate from the notification",
+    "scheduler_transition": "No Sheets cutover authorized or performed",
+    "evidence": "first-scheduled-refresh.json"
+  }
 }

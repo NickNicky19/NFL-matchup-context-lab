@@ -1,0 +1,53 @@
+{
+  "bootstrap_version": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+  "build_git": "c0aa3bbdc2fff56a77ad1ecec68b1e47794d8779",
+  "changes": {
+    "ssl.py": {
+      "managed": "4a2368eb4ecbcf07859a44582d9fc015a73eac16a4b90b514fb5c63a8a9d95ca",
+      "portable": "db62eeaae59c6e7087dcafb28087cd0bb092087381edc556f97c8cb614484380"
+    }
+  },
+  "compared_standard_library_and_extensions": 689,
+  "dynamic_platform": [
+    "glibc",
+    "2.41"
+  ],
+  "executable_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+  "explanation": "Only ssl.py differs because the managed host adds a certificate-trust override. The bundled interpreter is the original upstream distribution. Scientific commands run with external network access disabled in the replay driver.",
+  "libpython_sha256": "7e177a680eabb11fcb7d3867f7a1b9c4b93a9bd5b18129ce1af51ec07977b024",
+  "packages": {
+    "et-xmlfile": "2.0.0",
+    "numpy": "2.3.5",
+    "openpyxl": "3.1.5",
+    "pandas": "2.2.3",
+    "pyreadr": "0.5.4",
+    "python-dateutil": "2.9.0.post0",
+    "pytz": "2025.2",
+    "six": "1.17.0",
+    "tzdata": "2025.2"
+  },
+  "prerequisites": "Security-patched Python bootstrap (tested CPython 3.13.5), Linux x86_64 glibc >=2.28, local Git. Chromium/Playwright optional for a separate browser rerun.",
+  "previous_cold": {
+    "browser_rerun": false,
+    "case_files": 40,
+    "completed_here": true,
+    "executed_by_external_auditor": false,
+    "revision": "9f0fb2cecde7692f09b1df467b24536ad77bf0c3",
+    "source_forecasts": 1498,
+    "unit_tests": 280,
+    "verified_prior_manifest_members": 395
+  },
+  "requirement": "Rebuild prior science and run tests using the previously unsupported recipient host CPython to launch the exact scientific interpreter.",
+  "same_standard_library_and_extensions": 688,
+  "schema": "portable-owner-runtime-verification/1",
+  "science_python_version": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "sqlite": "3.53.1",
+  "upstream": {
+    "browser_download_url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260825/cpython-3.12.14%2B20260825-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "digest": "sha256:7ce4a71285d913955a76053cc7605ea96da8ecada54dba9cf395245961816421",
+    "id": 529390902,
+    "name": "cpython-3.12.14+20260825-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "size": 34130340,
+    "url": "https://api.github.com/repos/astral-sh/python-build-standalone/releases/assets/529390902"
+  }
+}

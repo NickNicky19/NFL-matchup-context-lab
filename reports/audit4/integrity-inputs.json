@@ -1,0 +1,31 @@
+{
+  "external_registry": "registry/tactical-revisions-v1.json",
+  "external_root": {
+    "games.csv.gz": "52c86b8b9a1f6046afe6448c8028c739f2644375f841cf639a543875c4c9d61a",
+    "play_by_play_2026.csv.gz": "c0693dbdc1d1fa0b3a0f723361918afaf778b295594fa377517cf7f94bcdffa2",
+    "play_stats_2026.rds": "6985d265e6e67d546c24d4f5ce8c135a07aceae5795080a1f149e911ee10c5b0",
+    "players.csv.gz": "b9769e24682296eee80c8309b61540c851003246e82e161c354e250ab2cd588b",
+    "roster_weekly_2026.csv.gz": "829906fbb5d4e4ccf0254571258545e2b497f2c445a7f56e12d531acfd5f1ccf",
+    "snap_counts_2026.csv.gz": "0430d1ab75ff536bb6b793a4ef932a2dcd5eaf16f02f6ff0aa88718724410b57",
+    "stats_player_week_2026.csv.gz": "82efd6799566f99c0e8e6c85ebe7e594d6cddb9f63e2f5d622e72b1ee969dd3d",
+    "stats_team_week_2026.csv.gz": "770d115e449c7a94020cee6f155cb08988fd219d317b3b0a639e26a4f78f02f0"
+  },
+  "model": "statistical-completion-v3",
+  "new_projection_manifest": "9abe199c9cb5c8c59907f9f53d0145c3c5459fe0c7439ceebafb2ece9c6b6f0f",
+  "previous_repo": "820ea95885c53cb35ffe8e3cce0bc2a408a37976",
+  "previous_root": {
+    "result/native_cases.json": "f3d7a893fafc9ee0c31ab0c0acdf1eaf3eb723004bf189c9f54ada309f3d402b",
+    "result/period_credit_plays.json": "bd9b2a6fc3cabad908d0b99a95558f21aa631626e29ff69decfb49d68a117c6a",
+    "result/period_independent_assertions.json": "626408b1eb7b28dbcfb49fc5bda33f4f3ed4bb32072ec001927c816e59f479a6",
+    "result/period_player_games.json": "377e5c8c07bc58ab18dca74f6b9a6abb72f3349b1e59d14284a1a847e2dea518",
+    "result/period_position_games.json": "42e1a2fe077937b28889dc8db0fd002bedc94c6c59c985b8f1601d706976b255",
+    "result/period_team_games.json": "fd7c6054845c11ced4a41e5eaf66ea3bb3d1193e4dd112e4377f46d142ce4238",
+    "result/position_games.json": "6338878ff487640d82aa063e42a04627f6a02cdb0d744858792ae74bc707f697",
+    "result/provider_cases.json": "31836c39ea2973c4fdd58bfe8efdea77692684c88540cced986e6ca29c9b3e4b",
+    "result/role_peer_cases.json": "1fdc9042ac9c8a8802595b95cc9f6cca38f1ad896f07ab2dc63a5f516519da8d",
+    "supplement-ranks/rank-support-cases.json": "2c12a5e84f64726dd4fe9e596ced131a16acc02a679f60aa060253f99dd9f6ec",
+    "supplement-ranks/rank-support-group-games.json": "2575727376f38534a7b6d55ed10d8b9e3f7791f9f65f61bfe14416ce5498304d",
+    "supplement-ranks/rank-support-role-claims.json": "bbe469da5cffbc2db29ad4735912c549abd244ce1b0744393e15572ce1d742a6",
+    "supplement-selections/selection-private.json": "c8caca272945147dae25a3d0959128ae3bbd16e11073f3c65e7ece556a416888"
+  }
+}

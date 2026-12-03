@@ -1,0 +1,13 @@
+{
+  "convention": "SQLite AVG and competition RANK with missing held outside competitors and interception pressure reversed",
+  "defensive_rank_fields": 5632,
+  "original_opportunities_verified": 8664,
+  "rank_identity_count": 512,
+  "sqlite_version": "3.53.1",
+  "states": {
+    "dnp": 608,
+    "numeric": 7886,
+    "unknown": 170
+  },
+  "statistical_score_fields": 240
+}

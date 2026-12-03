@@ -1,0 +1,90 @@
+{
+  "acceptance": {
+    "additional_in_supplied_view": 0,
+    "by_original_disposition": {
+      "BLOCKED": 16,
+      "FAIL": 1,
+      "NOT STARTED": 2,
+      "PARTIAL": 48,
+      "PASS": 166
+    },
+    "original": 233,
+    "original_matrix_sha256": "c94030a1e56b2f96a243e6a12c349583f147f77c8afc9a95eda4578498b43058",
+    "unchanged": 233
+  },
+  "archive": {
+    "bytes": 147987395,
+    "manifest_sha256": "5c21f079185554d8b1e8d018b467ee92c70d54f0ce428e2d5a7edac31f63b3eb",
+    "payload_bytes": 442385143,
+    "payloads": 395,
+    "sha256": "0f6f4026bfddfa528313d9b87261210e9a7783123c4029d2ea71a4fa9443a94f",
+    "zip_entries": 396
+  },
+  "auditor_intake": {
+    "checked_by_recipient": [
+      "SHA and size of every manifest member and the six detached-file hashes",
+      "Git bundle object connectivity and archived source files against their actual commits",
+      "Recorded HTTP file hashes against Git contents and the Pages commit",
+      "Independent reconstruction of all 512 defensive groups and the Cleveland RB reception denominators",
+      "All 2,303 corrected offer identities, statistical Brier controls and original ordered first-six Under weeks",
+      "Three numerical-arm MAEs on 8,664 eligible and 7,159 known outcomes and the historical upper-bound factor cohort",
+      "233 unique requirement records with preserved audit attribution"
+    ],
+    "not_independently_executed": [
+      "Entire exact-runtime offline suite. Auditor had CPython 3.13.5 and SQLite 3.46.1; sealed Linux package requires CPython 3.12.14.",
+      "A fresh download of all 1,229 live URLs or a Chromium rerun in the receiving session. The Lab has standalone receipts for both."
+    ]
+  },
+  "history": {
+    "audited": "9f0fb2cecde7692f09b1df467b24536ad77bf0c3",
+    "checked_through": "820ea95885c53cb35ffe8e3cce0bc2a408a37976",
+    "independent_intake": "820ea95885c53cb35ffe8e3cce0bc2a408a37976",
+    "intervening_mutations_to_originals": 0,
+    "new_object_count": 0,
+    "point_origins": {
+      "6894e30222fd6523c31a4bcc726deadd91375fb3": {
+        "first_captured_at": "2026-12-02T22:21:59.193637+00:00",
+        "git_blob": "1ebeac844e37fe56d937673ac3c4f3556d421f90",
+        "issued_at": "2026-12-02T12:24:12.954391+00:00",
+        "points": 1499,
+        "sha256": "1e0dc2fcc71030579526e84e962d4f892ea7c73ad90d79201a8cecf1c5eca9fb"
+      },
+      "c218236cc3a5ddeeb449828f11ea382caa35db1e": {
+        "first_captured_at": "2026-12-03T19:07:50.516236+00:00",
+        "git_blob": "2b76afadbf0856400ce9238102dd9068e2ba927b",
+        "issued_at": "2026-12-03T16:28:47.465148+00:00",
+        "points": 1498,
+        "sha256": "a26d82c78781bdc7ad371a1be61d62c43aa90160b2ec2bd69a7f52b0b016d1ae"
+      },
+      "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f": {
+        "first_captured_at": "2026-12-03T00:13:23.198364+00:00",
+        "git_blob": "2ea643f438d541d828d81d14695319c8a1bb868d",
+        "issued_at": "2026-12-02T23:47:46.350613+00:00",
+        "points": 1498,
+        "sha256": "580d4659b4f7f63b5d33255aeedcabcfcad72c8ad910607a7af5a048d25760de"
+      }
+    },
+    "retained_git_blobs_sha256": "9474db9b208c4e04acde2d47ff0228eabfe1f30418345128686ef0aaa0d6c684",
+    "retained_groups": {
+      "docs/registrations": 11,
+      "evidence-public/play-distribution": 3,
+      "evidence-public/weather": 242,
+      "registry/environment-study.json": 1,
+      "registry/external-study.json": 1,
+      "registry/factors-experiments.json": 1,
+      "registry/repair-study-v1.json": 1,
+      "releases/2026": 12,
+      "releases/external-intake": 3,
+      "releases/grades": 7,
+      "releases/outcomes": 1,
+      "releases/point-witness": 3,
+      "releases/selections": 4,
+      "releases/statistical-thresholds": 2,
+      "reports/selections-registration-v1.json": 1
+    },
+    "retained_object_count": 293,
+    "unmodified_global_experiment_records": 15
+  },
+  "schema": "audit4-independent-carry-forward/1",
+  "scope": "Reopened compressed bytes and registry identities, compared content-addressed Git history, checked source-bound point counts. This test does not evaluate outcome accuracy or certify a recipient runtime replay."
+}

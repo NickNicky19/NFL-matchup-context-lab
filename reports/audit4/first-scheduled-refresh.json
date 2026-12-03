@@ -1,0 +1,464 @@
+{
+  "schema": "first-scheduled-refresh-owner-receipt/1",
+  "verified": true,
+  "publication_observed_utc": "2026-12-03T21:56:25.652625+00:00",
+  "workflow": "Research refresh and Pages",
+  "writer_run_id": 47210183897,
+  "writer_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47210183897",
+  "writer_event": "schedule",
+  "schedule": "37 6,8,10,13,16,19,22 * * *",
+  "schedule_timezone": "America/Chicago",
+  "planned_tick": "GitHub supplies the matching cron expression and actual run timestamps; an intended scheduled_for datetime is absent from the received event.",
+  "times": {
+    "started_at": {
+      "utc": "2026-12-03T21:46:12Z",
+      "america_chicago": "2026-12-03T15:46:12-06:00"
+    },
+    "finished_at": {
+      "utc": "2026-12-03T21:48:18Z",
+      "america_chicago": "2026-12-03T15:48:18-06:00"
+    },
+    "verified_at": {
+      "utc": "2026-12-03T21:48:44.069055+00:00",
+      "america_chicago": "2026-12-03T15:48:44.069055-06:00"
+    }
+  },
+  "verifier_run_id": 47210581945,
+  "verifier_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47210581945",
+  "verifier_event": "workflow_run",
+  "artifact": {
+    "id": 15777191703,
+    "name": "verified-refresh-47210183897-audit-attempt-1",
+    "bytes": 7806,
+    "sha256": "25312a14b5f7e17712504f514a321c578e376c151278145f7f19d62e04cb3d91",
+    "json_sha256": "ba9eb63ac88d2921f081462861d809dfcf311e83bad047f99ac8d76bbfcb2227"
+  },
+  "producer_revision": "c218236cc3a5ddeeb449828f11ea382caa35db1e",
+  "outcome_checked_head": "c218236cc3a5ddeeb449828f11ea382caa35db1e",
+  "outcome_state": "FILE_ABSENT",
+  "outcome_file_revision": null,
+  "outcome_receipt": {
+    "bytes": null,
+    "file_revision": null,
+    "first_observed_at": "2026-12-03T00:13:24.523153+00:00",
+    "git_blob": null,
+    "observed_head": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f",
+    "path": "output/data/weeks/2026_w13.json",
+    "previous": null,
+    "root_tree": "f5ad6d916ac253154a0711eca43e96ed6274a3ce",
+    "schema": "lab-week-outcome-v1",
+    "season": 2026,
+    "sha256": null,
+    "source_committed_at": null,
+    "source_repository": "NickNicky19/nicks-expert-nfl-picks",
+    "state": "FILE_ABSENT",
+    "week": 13
+  },
+  "trigger": "7924ece6fa5d7e1798c756adfcb8d4136d554241",
+  "source_release": "3ff9b039677fd2ea0a60430e5745e8d94a40e8ab",
+  "pages_commit": "57c484a61264f48d7016f2aed436b3c148698e63",
+  "shared_site_git_tree": "0a629efcdf279299c909927661f83d1afea02581",
+  "original_points_before_and_after": [
+    {
+      "revision": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+      "point_count": 1499,
+      "canonical_points_sha256": "cfa24b26a83cfc4abd073e038a67e62925a516c082fbc73c44f09f82fe2d0e2a",
+      "canonical_origin_sha256": "1e0dc2fcc71030579526e84e962d4f892ea7c73ad90d79201a8cecf1c5eca9fb"
+    },
+    {
+      "revision": "c218236cc3a5ddeeb449828f11ea382caa35db1e",
+      "point_count": 1498,
+      "canonical_points_sha256": "6df109be4c0d22733830a7d606ad4da4667e1ab47e66090039ff1f8ff48cde7d",
+      "canonical_origin_sha256": "a26d82c78781bdc7ad371a1be61d62c43aa90160b2ec2bd69a7f52b0b016d1ae"
+    },
+    {
+      "revision": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f",
+      "point_count": 1498,
+      "canonical_points_sha256": "0b1e32fd826afccff20530818d6e0512cbfc2a24f6490e02d6298022698c36a2",
+      "canonical_origin_sha256": "580d4659b4f7f63b5d33255aeedcabcfcad72c8ad910607a7af5a048d25760de"
+    }
+  ],
+  "selection_sha256_before_and_after": "489c30a10fac5709ecc79d245d77c42bd1c8c742bd1b5e8df8835540a3679d07",
+  "original_private_order_packet_sha256": "3e8b55a7d95f54ab73ddca38a75f9c62784d5c46321d22865e721021f8915a5f",
+  "ordered_lists": 34,
+  "eligibility_masks_sha256": "9ef4c8637bff5080fd611803e50a9f4580b60c7a2b8d95824bb5bf5feaa4230a",
+  "threshold_cohort": {
+    "state": "Witnessed pregame",
+    "issued_at": "2026-12-03T01:15:12.362988+00:00",
+    "github_available_at": "2026-12-03T01:16:11Z",
+    "github_run": 47010140618,
+    "first_kickoff": "2026-12-04T01:15:00+00:00",
+    "case_sha256": "ca07f8961a15d82a70dbf99fbbd13cb23728456e140a6005b5ace9e87502759b",
+    "attempted": 995,
+    "supported": 851
+  },
+  "canonical_live_status_sha256": "8e870830db8ba7eee7c1a90f57b8fbb6a0cf41b440074a9e650b9ea8cc2461f6",
+  "live_path_count": 52,
+  "public_url": "https://nicknicky19.github.io/NFL-matchup-context-lab/",
+  "readbacks": [
+    {
+      "path": "index.html",
+      "status": 200,
+      "bytes": 2677,
+      "sha256": "2b36c51562193253bf57f9c92238c402a4967de547e37bf7790498089b07ce95",
+      "read_at": "2026-12-03T21:56:23.911067+00:00"
+    },
+    {
+      "path": "app.js",
+      "status": 200,
+      "bytes": 38978,
+      "sha256": "867adb3f140b01322b52cf2f8638ad37480ae8ea9bec195d35dbec6445999ed5",
+      "read_at": "2026-12-03T21:56:23.899046+00:00"
+    },
+    {
+      "path": "style.css",
+      "status": 200,
+      "bytes": 24416,
+      "sha256": "6e2caf2de39d2989077967cc889b8e13ef5a946d721cc60b91714ca9c920c910",
+      "read_at": "2026-12-03T21:56:23.940193+00:00"
+    },
+    {
+      "path": "data/status.json",
+      "status": 200,
+      "bytes": 18118,
+      "sha256": "8e870830db8ba7eee7c1a90f57b8fbb6a0cf41b440074a9e650b9ea8cc2461f6",
+      "read_at": "2026-12-03T21:56:23.910275+00:00"
+    },
+    {
+      "path": "data/environment/index.json",
+      "status": 200,
+      "bytes": 13918,
+      "sha256": "01dbe908503c321fc1829b864fbc17da9868ca1fd63670d62cbc346726316d43",
+      "read_at": "2026-12-03T21:56:23.891108+00:00"
+    },
+    {
+      "path": "data/environment/environment_results/study-c25285366ef1.json",
+      "status": 200,
+      "bytes": 1719,
+      "sha256": "c25285366ef1de3de560084011d137b525e2ffc2f95374a553c6bcd2ae51c1d5",
+      "read_at": "2026-12-03T21:56:23.870704+00:00"
+    },
+    {
+      "path": "data/external/index.json",
+      "status": 200,
+      "bytes": 22676,
+      "sha256": "b3ccfbd0bb8ba99c667dbfa9250089de3f4cd86c2db625f2d6b5ccb94fc6a58d",
+      "read_at": "2026-12-03T21:56:23.893220+00:00"
+    },
+    {
+      "path": "data/external/external_sources/inventory-f4c8542347d910.json",
+      "status": 200,
+      "bytes": 39009,
+      "sha256": "f4c8542347d910250ee3f93ee31169f735364f7fcc3edbf0c1fb64c6f328a2d3",
+      "read_at": "2026-12-03T21:56:23.897742+00:00"
+    },
+    {
+      "path": "data/external_live/index.json",
+      "status": 200,
+      "bytes": 1946,
+      "sha256": "6307ba32af825c6bbcdab1140462056ee283022b10daf99e116e64f94038ef8f",
+      "read_at": "2026-12-03T21:56:24.149235+00:00"
+    },
+    {
+      "path": "data/external_live/coverage.json",
+      "status": 200,
+      "bytes": 3814,
+      "sha256": "b430b324b74f7a2871b818e4779e1d03cbfada39bdf6f15a172de76968c1155f",
+      "read_at": "2026-12-03T21:56:24.062665+00:00"
+    },
+    {
+      "path": "data/laws/manifest.json",
+      "status": 200,
+      "bytes": 8129,
+      "sha256": "34e357641e5a62f63346ffa18fecd25caaada4c91fb53d8fdb25f869e8e02a1e",
+      "read_at": "2026-12-03T21:56:24.062998+00:00"
+    },
+    {
+      "path": "data/laws/law_eligibility.json",
+      "status": 200,
+      "bytes": 7925,
+      "sha256": "e9eb5e23112918cee557195578ae94821518c7f0e64858cafa61408a706fc9b4",
+      "read_at": "2026-12-03T21:56:24.067775+00:00"
+    },
+    {
+      "path": "data/monitoring/index.json",
+      "status": 200,
+      "bytes": 7143,
+      "sha256": "87cebe4dab9ecb2b15422a2b69aafb0be459e83f7d79b51d26929f6779667c0c",
+      "read_at": "2026-12-03T21:56:24.126653+00:00"
+    },
+    {
+      "path": "data/monitoring/live_factors.json",
+      "status": 200,
+      "bytes": 1289800,
+      "sha256": "8fe4e18e6dece0d36aaab46e0e3ac425fc0261320b91bd1c92d678ed5caf2979",
+      "read_at": "2026-12-03T21:56:24.637267+00:00"
+    },
+    {
+      "path": "data/operations/index.json",
+      "status": 200,
+      "bytes": 1369,
+      "sha256": "ccb2ff4319c0876a4a6517224bdc8eb5afa650e6a64891686eaf5fdb1426970a",
+      "read_at": "2026-12-03T21:56:24.079125+00:00"
+    },
+    {
+      "path": "data/operations/freshness.json",
+      "status": 200,
+      "bytes": 27602,
+      "sha256": "85676e86694979a3b55ac6edb672c1883304b073a79a9c324c59ed98e6ca86bd",
+      "read_at": "2026-12-03T21:56:24.101077+00:00"
+    },
+    {
+      "path": "data/periods/index.json",
+      "status": 200,
+      "bytes": 52328,
+      "sha256": "63b95e39386b9dc38df69e4e6734c9b813dd0aa5903ff9fe8979a59c8aacd86d",
+      "read_at": "2026-12-03T21:56:24.186955+00:00"
+    },
+    {
+      "path": "data/periods/period_defense/2026-w13-001.json",
+      "status": 200,
+      "bytes": 244771,
+      "sha256": "05f721720c478cd2711d1439a8d2587f412336f26859aff1e86a22637f6a5ea9",
+      "read_at": "2026-12-03T21:56:24.265954+00:00"
+    },
+    {
+      "path": "data/play_grades/index.json",
+      "status": 200,
+      "bytes": 1474,
+      "sha256": "4f731aaa61e6316994b5c274f4ff374b6f9372d05c7aeddda57c713e030ae190",
+      "read_at": "2026-12-03T21:56:24.263705+00:00"
+    },
+    {
+      "path": "data/play_grades/grades.json",
+      "status": 200,
+      "bytes": 119,
+      "sha256": "7d323ed6151f62e533e4346f3a0578e03dd06530cd0abf8f2b8311e905298187",
+      "read_at": "2026-12-03T21:56:24.263352+00:00"
+    },
+    {
+      "path": "data/probability_audit/manifest.json",
+      "status": 200,
+      "bytes": 32128,
+      "sha256": "671d196780c6605e5a25eaa0999a42a5574f06e568f1690764cc01a7d0d05528",
+      "read_at": "2026-12-03T21:56:24.352581+00:00"
+    },
+    {
+      "path": "data/probability_audit/h1_scores-00.json",
+      "status": 200,
+      "bytes": 30675,
+      "sha256": "1d6c29877ef76662a12710c8c3bb2917a4b613f733fbad01afc612e7469c047a",
+      "read_at": "2026-12-03T21:56:24.264956+00:00"
+    },
+    {
+      "path": "data/rank-support/manifest.json",
+      "status": 200,
+      "bytes": 9676,
+      "sha256": "4173b7165ea5195317b267de45fa7d5d43956857faeadbfb8b554699a7fc39c5",
+      "read_at": "2026-12-03T21:56:24.349165+00:00"
+    },
+    {
+      "path": "data/rank-support/defensive_rank_support/2026-w13-01.json",
+      "status": 200,
+      "bytes": 830618,
+      "sha256": "e022c4d8dd067d287ad2fd91b11d5cc25dea1f231aae1d57c91eb6c037b0f2f2",
+      "read_at": "2026-12-03T21:56:24.612545+00:00"
+    },
+    {
+      "path": "data/repairs/index.json",
+      "status": 200,
+      "bytes": 3308,
+      "sha256": "ff0964fe209b05d5a70b0d3f18a83015bd228c131553484a4f7bdeeb7869974c",
+      "read_at": "2026-12-03T21:56:24.399133+00:00"
+    },
+    {
+      "path": "data/repairs/outcome_repairs/summary.json",
+      "status": 200,
+      "bytes": 6444,
+      "sha256": "63a467671d795be96ad2325483822a583859b5d58f0b6327a40e80d447992f21",
+      "read_at": "2026-12-03T21:56:24.394193+00:00"
+    },
+    {
+      "path": "data/research/manifest.json",
+      "status": 200,
+      "bytes": 34537,
+      "sha256": "f2ca9af7dbee5879c417f71de972479c983fd0c3d947975530c7958d0e9ecd5c",
+      "read_at": "2026-12-03T21:56:24.564068+00:00"
+    },
+    {
+      "path": "data/research/players/2026-w13.json",
+      "status": 200,
+      "bytes": 483239,
+      "sha256": "bd4f2f1cafc884160350bfc2cd1157bd51c6e979827dc95d219597e9c3ac1666",
+      "read_at": "2026-12-03T21:56:24.527863+00:00"
+    },
+    {
+      "path": "data/review35/index.json",
+      "status": 200,
+      "bytes": 16038,
+      "sha256": "c02c63eed102f50d475eee401d9dc121e3e1fe22c6a33a0066f364a0e6f12e28",
+      "read_at": "2026-12-03T21:56:24.505538+00:00"
+    },
+    {
+      "path": "data/review35/reviewed_h2_scales.json",
+      "status": 200,
+      "bytes": 20757,
+      "sha256": "d0192156d51a148fec31b664f162951b4cb283f790042bb983947c1cc7db00a0",
+      "read_at": "2026-12-03T21:56:24.502036+00:00"
+    },
+    {
+      "path": "data/reviewed/manifest.json",
+      "status": 200,
+      "bytes": 22797,
+      "sha256": "1e817bd3c078fc511cc66cad407e331deec6d3d009618595e61de7f04c151e7d",
+      "read_at": "2026-12-03T21:56:24.528263+00:00"
+    },
+    {
+      "path": "data/reviewed/factor_support/pass_att-1.json",
+      "status": 200,
+      "bytes": 30210,
+      "sha256": "6d34c9b4f46e3ca034bbc0c6e71087f61a41ba38615104a8e070f1c3a6bdd265",
+      "read_at": "2026-12-03T21:56:24.661542+00:00"
+    },
+    {
+      "path": "data/selections/index.json",
+      "status": 200,
+      "bytes": 6766,
+      "sha256": "b28bb109840f470730d190b341f7a15d4bde3aaab9421bbef66bd09ab8565c3d",
+      "read_at": "2026-12-03T21:56:24.683043+00:00"
+    },
+    {
+      "path": "data/selections/selection_grades/2026-w13-2ec5f6e6e651.json",
+      "status": 200,
+      "bytes": 38563,
+      "sha256": "2ec5f6e6e651969a4aa5260a9d8c05f988b692c94b7e0d89f24bd8cf008d67da",
+      "read_at": "2026-12-03T21:56:24.648489+00:00"
+    },
+    {
+      "path": "data/stability/index.json",
+      "status": 200,
+      "bytes": 2003,
+      "sha256": "e2c0c5a67c011fe2a6fee23256369ab3a96015165aa4248fa62c65ae077adf74",
+      "read_at": "2026-12-03T21:56:24.669806+00:00"
+    },
+    {
+      "path": "data/stability/by-category.json",
+      "status": 200,
+      "bytes": 3018,
+      "sha256": "ca8fc3286b3fecf5e3199d1e878ed9d4b87215625a569d39af6c7f7603373ee2",
+      "read_at": "2026-12-03T21:56:24.655072+00:00"
+    },
+    {
+      "path": "data/statistical_results/index.json",
+      "status": 200,
+      "bytes": 1560,
+      "sha256": "616b32e1a35050be800344de96d5f41ddba8b2dffd2e3759432b21be55db34e2",
+      "read_at": "2026-12-03T21:56:24.677886+00:00"
+    },
+    {
+      "path": "data/statistical_results/grades.json",
+      "status": 200,
+      "bytes": 3160,
+      "sha256": "adf4ecaaa2024c70627ed00d555bd5efdb6465bd8b1fe99b89a04af3c5135d08",
+      "read_at": "2026-12-03T21:56:24.886128+00:00"
+    },
+    {
+      "path": "data/statistical_shadow/index.json",
+      "status": 200,
+      "bytes": 1392,
+      "sha256": "37c507bfd50adf4abdb984f2b206156ff28a8f08c4e93068f0c8b04b50094ca7",
+      "read_at": "2026-12-03T21:56:24.872245+00:00"
+    },
+    {
+      "path": "data/statistical_shadow/capacity.json",
+      "status": 200,
+      "bytes": 2627,
+      "sha256": "399ea9161c78d263857668d1d5761f13b5036d1f12827ee17df48d9ed3508e01",
+      "read_at": "2026-12-03T21:56:24.767690+00:00"
+    },
+    {
+      "path": "data/studies/index.json",
+      "status": 200,
+      "bytes": 28785,
+      "sha256": "c3d30411f8fe0b7848d08b1f009c65c8ed90a574079ee499139315a2aa4347fa",
+      "read_at": "2026-12-03T21:56:24.795790+00:00"
+    },
+    {
+      "path": "data/studies/rate_factors/w01-01.json",
+      "status": 200,
+      "bytes": 290462,
+      "sha256": "c6fa02414a4b68b3a76e61cd39f953a6b604cca3759cc5ebe84e692a76074cd5",
+      "read_at": "2026-12-03T21:56:24.873652+00:00"
+    },
+    {
+      "path": "data/supplement/index.json",
+      "status": 200,
+      "bytes": 7641,
+      "sha256": "7d6d6b1d7617a8d5e8b20595a6f082218d989e01b1490a0a67b1efa5d9d60475",
+      "read_at": "2026-12-03T21:56:24.840171+00:00"
+    },
+    {
+      "path": "data/supplement/classic_bounds.json",
+      "status": 200,
+      "bytes": 2699,
+      "sha256": "74766c2a5d2794a812dd2d32cc1833f1717ae0aa83a83ec638386f35efa17cb7",
+      "read_at": "2026-12-03T21:56:24.787094+00:00"
+    },
+    {
+      "path": "data/tactical/index.json",
+      "status": 200,
+      "bytes": 40740,
+      "sha256": "d489a18679eafeb97345a88a2580e2ec1089e22854ddb5fc562a1293080b7d3a",
+      "read_at": "2026-12-03T21:56:24.825619+00:00"
+    },
+    {
+      "path": "data/tactical/defense_rank_comparison/2026-w01-01.json",
+      "status": 200,
+      "bytes": 522666,
+      "sha256": "8c44fbe11ea944dcafcfd2d677f84e61db582000eb013ad4100ce8e99fc57bf4",
+      "read_at": "2026-12-03T21:56:25.059974+00:00"
+    },
+    {
+      "path": "data/ticket_sensitivity/index.json",
+      "status": 200,
+      "bytes": 4780,
+      "sha256": "2502704e43636b1f90f2773620488f5c99a195687631b7f7d709ca79195cab53",
+      "read_at": "2026-12-03T21:56:24.930590+00:00"
+    },
+    {
+      "path": "data/ticket_sensitivity/first_six_benchmarks.json",
+      "status": 200,
+      "bytes": 36183,
+      "sha256": "97b715d0931c28a9f9dd13b45f0deb8c2b1b95520ba1a26d4f0aff9da30a58fe",
+      "read_at": "2026-12-03T21:56:24.907195+00:00"
+    },
+    {
+      "path": "data/weather_live/index.json",
+      "status": 200,
+      "bytes": 3593,
+      "sha256": "332d697cd1b42caca69bd98b0fddecd83e2a9a7caa1bc347a74fcc32dca93506",
+      "read_at": "2026-12-03T21:56:24.930708+00:00"
+    },
+    {
+      "path": "data/weather_live/forecasts.json",
+      "status": 200,
+      "bytes": 10563,
+      "sha256": "eaf03cabdc3aba74d0d1170e766ff456f928cffe378f14b91b3e26cf99d0d865",
+      "read_at": "2026-12-03T21:56:25.052605+00:00"
+    },
+    {
+      "path": "data/workload_audit/index.json",
+      "status": 200,
+      "bytes": 99455,
+      "sha256": "9abd58ae999fd23470a731b4256a3eef3516882a5224848c05bcd9e827c03797",
+      "read_at": "2026-12-03T21:56:25.044297+00:00"
+    },
+    {
+      "path": "data/workload_audit/workload_experiments/period-all.json",
+      "status": 200,
+      "bytes": 228482,
+      "sha256": "5125b514b0931d344304c277d18b742c165e2c904b3487a3e535fe9a467211f4",
+      "read_at": "2026-12-03T21:56:24.991654+00:00"
+    }
+  ]
+}
