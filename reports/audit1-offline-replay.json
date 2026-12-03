@@ -1,0 +1,80 @@
+{
+  "artifact": "nfl-lab-audit1-owner-20261203.zip",
+  "byte_identical": true,
+  "bytes": 192986154,
+  "completed_at": "2026-12-03T00:46:06.048499+00:00",
+  "crc_and_full_sha_verified": true,
+  "full_offline_replay": {
+    "archive": "nfl-lab-audit1-owner-20261203.zip",
+    "audited_release": "010eb905a9cafa9df9cf8ebbf9f15ef7f974ee99",
+    "checks": [
+      "Runtime wheels installed locally from their PyPI-matched digests.",
+      "Both Git-bound source origins and all point, selection and outcome witnesses reproduced.",
+      "Ordered W13 selection packet reopened and all 41 C probability output files matched.",
+      "Real NWS, personnel and weekly ranking clock probes matched.",
+      "NOAA native GRIB2 origin, forecast time, grid pixel and GDAL temperature replay matched.",
+      "External observer catalogs and input files reproduced the recorded roster and snap summaries.",
+      "Three original XLSX files rebuilt the byte-identical workbook database.",
+      "Retained NFL and new external databases rebuilt; 71 external projection files match.",
+      "Workload, snap, case-ledger and chronology receipts and 502 files matched.",
+      "Source repairs, private evidence digests, before/after controls and 4 output files matched.",
+      "Bundled regression suite passed. Ran 186 tests in 2.838s",
+      "Original board summary matched every field of its first Git manifest."
+    ],
+    "mode": "full",
+    "passed": true,
+    "sha256": "49b2adcfb1da3b64096dc9a53cc734f3c28b9b3368c1239548f3e46645ba0bb6",
+    "verified_members": 1122
+  },
+  "independent_assemblies": 2,
+  "independent_assembly_receipt_sha256": "88f705d3c11111cd14c7771f6f7dbc37d9968f75bd762049919340adc644b360",
+  "offline_verification_receipt_sha256": "50c01ec528c65fd8ab184833a32a1e4b531a1effac352d51afba619a772e3cdd",
+  "payload_files": 1122,
+  "payload_manifest_sha256": "2a194ecc6ad60e6f7243ae97ae5d53f339c9096d2b2e3859dc2040cb7924fa83",
+  "prior_delivery_hashes": {
+    "nfl-lab-owner-offline-audit-20261202.zip": "4c991872478d08b407e17b7a27f925d530fab65fd44da27dfd62a21ccf177b99",
+    "nfl-lab-research-audit-20261202.zip": "c402e56221e70eef06157ff94f80f493f3f5a604dc2c84df797e90ccc59568a9"
+  },
+  "public_git_content_witnesses": 775,
+  "regression_tests_passed": 186,
+  "research_and_release_commit": "010eb905a9cafa9df9cf8ebbf9f15ef7f974ee99",
+  "runtime": {
+    "CPython": "3.12.14",
+    "Git": "2.56.1",
+    "architecture": "Linux x86_64",
+    "glibc": "2.41",
+    "optional_GDAL": "3.10.3",
+    "sqlite_library": "3.53.1",
+    "zlib": "1.3.2"
+  },
+  "sha256": "49b2adcfb1da3b64096dc9a53cc734f3c28b9b3368c1239548f3e46645ba0bb6",
+  "source_counts": {
+    "c_and_b_probability_artifacts": 28,
+    "external_locked_datasets": 48,
+    "external_partitions_and_index": 71,
+    "external_weather_probes": 6,
+    "frozen_point_origins": [
+      {
+        "numerical_points": 1499,
+        "original_file_sha256": "1e0dc2fcc71030579526e84e962d4f892ea7c73ad90d79201a8cecf1c5eca9fb",
+        "revision": "6894e30222fd6523c31a4bcc726deadd91375fb3"
+      },
+      {
+        "numerical_points": 1498,
+        "original_file_sha256": "580d4659b4f7f63b5d33255aeedcabcfcad72c8ad910607a7af5a048d25760de",
+        "revision": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f"
+      }
+    ],
+    "independent_observer_catalog_pages": 9,
+    "native_noaa_files": 2,
+    "probability_partitions_and_index": 41,
+    "repair_partitions_and_index": 4,
+    "repair_sources": 48,
+    "verified_observer_data_files": 3,
+    "workload_partitions_and_index": 502
+  },
+  "verifier_commit": "cc3ed0fb17f6ef2ed649f544bb0fe66ff020e2c1",
+  "verifier_git_blob": "d0ed2cb8fa3328942794e72378314c4721131c26",
+  "verifier_sha256": "78341cd456931cdc8be32d99e89b5fcf4e51e17893e9fb33b9b21376806bc25f",
+  "zip_members_including_manifest": 1123
+}

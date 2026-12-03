@@ -73,6 +73,17 @@ def no_vig_decimal(over_price, under_price, *, common_quote, two_way_no_push):
 
 BINARY_DECISIVE = 'binary_over_given_decisive'
 TERNARY_ACTION = 'over_under_push_given_action_multiclass_sum'
+HALF_SUM_ACTION = 'over_under_push_given_action_multiclass_half_sum'
+C_CLASSES = ('UNDER', 'PUSH', 'OVER')
+
+
+def c_action_law(vector):
+    """Decode a C class vector by its declared region labels. Missing forecasts stay absent."""
+    if vector is None:
+        return None
+    by_class = dict(zip(C_CLASSES, vector, strict=True))
+    return ActionLaw(over=by_class['OVER'], under=by_class['UNDER'], push=by_class['PUSH'])
+
 UNCONDITIONAL = 'over_under_push_void_unconditional_multiclass_sum'
 
 
@@ -119,7 +130,7 @@ def score_vector(law, convention):
 def probability_scores(records, *, convention=TERNARY_ACTION):
     """Score one exact offer per row. The default preserves the original multiclass-sum scale."""
     regions = {
-        BINARY_DECISIVE: ('OVER', 'UNDER'), TERNARY_ACTION: OUTCOMES,
+        BINARY_DECISIVE: ('OVER', 'UNDER'), TERNARY_ACTION: OUTCOMES, HALF_SUM_ACTION: OUTCOMES,
         UNCONDITIONAL: (*OUTCOMES, 'VOID'),
     }
     if convention not in regions:
@@ -152,7 +163,8 @@ def probability_scores(records, *, convention=TERNARY_ACTION):
         if convention == BINARY_DECISIVE:
             briers.append((vector[0] - int(d == 0))**2)
         else:
-            briers.append(fsum((p - int(i == d))**2 for i, p in enumerate(vector)))
+            squared_sum = fsum((p - int(i == d))**2 for i, p in enumerate(vector))
+            briers.append(squared_sum / 2 if convention == HALF_SUM_ACTION else squared_sum)
         realized = vector[d]
         endpoints += int(realized == 0)
         losses.append(-log(realized) if realized else float('inf'))
@@ -167,12 +179,14 @@ def probability_scores(records, *, convention=TERNARY_ACTION):
     return {
         'convention': convention, 'eligible': eligible, 'graded': scored, 'dispositions': dict(counts),
         'forecast_available': available, 'forecast_unavailable': eligible - available,
+        'technically_unavailable': eligible - available, 'intentional_selector_abstentions': None,
         'scoreable_outcomes': known, 'scoreable_without_forecast': known - scored,
         'forecasted_unknown_outcome': forecasted_unresolved,
         'forecast_coverage': available/eligible if eligible else None,
         'outcome_coverage': known/eligible if eligible else None,
         'coverage': scored/eligible if eligible else None,
         'brier': average, 'brier_multiclass_sum': average if convention != BINARY_DECISIVE else None,
+        'brier_multiclass_half_sum': average if convention == HALF_SUM_ACTION else None,
         'brier_binary_decisive': average if convention == BINARY_DECISIVE else None,
         'log_loss': mean(losses) if losses else None, 'zero_actual_mass': endpoints,
         'log_loss_state': 'infinite' if endpoints else 'finite' if scored else 'unscored',

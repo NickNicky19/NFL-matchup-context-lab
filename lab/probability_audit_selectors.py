@@ -2,6 +2,7 @@
 from collections import Counter, defaultdict
 from statistics import mean
 
+from .evaluate import c_action_law
 from .probability_audit_scores import STRENGTHS, direction, ratio
 
 
@@ -51,15 +52,15 @@ def prepare_cases(predictions, web):
             tie = (r["g"], r["p"], r["k"])
             board_candidates[r["week"], "website", side].append((-abs(score), tie, i))
         for s in STRENGTHS:
-            probs = r["probs"].get(s + "_cal")
+            probs = c_action_law(r["probs"].get(s + "_cal"))
             if probs is None:
                 continue
-            side = direction(probs[2])
+            side = direction(probs.over)
             if r["selector"]["arms"][s] and side != "abstain":
-                board_candidates[r["week"], s, side].append((-max(probs[2], 1-probs[2]), i, i))
+                board_candidates[r["week"], s, side].append((-max(probs.over, 1-probs.over), i, i))
             webside = r["selector"]["webside"]
             if webside:
-                value = probs[2] if webside == "over" else 1-probs[2]
+                value = probs.over if webside == "over" else 1-probs.over
                 board_candidates[r["week"], s + "_rank_only", webside].append((-value, i, i))
     return board_candidates
 
@@ -126,8 +127,8 @@ def direction_on_mask(rows, model):
         elif model.endswith("_rank_only"):
             side = r["selector"]["webside"] or "abstain"
         else:
-            probs = r["probs"].get(model + "_cal")
-            side = direction(probs[2]) if probs else "unavailable"
+            probs = c_action_law(r["probs"].get(model + "_cal"))
+            side = direction(probs.over) if probs else "unavailable"
         if side in ("abstain", "unavailable"):
             count[side] += 1
         elif r["y"] is not None:
@@ -201,7 +202,7 @@ def selection_tables(rows, selections, source_grades, lookup_members, candidates
     for (model, side, group, cat), cases in sorted(masks.items()):
         t = tallies(cases, side)
         numerical = [abs(r["points"]["1"] - r["actual"]) for r in cases if r["y"] is not None]
-        p = [r["probs"]["1_cal"][2 if side == "over" else 0] for r in cases if r["probs"].get("1_cal") is not None]
+        p = [getattr(c_action_law(r["probs"]["1_cal"]), side) for r in cases if r["probs"].get("1_cal") is not None]
         effects.append({"model": model, "side": side, "mask": group, "category": cat, **t,
                         "full_point_mae": mean(numerical) if numerical and cat != "All" else None,
                         "mean_absolute_scaled_gap": mean(abs(r["scaled_gap"]) for r in cases),
@@ -220,8 +221,8 @@ def fixed_mask_ablation(rows):
         groups[*key, "Website scaled gap"].append((-abs(r["scaled_gap"]), (r["g"], r["p"], r["k"]), i))
         for label, arm in (("Full raw probability", "1_raw"), ("Full smoothed probability", "1_smooth"),
                            ("Full calibration with fallback", "1_cal")):
-            if p := r["probs"].get(arm):
-                value = p[2] if side == "over" else 1 - p[2]
+            if p := c_action_law(r["probs"].get(arm)):
+                value = p.over if side == "over" else 1 - p.over
                 groups[*key, label].append((-value, i, i))
     collected = defaultdict(list)
     for (week, side, method), candidates in sorted(groups.items()):

@@ -260,6 +260,7 @@ function releaseStamp(ds) {
     monitoring:'Issued-board monitoring',environment:'Pinned environmental research',laws:'Pinned probability study',
     stability:'Exposed week-block sensitivity',weather_live:'Operational weather',
     selections:'Prospective Lab-observed selection origin',probability_audit:'Development-exposed probability replay',
+    review35:'Reviewed Website and Session C deliveries',
     ticket_sensitivity:'Exposed six-leg probability benchmarks',
     workload_audit:'Registered historical statistical study',repairs:'Later corrected outcome view',
     external:'Versioned external-source study',external_live:'Observed external release availability',

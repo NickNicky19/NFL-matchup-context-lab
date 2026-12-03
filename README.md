@@ -34,3 +34,4 @@ The original Week 13 selection packet and later numerical issuances have separat
 - [Multiseason workload registration](docs/registrations/workload-defense-threshold-v1.json) and [prior-snap supplement](docs/registrations/workload-snap-supplement-v1.json)
 - [Chronology and context cutoff checks](reports/context-cutoffs.md) and [source qualification](registry/external-inputs.json)
 - [First-six probability and dependence benchmarks](reports/first-six-dependence.md), [outcome reconciliation](reports/outcome-repairs.md) and [workload results](reports/workload-study.md)
+- [Section 35 Website and Session C import, venue crosswalk and scoring contracts](reports/reviewed-deliveries-35.md)

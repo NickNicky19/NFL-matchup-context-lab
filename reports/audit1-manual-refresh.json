@@ -1,0 +1,422 @@
+{
+  "schema": "lab-run-attestation-v2",
+  "verified_at": "2026-12-03T00:43:27.036249+00:00",
+  "repository": "NickNicky19/NFL-matchup-context-lab",
+  "event": "workflow_dispatch",
+  "schedule": null,
+  "run": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47005268229",
+  "attempt": 1,
+  "started_at": "2026-12-03T00:40:55Z",
+  "finished_at": "2026-12-03T00:43:07Z",
+  "trigger_commit": "cc3ed0fb17f6ef2ed649f544bb0fe66ff020e2c1",
+  "checkout_parent": "cc3ed0fb17f6ef2ed649f544bb0fe66ff020e2c1",
+  "persisted_commit": "46700fca6c997ff1762ea3a8dc31c29f436bb2af",
+  "pages_commit": "f33e26254d59835a4ba4305ad0122d93eb628d53",
+  "site_tree": "d9e6249915e9ad783ad1a81f349c60e737abb6b1",
+  "native_build_url": "https://api.github.com/repos/NickNicky19/NFL-matchup-context-lab/pages/builds/1426239691",
+  "website": "https://nicknicky19.github.io/NFL-matchup-context-lab/",
+  "source_checked_at": "2026-12-03T00:41:23.868591+00:00",
+  "source_state": "Current",
+  "producer_revision": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f",
+  "producer_run": "https://github.com/NickNicky19/nicks-expert-nfl-picks/actions/runs/46997482176",
+  "producer_artifacts": [
+    {
+      "created_at": "2026-12-02T23:48:21Z",
+      "digest": "sha256:c656c4feb96d4bb9bdf85c7e7df921c99b36d8e047c9e5a44e9204a9ad61b875",
+      "expired": false,
+      "id": 15669000787,
+      "name": "github-pages"
+    }
+  ],
+  "season": 2026,
+  "week": 13,
+  "original_points": 1498,
+  "origin_first_captured_at": "2026-12-03T00:13:23.198364+00:00",
+  "origin_sha256": "580d4659b4f7f63b5d33255aeedcabcfcad72c8ad910607a7af5a048d25760de",
+  "release_ledgers": {
+    "nonadmitted_forensic_grades": [
+      {
+        "sha256": "1a78578fdccb0798a9700738105087c24c654d5d4a84123d448bfbf2ae74bf09",
+        "first_git": "010eb905a9cafa9df9cf8ebbf9f15ef7f974ee99",
+        "origin_revision": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f",
+        "case_count": 1498,
+        "known": 0,
+        "scope": "EARLIER_GIT_ONLY_INTERMEDIATE_EXCLUDED_FROM_EVALUATION"
+      }
+    ],
+    "schema": "lab-independent-release-audit-v1",
+    "commit": "46700fca6c997ff1762ea3a8dc31c29f436bb2af",
+    "outcome_checked_head": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f",
+    "outcome_receipts": [
+      {
+        "bytes": null,
+        "file_revision": null,
+        "first_observed_at": "2026-12-03T00:13:24.523153+00:00",
+        "git_blob": null,
+        "observed_head": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f",
+        "path": "output/data/weeks/2026_w13.json",
+        "previous": null,
+        "root_tree": "f5ad6d916ac253154a0711eca43e96ed6274a3ce",
+        "schema": "lab-week-outcome-v1",
+        "season": 2026,
+        "sha256": null,
+        "source_committed_at": null,
+        "source_repository": "NickNicky19/nicks-expert-nfl-picks",
+        "state": "FILE_ABSENT",
+        "week": 13
+      }
+    ],
+    "point_grades": [
+      {
+        "receipt": "2333961e98ca661979a3d2243ca2e808b7df6a90db2cf9c9f9f251d15b3e4a5f",
+        "first_commit": "010eb905a9cafa9df9cf8ebbf9f15ef7f974ee99",
+        "forecast_revision": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+        "outcome_receipts": [
+          "df6fc456ead0ef44d1c3b6dba13f3a75c2241ab186ac139491307d2653e76905"
+        ],
+        "cases": 1499,
+        "case_sha256": "71cb866558ff0bccc1d835fd7f5a4257b69deddd395d13fce84737ece553a6b5",
+        "known": 0
+      },
+      {
+        "receipt": "d460d292cf6cecf63704cb5f455356e79f6262a9f7967dffeef0c259ad9b24f8",
+        "first_commit": "d187a4f1a1c54d480fae26115c736bd3e65b35f9",
+        "forecast_revision": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+        "outcome_receipts": [
+          "df6fc456ead0ef44d1c3b6dba13f3a75c2241ab186ac139491307d2653e76905"
+        ],
+        "cases": 1499,
+        "case_sha256": null,
+        "known": 0
+      },
+      {
+        "receipt": "1a78578fdccb0798a9700738105087c24c654d5d4a84123d448bfbf2ae74bf09",
+        "first_commit": "bd5af8d8f3d2732783cb6de29785af586ace98cb",
+        "forecast_revision": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f",
+        "outcome_receipts": [
+          "df6fc456ead0ef44d1c3b6dba13f3a75c2241ab186ac139491307d2653e76905"
+        ],
+        "cases": 1498,
+        "case_sha256": "2b3b5254da5876fd095e4c9930ad09d321bd36cb1c2133d0fff10a3b2e11ac7a",
+        "known": 0
+      },
+      {
+        "receipt": "8ea0a32462a86be196e00ac7c35717a1d0c414b625ecc1e61719dd6bfb574915",
+        "first_commit": "d187a4f1a1c54d480fae26115c736bd3e65b35f9",
+        "forecast_revision": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f",
+        "outcome_receipts": [
+          "df6fc456ead0ef44d1c3b6dba13f3a75c2241ab186ac139491307d2653e76905"
+        ],
+        "cases": 1498,
+        "case_sha256": null,
+        "known": 0
+      },
+      {
+        "receipt": "9f2dd2c527278cd41cbe1989c8daa0d11f3f5f3534571aaa8b716f0228f17ac8",
+        "first_commit": "010eb905a9cafa9df9cf8ebbf9f15ef7f974ee99",
+        "forecast_revision": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f",
+        "outcome_receipts": [
+          "df6fc456ead0ef44d1c3b6dba13f3a75c2241ab186ac139491307d2653e76905"
+        ],
+        "cases": 1498,
+        "case_sha256": "fb4f1465f782c9f596b1b27c03b58da834293e624e3cfd01eb3e77eab05c4bfc",
+        "known": 0
+      }
+    ],
+    "origins": [
+      {
+        "schema_version": "lab-point-origin-audit-v1",
+        "source_repository": "NickNicky19/nicks-expert-nfl-picks",
+        "revision": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+        "source_url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/6894e30222fd6523c31a4bcc726deadd91375fb3/output/data/week.json",
+        "source_tree": "6f6c9a49d399914446b1753aff59e76fbbfceb43",
+        "model": "sleeper-matchup-classic-verified-history-v3",
+        "board_blob": "58414b695b8937d78ff6dcf582da21b23889bb3f",
+        "board_sha256": "37e907a800133ccdb52f3a0794023746aea91eb28bef9dfda257e63f3301c133",
+        "board_bytes": 5351570,
+        "season": 2026,
+        "week": 13,
+        "forecast_cutoff": "2026-12-02T12:24:07.051918+00:00",
+        "issued_at": "2026-12-02T12:24:12.954391+00:00",
+        "source_committed_at": "2026-12-02T12:24:38Z",
+        "first_captured_at": "2026-12-02T22:21:59.193637+00:00",
+        "first_lab_persistence": {
+          "commit": "ae7d2e612cb86c285ac9a686fa86f7d780a61582",
+          "git_committed_at": "2026-12-02T22:25:46Z",
+          "git_blob": "1ebeac844e37fe56d937673ac3c4f3556d421f90",
+          "origin_bytes": 113385,
+          "origin_sha256": "1e0dc2fcc71030579526e84e962d4f892ea7c73ad90d79201a8cecf1c5eca9fb",
+          "source_manifest_sha256": "201f5ff1051930618faa74a67cd2365e5d8601fed586894b069a8e9cfae5b5a4",
+          "producer_sha256": "956d8e292c72f9c0788f432f0777751ab14b4b7d4b4c9413f8a9350840be0ddd",
+          "research_manifest_sha256": "b67fb5ac2ffffbd12f6ba1ffd92b687d0662e75b01f9ed42f565a50ec0b7195c",
+          "status_sha256": "4a60b95978189233942c14c6970f3a5730a05eb65df5cd8c3fc97a3f84c4cb48",
+          "factor_input_sha256": "263553fe651d0ed2bb9bdd9fcd6e49b30250e51b5a3e5c016fe5b26cf905c8ab"
+        },
+        "point_count": 1499,
+        "event_count": 14,
+        "category_counts": {
+          "pass_att": 49,
+          "pass_cmp": 48,
+          "pass_int": 39,
+          "pass_td": 41,
+          "pass_yd": 48,
+          "rec": 395,
+          "rec_yd": 395,
+          "rush_att": 113,
+          "rush_rec_yd": 210,
+          "rush_yd": 161
+        },
+        "recorded_scopes": {
+          "OBSERVED_PREGAME": 1499
+        },
+        "grading_scopes": {
+          "OBSERVED_PREGAME": 1499
+        },
+        "canonical_points_sha256": "cfa24b26a83cfc4abd073e038a67e62925a516c082fbc73c44f09f82fe2d0e2a",
+        "grading_points_sha256": "cfa24b26a83cfc4abd073e038a67e62925a516c082fbc73c44f09f82fe2d0e2a",
+        "canonical_origin_sha256": "1e0dc2fcc71030579526e84e962d4f892ea7c73ad90d79201a8cecf1c5eca9fb",
+        "github_persistence_at": "2026-12-02T22:26:01Z",
+        "github_evidence_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/46984904193"
+      },
+      {
+        "schema_version": "lab-point-origin-audit-v1",
+        "source_repository": "NickNicky19/nicks-expert-nfl-picks",
+        "revision": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f",
+        "source_url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f/output/data/week.json",
+        "source_tree": "f5ad6d916ac253154a0711eca43e96ed6274a3ce",
+        "model": "sleeper-matchup-classic-verified-history-v3",
+        "board_blob": "763283b2aee29d918ecd606eaa46a6c27a17f05a",
+        "board_sha256": "d53e6a9ac763bfe3f956aa591222e6daab50abbc529104194d3918bdd1c55527",
+        "board_bytes": 5355173,
+        "season": 2026,
+        "week": 13,
+        "forecast_cutoff": "2026-12-02T23:47:42.078334+00:00",
+        "issued_at": "2026-12-02T23:47:46.350613+00:00",
+        "source_committed_at": "2026-12-02T23:48:10Z",
+        "first_captured_at": "2026-12-03T00:13:23.198364+00:00",
+        "first_lab_persistence": {
+          "commit": "d187a4f1a1c54d480fae26115c736bd3e65b35f9",
+          "git_committed_at": "2026-12-03T00:14:14Z",
+          "git_blob": "2ea643f438d541d828d81d14695319c8a1bb868d",
+          "origin_bytes": 113301,
+          "origin_sha256": "580d4659b4f7f63b5d33255aeedcabcfcad72c8ad910607a7af5a048d25760de",
+          "source_manifest_sha256": "238ce69bfcffdd30b350b29d4c09ababd43b3855b938ca84b87c6aa9c80ed220",
+          "producer_sha256": "ce56457d03aabab9c62cb999fde085b0f44c1769cbfa48808ca89ae780b7a6c4",
+          "research_manifest_sha256": "745669d9df47149551f8b22fbd7a3876033f2dfdf80be6b91c73df5bc25c0ad5",
+          "status_sha256": "cbf6a556dbdc0b498453c2a619a375c22e69e5b9d7a51252df77caf6eaf88998",
+          "factor_input_sha256": "ba8ca43903cf0ca12d2bebc537a55ee20c035c06dccff4f455d2eb793a4126cd"
+        },
+        "point_count": 1498,
+        "event_count": 14,
+        "category_counts": {
+          "pass_att": 49,
+          "pass_cmp": 48,
+          "pass_int": 39,
+          "pass_td": 41,
+          "pass_yd": 48,
+          "rec": 395,
+          "rec_yd": 395,
+          "rush_att": 113,
+          "rush_rec_yd": 209,
+          "rush_yd": 161
+        },
+        "recorded_scopes": {
+          "OBSERVED_PREGAME": 1498
+        },
+        "grading_scopes": {
+          "OBSERVED_PREGAME": 1498
+        },
+        "canonical_points_sha256": "0b1e32fd826afccff20530818d6e0512cbfc2a24f6490e02d6298022698c36a2",
+        "grading_points_sha256": "0b1e32fd826afccff20530818d6e0512cbfc2a24f6490e02d6298022698c36a2",
+        "canonical_origin_sha256": "580d4659b4f7f63b5d33255aeedcabcfcad72c8ad910607a7af5a048d25760de",
+        "github_persistence_at": "2026-12-03T00:36:18.606381+00:00",
+        "github_evidence_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/commit/d187a4f1a1c54d480fae26115c736bd3e65b35f9"
+      }
+    ],
+    "selection_freezes": [
+      {
+        "season": 2026,
+        "week": 13,
+        "freeze_sha256": "489c30a10fac5709ecc79d245d77c42bd1c8c742bd1b5e8df8835540a3679d07",
+        "first_git": {
+          "state": "VERIFIED_PRE_SLATE",
+          "first_git_at": "2026-12-03T00:08:05Z",
+          "first_git_commit": "ac39c3b5d1e0f37746f3f9c026a62cb13ab1da7d",
+          "public_persistence_at": "2026-12-03T00:08:08Z",
+          "persistence_evidence_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47000720364"
+        },
+        "private_packet_sha256": "3e8b55a7d95f54ab73ddca38a75f9c62784d5c46321d22865e721021f8915a5f",
+        "masks_sha256": "9ef4c8637bff5080fd611803e50a9f4580b60c7a2b8d95824bb5bf5feaa4230a",
+        "ordered_lists": 34,
+        "grade_receipts": [
+          {
+            "revision": "c02a4f79914b5075bcec6c635a2880fd44dad81feb99dd28e3e7e60e185fec8d",
+            "evaluated_at": "2026-12-03T00:08:55.269809+00:00",
+            "case_outcome_sha256": "8051efc6b16e005781a28b3081fcf8dfc14882e28012a5ce5a1ec729a6716598",
+            "case_count": 837,
+            "outcome_sources": []
+          },
+          {
+            "revision": "64c2b388e7f227db0477c73d6ced3cefe7146d65564142118b95182011903d2d",
+            "evaluated_at": "2026-12-03T00:12:54.572868+00:00",
+            "case_outcome_sha256": "8051efc6b16e005781a28b3081fcf8dfc14882e28012a5ce5a1ec729a6716598",
+            "case_count": 837,
+            "outcome_sources": []
+          }
+        ]
+      }
+    ],
+    "selection_manifest_sha256": "b28bb109840f470730d190b341f7a15d4bde3aaab9421bbef66bd09ab8565c3d",
+    "immutable_release_files": 22
+  },
+  "release_evidence_scope": "FULL_ORIGIN_OUTCOME_SELECTION",
+  "public_packs": [
+    {
+      "path": "data/environment/index.json",
+      "sha256": "01dbe908503c321fc1829b864fbc17da9868ca1fd63670d62cbc346726316d43",
+      "datasets": 7,
+      "partitions": 34,
+      "rows": 11957
+    },
+    {
+      "path": "data/external/index.json",
+      "sha256": "b3ccfbd0bb8ba99c667dbfa9250089de3f4cd86c2db625f2d6b5ccb94fc6a58d",
+      "datasets": 10,
+      "partitions": 70,
+      "rows": 6843
+    },
+    {
+      "path": "data/external_live/index.json",
+      "sha256": "91396eb2fb3d7dbf3db12113e1b2ff79c233cb6f0e57c727100909eaee1bbba9",
+      "datasets": 1,
+      "partitions": 1,
+      "rows": 4
+    },
+    {
+      "path": "data/laws/manifest.json",
+      "sha256": "34e357641e5a62f63346ffa18fecd25caaada4c91fb53d8fdb25f869e8e02a1e",
+      "datasets": 5,
+      "partitions": 5,
+      "rows": 375
+    },
+    {
+      "path": "data/monitoring/index.json",
+      "sha256": "fd4964689954aa8b178c09638257be65e1564572f1a7f13c6b4e81d13794cacc",
+      "datasets": 5,
+      "partitions": 5,
+      "rows": 3020
+    },
+    {
+      "path": "data/operations/index.json",
+      "sha256": "5224be632aef51128e8fb19548a0fb61de352da423e27da650568dce56fce135",
+      "datasets": 1,
+      "partitions": 1,
+      "rows": 45
+    },
+    {
+      "path": "data/probability_audit/manifest.json",
+      "sha256": "8f2a9548a6949ad31900bc13a21ad3fe58f4ad921f251b077123822bbadc18b8",
+      "datasets": 12,
+      "partitions": 40,
+      "rows": 3265
+    },
+    {
+      "path": "data/repairs/index.json",
+      "sha256": "ff0964fe209b05d5a70b0d3f18a83015bd228c131553484a4f7bdeeb7869974c",
+      "datasets": 3,
+      "partitions": 3,
+      "rows": 149
+    },
+    {
+      "path": "data/research/manifest.json",
+      "sha256": "745669d9df47149551f8b22fbd7a3876033f2dfdf80be6b91c73df5bc25c0ad5",
+      "datasets": 14,
+      "partitions": 69,
+      "rows": 31243
+    },
+    {
+      "path": "data/reviewed/manifest.json",
+      "sha256": "1e817bd3c078fc511cc66cad407e331deec6d3d009618595e61de7f04c151e7d",
+      "datasets": 5,
+      "partitions": 38,
+      "rows": 20824
+    },
+    {
+      "path": "data/selections/index.json",
+      "sha256": "b28bb109840f470730d190b341f7a15d4bde3aaab9421bbef66bd09ab8565c3d",
+      "datasets": 3,
+      "partitions": 3,
+      "rows": 131
+    },
+    {
+      "path": "data/stability/index.json",
+      "sha256": "e2c0c5a67c011fe2a6fee23256369ab3a96015165aa4248fa62c65ae077adf74",
+      "datasets": 1,
+      "partitions": 1,
+      "rows": 10
+    },
+    {
+      "path": "data/studies/index.json",
+      "sha256": "c3d30411f8fe0b7848d08b1f009c65c8ed90a574079ee499139315a2aa4347fa",
+      "datasets": 8,
+      "partitions": 115,
+      "rows": 63507
+    },
+    {
+      "path": "data/weather_live/index.json",
+      "sha256": "5ffc5f90dc2dedebad3a07b6f135f3d7dd8b3d63276b34b24d22a46ac8775f31",
+      "datasets": 2,
+      "partitions": 2,
+      "rows": 15
+    },
+    {
+      "path": "data/workload_audit/index.json",
+      "sha256": "9abd58ae999fd23470a731b4256a3eef3516882a5224848c05bcd9e827c03797",
+      "datasets": 10,
+      "partitions": 501,
+      "rows": 18792
+    }
+  ],
+  "pages_readback": {
+    "state": "LIVE_HTTP_VERIFIED",
+    "latest_commit": "f33e26254d59835a4ba4305ad0122d93eb628d53",
+    "latest_status": "built",
+    "verified_live_paths": {
+      "index.html": "2b36c51562193253bf57f9c92238c402a4967de547e37bf7790498089b07ce95",
+      "app.js": "2d96b1a3e1e71b7cae0628b8dfd06a8f50f63d7d57144ace5f4d0455d7e742a4",
+      "style.css": "6e2caf2de39d2989077967cc889b8e13ef5a946d721cc60b91714ca9c920c910",
+      "data/status.json": "3c2f038e1661c5c43bb068e30e8bba150072cb84800a990531b9d2171a112b0f",
+      "data/environment/index.json": "01dbe908503c321fc1829b864fbc17da9868ca1fd63670d62cbc346726316d43",
+      "data/environment/environment_results/study-c25285366ef1.json": "c25285366ef1de3de560084011d137b525e2ffc2f95374a553c6bcd2ae51c1d5",
+      "data/external/index.json": "b3ccfbd0bb8ba99c667dbfa9250089de3f4cd86c2db625f2d6b5ccb94fc6a58d",
+      "data/external/external_sources/inventory-f4c8542347d910.json": "f4c8542347d910250ee3f93ee31169f735364f7fcc3edbf0c1fb64c6f328a2d3",
+      "data/external_live/index.json": "91396eb2fb3d7dbf3db12113e1b2ff79c233cb6f0e57c727100909eaee1bbba9",
+      "data/external_live/coverage.json": "9dc2c62e149a9b628d13dc74279fa682e170944a7e31fbe548eac2650bda58fd",
+      "data/laws/manifest.json": "34e357641e5a62f63346ffa18fecd25caaada4c91fb53d8fdb25f869e8e02a1e",
+      "data/laws/law_eligibility.json": "e9eb5e23112918cee557195578ae94821518c7f0e64858cafa61408a706fc9b4",
+      "data/monitoring/index.json": "fd4964689954aa8b178c09638257be65e1564572f1a7f13c6b4e81d13794cacc",
+      "data/monitoring/live_factors.json": "0d18c50a35a6e29b35dd8872ebefec63401bf67d6c6ea878b1135a208c7e5267",
+      "data/operations/index.json": "5224be632aef51128e8fb19548a0fb61de352da423e27da650568dce56fce135",
+      "data/operations/freshness.json": "8744a501b91ef464e6a41663e8c27b04e2769369619dc46856c9e4b8b92b3709",
+      "data/probability_audit/manifest.json": "8f2a9548a6949ad31900bc13a21ad3fe58f4ad921f251b077123822bbadc18b8",
+      "data/probability_audit/h1_scores-00.json": "1d6c29877ef76662a12710c8c3bb2917a4b613f733fbad01afc612e7469c047a",
+      "data/repairs/index.json": "ff0964fe209b05d5a70b0d3f18a83015bd228c131553484a4f7bdeeb7869974c",
+      "data/repairs/outcome_repairs/summary.json": "63a467671d795be96ad2325483822a583859b5d58f0b6327a40e80d447992f21",
+      "data/research/manifest.json": "745669d9df47149551f8b22fbd7a3876033f2dfdf80be6b91c73df5bc25c0ad5",
+      "data/research/players/2026-w13.json": "a00535bfaab0839970dc92080b4b3aef5c0ffd906c1da9055a31033cbfe3520e",
+      "data/reviewed/manifest.json": "1e817bd3c078fc511cc66cad407e331deec6d3d009618595e61de7f04c151e7d",
+      "data/reviewed/factor_support/pass_att-1.json": "6d34c9b4f46e3ca034bbc0c6e71087f61a41ba38615104a8e070f1c3a6bdd265",
+      "data/selections/index.json": "b28bb109840f470730d190b341f7a15d4bde3aaab9421bbef66bd09ab8565c3d",
+      "data/selections/selection_grades/2026-w13-2ec5f6e6e651.json": "2ec5f6e6e651969a4aa5260a9d8c05f988b692c94b7e0d89f24bd8cf008d67da",
+      "data/stability/index.json": "e2c0c5a67c011fe2a6fee23256369ab3a96015165aa4248fa62c65ae077adf74",
+      "data/stability/by-category.json": "ca8fc3286b3fecf5e3199d1e878ed9d4b87215625a569d39af6c7f7603373ee2",
+      "data/studies/index.json": "c3d30411f8fe0b7848d08b1f009c65c8ed90a574079ee499139315a2aa4347fa",
+      "data/studies/rate_factors/w01-01.json": "c6fa02414a4b68b3a76e61cd39f953a6b604cca3759cc5ebe84e692a76074cd5",
+      "data/weather_live/index.json": "5ffc5f90dc2dedebad3a07b6f135f3d7dd8b3d63276b34b24d22a46ac8775f31",
+      "data/weather_live/forecasts.json": "1f7344319b0ab88fe6d2009e221fe072e7d5b1ec7183826fc559376a56323f85",
+      "data/workload_audit/index.json": "9abd58ae999fd23470a731b4256a3eef3516882a5224848c05bcd9e827c03797",
+      "data/workload_audit/workload_experiments/period-all.json": "5125b514b0931d344304c277d18b742c165e2c904b3487a3e535fe9a467211f4"
+    },
+    "historical_build_url": "https://api.github.com/repos/NickNicky19/NFL-matchup-context-lab/pages/builds/1426239691"
+  }
+}

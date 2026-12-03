@@ -6,7 +6,7 @@ from pathlib import Path
 from statistics import mean
 
 from .environment_refresh import view
-from .evaluate import ActionLaw, independence_benchmark, ticket_status
+from .evaluate import c_action_law, independence_benchmark, ticket_status
 from .export import encoded
 from .law_evidence import Evidence
 from .probability_audit import CAPTURE, LOCK, unpack, verify_scope
@@ -52,8 +52,7 @@ def ticket_forecast(cases, selection):
     for row in legs:
         p = row['probs'].get(strength + '_cal')
         if p is not None:
-            under, push, over = p
-            law = ActionLaw(over, under, push)
+            law = c_action_law(p)
             if law.push != 0:
                 raise ValueError('H1 requires a half-point zero-push forecast')
             groups[row['g']].append(law.over if side == 'over' else law.under)

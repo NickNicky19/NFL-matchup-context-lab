@@ -9,6 +9,7 @@ const indices = [
   ['weather_live', './data/weather_live/index.json'],
   ['selections', './data/selections/index.json'],
   ['probability_audit', './data/probability_audit/manifest.json'],
+  ['review35', './data/review35/index.json'],
   ['ticket_sensitivity', './data/ticket_sensitivity/index.json'],
   ['workload_audit', './data/workload_audit/index.json'],
   ['repairs', './data/repairs/index.json'],

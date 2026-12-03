@@ -6,7 +6,7 @@ from math import fsum, isclose
 from random import Random
 from statistics import mean
 
-from .evaluate import ActionLaw, BINARY_DECISIVE, probability_scores
+from .evaluate import BINARY_DECISIVE, c_action_law, probability_scores
 
 STRENGTHS = ("0", "0.5", "1")
 CONFIDENCE = (0., .5, .6, .7, .8, .9, 1.)
@@ -33,22 +33,21 @@ def score_panel(rows, method):
     stats = Counter()
     laws, full, residuals = [], [], []
     for r in rows:
-        p = r["probs"].get(method)
-        law = None if p is None else ActionLaw(over=p[2], under=p[0], push=p[1])
+        law = c_action_law(r["probs"].get(method))
         laws.append((r["id"], r["verdict"], law))
         stats[r["verdict"]] += 1
         if r["verdict"] in ("OVER", "UNDER"):
             strength = method.split("_")[0]
             if strength in STRENGTHS:
                 residuals.append(r["points"][strength] - r["actual"])
-        if p is None:
+        if law is None:
             continue
-        if p[1] != 0:
+        if law.push != 0:
             raise ValueError("The H1 half-point panel contains positive push mass")
-        pick = direction(p[2])
+        pick = direction(law.over)
         stats[pick] += 1
         if r["y"] is not None:
-            full.append((p[2], r["y"]))
+            full.append((law.over, r["y"]))
             if pick != "abstain":
                 stats[pick + ("_wins" if (pick == "over") == bool(r["y"]) else "_losses")] += 1
     score = probability_scores(laws, convention=BINARY_DECISIVE)
@@ -111,7 +110,7 @@ def paired_panels(all_rows, previous):
         for r in all_rows:
             if r["k"] != cat or r["probs"].get(a) is None or r["probs"].get(b) is None:
                 continue
-            p, q = r["probs"][a][2], r["probs"][b][2]
+            p, q = c_action_law(r["probs"][a]).over, c_action_law(r["probs"][b]).over
             d = [(p-y)**2 - (q-y)**2 for y in (0, 1)]
             if r["y"] is not None:
                 differences.append(d[r["y"]])
@@ -198,18 +197,18 @@ def outcome_confidence(all_rows, selected):
     groups = defaultdict(list)
     for r in all_rows:
         for method in [s + "_" + level for s in STRENGTHS for level in ("cal", "raw")]:
-            for side, index in (("under", 0), ("over", 2)):
+            for side in ("under", "over"):
                 group = groups["All available external offers", method, side, r["k"]]
                 if (probs := r["probs"].get(method)) is not None:
                     truth = None if r["y"] is None else int(r["y"] == int(side == "over"))
-                    group.append((r, probs[index], truth))
+                    group.append((r, getattr(c_action_law(probs), side), truth))
     for item in selected:
         if item["method"] == "website":
             continue
         for i in item["ids"]:
             r = all_rows[i]
             side = item["side"]
-            prob = r["probs"][item["method"].split("_")[0] + "_cal"][2 if side == "over" else 0]
+            prob = getattr(c_action_law(r["probs"][item["method"].split("_")[0] + "_cal"]), side)
             truth = None if r["y"] is None else int(r["y"] == int(side == "over"))
             groups["Frozen Top 12 selections", item["method"], side, "All"].append((r, prob, truth))
     return confidence_groups(groups)
