@@ -1,0 +1,23 @@
+{
+  "version": "lab-observed-selection-v1",
+  "registered_at": "2026-12-03T00:02:34.352809+00:00",
+  "state": "RESEARCH",
+  "owner": "Context Lab",
+  "cohort": "First complete, board-bound Lab selection freeze per season and week. Require source issue <= public source commit <= first Lab board observation <= selection creation <= persistence < earliest slate kickoff. Use a later-observed Lab origin; Wednesday-primary and Thursday-origin procedures remain separate.",
+  "original": "Retain Website's original selected DK-first/Sleeper-fallback ordinary lean, abstentions and ordered Top 12 on each side directly from the board. First six are the literal prefix. Replaying the selector from a complete pregame board must match source membership, order and rounded scores exactly.",
+  "challengers": [
+    "alpha 0",
+    "alpha 0.5",
+    "alpha 1"
+  ],
+  "point": "Use exact source forecast_base, its attribution, and registered CPython 3-decimal factor/2-decimal point formula on the ten numerical categories. Exclude anytime TD and chart-PPR. For Top selection retain the original literal provider projection/line role test.",
+  "ordinary": "For each real exact book/line separately record both strict greater-or-less and source category margin policies at each alpha, including secondary offers. Retain each abstention. Original Website leans apply only to its selected external line; model lines are ineligible.",
+  "rank": "Evaluate each alpha on Website primary external lines and identical fixed role, injury, snap, projection and category gates; use the verified v3 scaled-gap algorithm including stored-score rounding, stable input order, and one candidate per player per side. Independently select each side up to 12 and preserve first six. Retain unfilled slots. Whole-ticket statistical all-hit requires six original wins. No leg replacement.",
+  "probability_rank": "Withhold until a calibrated, authorized law exists for the exact offered book, line, period, issuance and action contract at the freeze. No point-gap probability ranking.",
+  "grade": "Use authenticated, congruent final game identities, unchanged kickoff and known player participation with a known category total. Keep missing/DNP/void/push/injury-shortened distinct, statistical outcomes separate from venue dispositions. Preserve amendments by version and outcome source. Report both sides, coverage, abstentions, unknown, unfilled and ticket outcomes across all weeks without tuning.",
+  "future": "Never replace the first frozen slate when an upstream board changes. Missed whole-slate deadlines remain missed. This research origin does not consume an execution account or alter the independently registered W14–18 opportunity study.",
+  "upstream": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+  "build_sha256": "2e21a75c016ad97597c3456c5ff7cdcc9e9926ab4e845f8da5673c5873143f55",
+  "scoring_sha256": "2f99a10341024de523853d71011737d40b88edde1781bb45d2b9dadf5ae617a9",
+  "utility": "No production change, wager, probability admission or minimum accuracy claim."
+}
