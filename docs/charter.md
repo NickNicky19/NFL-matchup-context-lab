@@ -69,3 +69,7 @@ The December 2 corrective specification continues the preceding 26 sections. The
 46. Register fixed comparisons, evaluate all eligible outcomes, preserve negative results and grade witnessed prospective products only from later final revisions.
 47. Present comparable ranks with explicit definitions, coverage, scope and direction. Distinguish statistical prediction changes from probabilities.
 48. Publish verified derived evidence, tests, reproducible owner cases, revisions and outstanding acceptance gates. Existing producer ownership and study registrations continue.
+
+### Owner expansion, Sections 49–55
+
+Section 49 extends the Lab to separately issued pregame joint offense-versus-defense play distributions. Section 50 adds QB, RB, receiver and team targets while retaining all twelve original categories. Section 51 requires exact official credit, ordered-play, denominator, sack, punt, passer-rating and venue contracts. Section 52 adds Q1–Q4, regulation halves, overtime, regulation and full-game views and coherent period forecasts. Section 53 adds team offense, defense, special teams and comparisons against numerical and rank-based controls. Section 54 requires field-level provenance, timing, availability, rights and incremental predictive value. Section 55 prioritizes statistical verification, real prospective evidence and independent reproduction. Existing producer ownership, prospective cohorts, fit coordination and historical records remain authoritative.
