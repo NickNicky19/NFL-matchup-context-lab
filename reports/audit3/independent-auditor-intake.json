@@ -1,0 +1,29 @@
+{
+  "schema": "nfl-lab-audit3-independent-chatgpt-intake-v1",
+  "observed_utc": "2026-12-03T21:04:09.135530+00:00",
+  "source_sha": "9f0fb2cecde7692f09b1df467b24536ad77bf0c3",
+  "public_verification_sha": "7e898a6d0751d717ceeff2db2df8a0681275a82d",
+  "pages_sha": "25c9b7ec8ee8743b7e108262ead9ba43d20582f5",
+  "scope": "Independent owner-designated auditor reply, observed after sending seven files. The Lab recorded the public-safe findings from the recipient’s response.",
+  "delivery": "Verified by recipient",
+  "attachment_count": 7,
+  "zip_sha256": "0f6f4026bfddfa528313d9b87261210e9a7783123c4029d2ea71a4fa9443a94f",
+  "manifest_payloads_verified": 395,
+  "zip_entries": 396,
+  "uncompressed_manifest_payload_bytes": 442385143,
+  "checked_by_recipient": [
+    "SHA and size of every manifest member and the six detached-file hashes",
+    "Git bundle object connectivity and archived source files against their actual commits",
+    "Recorded HTTP file hashes against Git contents and the Pages commit",
+    "Independent reconstruction of all 512 defensive groups and the Cleveland RB reception denominators",
+    "All 2,303 corrected offer identities, statistical Brier controls and original ordered first-six Under weeks",
+    "Three numerical-arm MAEs on 8,664 eligible and 7,159 known outcomes and the historical upper-bound factor cohort",
+    "233 unique requirement records with preserved audit attribution"
+  ],
+  "science": "No material numerical or integrity discrepancy found in the checks performed. No prospective forecast or policy was admitted.",
+  "not_independently_executed": [
+    "Entire exact-runtime offline suite. Auditor had CPython 3.13.5 and SQLite 3.46.1; sealed Linux package requires CPython 3.12.14.",
+    "A fresh download of all 1,229 live URLs or a Chromium rerun in the receiving session. The Lab has standalone receipts for both."
+  ],
+  "status_of_new_cross_owner_contracts": "Auditor delivery is separate from native feature admission or a readback by Website/A/B/C."
+}
