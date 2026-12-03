@@ -8,10 +8,10 @@ import {
 const $ = selector => document.querySelector(selector);
 const page = $('#page');
 const size = 30;
-const fields = ['season','week','position','category','team','opponent','player','event','model','context_type','status','side','arm','strength','cohort','period','book','group','capacity','source_dataset','view'];
+const fields = ['season','week','position','category','team','opponent','player','event','model','context_type','status','side','arm','strength','cohort','period','book','group','capacity','source_dataset','view','stage_name'];
 const commonFields = ['position','category','team'];
-const labels = {player_id:'Player ID', status:'Qualification', event:'Event', model:'Model version', context_type:'Context type',group:'Tendency group',capacity:'Selection capacity',source_dataset:'Source dataset'};
-const plural = {position:'positions', category:'categories', team:'teams', opponent:'opponents', player:'players', event:'events', model:'models', context_type:'context types', status:'statuses', season:'seasons', week:'weeks', side:'sides',arm:'arms',strength:'strengths',cohort:'cohorts',period:'periods',book:'books',group:'groups',capacity:'capacities',source_dataset:'source datasets',view:'grade editions'};
+const labels = {player_id:'Player ID', status:'Qualification', event:'Event', model:'Model version', context_type:'Context type',group:'Tendency group',capacity:'Selection capacity',source_dataset:'Source dataset',stage_name:'Scientific stage'};
+const plural = {position:'positions', category:'categories', team:'teams', opponent:'opponents', player:'players', event:'events', model:'models', context_type:'context types', status:'statuses', season:'seasons', week:'weeks', side:'sides',arm:'arms',strength:'strengths',cohort:'cohorts',period:'periods',book:'books',group:'groups',capacity:'capacities',source_dataset:'source datasets',view:'grade editions',stage_name:'scientific stages'};
 const repo = 'https://github.com/NickNicky19/NFL-matchup-context-lab';
 let seq = 0;
 let view;
@@ -26,6 +26,7 @@ const categoryNames = {
   rush_rec_yds:'Rushing + receiving yards', anytime_td:'Anytime touchdown', fpts:'Fantasy points',
 };
 function display(key,value) {
+  if (key==='season' && Number.isInteger(value)) return String(value);
   if (key==='week' && value==='~') return 'Pooled / unspecified';
   if (key==='category' && value!=null) return categoryNames[value] || words(value);
   return format(value);
@@ -104,6 +105,9 @@ function researchOrigins() {
     ['Historical Top Picks','picks','selection_capacity','Exposed W9–12 comparisons'],
     ['Statistical probabilities','offers','h1_scores','Case-level replay on historical thresholds'],
     ['Exact-offer qualification','offers','probability_research','Settlement, calibration and missing coverage'],
+    ['Expanded target results','accuracy','expanded_matched_effects','Paired errors for 2025 and 2026'],
+    ['Probability confidence','offers','h1_confidence_thresholds','Issued probabilities and observed hit rates'],
+    ['Weekly research issues','status','weekly_play_issue_status','Pregame commitments and final outcome clocks'],
     ['Source freshness','status','source_freshness','Forecast, injury and weather clocks']
   ];
   return '<section class="directory"><div class="panel-heading"><h2>Forecasts and evaluation</h2></div><div class="lanes">'+items.map(([title,page,id,detail])=>
@@ -285,6 +289,10 @@ async function explorer(name,params,token) {
     const defaults = {
       period_defense:{side:name==='offense'?'offense':'defense',position:'QB',category:'pass_yd',period:'H1',sort:'production_rank'},
       prospective_play_distributions:{category:'plays'},
+      h1_grade_diagnostics:{view:'final',category:'all'},
+      h1_confidence_thresholds:{view:'final',category:'all',side:'chosen'},
+      h1_capacity_editions:{view:'final',side:'under',capacity:'12'},
+      integrity_game_groups:{position:'QB',category:'pass_yd',sort:'production_rank'},
       defensive_rank_support:{position:'QB',category:'pass_yd',sort:'reconciled_rank'},
       coherent_player_opportunities:{category:'pass_att',sort:'point',dir:'desc'},
       defense_rank_comparison:{position:'QB',category:'pass_yd',sort:'native_mean_rank'},
@@ -378,6 +386,15 @@ function drawResults() {
   const visible=rowsMatched.slice(start,start+size);
   const defaults={
     players:['rank','player','position','team','opponent','category','factor','point'],
+    integrity_game_groups:['team','position','category','production_rank','prior_production_rank','known','appearances','group_rank','complete','scheduled_games','efficiency_rank','opportunities'],
+    h1_grade_diagnostics:['view','category','model','eligible','available','graded','scored_games','binary_brier','natural_log_loss','calibration_bias'],
+    h1_confidence_thresholds:['view','category','model','side','minimum_probability','issued','graded','graded_games','mean_named_probability_graded','observed_hit','ci_low','ci_high'],
+    expanded_target_stages:['category','role','stage','stage_name','status','evidence'],
+    expanded_matched_effects:['season','category','period','metric','model','baseline','matched','games','delta','ci_low','ci_high'],
+    expanded_fixed_results:['season','category','period','model','eligible','available','scored','games','mae','brier','log_loss','infinite_log_loss'],
+    expanded_frozen_controls:['season','week','category','period','eligible','supported','abstained','issued_at'],
+    h1_capacity_editions:['season','week','view','model','side','capacity','selected','wins','losses','dnp','unknown','tickets_won'],
+    dependence_yards:['category','model','eligible','forecast_available','matched','games','mae','rmse','bias'],
     defensive_rank_support:['team','position','category','native_rank','native_known','appearances','reconciled_known','reconciled_rank','reconciled_rate_rank','group_v2_rank','reconciled_game_min_rank','reconciled_game_max_rank'],
     coherent_player_opportunities:['team','opponent','category','player','point','team_budget','share','p10','p90'],
     corrected_probability_scores:['view','category','arm','eligible','available','scored','brier','log_loss','dnp','unknown'],
