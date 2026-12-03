@@ -1,0 +1,12 @@
+{
+  "bytes": 793566,
+  "cutoff_utc": "2026-12-03T20:26:35.525321+00:00",
+  "first_kickoff": "2026-12-04T01:15Z",
+  "groups": 84,
+  "issued_utc": "2026-12-03T20:26:35.525321+00:00",
+  "model_registration_commit": "c8de9b6b72136f27cc1874484a7cdbfcb3511c84",
+  "parent_sha256": "cb8be32169c693a20fcca24a4c75c076525c6bf271e684e6c975248489c03e91",
+  "registration_sha256": "41c32eb26491b71507eb752736aba0e1c8374242aed679aabd75358a4a227e94",
+  "sha256": "1b9c0bf46825d390d5862677a85a1423900109e6d78f14cdaff8f401079278d4",
+  "version": "coherent-opportunity-allocation-v1"
+}
