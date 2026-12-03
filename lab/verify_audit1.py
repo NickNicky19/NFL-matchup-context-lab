@@ -539,7 +539,21 @@ def audit(root, cache, *, fetch=False):
     selection = verify_selections(root,cache,book,by_revision,authority,changes,status)
     require({(s['season'],s['week']) for s in selection} == periods, 'Missing historical selection freeze or missed-slate declaration')
     forensic = forensic_grades(root,cache,book,by_revision)
-    return {**({'nonadmitted_forensic_grades':forensic} if forensic else {}),
+    statistical = {}
+    shadow = root/'releases/statistical-thresholds/2026/w13'
+    if shadow.exists():
+        if (shadow/'first_git.json').is_file():
+            from .statistical_grades import witnessed_origin
+            seal = witnessed_origin(root, authority=authority.metadata)
+            proof = parse((shadow/'first_git.json').read_bytes())
+            statistical = {'statistical_threshold_origin':{
+                'state':'Witnessed pregame', 'issued_at':seal['issued_at'],
+                'github_available_at':proof['run']['created_at'],'github_run':proof['run']['id'],
+                'first_kickoff':seal['first_kickoff'], 'case_sha256':seal['exact_private_case_sha256'],
+                'attempted':seal['attempted'],'supported':seal['supported']}}
+        else:
+            statistical = {'statistical_threshold_origin':{'state':'Pending GitHub witness'}}
+    return {**statistical, **({'nonadmitted_forensic_grades':forensic} if forensic else {}),
             'schema':'lab-independent-release-audit-v1','commit':git(root,'rev-parse','HEAD').decode().strip(),
             'outcome_checked_head':status['outcome_checked_head'],'outcome_receipts':observed,'point_grades':grades,
             'origins':results,'selection_freezes':selection,

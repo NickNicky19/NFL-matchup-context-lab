@@ -1,0 +1,23 @@
+{
+  "observed_at": "2026-12-03T01:21:45.550136+00:00",
+  "source": {
+    "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv.gz",
+    "tag": "stats_player",
+    "asset_id": 821648638,
+    "bytes": 806550,
+    "sha256": "9965441e498f196037fba1493bd58739d9f8df87364f2db717a2ccfe21d3914e",
+    "updated_at": "2026-12-02T10:03:08Z"
+  },
+  "known_W13_player_game_rows_in_annual_source": 0,
+  "independently_rebuilt_forecast_targets": 995,
+  "forecast_case_sha256": "ca07f8961a15d82a70dbf99fbbd13cb23728456e140a6005b5ace9e87502759b",
+  "external_persistence": {
+    "created_at": "2026-12-03T01:16:11Z",
+    "event": "push",
+    "head_branch": "main",
+    "head_sha": "312aadefe2424d431c41781d354784652d60acc3",
+    "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47010140618",
+    "id": 47010140618
+  },
+  "same_ordered_private_bytes": true
+}

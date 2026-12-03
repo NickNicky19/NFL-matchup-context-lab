@@ -78,6 +78,20 @@ jobs:
           else
             exit "$rc"
           fi
+      - name: Grade the frozen statistical threshold cohort after authenticated finals
+        id: thresholds
+        if: github.event_name != 'push' && steps.refresh.outputs.degraded != 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          rc=0
+          python -m lab.statistical_grades --cache "$RUNNER_TEMP/qualified-inputs" || rc=$?
+          if [ "$rc" = 2 ]; then
+            echo "degraded=true" >> "$GITHUB_OUTPUT"
+          else
+            exit "$rc"
+          fi
       - name: Update source-specific operational clocks
         if: github.event_name != 'push'
         run: python -m lab.freshness
@@ -105,5 +119,5 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: python -m lab.pages
       - name: Surface degraded upstream health after publishing retained research
-        if: steps.refresh.outputs.degraded == 'true' || steps.weather.outputs.degraded == 'true' || steps.external.outputs.degraded == 'true'
+        if: steps.refresh.outputs.degraded == 'true' || steps.weather.outputs.degraded == 'true' || steps.external.outputs.degraded == 'true' || steps.thresholds.outputs.degraded == 'true'
         run: exit 1

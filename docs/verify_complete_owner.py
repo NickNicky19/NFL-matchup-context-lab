@@ -64,6 +64,17 @@ def verify(archive, quick, expected):
                '--probability', payload/'probability', '--out', reviewed, '--receipt', reviewed_receipt)
         tree_same(reviewed, operational/'site/data/review35')
         json_same(reviewed_receipt, operational/'reports/reviewed-deliveries-35.json')
+        freeze = operational/'releases/statistical-thresholds/2026/w13/freeze.json'
+        study = json.loads(freeze.read_bytes())
+        exact = package/'statistical-shadow/statistical-controls.json'
+        check(digest(exact)==study['exact_private_case_sha256'], 'Private statistical forecast commitment differs')
+        if not quick:
+            database, = (payload/'environment').glob('context-history-*.sqlite')
+            projected = work/'prospective-site'
+            detailed = work/'prospective-case-replay'
+            module('lab.statistical_shadow','--database',database,'--private',detailed,'--public',projected,'--replay',freeze)
+            tree_same(projected,operational/'site/data/statistical_shadow')
+            check(digest(detailed/'statistical-controls.json')==digest(exact), 'Original statistical cases do not reproduce')
         site = json.loads(module('lab.publication','--tracked'))
         check((site['sha256'],site['files'],head)==(receipt['site_sha256'],receipt['verified_files'],receipt['source_commit']),
               'Final public contents disagree with the witnessed HTTPS readback')
@@ -77,6 +88,7 @@ def verify(archive, quick, expected):
                     ledger_sha256=hashlib.sha256(observed.read_bytes()).hexdigest(),
                     ticket_pack_sha256=digest(reconstructed/'index.json'),
                     reviewed_deliveries_sha256=digest(reviewed/'index.json'),
+                    statistical_forecast_sha256=digest(exact),
                     reviewed_tables=json.loads(reviewed_receipt.read_bytes())['published_table_rows'],
                     full_research_rebuild=not quick,network_access='disabled during replay',passed=True)
 
