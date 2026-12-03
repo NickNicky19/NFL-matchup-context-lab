@@ -36,7 +36,7 @@ class ProspectiveGrades(unittest.TestCase):
 
     def test_early_missing_cancelled_rescheduled_and_wrong_team(self):
         self.assertEqual(event_status(self.case,[self.batch],'2026-12-05T19:00Z'),'Awaiting post-final statistical revision')
-        for change in [dict(detail='postponed'),dict(completed=False),dict(away='C'),dict(kickoff='2026-12-05T19:00Z')]:
+        for change in [dict(detail='postponed'),dict(completed=False),dict(away='C'),dict(home='A',away='B'),dict(kickoff='2026-12-05T19:00Z')]:
             b=SimpleNamespace(games={'101':dict(self.game,**change)},receipt=self.batch.receipt)
             rows,keys,states=self.grade(data=[self.batch,b])
             self.assertFalse(keys)

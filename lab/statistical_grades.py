@@ -82,9 +82,12 @@ def event_status(case,batches,stat_at):
         game=batch.games.get(case['espn'])
         if not game:
             continue
-        names={environment_db.franchise(t) for t in (game['home'],game['away'])}
-        expected={environment_db.franchise(t) for t in (case['team'],case['opponent'])}
-        if (names!=expected or instant(game['kickoff'])!=instant(case['kickoff'])):
+        season, week, away, home = case['game'].split('_')
+        expected_venue = environment_db.franchise(home), environment_db.franchise(away)
+        actual_venue = environment_db.franchise(game['home']), environment_db.franchise(game['away'])
+        teams = {environment_db.franchise(t) for t in (case['team'],case['opponent'])}
+        if (season!='2026' or week!='13' or actual_venue!=expected_venue or set(actual_venue)!=teams
+                or instant(game['kickoff'])!=instant(case['kickoff'])):
             observed_final=None;disposition='Event or kickoff changed'
         elif game.get('state')!='post' or game.get('completed') is not True or str(game.get('detail','')).lower().strip() in {
                 'cancelled','canceled','suspended','postponed'}:
