@@ -1,0 +1,446 @@
+{
+  "active_policy": "sleeper-matchup-classic-verified-history-v3 full strength",
+  "browser_checks": [
+    "Rendering live HTTPS responses verified with the system CA",
+    "Exercised 102 registered tables, including the matched pilot, reliability diagram and frozen ticket controls.",
+    "Passed Chromium desktop and 320/390/768px checks on 2026 W13 (1,498 real forecasts).",
+    "Checked 19 sections, seven evidence lanes, ordered membership, first-six flags, player/team deep links, sorting, filtering, pagination, downloads and evidence dialogs.",
+    "Verified Leaf, H1 and workload reliability coordinates, sample sizes, uncertainty intervals and empty confidence bins on desktop and mobile."
+  ],
+  "checkpoint_from": "d48b41cca719f4c71f7f429dac82aeb155a83eb6",
+  "complete_https_readback": {
+    "observed_at": "2026-12-03T01:38:53.768954+00:00",
+    "site_sha256": "b5f94d392410c646debc5a8f091348309a81b32b24b10791a3a2651486644141",
+    "source_commit": "e18f4310d297e06072a8067eaa02047f30a920ad",
+    "verified_bytes": 60134276,
+    "verified_files": 954,
+    "website": "https://nicknicky19.github.io/NFL-matchup-context-lab/"
+  },
+  "current_board": {
+    "archived_ppr_contract_unresolved": 2193,
+    "board_player_entries": 742,
+    "current_offers": 901,
+    "depth_entries": 2332,
+    "depth_entries_with_report": 559,
+    "depth_slots": 941,
+    "forecast_cutoff_utc": "2026-12-02T23:47:42.078334+00:00",
+    "injury_observation_transitions": 709,
+    "missing_archive_weeks": [
+      1,
+      2,
+      3
+    ],
+    "num_teams": 32,
+    "numerical_forecasts": 1498,
+    "published_td_events": 194,
+    "qualified_probabilities": 0,
+    "retained_archived_factors": 13649,
+    "retained_player_games": 4646
+  },
+  "exact_offer_status": {
+    "calibrated": 0,
+    "eligible_for_new_fit": 0,
+    "model": "exact-offer-probability-01",
+    "reason": "Exact quote times, complete action and settlement rules, and calibrated model delivery remain unqualified.",
+    "season": 2026,
+    "source_reported_offers": 901,
+    "status": "Unqualified for probability publication",
+    "week": 13
+  },
+  "first_successful_scheduled_refresh": null,
+  "github": {
+    "pages": {
+      "commit": "dfdc8f3e524bb9244d7f026767e386b8475c01d2",
+      "status": "built",
+      "updated_at": "2026-12-03T01:24:53Z",
+      "url": "https://api.github.com/repos/NickNicky19/NFL-matchup-context-lab/pages/builds/1426326957"
+    },
+    "publication_run": {
+      "conclusion": "success",
+      "event": "push",
+      "head_sha": "e18f4310d297e06072a8067eaa02047f30a920ad",
+      "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47012356452",
+      "id": 47012356452,
+      "run_attempt": 1,
+      "run_started_at": "2026-12-03T01:32:08Z",
+      "updated_at": "2026-12-03T01:33:11Z"
+    },
+    "site_tree": "ca9771a694553e920620da3c0cd7160c4a1c467e"
+  },
+  "independently_accepted_by_chatgpt_or_B": false,
+  "last_checked_schedule": {
+    "checked_at": "2026-12-03T01:43:45.858935+00:00",
+    "runs": []
+  },
+  "operational_board": {
+    "checked_at": "2026-12-03T00:41:23.868591+00:00",
+    "issued_at": "2026-12-02T23:47:46.350613+00:00",
+    "lab_run_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47005268229",
+    "outcome_checked_head": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f",
+    "season": 2026,
+    "source_revision": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f",
+    "state": "Current",
+    "upstream_run_url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/actions/runs/46997482176",
+    "week": 13
+  },
+  "operational_clock": "America/Chicago",
+  "operational_commit": "e18f4310d297e06072a8067eaa02047f30a920ad",
+  "origin_replay": {
+    "commit": "e18f4310d297e06072a8067eaa02047f30a920ad",
+    "immutable_release_files": 24,
+    "nonadmitted_forensic_grades": [
+      {
+        "case_count": 1498,
+        "first_git": "010eb905a9cafa9df9cf8ebbf9f15ef7f974ee99",
+        "known": 0,
+        "origin_revision": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f",
+        "scope": "EARLIER_GIT_ONLY_INTERMEDIATE_EXCLUDED_FROM_EVALUATION",
+        "sha256": "1a78578fdccb0798a9700738105087c24c654d5d4a84123d448bfbf2ae74bf09"
+      }
+    ],
+    "origins": [
+      {
+        "board_blob": "58414b695b8937d78ff6dcf582da21b23889bb3f",
+        "board_bytes": 5351570,
+        "board_sha256": "37e907a800133ccdb52f3a0794023746aea91eb28bef9dfda257e63f3301c133",
+        "canonical_origin_sha256": "1e0dc2fcc71030579526e84e962d4f892ea7c73ad90d79201a8cecf1c5eca9fb",
+        "canonical_points_sha256": "cfa24b26a83cfc4abd073e038a67e62925a516c082fbc73c44f09f82fe2d0e2a",
+        "category_counts": {
+          "pass_att": 49,
+          "pass_cmp": 48,
+          "pass_int": 39,
+          "pass_td": 41,
+          "pass_yd": 48,
+          "rec": 395,
+          "rec_yd": 395,
+          "rush_att": 113,
+          "rush_rec_yd": 210,
+          "rush_yd": 161
+        },
+        "event_count": 14,
+        "first_captured_at": "2026-12-02T22:21:59.193637+00:00",
+        "first_lab_persistence": {
+          "commit": "ae7d2e612cb86c285ac9a686fa86f7d780a61582",
+          "factor_input_sha256": "263553fe651d0ed2bb9bdd9fcd6e49b30250e51b5a3e5c016fe5b26cf905c8ab",
+          "git_blob": "1ebeac844e37fe56d937673ac3c4f3556d421f90",
+          "git_committed_at": "2026-12-02T22:25:46Z",
+          "origin_bytes": 113385,
+          "origin_sha256": "1e0dc2fcc71030579526e84e962d4f892ea7c73ad90d79201a8cecf1c5eca9fb",
+          "producer_sha256": "956d8e292c72f9c0788f432f0777751ab14b4b7d4b4c9413f8a9350840be0ddd",
+          "research_manifest_sha256": "b67fb5ac2ffffbd12f6ba1ffd92b687d0662e75b01f9ed42f565a50ec0b7195c",
+          "source_manifest_sha256": "201f5ff1051930618faa74a67cd2365e5d8601fed586894b069a8e9cfae5b5a4",
+          "status_sha256": "4a60b95978189233942c14c6970f3a5730a05eb65df5cd8c3fc97a3f84c4cb48"
+        },
+        "forecast_cutoff": "2026-12-02T12:24:07.051918+00:00",
+        "github_evidence_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/46984904193",
+        "github_persistence_at": "2026-12-02T22:26:01Z",
+        "grading_points_sha256": "cfa24b26a83cfc4abd073e038a67e62925a516c082fbc73c44f09f82fe2d0e2a",
+        "grading_scopes": {
+          "OBSERVED_PREGAME": 1499
+        },
+        "issued_at": "2026-12-02T12:24:12.954391+00:00",
+        "model": "sleeper-matchup-classic-verified-history-v3",
+        "point_count": 1499,
+        "recorded_scopes": {
+          "OBSERVED_PREGAME": 1499
+        },
+        "revision": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+        "schema_version": "lab-point-origin-audit-v1",
+        "season": 2026,
+        "source_committed_at": "2026-12-02T12:24:38Z",
+        "source_repository": "NickNicky19/nicks-expert-nfl-picks",
+        "source_tree": "6f6c9a49d399914446b1753aff59e76fbbfceb43",
+        "source_url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/6894e30222fd6523c31a4bcc726deadd91375fb3/output/data/week.json",
+        "week": 13
+      },
+      {
+        "board_blob": "763283b2aee29d918ecd606eaa46a6c27a17f05a",
+        "board_bytes": 5355173,
+        "board_sha256": "d53e6a9ac763bfe3f956aa591222e6daab50abbc529104194d3918bdd1c55527",
+        "canonical_origin_sha256": "580d4659b4f7f63b5d33255aeedcabcfcad72c8ad910607a7af5a048d25760de",
+        "canonical_points_sha256": "0b1e32fd826afccff20530818d6e0512cbfc2a24f6490e02d6298022698c36a2",
+        "category_counts": {
+          "pass_att": 49,
+          "pass_cmp": 48,
+          "pass_int": 39,
+          "pass_td": 41,
+          "pass_yd": 48,
+          "rec": 395,
+          "rec_yd": 395,
+          "rush_att": 113,
+          "rush_rec_yd": 209,
+          "rush_yd": 161
+        },
+        "event_count": 14,
+        "first_captured_at": "2026-12-03T00:13:23.198364+00:00",
+        "first_lab_persistence": {
+          "commit": "d187a4f1a1c54d480fae26115c736bd3e65b35f9",
+          "factor_input_sha256": "ba8ca43903cf0ca12d2bebc537a55ee20c035c06dccff4f455d2eb793a4126cd",
+          "git_blob": "2ea643f438d541d828d81d14695319c8a1bb868d",
+          "git_committed_at": "2026-12-03T00:14:14Z",
+          "origin_bytes": 113301,
+          "origin_sha256": "580d4659b4f7f63b5d33255aeedcabcfcad72c8ad910607a7af5a048d25760de",
+          "producer_sha256": "ce56457d03aabab9c62cb999fde085b0f44c1769cbfa48808ca89ae780b7a6c4",
+          "research_manifest_sha256": "745669d9df47149551f8b22fbd7a3876033f2dfdf80be6b91c73df5bc25c0ad5",
+          "source_manifest_sha256": "238ce69bfcffdd30b350b29d4c09ababd43b3855b938ca84b87c6aa9c80ed220",
+          "status_sha256": "cbf6a556dbdc0b498453c2a619a375c22e69e5b9d7a51252df77caf6eaf88998"
+        },
+        "forecast_cutoff": "2026-12-02T23:47:42.078334+00:00",
+        "github_evidence_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/commit/d187a4f1a1c54d480fae26115c736bd3e65b35f9",
+        "github_persistence_at": "2026-12-03T00:36:18.606381+00:00",
+        "grading_points_sha256": "0b1e32fd826afccff20530818d6e0512cbfc2a24f6490e02d6298022698c36a2",
+        "grading_scopes": {
+          "OBSERVED_PREGAME": 1498
+        },
+        "issued_at": "2026-12-02T23:47:46.350613+00:00",
+        "model": "sleeper-matchup-classic-verified-history-v3",
+        "point_count": 1498,
+        "recorded_scopes": {
+          "OBSERVED_PREGAME": 1498
+        },
+        "revision": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f",
+        "schema_version": "lab-point-origin-audit-v1",
+        "season": 2026,
+        "source_committed_at": "2026-12-02T23:48:10Z",
+        "source_repository": "NickNicky19/nicks-expert-nfl-picks",
+        "source_tree": "f5ad6d916ac253154a0711eca43e96ed6274a3ce",
+        "source_url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f/output/data/week.json",
+        "week": 13
+      }
+    ],
+    "outcome_checked_head": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f",
+    "outcome_receipts": [
+      {
+        "bytes": null,
+        "file_revision": null,
+        "first_observed_at": "2026-12-03T00:13:24.523153+00:00",
+        "git_blob": null,
+        "observed_head": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f",
+        "path": "output/data/weeks/2026_w13.json",
+        "previous": null,
+        "root_tree": "f5ad6d916ac253154a0711eca43e96ed6274a3ce",
+        "schema": "lab-week-outcome-v1",
+        "season": 2026,
+        "sha256": null,
+        "source_committed_at": null,
+        "source_repository": "NickNicky19/nicks-expert-nfl-picks",
+        "state": "FILE_ABSENT",
+        "week": 13
+      }
+    ],
+    "point_grades": [
+      {
+        "case_sha256": "71cb866558ff0bccc1d835fd7f5a4257b69deddd395d13fce84737ece553a6b5",
+        "cases": 1499,
+        "first_commit": "010eb905a9cafa9df9cf8ebbf9f15ef7f974ee99",
+        "forecast_revision": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+        "known": 0,
+        "outcome_receipts": [
+          "df6fc456ead0ef44d1c3b6dba13f3a75c2241ab186ac139491307d2653e76905"
+        ],
+        "receipt": "2333961e98ca661979a3d2243ca2e808b7df6a90db2cf9c9f9f251d15b3e4a5f"
+      },
+      {
+        "case_sha256": null,
+        "cases": 1499,
+        "first_commit": "d187a4f1a1c54d480fae26115c736bd3e65b35f9",
+        "forecast_revision": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+        "known": 0,
+        "outcome_receipts": [
+          "df6fc456ead0ef44d1c3b6dba13f3a75c2241ab186ac139491307d2653e76905"
+        ],
+        "receipt": "d460d292cf6cecf63704cb5f455356e79f6262a9f7967dffeef0c259ad9b24f8"
+      },
+      {
+        "case_sha256": "2b3b5254da5876fd095e4c9930ad09d321bd36cb1c2133d0fff10a3b2e11ac7a",
+        "cases": 1498,
+        "first_commit": "bd5af8d8f3d2732783cb6de29785af586ace98cb",
+        "forecast_revision": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f",
+        "known": 0,
+        "outcome_receipts": [
+          "df6fc456ead0ef44d1c3b6dba13f3a75c2241ab186ac139491307d2653e76905"
+        ],
+        "receipt": "1a78578fdccb0798a9700738105087c24c654d5d4a84123d448bfbf2ae74bf09"
+      },
+      {
+        "case_sha256": null,
+        "cases": 1498,
+        "first_commit": "d187a4f1a1c54d480fae26115c736bd3e65b35f9",
+        "forecast_revision": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f",
+        "known": 0,
+        "outcome_receipts": [
+          "df6fc456ead0ef44d1c3b6dba13f3a75c2241ab186ac139491307d2653e76905"
+        ],
+        "receipt": "8ea0a32462a86be196e00ac7c35717a1d0c414b625ecc1e61719dd6bfb574915"
+      },
+      {
+        "case_sha256": "fb4f1465f782c9f596b1b27c03b58da834293e624e3cfd01eb3e77eab05c4bfc",
+        "cases": 1498,
+        "first_commit": "010eb905a9cafa9df9cf8ebbf9f15ef7f974ee99",
+        "forecast_revision": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f",
+        "known": 0,
+        "outcome_receipts": [
+          "df6fc456ead0ef44d1c3b6dba13f3a75c2241ab186ac139491307d2653e76905"
+        ],
+        "receipt": "9f2dd2c527278cd41cbe1989c8daa0d11f3f5f3534571aaa8b716f0228f17ac8"
+      }
+    ],
+    "schema": "lab-independent-release-audit-v1",
+    "selection_freezes": [
+      {
+        "first_git": {
+          "first_git_at": "2026-12-03T00:08:05Z",
+          "first_git_commit": "ac39c3b5d1e0f37746f3f9c026a62cb13ab1da7d",
+          "persistence_evidence_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47000720364",
+          "public_persistence_at": "2026-12-03T00:08:08Z",
+          "state": "VERIFIED_PRE_SLATE"
+        },
+        "freeze_sha256": "489c30a10fac5709ecc79d245d77c42bd1c8c742bd1b5e8df8835540a3679d07",
+        "grade_receipts": [
+          {
+            "case_count": 837,
+            "case_outcome_sha256": "8051efc6b16e005781a28b3081fcf8dfc14882e28012a5ce5a1ec729a6716598",
+            "evaluated_at": "2026-12-03T00:08:55.269809+00:00",
+            "outcome_sources": [],
+            "revision": "c02a4f79914b5075bcec6c635a2880fd44dad81feb99dd28e3e7e60e185fec8d"
+          },
+          {
+            "case_count": 837,
+            "case_outcome_sha256": "8051efc6b16e005781a28b3081fcf8dfc14882e28012a5ce5a1ec729a6716598",
+            "evaluated_at": "2026-12-03T00:12:54.572868+00:00",
+            "outcome_sources": [],
+            "revision": "64c2b388e7f227db0477c73d6ced3cefe7146d65564142118b95182011903d2d"
+          }
+        ],
+        "masks_sha256": "9ef4c8637bff5080fd611803e50a9f4580b60c7a2b8d95824bb5bf5feaa4230a",
+        "ordered_lists": 34,
+        "private_packet_sha256": "3e8b55a7d95f54ab73ddca38a75f9c62784d5c46321d22865e721021f8915a5f",
+        "season": 2026,
+        "week": 13
+      }
+    ],
+    "selection_manifest_sha256": "b28bb109840f470730d190b341f7a15d4bde3aaab9421bbef66bd09ab8565c3d",
+    "statistical_threshold_origin": {
+      "attempted": 995,
+      "case_sha256": "ca07f8961a15d82a70dbf99fbbd13cb23728456e140a6005b5ace9e87502759b",
+      "first_kickoff": "2026-12-04T01:15:00+00:00",
+      "github_available_at": "2026-12-03T01:16:11Z",
+      "github_run": 47010140618,
+      "issued_at": "2026-12-03T01:15:12.362988+00:00",
+      "state": "Witnessed pregame",
+      "supported": 851
+    }
+  },
+  "original_restricted_workbooks_public": false,
+  "original_workbook_rows": {
+    "formula_cell": 59,
+    "reconciliation": 61460,
+    "sheet": 46,
+    "source_assertion": 126513,
+    "source_row": 112413,
+    "workbook": 3
+  },
+  "owner_package": {
+    "bytes": 194538344,
+    "filename": "nfl-lab-audit1-complete-owner-20261203.zip",
+    "independent_packs": 2,
+    "inner_evidence_members": 1122,
+    "outer_members_excluding_manifest": 45,
+    "sha256": "1a42d592a089adf126b06a6da8d5cee90e030289892e176a405124217990b296"
+  },
+  "owner_replay": {
+    "archive_sha256": "1a42d592a089adf126b06a6da8d5cee90e030289892e176a405124217990b296",
+    "full_research_rebuild": true,
+    "ledger_sha256": "a1c8a47e3035461c9292d0158b777ba5393b0f8127f4aa1960d3f11bf7176f66",
+    "network_access": "disabled during replay",
+    "observed_http_at": "2026-12-03T01:38:53.768954+00:00",
+    "operational_commit": "e18f4310d297e06072a8067eaa02047f30a920ad",
+    "outer_payload_files": 45,
+    "passed": true,
+    "research_commit": "010eb905a9cafa9df9cf8ebbf9f15ef7f974ee99",
+    "reviewed_deliveries_sha256": "c02c63eed102f50d475eee401d9dc121e3e1fe22c6a33a0066f364a0e6f12e28",
+    "reviewed_tables": {
+      "reviewed_delivery_inputs": 25,
+      "reviewed_h1_panels": 505,
+      "reviewed_h1_reliability": 5050,
+      "reviewed_h2_scales": 28,
+      "reviewed_selected_reliability": 120,
+      "website_capture_members": 35,
+      "website_capture_personnel": 5,
+      "website_capture_sources": 32,
+      "website_capture_venues": 14,
+      "website_context_origins": 3
+    },
+    "site_files": 954,
+    "site_sha256": "b5f94d392410c646debc5a8f091348309a81b32b24b10791a3a2651486644141",
+    "statistical_forecast_sha256": "ca07f8961a15d82a70dbf99fbbd13cb23728456e140a6005b5ace9e87502759b",
+    "test_result": "Ran 211 tests in 1.748s",
+    "ticket_pack_sha256": "2502704e43636b1f90f2773620488f5c99a195687631b7f7d709ca79195cab53"
+  },
+  "public_import_sha256": "c02c63eed102f50d475eee401d9dc121e3e1fe22c6a33a0066f364a0e6f12e28",
+  "public_scientific_tag": {
+    "commit": "e18f4310d297e06072a8067eaa02047f30a920ad",
+    "github_source_zip_sha256": "b07df0344b41362b6f84e4c3ebb7aa3af2ec1395b1e630053ad5b15da0dd9ed5",
+    "local_source_zip_sha256": "e1b606ae0a90adeb76d7c2c9c6557bab1fd1d2cdca57d59b268a09ec91e0f400",
+    "matching_source_files": 1372,
+    "public_release": "https://github.com/NickNicky19/NFL-matchup-context-lab/releases/tag/2026-w13-independent-audit-1",
+    "published_at": "2026-12-03T01:43:01Z",
+    "release_id": 467136766,
+    "source_zip": "https://github.com/NickNicky19/NFL-matchup-context-lab/archive/refs/tags/2026-w13-independent-audit-1.zip",
+    "tag": "2026-w13-independent-audit-1"
+  },
+  "public_tree_audit": {
+    "byte_matches": [
+      "evidence-public/weather/live/nws/0ca054bc7621afde78619c53461586e035c455224a2a0df28ef75ff1554f647e.json",
+      "evidence-public/weather/live/nws/23c1056e987ddccdccbb0883ba060130793cb043f194e7d8434efa495c376b00.json",
+      "evidence-public/weather/live/nws/2fb222ce9f9fd5f31b0d3e900cecb87b4b4e33506b679619280e22cb6c5677d6.json",
+      "evidence-public/weather/live/nws/38bcf401ec5643788d0d9018e259f64502943bd01b2549fc36ec5cb522496d88.json",
+      "evidence-public/weather/live/nws/3d50431f992f2523f3526c6744f2af8c9cdbd2a61dd45d08072a45fe99d3f26b.json",
+      "evidence-public/weather/live/nws/46a9dd2d8d6c1df54c1179bbcf01ed1e024b788838fc24f75fdba673d0a8099b.json",
+      "evidence-public/weather/live/nws/6921a9c2acf28c8e084da92f88b82fbc6464f31c7f8e2a1414e42e3f9aa968b8.json",
+      "evidence-public/weather/live/nws/7c4e54cdb89d263f459f609fe1fa11122399ec4bb8585fbe362232ce6358f47c.json",
+      "evidence-public/weather/live/nws/8d4a19a91a62c65b96fa5df8d6f0dbef348d0cd58a5992a5a7a4e96592b33eb4.json",
+      "evidence-public/weather/live/nws/abf72dc75b44911bfdaeed0d07855055b3ff12ea5453b9838acccd2440491e44.json",
+      "evidence-public/weather/live/nws/c27299a035a79a4548695939c82efb7c2393b748a7f1a3daef3ca9aba6828260.json",
+      "releases/selections/2026/w13/freeze.json",
+      "site/data/environment/event_identity/2026-535c56937ad5.json",
+      "site/data/environment/station_observations/2026-21ffe7c9939b.json"
+    ],
+    "distinct_compared_digests": 345,
+    "git_blobs_scanned": 1501,
+    "locked_source_digests": 220,
+    "main_commit": "e18f4310d297e06072a8067eaa02047f30a920ad",
+    "observed_at": "2026-12-03T01:43:49.097431+00:00",
+    "original_attachment_digests": 74,
+    "owner_and_case_digests": 53,
+    "privacy_issues": []
+  },
+  "reviewed_integration_commit": "f4a8e24c9183776caaf8cd1a3abf719e49563954",
+  "scheduler_transition_performed": false,
+  "schema": "lab-audit-checkpoint-v2",
+  "section35_input_registry": "registry/reviewed-deliveries-35.json",
+  "session_c_ack": {
+    "body_sha256": "3cc831fc4a6478eb183f98d5a6b3be03b35c330d1b6cf5fd24c961cb94ab184a",
+    "created_at": "2026-12-03T01:13:07Z",
+    "html_url": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/pull/65#issuecomment-7364090691",
+    "id": 7364090691,
+    "issue_url": "https://api.github.com/repos/NickNicky19/NFL-forecasting-NGS-C/issues/65",
+    "updated_at": "2026-12-03T01:13:07Z"
+  },
+  "source_and_owner_replays": "Lab executed",
+  "sources": {
+    "C_historical": "ca000fdbb69e9bc2b8480c396b0c92b7d5030848",
+    "C_integration": "42efa9b1668b579e8c1dc817b8e27d0ae302085a",
+    "Website_release": "6da3f3ee137fdd08a3cf227efe0e4093d315c9de"
+  },
+  "unresolved": [
+    "Authentic Week 13 final outcomes have yet to arrive.",
+    "Current exact-offer clocks, admission, calibration and venue settlement are incomplete.",
+    "Original ESPN scoreboard response bytes were not included in the Website capture artifact.",
+    "Historical Week 1\u20133 saved factors were unrecovered.",
+    "Statistical research probabilities condition on known positive offensive use. Independent out-of-sample accuracy and whole-ticket settlement remain unestablished."
+  ],
+  "website": "https://nicknicky19.github.io/NFL-matchup-context-lab/",
+  "workbook_sqlite_sha256": "f4d512969ecedcd26eb55c8c7d029ff57d853eae27c9fc1f5e9aef414a825146",
+  "workflow_trigger": "workflow_dispatch"
+}

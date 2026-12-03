@@ -36,3 +36,4 @@ The original Week 13 selection packet and later numerical issuances have separat
 - [First-six probability and dependence benchmarks](reports/first-six-dependence.md), [outcome reconciliation](reports/outcome-repairs.md) and [workload results](reports/workload-study.md)
 - [Section 35 Website and Session C import, venue crosswalk and scoring contracts](reports/reviewed-deliveries-35.md)
 - [Prospective Week 13 statistical controls and their original issuance](reports/w13-statistical-shadow.md)
+- [Independent audit release, deployment and owner replay](reports/independent-audit-1.md)

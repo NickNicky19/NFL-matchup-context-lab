@@ -41,3 +41,13 @@ The 528 files in the public GitHub audit ZIP matched the local review source ind
 - SQLite, partitioned JSON and a fast-forward-only Pages branch were selected to operate without paid infrastructure. Raw private exports, individual prices, restricted models and private execution inputs reside in the owner handoff. Integrated Website/A/B/C exports stay in research status pending independent admission.
 
 [Migration inventory](migration.md) · [Source repair audit](handoff-review.md) · [Forecast experiments](reproduction.md) · [Registered sensitivity](weekly-stability.md) · [Probability assets](sources-law-audit.md) · [Multiseason environment](environment.md) · [Independent reviewer instructions](../docs/independent-review.md)
+
+## Corrective audit follow-up
+
+The operational Lab commit was `e18f4310d297e06072a8067eaa02047f30a920ad` on main. The full website matched 954 verified HTTPS files (60,134,276 bytes), SHA-256 `b5f94d392410c646debc5a8f091348309a81b32b24b10791a3a2651486644141`. 102 interactive tables were exercised across 19 sections at desktop and mobile widths. The complete owner ZIP is 194,538,344 bytes, SHA-256 `1a42d592a089adf126b06a6da8d5cee90e030289892e176a405124217990b296`. The network-disabled replay verified the original input databases, the historical studies, Section 35, prospective issuance, final site bytes and the deployed suite. Ran 211 tests in 1.748s. [Operational receipt](independent-audit-1.json)
+
+A completed schedule-triggered refresh was still unobserved when this package was sealed. The earlier successful manual and push receipts retain their actual event types. [Live schedule history](https://github.com/NickNicky19/NFL-matchup-context-lab/actions/workflows/research.yml?query=event%3Aschedule)
+
+The original Sheets intake and manual checks above retain their original observation dates. The newer receipt supersedes their operational status. The scheduled ChatGPT NFL Matchup Dashboard remains under owner control. Keep its current monitoring until a genuine scheduled verification and separate owner authorization. [Full checkpoint](independent-audit-1.md)
+
+The public scientific tag is `2026-w13-independent-audit-1` at `e18f4310d297e06072a8067eaa02047f30a920ad`. All 1,372 files in GitHub’s downloadable source matched the local archive. [Public audit release](https://github.com/NickNicky19/NFL-matchup-context-lab/releases/tag/2026-w13-independent-audit-1)

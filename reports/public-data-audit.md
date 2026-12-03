@@ -26,3 +26,5 @@ The eight-pack publication check independently recomputed every partition digest
 ## Corrective audit publication rules
 
 The current pack publishes derived ordered ranks, player and event identities and statistical dispositions. The publisher rejects per-leg lines, individual prices, raw quotes, book, scaled gap or private locators inside the selection tables. Public grade snapshots commit to privately retained case bytes. Source registries publish permitted metadata, coverage and checksums. The original workbooks, study CSVs, market rows, archive files, model source artifacts, private replay databases and the owner ZIP are stored outside the public checkout.
+
+The corrective checkpoint scanned 1,501 historical Git blobs against 345 distinct intake, case and owner-artifact digests. The 14 exact matches were inspected public NWS responses, previously released Lab environmental partitions, and the public aggregate selection commitment. No private workbook, restricted provider body, model artifact or account credential was identified. [Scope and observed matches](independent-audit-1.json)
