@@ -1,0 +1,20 @@
+{
+  "id": "w13-statistical-threshold-shadow-v1",
+  "owner": "NFL Matchup & Context Lab",
+  "scope": "One prospective, Lab-observed Week 13 cohort, at its actual issuance time before the first NFL kickoff. Statistical exceedance conditional on the original definition of verified offensive use. Research only.",
+  "references": {
+    "method_registration": "89f593087592f93b7d79c4a935042b68b5b71900",
+    "method_file": "docs/registrations/workload-defense-threshold-v1.json",
+    "method_sha256": "545af9956e8eac7a46c4730200fc7a87323be32b172ad34c85e988a88ae09ee7",
+    "player_and_schedule_database_sha256": "3ec0229bf6edfd21ed3e8f7465671fd05f16b8d8f3197da8b6929d5074e82139",
+    "existing_forecast_implementation": "f4a8e24c9183776caaf8cd1a3abf719e49563954",
+    "frozen_nflverse_sources": "registry/environment-sources.json"
+  },
+  "population": "Use all ten fixed QB, RB, WR and TE role/category thresholds in the cited registration. Apply its unchanged SeasonState.forecast_week eligibility, through 2026 W12, to the already captured W13 league schedule. Retain every attempted target, including support abstentions. Verify game, team and exact GSIS identity. Hash exact rows privately. Publish role/category capacity, kickoff range, source receipts and the cohort digest.",
+  "arms": ["threshold-role-empirical-v1", "threshold-player-empirical-v1", "neutral-0.5-on-supported-frame"],
+  "procedure": "Use the two fixed empirical controls at all registered thresholds and an exact 0.50 reference on the same supported frame. No new fit, feature selection, tuning, calibration, threshold search, market offers, learned action model or ranked ticket.",
+  "clock": "The actual initial write sets the Lab issuance. Record a durable GitHub observation of the first committed content before the earliest kickoff. Reject a newly issued packet after that kickoff. Retain the frozen source games, support, exact probabilities and scope on replay. This origin is distinct from the Wednesday and Thursday producer studies.",
+  "outcomes": "Admit a new result revision only with independently sourced final event status, original kickoff and teams unchanged, qualified exact player/event/role/team, verified positive offensive-use evidence and an explicitly known statistical component. An explicit zero is allowed. Never infer DNP, action or void from an absent row. Hold a changed kickoff or event identity for review. A later source revision retains the original packet and every earlier grade.",
+  "comparison": "Primary paired Brier difference is player empirical minus role empirical on the same outcome mask, separately for every role/category. Report neutral, role and player Brier, natural-log loss, bias, forecast and outcome coverage, games, unknowns, statistical DNP if explicitly known, and absences. With one prospective week, report individual-game sensitivity, valid matched denominators, and avoid claims of established calibration. No admission rule or changes to production.",
+  "authority": "Use only previously retained public research inputs and previously implemented deterministic controls. No additional execution account, model fit, cross-repository writer or paid input."
+}

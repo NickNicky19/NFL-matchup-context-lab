@@ -45,3 +45,5 @@ python docs/verify_owner_handoff.py /private/path/nfl-lab-owner-offline-audit-20
 ```
 
 The public source ZIP covers the released aggregates and software. The owner ZIP includes restricted inputs for authorized reviewers.
+
+The reviewed Session C and PR 29 Website release can be rebuilt from the complete owner supplement using the command in the delivery report. The public HTTPS verifier opens every review partition and compares its score, identity, availability and reliability fields to the original H1 handoff and selected bins. Supply the pinned Lab commit to `python docs/verify_reviewed_deployment.py --ref <commit>`. [Reviewed delivery report](../reports/reviewed-deliveries-35.md)
