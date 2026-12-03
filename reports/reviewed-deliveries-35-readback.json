@@ -1,0 +1,110 @@
+{
+  "browser": [
+    "Rendering live HTTPS responses verified with the system CA",
+    "Exercised 100 registered tables, including the matched pilot, reliability diagram and frozen ticket controls.",
+    "Passed Chromium desktop and 320/390/768px checks on 2026 W13 (1,498 real forecasts).",
+    "Checked 19 sections, seven evidence lanes, ordered membership, first-six flags, player/team deep links, sorting, filtering, pagination, downloads and evidence dialogs.",
+    "Verified Leaf, H1 and workload reliability coordinates, sample sizes, uncertainty intervals and empty confidence bins on desktop and mobile."
+  ],
+  "https": {
+    "observed_at": "2026-12-03T01:11:32.041164+00:00",
+    "site_sha256": "2f06bda283a890f4d87602e320eb1c8d83ddfe4d4421c2d385579f4cf41a714f",
+    "source_commit": "f4a8e24c9183776caaf8cd1a3abf719e49563954",
+    "verified_bytes": 60125015,
+    "verified_files": 950,
+    "website": "https://nicknicky19.github.io/NFL-matchup-context-lab/"
+  },
+  "pages": {
+    "commit": "bc4dba35478bcc4d6c6b0094f272e272faffa3b5",
+    "status": "built",
+    "updated_at": "2026-12-03T01:10:04Z",
+    "url": "https://api.github.com/repos/NickNicky19/NFL-matchup-context-lab/pages/builds/1426296459"
+  },
+  "site_tree": "60caad92abf2a4a9bda7c5c002f39ac9d0a938a0",
+  "source_record_readback": {
+    "current_exact_offer_coverage": {
+      "calibrated": 0,
+      "eligible_for_new_fit": 0,
+      "model": "exact-offer-probability-01",
+      "reason": "Exact quote times, complete action and settlement rules, and calibrated model delivery remain unqualified.",
+      "season": 2026,
+      "source_reported_offers": 901,
+      "status": "Unqualified for probability publication",
+      "week": 13
+    },
+    "distinct_area_weather_captures": [
+      {
+        "captured": "2026-12-02T20:22:43.536649+00:00",
+        "events": 14,
+        "source": "Earlier Website capture",
+        "windows": 8
+      },
+      {
+        "captured": "2026-12-02T22:23:06.823253+00:00",
+        "events": 14,
+        "source": "Lab FAA area-weather checkpoint",
+        "windows": 14
+      },
+      {
+        "captured": "2026-12-02T23:48:33.353536+00:00",
+        "events": 14,
+        "source": "Website PR 29 artifact",
+        "windows": 10
+      }
+    ],
+    "duplicate_or_conflicting_panels": 0,
+    "h1_keys_matched": 505,
+    "h1_native_reliability_bins_matched": 5050,
+    "manifest_sha256": "c02c63eed102f50d475eee401d9dc121e3e1fe22c6a33a0066f364a0e6f12e28",
+    "native_b_completion_scopes": {
+      "B::B-SIM-pass_cmp-DIRECT_GLM::PRIMARY": [
+        "Native kickoff-left-limit",
+        69,
+        0
+      ],
+      "B::B-SIM-pass_cmp-R3_FTN_LEAF::PRIMARY": [
+        "Native kickoff-left-limit",
+        69,
+        0
+      ]
+    },
+    "observed_at": "2026-12-03T01:10:46.552953+00:00",
+    "outcome_mask": {
+      "decided": 1960,
+      "dnp_category_views": 2,
+      "dnp_unique_player_games": 1,
+      "external_half_point_cases": 2303,
+      "unknown": 341,
+      "verified_bookmaker_void_count": null
+    },
+    "passed": true,
+    "selected_native_bins_matched": 120,
+    "site": "https://nicknicky19.github.io/NFL-matchup-context-lab/",
+    "source_commit": "f4a8e24c9183776caaf8cd1a3abf719e49563954",
+    "table_rows": {
+      "reviewed_delivery_inputs": 25,
+      "reviewed_h1_panels": 505,
+      "reviewed_h1_reliability": 5050,
+      "reviewed_h2_scales": 28,
+      "reviewed_selected_reliability": 120,
+      "website_capture_members": 35,
+      "website_capture_personnel": 5,
+      "website_capture_sources": 32,
+      "website_capture_venues": 14,
+      "website_context_origins": 3
+    },
+    "verified_original_score_file": "95922ae6b2b5a7322c1b8b17b6c568ebd803f7bf012ca701416c0f5795dcb8e9",
+    "verified_partitions": 28,
+    "verified_rows": 5817,
+    "verified_tables": 10
+  },
+  "workflow": {
+    "conclusion": "success",
+    "event": "push",
+    "head_sha": "f4a8e24c9183776caaf8cd1a3abf719e49563954",
+    "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47009062365",
+    "id": 47009062365,
+    "run_started_at": "2026-12-03T01:08:37Z",
+    "updated_at": "2026-12-03T01:10:14Z"
+  }
+}
