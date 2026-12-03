@@ -12,6 +12,7 @@
     {"id":"workload-defense-threshold-v1","state":"REGISTERED_DEVELOPMENT_EXECUTED","owner":"Lab","registration":"docs/registrations/workload-defense-threshold-v1.json","result":"reports/workload-study-v1.json","analysis":"Fixed prior-week estimators and prespecified statistical thresholds on matched target games. No fitted models."},
     {"id":"workload-snap-supplement-v1","state":"REGISTERED_DEVELOPMENT_EXECUTED","owner":"Lab","registration":"docs/registrations/workload-snap-supplement-v1.json","result":"reports/workload-snap-study-v1.json"},
     {"id":"outcome-repairs-v1","state":"EXPOSED_RESEARCH_OVERLAY","owner":"Lab","registration":"registry/repair-study-v1.json","result":"reports/outcome-repairs.json"},
+    {"id":"first-six-dependence-sensitivity-v1","state":"REGISTERED_EXPOSED_EXECUTED","owner":"Lab","registration":"docs/registrations/first-six-dependence-v1.json","inputs":"registry/probability-audit-inputs.json","result":"site/data/ticket_sensitivity/index.json","scope":"Four exposed weeks, no new fit. Conditional product benchmarks and bounds; no identified whole-ticket or venue probability."},
     {"id":"external-source-qualification-v1","state":"RETROSPECTIVE_SOURCE_DIAGNOSTIC","owner":"Lab","registration":"registry/external-study.json","inputs":"registry/external-inputs.json"}
   ]
 }

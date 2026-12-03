@@ -64,3 +64,7 @@ python -m lab.selection_owner --season 2026 --week 13 --private "$PRIVATE_SELECT
 ```
 
 The private ZIP runs directly with Python 3.12. Its offline verification checks every file digest and reconstructs both original and research decisions without a network call. Exact terms, source bytes and per-case private outcomes stay in the owner package. The public commit contains only the authorized ranked identities, aggregate eligibility and grade results, source references, and combined commitments.
+
+## Within-week Website revision
+
+The December 2 reissue shared 1,482 event/player/category numerical identities with the first board. Seventeen original identities left and 16 entered. On shared cases, 789 published points and 794 numerical bases changed. The Classic factor and peer denominator stayed identical in all 1,482. Of 837 original exact offers and 901 reissued offers, 574 retained the same event, player, category, book and threshold. Only six of the original 12 Over offers and four of the original 12 Under offers appeared anywhere in the corresponding reissued Top 12. The first Lab selection packet remains bound to its original lines and ranks. [Per-category revision counts](w13-board-revisions.json) · [Offline comparison](../docs/review_board_revisions.py)

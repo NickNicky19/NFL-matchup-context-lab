@@ -33,3 +33,4 @@ The original Week 13 selection packet and later numerical issuances have separat
 - [Selection and point evidence](releases) and [historical calibration and Top Picks results](reports/probability-first-replay.md)
 - [Multiseason workload registration](docs/registrations/workload-defense-threshold-v1.json) and [prior-snap supplement](docs/registrations/workload-snap-supplement-v1.json)
 - [Chronology and context cutoff checks](reports/context-cutoffs.md) and [source qualification](registry/external-inputs.json)
+- [First-six probability and dependence benchmarks](reports/first-six-dependence.md), [outcome reconciliation](reports/outcome-repairs.md) and [workload results](reports/workload-study.md)
