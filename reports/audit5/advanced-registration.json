@@ -1,0 +1,20 @@
+{
+  "schema": "lab-numerical-preregistration/1",
+  "id": "saved-yardage-consensus-v1",
+  "registry_parent": "NFL Matchup & Context Lab audit 5 section 71",
+  "base_lab_commit": "634199d",
+  "question": "Does agreement between two already published but differently constructed opponent adjustments reduce player-yardage MAE beyond the unchanged provider on their common strictly earlier-week research horizon?",
+  "candidate": "Take the median of the three already cent-rounded saved point forecasts: the unchanged provider, the direction/depth-conditioned tactical-matchups-v1 point and the equal-game role-peer-control-v1 point. No coefficients, optimization, search, fits, clipping changes or new source observations. This equals raw whenever the adjustments straddle raw. A missing contributor is an abstention.",
+  "sources": {
+    "provider_cases.json": "31836c39ea2973c4fdd58bfe8efdea77692684c88540cced986e6ca29c9b3e4b",
+    "role_peer_cases.json": "1fdc9042ac9c8a8802595b95cc9f6cca38f1ad896f07ab2dc63a5f516519da8d",
+    "provider-grades.json": "f4469b18544ff4d3a4e5402d4368a5a5f830012eea7dea5c3e37cf7fc5f3df34"
+  },
+  "cross_owner": "A same-event numerical publication from another owner is admissible only if native origin/cutoff, source revision, exact point functional, participant, event and category match. No numerical mean may be inferred from threshold probabilities. This fixed within-Lab replay does not imply a native cross-owner common origin.",
+  "population": "Use every 2026 W6-12 retained literal-provider case, with separate predeclared tests for passing, rushing and receiving yards. Match season, week, event, stable provider player, category, source provider/raw/half/full points, team, opponent, GSIS and historical position, and require both saved contributor histories to end at week-1. Require both points with three distinct opponent games per source contract. Keep missing forecasts, unknowns and statistical DNP separate; never use final labels for forecast selection.",
+  "grade": "statistical-completion-v3 final-game numeric grade. Use the same known common cases for unchanged provider, half/full Classic, tactical-matchups-v1, role-peer-control-v1 equal-game and the median. No venue settlement. Keep published source labels in their earlier editions.",
+  "evaluation": "Independent category units. Report MAE (primary), RMSE and signed point-minus-actual bias, available points, known outcomes, DNP, unknown, eligible and abstaining counts, games/players/weeks. Report proportions of agreement/ties and changed forecasts, paired MAE differences versus every comparator, and game- and week-cluster bootstrap percentile intervals. For each of the three primary median-minus-raw estimates use 2,000 draws with replacement, seed 20261203, Bonferroni 98.333333% two-sided intervals across categories. Classic and component comparisons are descriptive.",
+  "periods": "No training, model selection or calibration. 2026 W1-11 prior-only history updates the two existing frozen weekly estimators. Evaluation W6-12 is development-exposed. Original historical input availability and millisecond issue equality are not authenticated; the common origin is a retained research as-of-week, not a recovered live issue. Unchanged future Week 13 issues and the W14-18 opportunity study stay separately registered.",
+  "disposition": "An exploratory signal needs favorable MAE and upper paired game and week interval bounds below zero versus the raw provider. Even a signal cannot admit the product; it requires independent prospective evaluation on a predeclared new forecast cohort. No subsequent selection among weights, positions or thresholds.",
+  "prohibitions": "No protected model execution, cross-owner fit, probability/ticket result, release or production change. Roles and scheme are not inferred from the output."
+}

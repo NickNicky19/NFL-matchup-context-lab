@@ -1,0 +1,9 @@
+{
+  "id": "missing-outcome-comparison-bounds-v1",
+  "parent": "634199d63bff19cbb1c42af1994e87ff4d4f6567",
+  "hypothesis": "Determine if completing every unresolved statistical label could reverse the observed direction of point-loss and probability-loss differences on the original eligible identities.",
+  "inputs": {"provider-grades.json":"f4469b18544ff4d3a4e5402d4368a5a5f830012eea7dea5c3e37cf7fc5f3df34","diagnosis-cases.json.gz":"0a3b89e6fb18cb082885d7dc56d87688b15c519c28875b2dea6ff24d2f3f2e31","owner-h1-final-label-delta-v1.json.gz":"65677771a5b187056203d1bacefac5c5056b4e2c2464ad67e4de01c5a0d601ab"},
+  "contrasts": "For each ordinary category compare half and full to raw provider on W6–12 by MAE. On the W9–12 half-point issue compare three calibrated laws, raw full and earlier W6–7 category prevalence to the neutral 0.50 law by binary Brier and natural-log loss; pooled and by category.",
+  "method": "Keep verified numbers and DNPs fixed. For each unresolved point, the minimum and maximum difference in absolute losses lie at or beyond the two predictions. Enumerate integer boundaries, require nonnegative counts, admit signed integer yardage. For each unresolved half-point case consider either Bernoulli outcome. Unknown rows may also be DNP. Sort the row extrema and inspect all possible numbers of additional decisive outcomes, including zero. These are conservative marginal bounds, with no cross-category or shared participation constraints imposed. Emit full per-pair population, games, players, weeks, missingness and bounds. Positive-only lower endpoints mean the challenger is worse on all admissible completions. Store an independently executable calculation.",
+  "scope": "Development-exposed retrospective finite-population sensitivity. No model training, parameter selection, calibration, offers, new player assignments, imputed case-level grades, market settlements, prospective admissions or repeated comparisons to select a candidate."
+}
