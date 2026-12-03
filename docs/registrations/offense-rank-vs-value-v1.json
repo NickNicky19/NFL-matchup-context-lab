@@ -1,0 +1,7 @@
+{
+  "id":"offense-rank-vs-value-v1",
+  "scope":"Secondary fixed-method 2026 W6–12 development. Previous play-distribution results already exposed. No new fitting, tuning or selection use.",
+  "targets":["QB full-game passing yards","RB full-game rushing yards"],
+  "formula":"Keep credit-complete position-group games. Each week compute prior team offense means and prior team defense means (at least three games). Require all 32 on both sides. Compare offense-only, mean of offense and defense in yards, and the mean of their midrank percentiles converted back to yards using nearest-rank prior team-game production. No double multiplication. Label a top-quartile offense against a top-quartile production-allowing defense using only prior cohorts. Match the same qualifying target games across controls.",
+  "report":"Eligible/matched games, error, signed bias, descriptive extreme subgroup, game-block paired intervals for rank vs numerical magnitude, and missing outcomes. Exposed scientific status."
+}
