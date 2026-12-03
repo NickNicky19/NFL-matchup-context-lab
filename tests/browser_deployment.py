@@ -6,9 +6,9 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
-from urllib.error import HTTPError
 from urllib.parse import quote, urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import Request
+from https_readback import complete_response
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = 'https://nicknicky19.github.io/NFL-matchup-context-lab/'
@@ -44,15 +44,11 @@ def verify(url, revision):
         uri = url + quote(path) + '?release=' + revision
         req = Request(uri, headers={'User-Agent': 'NFL Matchup Context Lab independent deployment audit',
                                     'Cache-Control': 'no-cache'})
-        try:
-            with urlopen(req, timeout=35) as response:
-                if response.url != uri or response.status != 200:
-                    raise RuntimeError(f'Unexpected response or redirect for {path}')
-                body = response.read()
-        except HTTPError as err:
-            retry = err.headers.get('Retry-After')
-            reason = f' · Retry-After {retry}' if retry else ''
-            raise RuntimeError(f'{path} returned HTTP {err.code}{reason}') from err
+        status, actual_url, headers, body = complete_response(req)
+        if actual_url != uri or status != 200:
+            retry = headers.get('Retry-After')
+            detail = f' · Retry-After {retry}' if retry else ''
+            raise RuntimeError(f'{path} returned HTTP {status} or redirected{detail}')
         git_id = hashlib.sha1(b'blob ' + str(len(body)).encode() + b'\0' + body).hexdigest()
         if git_id != wanted[path]:
             raise ValueError(f'Deployed {path} differs: expected Git blob {wanted[path]}, received {git_id}')

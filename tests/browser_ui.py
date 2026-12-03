@@ -9,9 +9,9 @@ import mimetypes
 import os
 from pathlib import Path
 import shutil
-from urllib.error import HTTPError
 from urllib.parse import parse_qs, unquote, urlencode, urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import Request
+from https_readback import complete_response
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -53,15 +53,10 @@ def use_system_ca(page, url):
             route.abort()
             return
         request = Request(target, headers={'User-Agent':'NFL Matchup Context Lab acceptance', 'Cache-Control':'no-cache'})
-        try:
-            response = urlopen(request, timeout=35)
-        except HTTPError as error:
-            response = error
-        with response:
-            if not response.url.startswith(url):
-                raise RuntimeError('Hosted asset redirected outside the selected Pages project')
-            route.fulfill(status=response.status, content_type=response.headers.get('Content-Type', 'application/octet-stream'),
-                          body=response.read())
+        status, actual_url, headers, body = complete_response(request)
+        if not actual_url.startswith(url):
+            raise RuntimeError('Hosted asset redirected outside the selected Pages project')
+        route.fulfill(status=status, content_type=headers.get('Content-Type', 'application/octet-stream'), body=body)
     page.route('**/*', respond)
 
 
