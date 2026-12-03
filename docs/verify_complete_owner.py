@@ -55,6 +55,9 @@ def verify(archive, quick, expected):
         observed = work/'operational-ledger.json'
         module('lab.verify_audit1','--root',operational,'--cache',payload/'website','--receipt',observed)
         json_same(observed, package/'operational-ledger.json')
+        historical = work/'probability_audit'
+        module('lab.probability_audit','--cache',payload/'probability','--out',historical)
+        tree_same(historical,operational/'site/data/probability_audit')
         reconstructed = work/'ticket_sensitivity'
         module('lab.ticket_sensitivity','--cache',payload/'probability','--out',reconstructed)
         tree_same(reconstructed,operational/'site/data/ticket_sensitivity')
@@ -86,6 +89,7 @@ def verify(archive, quick, expected):
                     operational_commit=head,site_sha256=site['sha256'],site_files=site['files'],
                     observed_http_at=receipt['observed_at'],test_result=count,
                     ledger_sha256=hashlib.sha256(observed.read_bytes()).hexdigest(),
+                    historical_probability_manifest_sha256=digest(historical/'manifest.json'),
                     ticket_pack_sha256=digest(reconstructed/'index.json'),
                     reviewed_deliveries_sha256=digest(reviewed/'index.json'),
                     statistical_forecast_sha256=digest(exact),

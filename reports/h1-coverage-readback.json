@@ -1,0 +1,195 @@
+{
+  "availability_clarification": "bd131fdb5c5a6e40178a9570a3d8a2f6296e29fc",
+  "available_vs_selected": {
+    "0.5_cal": {
+      "available": 2301,
+      "direction_over": 1575,
+      "direction_under": 723,
+      "eligible": 2303,
+      "graded": 1960,
+      "intentional_ties": 3,
+      "known_statistical_outcomes": 1960,
+      "known_without_probability": 0,
+      "point_forecasts": 2303,
+      "selected": 2298,
+      "statistical_dnp_available": 2,
+      "statistically_unknown": 341,
+      "technically_unavailable": 2,
+      "unavailable_by_category": {
+        "rec": 1,
+        "rec_yd": 1
+      },
+      "verified_bookmaker_voids": null
+    },
+    "0_cal": {
+      "available": 2301,
+      "direction_over": 1545,
+      "direction_under": 748,
+      "eligible": 2303,
+      "graded": 1960,
+      "intentional_ties": 8,
+      "known_statistical_outcomes": 1960,
+      "known_without_probability": 0,
+      "point_forecasts": 2303,
+      "selected": 2293,
+      "statistical_dnp_available": 2,
+      "statistically_unknown": 341,
+      "technically_unavailable": 2,
+      "unavailable_by_category": {
+        "rec": 1,
+        "rec_yd": 1
+      },
+      "verified_bookmaker_voids": null
+    },
+    "1_cal": {
+      "available": 2301,
+      "direction_over": 1563,
+      "direction_under": 738,
+      "eligible": 2303,
+      "graded": 1960,
+      "intentional_ties": 0,
+      "known_statistical_outcomes": 1960,
+      "known_without_probability": 0,
+      "point_forecasts": 2303,
+      "selected": 2301,
+      "statistical_dnp_available": 2,
+      "statistically_unknown": 341,
+      "technically_unavailable": 2,
+      "unavailable_by_category": {
+        "rec": 1,
+        "rec_yd": 1
+      },
+      "verified_bookmaker_voids": null
+    },
+    "neutral": {
+      "available": 2303,
+      "direction_over": 0,
+      "direction_under": 0,
+      "eligible": 2303,
+      "graded": 1960,
+      "intentional_ties": 2303,
+      "known_statistical_outcomes": 1960,
+      "known_without_probability": 0,
+      "point_forecasts": null,
+      "selected": 0,
+      "statistical_dnp_available": 2,
+      "statistically_unknown": 341,
+      "technically_unavailable": 0,
+      "unavailable_by_category": {},
+      "verified_bookmaker_voids": null
+    }
+  },
+  "case_pregrade_revision": "121de616ada5c0298e387044fd49f40118c9bc4d",
+  "case_source_sha256": "cd95a78049ebb7ecbfd98a981e7d94352349b5cee1e39512661b70dfd712f28f",
+  "equivalent_score_partitions": 40,
+  "first_qualified_schedule_at_observation": null,
+  "games": 56,
+  "github": {
+    "pages": {
+      "commit": "2fdd23cd5691adafe8b3620e7c3746344ae50c87",
+      "status": "built",
+      "updated_at": "2026-12-03T02:06:24Z",
+      "url": "https://api.github.com/repos/NickNicky19/NFL-matchup-context-lab/pages/builds/1426414275"
+    },
+    "publication_run": {
+      "conclusion": "success",
+      "event": "push",
+      "head_sha": "bd131fdb5c5a6e40178a9570a3d8a2f6296e29fc",
+      "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47016815470",
+      "id": 47016815470,
+      "run_attempt": 1,
+      "run_started_at": "2026-12-03T02:04:53Z",
+      "updated_at": "2026-12-03T02:06:36Z"
+    },
+    "site_tree": "57f60026b07e7d5dd9939accb3cd7a20de385c90"
+  },
+  "hosted_tests": {
+    "conclusion": "success",
+    "hosted_browser": "success",
+    "hosted_offline_tests": 212,
+    "job_id": 143948227976,
+    "run_id": 47016815470
+  },
+  "independent_ui": [
+    "Rendering live HTTPS responses verified with the system CA",
+    "Exercised 102 registered tables, including the matched pilot, reliability diagram and frozen ticket controls.",
+    "Passed Chromium desktop and 320/390/768px checks on 2026 W13 (1,498 real forecasts).",
+    "Checked 19 sections, seven evidence lanes, ordered membership, first-six flags, player/team deep links, sorting, filtering, pagination, downloads and evidence dialogs.",
+    "Verified Leaf, H1 and workload reliability coordinates, sample sizes, uncertainty intervals and empty confidence bins on desktop and mobile."
+  ],
+  "local_and_hosted_test_suite": 212,
+  "manifest_sha256_at_clarification": "671d196780c6605e5a25eaa0999a42a5574f06e568f1690764cc01a7d0d05528",
+  "manifest_sha256_at_tag": "8f2a9548a6949ad31900bc13a21ad3fe58f4ad921f251b077123822bbadc18b8",
+  "original_audit": "e18f4310d297e06072a8067eaa02047f30a920ad",
+  "outcome_source_sha256": "fed7183d7f435abba4cf9513457ea198089f4d0f737bef54da3e2ea021d921f9",
+  "owner_offline_replay": {
+    "archive_sha256": "53e80a6a0daf7bfc9d142de532eb42957ac611df6053bd5bfcedac989bc7aaa9",
+    "full_research_rebuild": true,
+    "historical_probability_manifest_sha256": "671d196780c6605e5a25eaa0999a42a5574f06e568f1690764cc01a7d0d05528",
+    "ledger_sha256": "295f8b61a418b92efd63ff859b1d12f2c99b137ceef088d12d50b1e0b85279a8",
+    "network_access": "disabled during replay",
+    "observed_http_at": "2026-12-03T02:08:10.701559+00:00",
+    "operational_commit": "bd131fdb5c5a6e40178a9570a3d8a2f6296e29fc",
+    "outer_payload_files": 46,
+    "passed": true,
+    "research_commit": "010eb905a9cafa9df9cf8ebbf9f15ef7f974ee99",
+    "reviewed_deliveries_sha256": "c02c63eed102f50d475eee401d9dc121e3e1fe22c6a33a0066f364a0e6f12e28",
+    "reviewed_tables": {
+      "reviewed_delivery_inputs": 25,
+      "reviewed_h1_panels": 505,
+      "reviewed_h1_reliability": 5050,
+      "reviewed_h2_scales": 28,
+      "reviewed_selected_reliability": 120,
+      "website_capture_members": 35,
+      "website_capture_personnel": 5,
+      "website_capture_sources": 32,
+      "website_capture_venues": 14,
+      "website_context_origins": 3
+    },
+    "site_files": 954,
+    "site_sha256": "ef4cb40c8c783e8be3dae2fc7a7f3ab1f8e0abdcc708fe55c9d26e9182aec158",
+    "statistical_forecast_sha256": "ca07f8961a15d82a70dbf99fbbd13cb23728456e140a6005b5ace9e87502759b",
+    "test_result": "Ran 212 tests in 1.774s",
+    "ticket_pack_sha256": "2502704e43636b1f90f2773620488f5c99a195687631b7f7d709ca79195cab53"
+  },
+  "owner_package": {
+    "bytes": 194556630,
+    "filename": "nfl-lab-audit1-owner-coverage-20261203.zip",
+    "identical_assemblies": 2,
+    "sha256": "53e80a6a0daf7bfc9d142de532eb42957ac611df6053bd5bfcedac989bc7aaa9"
+  },
+  "prospective_cutoff": "Late observed original Website W13 point and selection origin; separate pregame fixed statistical threshold research cohort. Outcomes pending.",
+  "public_blob_scan": {
+    "input_hashes": 347,
+    "private_content_findings": 0,
+    "public_git_blobs": 1511,
+    "unexpected_matches": 0
+  },
+  "public_scientific_release": "https://github.com/NickNicky19/NFL-matchup-context-lab/releases/tag/2026-w13-independent-audit-1",
+  "published_source_tree": "bd131fdb5c5a6e40178a9570a3d8a2f6296e29fc",
+  "release_site": {
+    "observed_at": "2026-12-03T02:08:10.701559+00:00",
+    "site_sha256": "ef4cb40c8c783e8be3dae2fc7a7f3ab1f8e0abdcc708fe55c9d26e9182aec158",
+    "source_commit": "bd131fdb5c5a6e40178a9570a3d8a2f6296e29fc",
+    "verified_bytes": 60134319,
+    "verified_files": 954,
+    "website": "https://nicknicky19.github.io/NFL-matchup-context-lab/"
+  },
+  "retrieved_at": "2026-12-03T02:08:23.454760+00:00",
+  "review_status": "External ChatGPT and Session B owner-package review pending",
+  "schedule_history_at_observation": {
+    "checked_at": "2026-12-03T02:07:48.156919+00:00",
+    "runs": []
+  },
+  "scope": "Exposed 2026 W9\u201312 H1 half-point study. Statistical directions across all 2,303 offers; Top 12 capacity uses a separate policy. No new fit or probability issuance.",
+  "scores_and_selection_rows_reproduced": 3265,
+  "sealed_at": "2026-12-03T02:13:42.120677+00:00",
+  "session_c_confirmation": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/pull/65#issuecomment-7364090691",
+  "source_revision": "b4bfa05674f0180f52ffdd655f980d6519095f7c",
+  "weeks": [
+    9,
+    10,
+    11,
+    12
+  ]
+}

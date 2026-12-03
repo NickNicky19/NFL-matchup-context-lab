@@ -51,3 +51,5 @@ A completed schedule-triggered refresh was still unobserved when this package wa
 The original Sheets intake and manual checks above retain their original observation dates. The newer receipt supersedes their operational status. The scheduled ChatGPT NFL Matchup Dashboard remains under owner control. Keep its current monitoring until a genuine scheduled verification and separate owner authorization. [Full checkpoint](independent-audit-1.md)
 
 The public scientific tag is `2026-w13-independent-audit-1` at `e18f4310d297e06072a8067eaa02047f30a920ad`. All 1,372 files in GitHub’s downloadable source matched the local archive. [Public audit release](https://github.com/NickNicky19/NFL-matchup-context-lab/releases/tag/2026-w13-independent-audit-1)
+
+The later probability-coverage correction deployed from `bd131fdb5c5a6e40178a9570a3d8a2f6296e29fc`. Its push run passed all 212 tests. The full owner replay and separate 954-file HTTPS readback reproduced the corrected release. The receipt identifies the trigger, Pages tree, source hashes and matched populations. [Coverage and deployment receipt](h1-coverage-readback.json)
