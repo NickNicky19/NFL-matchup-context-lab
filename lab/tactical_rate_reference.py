@@ -7,7 +7,8 @@ import argparse
 import json
 
 from . import tactical_inputs as src
-from .tactical_credits import DEN, POSITION_CATEGORIES, TEAMS, measure
+from .reproduce_rates import POSITION_CATEGORIES, TEAMS
+from .tactical_credits import DEN, measure
 from .reproduce_rates import EXPOSURES, observations, verified_int_overlay
 from .reproduce_inputs import Inputs, BOARD_REF
 from .tactical_ranks import competition

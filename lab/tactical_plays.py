@@ -2,7 +2,8 @@
 
 from collections import Counter, defaultdict
 from . import tactical_inputs as src
-from .tactical_credits import divide, num, team, TEAMS
+from .reproduce_rates import TEAMS
+from .tactical_credits import divide, num, team
 
 LOC = ("left", "middle", "right", "unknown")
 GAP = (

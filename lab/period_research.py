@@ -9,7 +9,7 @@ import json
 
 from . import tactical_inputs as src
 from .period_stats import GROUPS
-from .tactical_credits import TEAMS
+from .reproduce_rates import TEAMS
 from .tactical_credits import num, team, divide
 from .tactical_probability import block_interval
 

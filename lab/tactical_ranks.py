@@ -4,7 +4,8 @@ from collections import defaultdict, Counter
 from statistics import mean
 import json
 from . import tactical_inputs as src
-from .tactical_credits import DEN, FIELDS, POSITION_CATEGORIES, TEAMS, divide, measure, num, team
+from .reproduce_rates import POSITION_CATEGORIES, TEAMS
+from .tactical_credits import DEN, FIELDS, divide, measure, num, team
 
 
 def competition(rows, field, target, grouping):

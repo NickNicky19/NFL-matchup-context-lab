@@ -8,7 +8,8 @@ import argparse
 import json
 
 from . import tactical_inputs as src
-from .tactical_credits import Ledger, DEN, POSITION_CATEGORIES, measure, num
+from .reproduce_rates import POSITION_CATEGORIES
+from .tactical_credits import Ledger, DEN, measure, num
 from .tactical_run import verified_archives
 from .tactical_study import provider_cases, interval
 
