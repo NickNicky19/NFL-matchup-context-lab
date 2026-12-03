@@ -7,6 +7,13 @@ const indices = [
   ['reviewed', './data/reviewed/manifest.json'],
   ['environment', './data/environment/index.json'],
   ['weather_live', './data/weather_live/index.json'],
+  ['selections', './data/selections/index.json'],
+  ['probability_audit', './data/probability_audit/manifest.json'],
+  ['workload_audit', './data/workload_audit/index.json'],
+  ['repairs', './data/repairs/index.json'],
+  ['external', './data/external/index.json'],
+  ['external_live', './data/external_live/index.json'],
+  ['operations', './data/operations/index.json'],
 ];
 export const datasets = new Map();
 export const manifests = new Map();

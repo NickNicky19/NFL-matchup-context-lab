@@ -84,7 +84,7 @@ function healthState() {
   const state=String(refresh.state || 'unknown');
   if (/stale|failed|degrad|error|reject/i.test(state)) return {text:words(state),kind:'warning'};
   const lastCheck=Date.parse(refresh.checked_at);
-  if (Number.isFinite(lastCheck) && Date.now()-lastCheck>36*60*60*1000) return {text:'Refresh overdue',kind:'warning'};
+  if (Number.isFinite(lastCheck) && Date.now()-lastCheck>10*60*60*1000) return {text:'Refresh overdue',kind:'warning'};
   const issuance=Date.parse(refresh.issued_at);
   if (Number.isFinite(issuance) && Date.now()-issuance>36*60*60*1000) return {text:'Source issuance stale',kind:'warning'};
   if (!Number.isFinite(lastCheck)) return {text:'Status unverified',kind:'unknown'};
@@ -96,6 +96,19 @@ function sectionHeader(section,title,description) {
   return '<div class="crumb">'+link(route('overview'),'Overview')+icon('right')+esc(group)+'</div>'+
     '<div class="section-heading"><div><h1>'+esc(title)+'</h1><p>'+esc(description)+'</p></div></div>';
 }
+function researchOrigins() {
+  const items=[
+    ['Published points','players','players','Latest Website forecast issuance'],
+    ['Frozen selection cohorts','picks','frozen_selection_members','Original slots, order and pregame cutoffs'],
+    ['Prospective point grading','accuracy','forward_grading','Statistical results as each outcome qualifies'],
+    ['Historical Top Picks','picks','selection_capacity','Exposed W9–12 comparisons'],
+    ['Statistical probabilities','offers','h1_scores','Case-level replay on historical thresholds'],
+    ['Exact-offer qualification','offers','probability_research','Settlement, calibration and missing coverage'],
+    ['Source freshness','status','source_freshness','Forecast, injury and weather clocks']
+  ];
+  return '<section class="directory"><div class="panel-heading"><h2>Forecasts and evaluation</h2></div><div class="lanes">'+items.map(([title,page,id,detail])=>
+    link(route(page,{dataset:id}),'<strong>'+esc(title)+'</strong><small>'+esc(detail)+'</small>','lane')).join('')+'</div></section>';
+}
 function directory() {
   return '<section class="directory"><div class="section-line"><div class="eyebrow">Library</div><h2>Research directory</h2></div><div class="directory-grid">'+
     groups.map(g=>'<div class="directory-card"><div class="dir-head">'+icon(g.icon)+'<h3>'+esc(g.name)+'</h3></div>'+g.pages.map(railLink).join('')+'</div>').join('')+'</div></section>';
@@ -106,7 +119,7 @@ function metric(label,value,href,symbol,detail) {
 function stagedStatus() {
   const health=healthState();
   if (health.kind!=='warning') return '';
-  return '<aside class="alert">'+icon('info')+'<span><b>'+esc(health.text)+'</b> '+esc(health.text==='Refresh overdue'?'The last verified source check was more than 36 hours ago.':health.text==='Source issuance stale'?'The latest board was issued more than 36 hours ago.':refresh.detail||'Displaying the most recent retained release.')+'</span>'+link(route('status'),'Refresh history','text-link')+'</aside>';
+  return '<aside class="alert">'+icon('info')+'<span><b>'+esc(health.text)+'</b> '+esc(health.text==='Refresh overdue'?'The last verified source check was more than the ten-hour monitoring interval ago.':health.text==='Source issuance stale'?'The latest board was issued more than 36 hours ago.':refresh.detail||'Displaying the most recent retained release.')+'</span>'+link(route('status'),'Refresh history','text-link')+'</aside>';
 }
 async function overview(token) {
   const primary=manifests.get('research');
@@ -129,7 +142,7 @@ async function overview(token) {
     '<div class="overview-grid"><section class="panel board-panel"><div class="panel-heading"><div><div class="eyebrow">Player research</div><h2>Matchup board</h2></div>'+
     link(route('players'),'Full board','btn small')+'</div><div id="board-summary" class="board-summary"><p class="loading">Loading board records…</p></div></section>'+
     '<section class="panel mix-panel"><div class="panel-heading"><div><div class="eyebrow">Board composition</div><h2>Category coverage</h2></div>'+icon('chart')+
-    '</div><div id="mix-summary"><p class="loading">Loading category counts…</p></div></section></div>'+directory();
+    '</div><div id="mix-summary"><p class="loading">Loading category counts…</p></div></section></div>'+researchOrigins()+directory();
   if (!board) {
     $('#board-summary').innerHTML='<p class="empty">The public board index is unavailable.</p>';
     $('#mix-summary').innerHTML='<p class="empty">Category counts are unavailable.</p>';
@@ -245,7 +258,11 @@ function releaseStamp(ds) {
   if (!m) return '';
   const name={research:'Producer board',studies:'Pinned research study',reviewed:'Pinned reviewed evidence',
     monitoring:'Issued-board monitoring',environment:'Pinned environmental research',laws:'Pinned probability study',
-    stability:'Exposed week-block sensitivity',weather_live:'Operational weather'}[ds.pack];
+    stability:'Exposed week-block sensitivity',weather_live:'Operational weather',
+    selections:'Prospective Lab-observed selection origin',probability_audit:'Development-exposed probability replay',
+    workload_audit:'Registered historical statistical study',repairs:'Later corrected outcome view',
+    external:'Versioned external-source study',external_live:'Observed external release availability',
+    operations:'Operational source check'}[ds.pack];
   const seasons=unique(ds.partitions.map(p=>p.season));
   const weeks=unique(ds.partitions.map(p=>p.week));
   const range=(values,unit)=>values.length?unit+' '+values[0]+(values.length>1?'–'+values.at(-1):''):'';
@@ -257,7 +274,7 @@ function activeGroup(name) {
 }
 async function explorer(name,params,token) {
   const [title, ids, description]=sections[name];
-  const candidates=(name==='status'?['refreshes','weather_status']:ids).map(id=>datasets.get(id)).filter(Boolean);
+  const candidates=ids.map(id=>datasets.get(id)).filter(Boolean);
   const active=candidates.find(d=>d.id===params.get('dataset')) || candidates[0];
   const isProfile=name==='profiles' && !!params.get('player_id');
   const isTeam=name==='team' && !!params.get('team');
@@ -364,7 +381,9 @@ function drawStudyVisual() {
   if (!el || !view) return;
   if (view.ds.id==='accuracy') el.innerHTML=pilotChart(view.filtered);
   if (view.ds.id==='top_picks') el.innerHTML=ticketSummary(view.filtered,view.params.get('side'));
-  if (view.ds.id==='reliability') el.innerHTML=reliabilityChart(view.filtered,view.plotSeries);
+  if (['reliability','h1_confidence','workload_reliability'].includes(view.ds.id)) {
+    el.innerHTML=reliabilityChart(view.filtered,view.plotSeries,view.ds,category=>display('category',category));
+  }
 }
 function detail(row) {
   const ds=view.ds;
