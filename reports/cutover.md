@@ -2,6 +2,10 @@
 
 The NFL Matchup & Context Lab serves its own Week 13 research website from the public repository `NickNicky19/NFL-matchup-context-lab`. The original Google workbooks remain available to their owner for inspection. New research releases read the authenticated upstream publication and immutable public inputs. The per-run operational receipt records branch heads, the Pages source tree, the upstream artifact, original issue time, and the latest push, manual and scheduled Actions events independently. [Live site](https://nicknicky19.github.io/NFL-matchup-context-lab/) · [Machine receipt](operations.json)
 
+## December 3 scheduled verification
+
+GitHub ran the first verified schedule-triggered writer on December 3 from 15:46:12 to 15:48:18 America/Chicago. An independent workflow checked the artifact, forecast origins, selection identities and served Pages tree. The owner’s Sheets monitor was subsequently observed active. Scheduler transition remains subject to separate owner authorization. [Writer](https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47210183897) · [Independent verifier](https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47210581945) · [Receipt](audit4/first-scheduled-refresh.json)
+
 ## Operational gates
 
 | Gate | Observed evidence |

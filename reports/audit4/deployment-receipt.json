@@ -1,0 +1,1509 @@
+{
+  "browser": {
+    "binding_checked_at": "2026-12-03T22:12:15.664+00:00",
+    "filename": "browser-live-final.log",
+    "functional_tables": 156,
+    "inspected_log": [
+      "Rendering live HTTPS responses verified with the system CA",
+      "Exercised 156 registered tables, including the matched pilot, reliability diagram and frozen ticket controls.",
+      "Passed Chromium desktop and 320/390/768px checks on 2026 W13 (1,498 real forecasts).",
+      "Checked 19 sections, seven evidence lanes, ordered membership, first-six flags, player/team deep links, sorting, filtering, pagination, downloads and evidence dialogs.",
+      "Verified Leaf, H1 and workload reliability coordinates, sample sizes, uncertainty intervals and empty confidence bins on desktop and mobile.",
+      "Verified corrected H1 scores, confidence-group outcomes, 53 target admission rows, matched longest-reception results, defensive support and weekly issuance on desktop and mobile."
+    ],
+    "observed_log_modified_at": "2026-12-03T22:12:00.849275+00:00",
+    "pages_commit": "19fb794af6e3e623bccc45039e2aac5e2305c617",
+    "pages_tree": "8e35bb00438edf6cac3f90ce75948209748befd4",
+    "sections": 19,
+    "sha256": "a14331d2272dab0d5b7595bd3cb74b0c8dba1b9998b678be0c11fd1c8d76b6aa"
+  },
+  "checked_files": 1273,
+  "completed_at_chicago": "2026-12-03T16:10:51.356000-06:00",
+  "completed_at_utc": "2026-12-03T22:10:51.356+00:00",
+  "dataset_count": 155,
+  "datasets": {
+    "accuracy": {
+      "manifest": "data/studies/index.json",
+      "observations": 504,
+      "partitions": 8
+    },
+    "adjusted_defense": {
+      "manifest": "data/studies/index.json",
+      "observations": 13312,
+      "partitions": 26
+    },
+    "adjustment_comparison": {
+      "manifest": "data/studies/index.json",
+      "observations": 1499,
+      "partitions": 2
+    },
+    "calibration_comparison": {
+      "manifest": "data/laws/manifest.json",
+      "observations": 8,
+      "partitions": 1
+    },
+    "classic_bounds": {
+      "manifest": "data/supplement/index.json",
+      "observations": 10,
+      "partitions": 1
+    },
+    "coherent_player_opportunities": {
+      "manifest": "data/periods/index.json",
+      "observations": 1314,
+      "partitions": 3
+    },
+    "comparables": {
+      "manifest": "data/reviewed/manifest.json",
+      "observations": 19221,
+      "partitions": 25
+    },
+    "context_field_qualification": {
+      "manifest": "data/audit4/index.json",
+      "observations": 16,
+      "partitions": 1
+    },
+    "context_splits": {
+      "manifest": "data/environment/index.json",
+      "observations": 3380,
+      "partitions": 10
+    },
+    "corrected_confidence": {
+      "manifest": "data/supplement/index.json",
+      "observations": 144,
+      "partitions": 1
+    },
+    "corrected_probability_scores": {
+      "manifest": "data/supplement/index.json",
+      "observations": 264,
+      "partitions": 1
+    },
+    "corrected_statistical_selections": {
+      "manifest": "data/supplement/index.json",
+      "observations": 960,
+      "partitions": 1
+    },
+    "coverage": {
+      "manifest": "data/research/manifest.json",
+      "observations": 12,
+      "partitions": 1
+    },
+    "current_peer_reference": {
+      "manifest": "data/tactical/index.json",
+      "observations": 1024,
+      "partitions": 3
+    },
+    "defense": {
+      "manifest": "data/research/manifest.json",
+      "observations": 6656,
+      "partitions": 13
+    },
+    "defense_rank_comparison": {
+      "manifest": "data/tactical/index.json",
+      "observations": 6656,
+      "partitions": 26
+    },
+    "defensive_rank_support": {
+      "manifest": "data/rank-support/manifest.json",
+      "observations": 512,
+      "partitions": 2
+    },
+    "dependence_yards": {
+      "manifest": "data/audit4/index.json",
+      "observations": 12,
+      "partitions": 1
+    },
+    "environment_results": {
+      "manifest": "data/environment/index.json",
+      "observations": 6,
+      "partitions": 1
+    },
+    "event_identity": {
+      "manifest": "data/environment/index.json",
+      "observations": 193,
+      "partitions": 1
+    },
+    "expanded_fixed_results": {
+      "manifest": "data/audit4/index.json",
+      "observations": 337,
+      "partitions": 2
+    },
+    "expanded_frozen_controls": {
+      "manifest": "data/audit4/index.json",
+      "observations": 90,
+      "partitions": 1
+    },
+    "expanded_matched_effects": {
+      "manifest": "data/audit4/index.json",
+      "observations": 144,
+      "partitions": 2
+    },
+    "expanded_player_stats": {
+      "manifest": "data/periods/index.json",
+      "observations": 4209,
+      "partitions": 12
+    },
+    "expanded_target_stages": {
+      "manifest": "data/audit4/index.json",
+      "observations": 530,
+      "partitions": 2
+    },
+    "experiments": {
+      "manifest": "data/studies/index.json",
+      "observations": 4,
+      "partitions": 1
+    },
+    "external_charting": {
+      "manifest": "data/external/index.json",
+      "observations": 48,
+      "partitions": 2
+    },
+    "external_coverage": {
+      "manifest": "data/external/index.json",
+      "observations": 106,
+      "partitions": 29
+    },
+    "external_depth": {
+      "manifest": "data/external/index.json",
+      "observations": 96,
+      "partitions": 3
+    },
+    "external_injury_clocks": {
+      "manifest": "data/external/index.json",
+      "observations": 10,
+      "partitions": 10
+    },
+    "external_live_coverage": {
+      "manifest": "data/external_live/index.json",
+      "observations": 4,
+      "partitions": 1
+    },
+    "external_sources": {
+      "manifest": "data/external/index.json",
+      "observations": 31,
+      "partitions": 1
+    },
+    "external_venue_audit": {
+      "manifest": "data/external/index.json",
+      "observations": 14,
+      "partitions": 1
+    },
+    "external_weather": {
+      "manifest": "data/external/index.json",
+      "observations": 486,
+      "partitions": 9
+    },
+    "external_weather_archive": {
+      "manifest": "data/external/index.json",
+      "observations": 14,
+      "partitions": 1
+    },
+    "external_weather_summary": {
+      "manifest": "data/external/index.json",
+      "observations": 3,
+      "partitions": 1
+    },
+    "external_workload": {
+      "manifest": "data/external/index.json",
+      "observations": 6035,
+      "partitions": 13
+    },
+    "factor_size_errors": {
+      "manifest": "data/supplement/index.json",
+      "observations": 7,
+      "partitions": 1
+    },
+    "factor_support": {
+      "manifest": "data/reviewed/manifest.json",
+      "observations": 1499,
+      "partitions": 10
+    },
+    "factors": {
+      "manifest": "data/research/manifest.json",
+      "observations": 13649,
+      "partitions": 9
+    },
+    "field_matrix": {
+      "manifest": "data/periods/index.json",
+      "observations": 1532,
+      "partitions": 3
+    },
+    "first_six_benchmark_scores": {
+      "manifest": "data/ticket_sensitivity/index.json",
+      "observations": 14,
+      "partitions": 1
+    },
+    "first_six_benchmarks": {
+      "manifest": "data/ticket_sensitivity/index.json",
+      "observations": 56,
+      "partitions": 1
+    },
+    "fixed_mask_ablation": {
+      "manifest": "data/probability_audit/manifest.json",
+      "observations": 160,
+      "partitions": 1
+    },
+    "forward_grading": {
+      "manifest": "data/monitoring/index.json",
+      "observations": 30,
+      "partitions": 1
+    },
+    "frozen_selection_members": {
+      "manifest": "data/selections/index.json",
+      "observations": 96,
+      "partitions": 1
+    },
+    "games": {
+      "manifest": "data/research/manifest.json",
+      "observations": 193,
+      "partitions": 13
+    },
+    "h1_calibration": {
+      "manifest": "data/probability_audit/manifest.json",
+      "observations": 30,
+      "partitions": 1
+    },
+    "h1_capacity_editions": {
+      "manifest": "data/audit4/index.json",
+      "observations": 1440,
+      "partitions": 5
+    },
+    "h1_confidence": {
+      "manifest": "data/probability_audit/manifest.json",
+      "observations": 792,
+      "partitions": 11
+    },
+    "h1_confidence_thresholds": {
+      "manifest": "data/audit4/index.json",
+      "observations": 3564,
+      "partitions": 12
+    },
+    "h1_grade_diagnostics": {
+      "manifest": "data/audit4/index.json",
+      "observations": 594,
+      "partitions": 2
+    },
+    "h1_paired": {
+      "manifest": "data/probability_audit/manifest.json",
+      "observations": 137,
+      "partitions": 1
+    },
+    "h1_preserved_under_orders": {
+      "manifest": "data/audit4/index.json",
+      "observations": 64,
+      "partitions": 4
+    },
+    "h1_scores": {
+      "manifest": "data/probability_audit/manifest.json",
+      "observations": 505,
+      "partitions": 10
+    },
+    "h1_strata": {
+      "manifest": "data/probability_audit/manifest.json",
+      "observations": 340,
+      "partitions": 1
+    },
+    "halves_probability_results": {
+      "manifest": "data/periods/index.json",
+      "observations": 2,
+      "partitions": 1
+    },
+    "history": {
+      "manifest": "data/research/manifest.json",
+      "observations": 4646,
+      "partitions": 12
+    },
+    "individual_passing": {
+      "manifest": "data/tactical/index.json",
+      "observations": 3771,
+      "partitions": 10
+    },
+    "individual_rushing": {
+      "manifest": "data/tactical/index.json",
+      "observations": 2289,
+      "partitions": 6
+    },
+    "injuries": {
+      "manifest": "data/research/manifest.json",
+      "observations": 713,
+      "partitions": 1
+    },
+    "injury_revisions": {
+      "manifest": "data/research/manifest.json",
+      "observations": 686,
+      "partitions": 1
+    },
+    "integrity_game_groups": {
+      "manifest": "data/audit4/index.json",
+      "observations": 512,
+      "partitions": 2
+    },
+    "integrity_provider_scores": {
+      "manifest": "data/audit4/index.json",
+      "observations": 60,
+      "partitions": 1
+    },
+    "joint_play_grades": {
+      "manifest": "data/play_grades/index.json",
+      "observations": 1,
+      "partitions": 1
+    },
+    "law_eligibility": {
+      "manifest": "data/laws/manifest.json",
+      "observations": 36,
+      "partitions": 1
+    },
+    "law_validation": {
+      "manifest": "data/laws/manifest.json",
+      "observations": 1,
+      "partitions": 1
+    },
+    "live_factors": {
+      "manifest": "data/monitoring/index.json",
+      "observations": 2996,
+      "partitions": 1
+    },
+    "native_horizons": {
+      "manifest": "data/probability_audit/manifest.json",
+      "observations": 28,
+      "partitions": 1
+    },
+    "oar_comparables": {
+      "manifest": "data/studies/index.json",
+      "observations": 11406,
+      "partitions": 15
+    },
+    "offense": {
+      "manifest": "data/research/manifest.json",
+      "observations": 416,
+      "partitions": 13
+    },
+    "offers": {
+      "manifest": "data/research/manifest.json",
+      "observations": 496,
+      "partitions": 1
+    },
+    "opportunity_laws": {
+      "manifest": "data/audit4/index.json",
+      "observations": 22,
+      "partitions": 1
+    },
+    "ordinary_sides": {
+      "manifest": "data/studies/index.json",
+      "observations": 1200,
+      "partitions": 8
+    },
+    "origin_verification": {
+      "manifest": "data/monitoring/index.json",
+      "observations": 3,
+      "partitions": 1
+    },
+    "outcome_repairs": {
+      "manifest": "data/repairs/index.json",
+      "observations": 44,
+      "partitions": 1
+    },
+    "outcome_revisions": {
+      "manifest": "data/monitoring/index.json",
+      "observations": 1,
+      "partitions": 1
+    },
+    "pass_directions": {
+      "manifest": "data/tactical/index.json",
+      "observations": 3119,
+      "partitions": 9
+    },
+    "past_coverage": {
+      "manifest": "data/tactical/index.json",
+      "observations": 4666,
+      "partitions": 13
+    },
+    "period_defense": {
+      "manifest": "data/periods/index.json",
+      "observations": 12672,
+      "partitions": 25
+    },
+    "period_players": {
+      "manifest": "data/periods/index.json",
+      "observations": 33969,
+      "partitions": 72
+    },
+    "personnel": {
+      "manifest": "data/research/manifest.json",
+      "observations": 941,
+      "partitions": 1
+    },
+    "personnel_reports": {
+      "manifest": "data/environment/index.json",
+      "observations": 4153,
+      "partitions": 10
+    },
+    "play_distribution_results": {
+      "manifest": "data/periods/index.json",
+      "observations": 596,
+      "partitions": 2
+    },
+    "player_factor_audit": {
+      "manifest": "data/tactical/index.json",
+      "observations": 1498,
+      "partitions": 4
+    },
+    "players": {
+      "manifest": "data/research/manifest.json",
+      "observations": 1498,
+      "partitions": 1
+    },
+    "prior_line_stability": {
+      "manifest": "data/audit4/index.json",
+      "observations": 6,
+      "partitions": 1
+    },
+    "probability_baselines": {
+      "manifest": "data/laws/manifest.json",
+      "observations": 30,
+      "partitions": 1
+    },
+    "probability_research": {
+      "manifest": "data/monitoring/index.json",
+      "observations": 1,
+      "partitions": 1
+    },
+    "prospective_play_distributions": {
+      "manifest": "data/periods/index.json",
+      "observations": 4172,
+      "partitions": 9
+    },
+    "prospective_player_periods": {
+      "manifest": "data/periods/index.json",
+      "observations": 17085,
+      "partitions": 34
+    },
+    "prospective_statistical_controls": {
+      "manifest": "data/statistical_shadow/index.json",
+      "observations": 10,
+      "partitions": 1
+    },
+    "prospective_threshold_grades": {
+      "manifest": "data/statistical_results/index.json",
+      "observations": 10,
+      "partitions": 1
+    },
+    "rank_magnitude_results": {
+      "manifest": "data/periods/index.json",
+      "observations": 12,
+      "partitions": 1
+    },
+    "rate_factors": {
+      "manifest": "data/studies/index.json",
+      "observations": 35558,
+      "partitions": 51
+    },
+    "reliability": {
+      "manifest": "data/laws/manifest.json",
+      "observations": 300,
+      "partitions": 1
+    },
+    "repair_impact": {
+      "manifest": "data/repairs/index.json",
+      "observations": 33,
+      "partitions": 1
+    },
+    "repair_tickets": {
+      "manifest": "data/repairs/index.json",
+      "observations": 72,
+      "partitions": 1
+    },
+    "reviewed_delivery_inputs": {
+      "manifest": "data/review35/index.json",
+      "observations": 25,
+      "partitions": 1
+    },
+    "reviewed_h1_panels": {
+      "manifest": "data/review35/index.json",
+      "observations": 505,
+      "partitions": 10
+    },
+    "reviewed_h1_reliability": {
+      "manifest": "data/review35/index.json",
+      "observations": 5050,
+      "partitions": 10
+    },
+    "reviewed_h2_scales": {
+      "manifest": "data/review35/index.json",
+      "observations": 28,
+      "partitions": 1
+    },
+    "reviewed_selected_reliability": {
+      "manifest": "data/review35/index.json",
+      "observations": 120,
+      "partitions": 1
+    },
+    "role_peer_results": {
+      "manifest": "data/periods/index.json",
+      "observations": 50,
+      "partitions": 1
+    },
+    "run_directions": {
+      "manifest": "data/tactical/index.json",
+      "observations": 1100,
+      "partitions": 3
+    },
+    "selection_capacity": {
+      "manifest": "data/probability_audit/manifest.json",
+      "observations": 280,
+      "partitions": 1
+    },
+    "selection_coverage": {
+      "manifest": "data/selections/index.json",
+      "observations": 1,
+      "partitions": 1
+    },
+    "selection_differences": {
+      "manifest": "data/probability_audit/manifest.json",
+      "observations": 14,
+      "partitions": 1
+    },
+    "selection_grades": {
+      "manifest": "data/selections/index.json",
+      "observations": 34,
+      "partitions": 1
+    },
+    "selection_mechanisms": {
+      "manifest": "data/probability_audit/manifest.json",
+      "observations": 251,
+      "partitions": 1
+    },
+    "selection_members": {
+      "manifest": "data/probability_audit/manifest.json",
+      "observations": 672,
+      "partitions": 10
+    },
+    "source_freshness": {
+      "manifest": "data/operations/index.json",
+      "observations": 45,
+      "partitions": 1
+    },
+    "sources": {
+      "manifest": "data/research/manifest.json",
+      "observations": 26,
+      "partitions": 1
+    },
+    "special_team_games": {
+      "manifest": "data/periods/index.json",
+      "observations": 2890,
+      "partitions": 12
+    },
+    "station_observations": {
+      "manifest": "data/environment/index.json",
+      "observations": 11,
+      "partitions": 1
+    },
+    "support_decision_bounds": {
+      "manifest": "data/audit4/index.json",
+      "observations": 10,
+      "partitions": 1
+    },
+    "support_issue": {
+      "manifest": "data/audit4/index.json",
+      "observations": 20,
+      "partitions": 1
+    },
+    "tactical_capacity": {
+      "manifest": "data/tactical/index.json",
+      "observations": 360,
+      "partitions": 5
+    },
+    "tactical_laws": {
+      "manifest": "data/tactical/index.json",
+      "observations": 20,
+      "partitions": 1
+    },
+    "tactical_points": {
+      "manifest": "data/tactical/index.json",
+      "observations": 50,
+      "partitions": 1
+    },
+    "tactical_reliability": {
+      "manifest": "data/tactical/index.json",
+      "observations": 12,
+      "partitions": 1
+    },
+    "target_contracts": {
+      "manifest": "data/periods/index.json",
+      "observations": 53,
+      "partitions": 1
+    },
+    "td_events": {
+      "manifest": "data/research/manifest.json",
+      "observations": 630,
+      "partitions": 1
+    },
+    "team_play_efficiency": {
+      "manifest": "data/tactical/index.json",
+      "observations": 64,
+      "partitions": 1
+    },
+    "team_scheme": {
+      "manifest": "data/tactical/index.json",
+      "observations": 448,
+      "partitions": 2
+    },
+    "ticket_results": {
+      "manifest": "data/probability_audit/manifest.json",
+      "observations": 56,
+      "partitions": 1
+    },
+    "top_picks": {
+      "manifest": "data/studies/index.json",
+      "observations": 24,
+      "partitions": 4
+    },
+    "volume_player_results": {
+      "manifest": "data/periods/index.json",
+      "observations": 40,
+      "partitions": 1
+    },
+    "weather_forecasts": {
+      "manifest": "data/environment/index.json",
+      "observations": 14,
+      "partitions": 1
+    },
+    "weather_grid": {
+      "manifest": "data/reviewed/manifest.json",
+      "observations": 54,
+      "partitions": 1
+    },
+    "weather_hourly": {
+      "manifest": "data/reviewed/manifest.json",
+      "observations": 36,
+      "partitions": 1
+    },
+    "weather_live": {
+      "manifest": "data/weather_live/index.json",
+      "observations": 14,
+      "partitions": 1
+    },
+    "weather_review": {
+      "manifest": "data/reviewed/manifest.json",
+      "observations": 14,
+      "partitions": 1
+    },
+    "weather_status": {
+      "manifest": "data/weather_live/index.json",
+      "observations": 1,
+      "partitions": 1
+    },
+    "website_capture_members": {
+      "manifest": "data/review35/index.json",
+      "observations": 35,
+      "partitions": 1
+    },
+    "website_capture_personnel": {
+      "manifest": "data/review35/index.json",
+      "observations": 5,
+      "partitions": 1
+    },
+    "website_capture_sources": {
+      "manifest": "data/review35/index.json",
+      "observations": 32,
+      "partitions": 1
+    },
+    "website_capture_venues": {
+      "manifest": "data/review35/index.json",
+      "observations": 14,
+      "partitions": 1
+    },
+    "website_context_origins": {
+      "manifest": "data/review35/index.json",
+      "observations": 3,
+      "partitions": 1
+    },
+    "weekly_play_evaluation": {
+      "manifest": "data/weekly_play_research/index.json",
+      "observations": 350,
+      "partitions": 1
+    },
+    "weekly_play_issue_status": {
+      "manifest": "data/weekly_play_research/index.json",
+      "observations": 4,
+      "partitions": 1
+    },
+    "weekly_play_targets": {
+      "manifest": "data/weekly_play_research/index.json",
+      "observations": 532,
+      "partitions": 1
+    },
+    "weekly_stability": {
+      "manifest": "data/stability/index.json",
+      "observations": 10,
+      "partitions": 1
+    },
+    "workload": {
+      "manifest": "data/research/manifest.json",
+      "observations": 681,
+      "partitions": 1
+    },
+    "workload_coverage": {
+      "manifest": "data/workload_audit/index.json",
+      "observations": 2560,
+      "partitions": 160
+    },
+    "workload_experiments": {
+      "manifest": "data/workload_audit/index.json",
+      "observations": 400,
+      "partitions": 1
+    },
+    "workload_history": {
+      "manifest": "data/environment/index.json",
+      "observations": 4200,
+      "partitions": 10
+    },
+    "workload_provider_comparison": {
+      "manifest": "data/workload_audit/index.json",
+      "observations": 528,
+      "partitions": 8
+    },
+    "workload_reliability": {
+      "manifest": "data/workload_audit/index.json",
+      "observations": 800,
+      "partitions": 1
+    },
+    "workload_role_sensitivity": {
+      "manifest": "data/workload_audit/index.json",
+      "observations": 888,
+      "partitions": 1
+    },
+    "workload_snap_provider": {
+      "manifest": "data/workload_audit/index.json",
+      "observations": 96,
+      "partitions": 8
+    },
+    "workload_snap_study": {
+      "manifest": "data/workload_audit/index.json",
+      "observations": 40,
+      "partitions": 1
+    },
+    "workload_snap_weekly": {
+      "manifest": "data/workload_audit/index.json",
+      "observations": 1600,
+      "partitions": 160
+    },
+    "workload_thresholds": {
+      "manifest": "data/workload_audit/index.json",
+      "observations": 40,
+      "partitions": 1
+    },
+    "workload_weekly": {
+      "manifest": "data/workload_audit/index.json",
+      "observations": 11840,
+      "partitions": 160
+    }
+  },
+  "deployment_after": {
+    "build": {
+      "commit": "19fb794af6e3e623bccc45039e2aac5e2305c617",
+      "created_at": "2026-12-03T22:08:50Z",
+      "duration": 27694,
+      "error": {
+        "message": null
+      },
+      "status": "built",
+      "updated_at": "2026-12-03T22:09:17Z",
+      "url": "https://api.github.com/repos/NickNicky19/NFL-matchup-context-lab/pages/builds/1429269250"
+    },
+    "deploy_message": "Render research release cfebd2e6b0df548346f48e648445218d82b8a72b",
+    "main": "cfebd2e6b0df548346f48e648445218d82b8a72b",
+    "observed_at": "2026-12-03T22:10:50.664+00:00",
+    "pages_branch": "19fb794af6e3e623bccc45039e2aac5e2305c617",
+    "pages_commit": "19fb794af6e3e623bccc45039e2aac5e2305c617",
+    "pages_tree": "8e35bb00438edf6cac3f90ce75948209748befd4"
+  },
+  "deployment_before": {
+    "build": {
+      "commit": "19fb794af6e3e623bccc45039e2aac5e2305c617",
+      "created_at": "2026-12-03T22:08:50Z",
+      "duration": 27694,
+      "error": {
+        "message": null
+      },
+      "status": "built",
+      "updated_at": "2026-12-03T22:09:17Z",
+      "url": "https://api.github.com/repos/NickNicky19/NFL-matchup-context-lab/pages/builds/1429269250"
+    },
+    "deploy_message": "Render research release cfebd2e6b0df548346f48e648445218d82b8a72b",
+    "main": "cfebd2e6b0df548346f48e648445218d82b8a72b",
+    "observed_at": "2026-12-03T22:10:22.114+00:00",
+    "pages_branch": "19fb794af6e3e623bccc45039e2aac5e2305c617",
+    "pages_commit": "19fb794af6e3e623bccc45039e2aac5e2305c617",
+    "pages_tree": "8e35bb00438edf6cac3f90ce75948209748befd4"
+  },
+  "earlier_push_failure_and_corrective_run": [
+    {
+      "conclusion": "failure",
+      "created_at": "2026-12-03T20:19:02Z",
+      "event": "push",
+      "head_branch": "main",
+      "head_sha": "4117bbf32dedb1ec7e4d88c7da5592f06991a80e",
+      "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47194625805",
+      "id": 47194625805,
+      "jobs": [
+        {
+          "completed_at": "2026-12-03T20:19:17Z",
+          "conclusion": "failure",
+          "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47194625805/job/144569176125",
+          "id": 144569176125,
+          "name": "build",
+          "started_at": "2026-12-03T20:19:05Z",
+          "steps": [
+            {
+              "completed_at": "2026-12-03T20:19:07Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "started_at": "2026-12-03T20:19:06Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:19:10Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "number": 2,
+              "started_at": "2026-12-03T20:19:07Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:19:10Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "number": 3,
+              "started_at": "2026-12-03T20:19:10Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:19:11Z",
+              "conclusion": "success",
+              "name": "Install workbook reader for tests",
+              "number": 4,
+              "started_at": "2026-12-03T20:19:10Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:19:14Z",
+              "conclusion": "failure",
+              "name": "Offline contracts",
+              "number": 5,
+              "started_at": "2026-12-03T20:19:11Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:19:14Z",
+              "conclusion": "skipped",
+              "name": "Refresh from the verified producer and preserve the first capture",
+              "number": 6,
+              "started_at": "2026-12-03T20:19:14Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:19:14Z",
+              "conclusion": "skipped",
+              "name": "Capture upcoming venue weather at its own observation time",
+              "number": 7,
+              "started_at": "2026-12-03T20:19:14Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:19:14Z",
+              "conclusion": "skipped",
+              "name": "Check registered current-season roster, snap and participation sources",
+              "number": 8,
+              "started_at": "2026-12-03T20:19:14Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:19:14Z",
+              "conclusion": "skipped",
+              "name": "Grade the frozen statistical threshold cohort after authenticated finals",
+              "number": 9,
+              "started_at": "2026-12-03T20:19:14Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:19:14Z",
+              "conclusion": "skipped",
+              "name": "Grade the frozen team play distribution from independent final revisions",
+              "number": 10,
+              "started_at": "2026-12-03T20:19:14Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:19:14Z",
+              "conclusion": "skipped",
+              "name": "Update source-specific operational clocks",
+              "number": 11,
+              "started_at": "2026-12-03T20:19:14Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:19:14Z",
+              "conclusion": "skipped",
+              "name": "Check each dataset, Pages subpath, mobile widths and browser interactions",
+              "number": 12,
+              "started_at": "2026-12-03T20:19:14Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:19:14Z",
+              "conclusion": "skipped",
+              "name": "Verify publication and persist only research outputs",
+              "number": 13,
+              "started_at": "2026-12-03T20:19:14Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:19:14Z",
+              "conclusion": "skipped",
+              "name": "Publish the site-only branch and verify GitHub Pages",
+              "number": 14,
+              "started_at": "2026-12-03T20:19:14Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:19:14Z",
+              "conclusion": "skipped",
+              "name": "Surface degraded upstream health after publishing retained research",
+              "number": 15,
+              "started_at": "2026-12-03T20:19:14Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:19:14Z",
+              "conclusion": "skipped",
+              "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "number": 29,
+              "started_at": "2026-12-03T20:19:14Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:19:14Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "number": 30,
+              "started_at": "2026-12-03T20:19:14Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:19:14Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 31,
+              "started_at": "2026-12-03T20:19:14Z"
+            }
+          ]
+        }
+      ],
+      "name": "Research refresh and Pages",
+      "observed_failure": [
+        "ImportError: Failed to import test module: test_tactical_period",
+        "ImportError: cannot import name 'TEAMS' from 'lab.tactical_credits'"
+      ],
+      "path": ".github/workflows/research.yml",
+      "run_attempt": 1,
+      "run_started_at": "2026-12-03T20:19:02Z",
+      "status": "completed",
+      "updated_at": "2026-12-03T20:19:18Z"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-03T20:19:49Z",
+      "event": "push",
+      "head_branch": "main",
+      "head_sha": "715454e841cdf7e54428893c3fede7e2a4a396ba",
+      "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47194765901",
+      "id": 47194765901,
+      "jobs": [
+        {
+          "completed_at": "2026-12-03T20:21:20Z",
+          "conclusion": "success",
+          "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47194765901/job/144569689028",
+          "id": 144569689028,
+          "name": "build",
+          "started_at": "2026-12-03T20:19:52Z",
+          "steps": [
+            {
+              "completed_at": "2026-12-03T20:19:54Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "started_at": "2026-12-03T20:19:53Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:19:56Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "number": 2,
+              "started_at": "2026-12-03T20:19:54Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:19:56Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "number": 3,
+              "started_at": "2026-12-03T20:19:56Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:20:00Z",
+              "conclusion": "success",
+              "name": "Install workbook reader for tests",
+              "number": 4,
+              "started_at": "2026-12-03T20:19:56Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:20:03Z",
+              "conclusion": "success",
+              "name": "Offline contracts",
+              "number": 5,
+              "started_at": "2026-12-03T20:20:00Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:20:03Z",
+              "conclusion": "skipped",
+              "name": "Refresh from the verified producer and preserve the first capture",
+              "number": 6,
+              "started_at": "2026-12-03T20:20:03Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:20:03Z",
+              "conclusion": "skipped",
+              "name": "Capture upcoming venue weather at its own observation time",
+              "number": 7,
+              "started_at": "2026-12-03T20:20:03Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:20:03Z",
+              "conclusion": "skipped",
+              "name": "Check registered current-season roster, snap and participation sources",
+              "number": 8,
+              "started_at": "2026-12-03T20:20:03Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:20:03Z",
+              "conclusion": "skipped",
+              "name": "Grade the frozen statistical threshold cohort after authenticated finals",
+              "number": 9,
+              "started_at": "2026-12-03T20:20:03Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:20:03Z",
+              "conclusion": "skipped",
+              "name": "Grade the frozen team play distribution from independent final revisions",
+              "number": 10,
+              "started_at": "2026-12-03T20:20:03Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:20:03Z",
+              "conclusion": "skipped",
+              "name": "Update source-specific operational clocks",
+              "number": 11,
+              "started_at": "2026-12-03T20:20:03Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:20:31Z",
+              "conclusion": "success",
+              "name": "Check each dataset, Pages subpath, mobile widths and browser interactions",
+              "number": 12,
+              "started_at": "2026-12-03T20:20:03Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:20:35Z",
+              "conclusion": "success",
+              "name": "Verify publication and persist only research outputs",
+              "number": 13,
+              "started_at": "2026-12-03T20:20:31Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:21:16Z",
+              "conclusion": "success",
+              "name": "Publish the site-only branch and verify GitHub Pages",
+              "number": 14,
+              "started_at": "2026-12-03T20:20:35Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:21:16Z",
+              "conclusion": "skipped",
+              "name": "Surface degraded upstream health after publishing retained research",
+              "number": 15,
+              "started_at": "2026-12-03T20:21:16Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:21:16Z",
+              "conclusion": "success",
+              "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "number": 29,
+              "started_at": "2026-12-03T20:21:16Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:21:16Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "number": 30,
+              "started_at": "2026-12-03T20:21:16Z"
+            },
+            {
+              "completed_at": "2026-12-03T20:21:16Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 31,
+              "started_at": "2026-12-03T20:21:16Z"
+            }
+          ]
+        }
+      ],
+      "name": "Research refresh and Pages",
+      "path": ".github/workflows/research.yml",
+      "run_attempt": 1,
+      "run_started_at": "2026-12-03T20:19:49Z",
+      "status": "completed",
+      "updated_at": "2026-12-03T20:21:21Z"
+    }
+  ],
+  "expected_body_bytes": 114477345,
+  "failed_paths": [],
+  "frozen_origin_and_outcome_ledgers": {
+    "data/monitoring/origin_verification.json": {
+      "rows": [
+        {
+          "board_blob": "58414b695b8937d78ff6dcf582da21b23889bb3f",
+          "board_sha256": "37e907a800133ccdb52f3a0794023746aea91eb28bef9dfda257e63f3301c133",
+          "canonical_origin_sha256": "1e0dc2fcc71030579526e84e962d4f892ea7c73ad90d79201a8cecf1c5eca9fb",
+          "event_count": 14,
+          "first_captured_at": "2026-12-02T22:21:59.193637+00:00",
+          "first_git_clock": "2026-12-02T22:25:46Z",
+          "first_git_commit": "ae7d2e612cb86c285ac9a686fa86f7d780a61582",
+          "forecast_cutoff": "2026-12-02T12:24:07.051918+00:00",
+          "github_evidence_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/46984904193",
+          "github_persistence_at": "2026-12-02T22:26:01Z",
+          "grading_scopes": {
+            "OBSERVED_PREGAME": 1499
+          },
+          "issued_at": "2026-12-02T12:24:12.954391+00:00",
+          "point_count": 1499,
+          "revision": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+          "season": 2026,
+          "status": "Source and GitHub persistence verified",
+          "week": 13
+        },
+        {
+          "board_blob": "7c3af519575177b4c150de2d3298133f2bb714b8",
+          "board_sha256": "8a7b7ace3ce0c74c244495e95248e7fabeaadecaebe650d0593f91f6afbf5970",
+          "canonical_origin_sha256": "a26d82c78781bdc7ad371a1be61d62c43aa90160b2ec2bd69a7f52b0b016d1ae",
+          "event_count": 14,
+          "first_captured_at": "2026-12-03T19:07:50.516236+00:00",
+          "first_git_clock": "2026-12-03T19:08:51Z",
+          "first_git_commit": "4a48d3ad8b126a9095eab7b9a23ab898dc02f4ea",
+          "forecast_cutoff": "2026-12-03T16:28:42.955367+00:00",
+          "github_evidence_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/commit/4a48d3ad8b126a9095eab7b9a23ab898dc02f4ea",
+          "github_persistence_at": "2026-12-03T20:31:36.298532+00:00",
+          "grading_scopes": {
+            "OBSERVED_PREGAME": 1498
+          },
+          "issued_at": "2026-12-03T16:28:47.465148+00:00",
+          "point_count": 1498,
+          "revision": "c218236cc3a5ddeeb449828f11ea382caa35db1e",
+          "season": 2026,
+          "status": "Source and GitHub persistence verified",
+          "week": 13
+        },
+        {
+          "board_blob": "763283b2aee29d918ecd606eaa46a6c27a17f05a",
+          "board_sha256": "d53e6a9ac763bfe3f956aa591222e6daab50abbc529104194d3918bdd1c55527",
+          "canonical_origin_sha256": "580d4659b4f7f63b5d33255aeedcabcfcad72c8ad910607a7af5a048d25760de",
+          "event_count": 14,
+          "first_captured_at": "2026-12-03T00:13:23.198364+00:00",
+          "first_git_clock": "2026-12-03T00:14:14Z",
+          "first_git_commit": "d187a4f1a1c54d480fae26115c736bd3e65b35f9",
+          "forecast_cutoff": "2026-12-02T23:47:42.078334+00:00",
+          "github_evidence_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/commit/d187a4f1a1c54d480fae26115c736bd3e65b35f9",
+          "github_persistence_at": "2026-12-03T00:36:18.606381+00:00",
+          "grading_scopes": {
+            "OBSERVED_PREGAME": 1498
+          },
+          "issued_at": "2026-12-02T23:47:46.350613+00:00",
+          "point_count": 1498,
+          "revision": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f",
+          "season": 2026,
+          "status": "Source and GitHub persistence verified",
+          "week": 13
+        }
+      ],
+      "sha256": "d14786a78e50830816593e36e226cd3bf4cd98379686d732c7387179cab6ea59"
+    },
+    "data/monitoring/outcome_revisions.json": {
+      "rows": [
+        {
+          "bytes": null,
+          "file_revision": null,
+          "first_observed_at": "2026-12-03T00:13:24.523153+00:00",
+          "git_blob": null,
+          "observed_head": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f",
+          "path": "output/data/weeks/2026_w13.json",
+          "previous": null,
+          "root_tree": "f5ad6d916ac253154a0711eca43e96ed6274a3ce",
+          "schema": "lab-week-outcome-v1",
+          "season": 2026,
+          "sha256": null,
+          "source_committed_at": null,
+          "source_repository": "NickNicky19/nicks-expert-nfl-picks",
+          "source_url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/tree/f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f/output/data/weeks",
+          "state": "FILE_ABSENT",
+          "week": 13
+        }
+      ],
+      "sha256": "faba187ebc0f93d01962fe89bc45914cc2365e795794aeca96120e1d3b12a1b0"
+    }
+  },
+  "full_tree_sha256": "c275bf7153728f80d4e59edff982352be0f674f7467235533a98f68761beaf93",
+  "http200": 1273,
+  "http304_revalidated": 0,
+  "http_manifest_sha256": "bcac983ade78e5346e90d546580fa6a500c83a0dbb23628a3d5ddbb0bed6ad0f",
+  "lab_schedule_query": {
+    "observed_at": "2026-12-03T22:10:51.352+00:00",
+    "query": "research.yml?branch=main&event=schedule",
+    "runs": [
+      {
+        "conclusion": "success",
+        "created_at": "2026-12-03T21:46:12Z",
+        "event": "schedule",
+        "head_branch": "main",
+        "head_sha": "7924ece6fa5d7e1798c756adfcb8d4136d554241",
+        "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47210183897",
+        "id": 47210183897,
+        "path": ".github/workflows/research.yml",
+        "run_attempt": 1,
+        "run_started_at": "2026-12-03T21:46:12Z",
+        "status": "completed",
+        "updated_at": "2026-12-03T21:48:18Z"
+      }
+    ],
+    "total_count": 1
+  },
+  "manifested_partitions": 1232,
+  "manifests": [
+    "data/audit4/index.json",
+    "data/environment/index.json",
+    "data/external/index.json",
+    "data/external_live/index.json",
+    "data/laws/manifest.json",
+    "data/monitoring/index.json",
+    "data/operations/index.json",
+    "data/periods/index.json",
+    "data/play_grades/index.json",
+    "data/probability_audit/manifest.json",
+    "data/rank-support/manifest.json",
+    "data/repairs/index.json",
+    "data/research/manifest.json",
+    "data/review35/index.json",
+    "data/reviewed/manifest.json",
+    "data/selections/index.json",
+    "data/stability/index.json",
+    "data/statistical_results/index.json",
+    "data/statistical_shadow/index.json",
+    "data/studies/index.json",
+    "data/supplement/index.json",
+    "data/tactical/index.json",
+    "data/ticket_sensitivity/index.json",
+    "data/weather_live/index.json",
+    "data/weekly_play_research/index.json",
+    "data/workload_audit/index.json"
+  ],
+  "matched_files": 1273,
+  "publication_verified": true,
+  "published_site": "https://nicknicky19.github.io/NFL-matchup-context-lab/",
+  "published_status": {
+    "checked_at": "2026-12-03T21:46:39.232694+00:00",
+    "issued_at": "2026-12-03T16:28:47.465148+00:00",
+    "lab_checkout_sha": "7924ece6fa5d7e1798c756adfcb8d4136d554241",
+    "lab_run_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47210183897",
+    "lab_trigger": "schedule",
+    "outcome_checked_head": "c218236cc3a5ddeeb449828f11ea382caa35db1e",
+    "outcome_receipts": {
+      "2026-w13": "df6fc456ead0ef44d1c3b6dba13f3a75c2241ab186ac139491307d2653e76905"
+    },
+    "point_origin_receipts": {
+      "6894e30222fd6523c31a4bcc726deadd91375fb3": "1e0dc2fcc71030579526e84e962d4f892ea7c73ad90d79201a8cecf1c5eca9fb",
+      "c218236cc3a5ddeeb449828f11ea382caa35db1e": "a26d82c78781bdc7ad371a1be61d62c43aa90160b2ec2bd69a7f52b0b016d1ae",
+      "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f": "580d4659b4f7f63b5d33255aeedcabcfcad72c8ad910607a7af5a048d25760de"
+    },
+    "season": 2026,
+    "selection_manifest_sha256": "b28bb109840f470730d190b341f7a15d4bde3aaab9421bbef66bd09ab8565c3d",
+    "source_revision": "c218236cc3a5ddeeb449828f11ea382caa35db1e",
+    "state": "Current",
+    "week": 13
+  },
+  "retried_files": 1,
+  "schema": "lab-independent-full-pages-http-receipt-v1",
+  "source_commit": "cfebd2e6b0df548346f48e648445218d82b8a72b",
+  "source_site_git_tree": "8e35bb00438edf6cac3f90ce75948209748befd4",
+  "writer": {
+    "conclusion": "success",
+    "created_at": "2026-12-03T22:07:37Z",
+    "event": "push",
+    "head_branch": "main",
+    "head_sha": "cfebd2e6b0df548346f48e648445218d82b8a72b",
+    "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47214042510",
+    "id": 47214042510,
+    "jobs": [
+      {
+        "completed_at": "2026-12-03T22:09:29Z",
+        "conclusion": "success",
+        "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47214042510/job/144638684357",
+        "id": 144638684357,
+        "name": "build",
+        "started_at": "2026-12-03T22:07:40Z",
+        "steps": [
+          {
+            "completed_at": "2026-12-03T22:07:44Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-03T22:07:41Z"
+          },
+          {
+            "completed_at": "2026-12-03T22:07:49Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "number": 2,
+            "started_at": "2026-12-03T22:07:44Z"
+          },
+          {
+            "completed_at": "2026-12-03T22:07:50Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "number": 3,
+            "started_at": "2026-12-03T22:07:49Z"
+          },
+          {
+            "completed_at": "2026-12-03T22:07:56Z",
+            "conclusion": "success",
+            "name": "Install workbook reader for tests",
+            "number": 4,
+            "started_at": "2026-12-03T22:07:50Z"
+          },
+          {
+            "completed_at": "2026-12-03T22:08:02Z",
+            "conclusion": "success",
+            "name": "Offline contracts",
+            "number": 5,
+            "started_at": "2026-12-03T22:07:56Z"
+          },
+          {
+            "completed_at": "2026-12-03T22:08:02Z",
+            "conclusion": "skipped",
+            "name": "Refresh from the verified producer and preserve the first capture",
+            "number": 6,
+            "started_at": "2026-12-03T22:08:02Z"
+          },
+          {
+            "completed_at": "2026-12-03T22:08:02Z",
+            "conclusion": "skipped",
+            "name": "Capture upcoming venue weather at its own observation time",
+            "number": 7,
+            "started_at": "2026-12-03T22:08:02Z"
+          },
+          {
+            "completed_at": "2026-12-03T22:08:02Z",
+            "conclusion": "skipped",
+            "name": "Check registered current-season roster, snap and participation sources",
+            "number": 8,
+            "started_at": "2026-12-03T22:08:02Z"
+          },
+          {
+            "completed_at": "2026-12-03T22:08:02Z",
+            "conclusion": "skipped",
+            "name": "Grade the frozen statistical threshold cohort after authenticated finals",
+            "number": 9,
+            "started_at": "2026-12-03T22:08:02Z"
+          },
+          {
+            "completed_at": "2026-12-03T22:08:02Z",
+            "conclusion": "skipped",
+            "name": "Grade the frozen team play distribution from independent final revisions",
+            "number": 10,
+            "started_at": "2026-12-03T22:08:02Z"
+          },
+          {
+            "completed_at": "2026-12-03T22:08:02Z",
+            "conclusion": "skipped",
+            "name": "Prepare the first qualified successor week using the verified producer",
+            "number": 11,
+            "started_at": "2026-12-03T22:08:02Z"
+          },
+          {
+            "completed_at": "2026-12-03T22:08:02Z",
+            "conclusion": "skipped",
+            "name": "Independently timestamp the complete weekly research issue on GitHub",
+            "number": 12,
+            "started_at": "2026-12-03T22:08:02Z"
+          },
+          {
+            "completed_at": "2026-12-03T22:08:02Z",
+            "conclusion": "skipped",
+            "name": "Read back the independent artifact hash, scope, deadline and exact forecast contents",
+            "number": 13,
+            "started_at": "2026-12-03T22:08:02Z"
+          },
+          {
+            "completed_at": "2026-12-03T22:08:02Z",
+            "conclusion": "skipped",
+            "name": "Grade and publish only original, witnessed weekly play products",
+            "number": 14,
+            "started_at": "2026-12-03T22:08:02Z"
+          },
+          {
+            "completed_at": "2026-12-03T22:08:02Z",
+            "conclusion": "skipped",
+            "name": "Update source-specific operational clocks",
+            "number": 15,
+            "started_at": "2026-12-03T22:08:02Z"
+          },
+          {
+            "completed_at": "2026-12-03T22:08:40Z",
+            "conclusion": "success",
+            "name": "Check each dataset, Pages subpath, mobile widths and browser interactions",
+            "number": 16,
+            "started_at": "2026-12-03T22:08:02Z"
+          },
+          {
+            "completed_at": "2026-12-03T22:08:45Z",
+            "conclusion": "success",
+            "name": "Verify publication and persist only research outputs",
+            "number": 17,
+            "started_at": "2026-12-03T22:08:40Z"
+          },
+          {
+            "completed_at": "2026-12-03T22:09:26Z",
+            "conclusion": "success",
+            "name": "Publish the site-only branch and verify GitHub Pages",
+            "number": 18,
+            "started_at": "2026-12-03T22:08:45Z"
+          },
+          {
+            "completed_at": "2026-12-03T22:09:26Z",
+            "conclusion": "skipped",
+            "name": "Surface degraded upstream health after publishing retained research",
+            "number": 19,
+            "started_at": "2026-12-03T22:09:26Z"
+          },
+          {
+            "completed_at": "2026-12-03T22:09:26Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "number": 37,
+            "started_at": "2026-12-03T22:09:26Z"
+          },
+          {
+            "completed_at": "2026-12-03T22:09:26Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "number": 38,
+            "started_at": "2026-12-03T22:09:26Z"
+          },
+          {
+            "completed_at": "2026-12-03T22:09:26Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 39,
+            "started_at": "2026-12-03T22:09:26Z"
+          }
+        ]
+      }
+    ],
+    "name": "Research refresh and Pages",
+    "path": ".github/workflows/research.yml",
+    "run_attempt": 1,
+    "run_started_at": "2026-12-03T22:07:37Z",
+    "status": "completed",
+    "updated_at": "2026-12-03T22:09:30Z"
+  }
+}

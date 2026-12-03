@@ -1,0 +1,28 @@
+# Audit 4 publication and verification
+
+The audited implementation on the Lab’s main branch is `cfebd2e6b0df548346f48e648445218d82b8a72b`. GitHub Pages deployed `19fb794af6e3e623bccc45039e2aac5e2305c617`. At 2026-12-03T22:10:51.356+00:00, the public site matched Git tree `8e35bb00438edf6cac3f90ce75948209748befd4` on both sides of a complete HTTPS readback. [Audited implementation](https://github.com/NickNicky19/NFL-matchup-context-lab/commit/cfebd2e6b0df548346f48e648445218d82b8a72b) · [Pages revision](https://github.com/NickNicky19/NFL-matchup-context-lab/commit/19fb794af6e3e623bccc45039e2aac5e2305c617) · [Served research site](https://nicknicky19.github.io/NFL-matchup-context-lab/) · [Machine-readable deployment receipt](deployment-receipt.json)
+
+## Website and regression evidence
+
+| Check | Result |
+| --- | --- |
+| GitHub publication | Push-triggered writer [47214042510](https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47214042510) succeeded. The native Pages build reported `built`. |
+| HTTPS content | 1,273 of 1,273 paths verified against Git. 1,273 complete HTTP 200 reads and 0 conditional reads bound to an earlier verified body. |
+| Public research | 155 manifest-backed datasets, 1,232 data partitions, 26 packs and one derived refresh table. |
+| Browser | Chromium 156 exercised 19 sections and 156 tables at the actual Pages subpath, on desktop and 320/390/768-pixel widths. It tested search, both sort orders, filters, pagination, player and team links, file downloads, empty bins, probability results, confidence groups, original ordered selections and the 53-target qualification table. |
+| Local regression | 364 tests passed under CPython 3.12.14. Test log SHA-256 `77031d4972fb7b610203fffcbfcbd623e5c5e671ba934b3e8818b4335a71ccc4`. |
+| Publication preflight | Complete site content SHA-256 `c275bf7153728f80d4e59edff982352be0f674f7467235533a98f68761beaf93`. HTTPS file-manifest SHA-256 `bcac983ade78e5346e90d546580fa6a500c83a0dbb23628a3d5ddbb0bed6ad0f`. Live browser log SHA-256 `a14331d2272dab0d5b7595bd3cb74b0c8dba1b9998b678be0c11fd1c8d76b6aa`. |
+
+An intermittent weekly artifact regression test initially regenerated a ZIP with a different entry timestamp. The production byte check rejected the changed artifact. The fixture now pins the ZIP entry timestamps, and the full regression passes. An initial browser check exposed a usability gap in the expanded comparisons. The default columns now show the matched sample, number of games, loss difference and interval. The test exercises those values on desktop and mobile. [Weekly tests](https://github.com/NickNicky19/NFL-matchup-context-lab/blob/cfebd2e6b0df548346f48e648445218d82b8a72b/tests/test_weekly_issuance.py) · [Browser suite](https://github.com/NickNicky19/NFL-matchup-context-lab/blob/cfebd2e6b0df548346f48e648445218d82b8a72b/tests/browser_ui.py)
+
+## First verified scheduled writer
+
+Run [47210183897](https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47210183897) ran on main with event `schedule`. Its actual start was 21:46:12 UTC and completion was 21:48:18 UTC on December 3, corresponding to 15:46:12 and 15:48:18 in Chicago. The independent verifier [47210581945](https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47210581945) verified it at 21:48:44 UTC. The stored verifier ZIP SHA-256 is `25312a14b5f7e17712504f514a321c578e376c151278145f7f19d62e04cb3d91`. The producer revision was `c218236cc3a5ddeeb449828f11ea382caa35db1e`. The independent outcome lookup found no published outcome file at that head. The scheduled site was `57c484a61264f48d7016f2aed436b3c148698e63`. The later publication verified above superseded it. The Sheets monitor was observed active. Separate owner authorization is required for a cutover. [Original scheduled receipt](first-scheduled-refresh.json) · [Monitoring observations](monitor-observation.json)
+
+## Scientific and independent-review scope
+
+The 233 previous requirement records and their historical dispositions are preserved individually. Twenty new requirements have eight PASS and twelve PARTIAL dispositions. Nine separate updates record changes in the current status of earlier requirements. The original missed Wednesday issuance remains FAIL. Each section reports its own numerical and operational denominators. The matrix is an engineering and research inventory. Prospective accuracy requires future authenticated outcomes. [All requirement records](acceptance.json) · [Scientific report](README.md)
+
+The first receipt above confirms forecast and selection preservation at the scheduled writer. The newer Week 13 support-aware and expanded research issues have distinct Git witnesses. At the last checked pregame source snapshot there were no admitted Week 13 finals. The subsequent-week rules support a real future origin when the producer and clocks qualify. The W14 replay used a published 15-game schedule and an explicitly test-only issue. [Pregame and weekly evidence](weekly-operations.md) · [Consumers’ actual readbacks](consumer-readbacks.json)
+
+The public tree contains versioned research derivatives and source references. The owner’s archive holds the immutable private replays, case-level output, original experiment inputs or minimized source projections, historical registries, observed data and known gaps. Its internal SHA-256 manifest and detached sealed archive receipt have independent roles. The separate recipient receipt identifies what the external auditor actually checked. [Source and distribution qualification](context-qualification.md) · [Independent engineering checks](qa-method.md)
