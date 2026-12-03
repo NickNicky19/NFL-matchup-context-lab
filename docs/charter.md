@@ -57,3 +57,15 @@ The December 2 corrective specification continues the preceding 26 sections. The
 ## Reviewed Website and Session C deliveries
 
 35. Reconcile the December 2 PR 29 capture-only artifact with its immutable ZIP, context body, source responses, exposure, personnel and forecast clocks. Retain the earlier Website and FAA vintages. Cross-check the four unsupported venue mappings for owner review. Import Session C's 505 H1 panels and their original cases, reliability, calibration, memberships, H2 products and masks. Map named Under, push and Over classes explicitly and qualify each Brier scale, conditioning population and settlement definition. Preserve technical unavailability, intentional ties, distinct statistical DNP player-games, and B's kickoff-left-limit origin. Publish the historical evidence independently of current offers. Return actual import and served readbacks to C through its existing coordination thread after verification. New products require independent admission.
+
+## Defensive rank and play-level research
+
+40. Resolve native denominators and verified zeros against an independent event and player population. Retain original ranks and corrected views, complete games, legitimate ties, competition direction and unresolved credits.
+41. Measure play efficiency, opportunities, pace and run/pass strength independently from scoreboard points.
+42. Account for every retained regular-season play. Bind official credits, lateral plays, run direction, target location, depth and historical role. Preserve unknown routes and alignments.
+43. Qualify observed FTN and historical participation evidence by year, coverage and rights. Target-game realized scheme cannot enter its own forecast.
+44. Independently replay all current Classic target bindings and evaluate peer selection, distinct-game dependence and tactical alternatives against strong incumbents.
+45. Test pregame workload, personnel, rest and environmental effects on matched cases. Preserve the difference between forecasts, realized conditions and unknown exposures.
+46. Register fixed comparisons, evaluate all eligible outcomes, preserve negative results and grade witnessed prospective products only from later final revisions.
+47. Present comparable ranks with explicit definitions, coverage, scope and direction. Distinguish statistical prediction changes from probabilities.
+48. Publish verified derived evidence, tests, reproducible owner cases, revisions and outstanding acceptance gates. Existing producer ownership and study registrations continue.
