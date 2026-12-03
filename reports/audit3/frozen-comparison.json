@@ -1,0 +1,54 @@
+{
+  "additional_research": {
+    "evidence-public/play-distribution/2026-w13-allocations-v1.json": {
+      "after": "1b9c0bf46825d390d5862677a85a1423900109e6d78f14cdaff8f401079278d4",
+      "before": null,
+      "disposition": "new separately persisted issue"
+    },
+    "evidence-public/play-distribution/2026-w13-ftn-ordinary-v2.json": {
+      "after": "3939d8bcab2cf888daa594c5fa499f5c827166b7407d24047abd33af26fe4c6a",
+      "before": "3939d8bcab2cf888daa594c5fa499f5c827166b7407d24047abd33af26fe4c6a",
+      "disposition": "unchanged"
+    },
+    "evidence-public/play-distribution/2026-w13-v1.json": {
+      "after": "cb8be32169c693a20fcca24a4c75c076525c6bf271e684e6c975248489c03e91",
+      "before": "cb8be32169c693a20fcca24a4c75c076525c6bf271e684e6c975248489c03e91",
+      "disposition": "unchanged"
+    },
+    "releases/selections/2026/w13/freeze.json": {
+      "after": "489c30a10fac5709ecc79d245d77c42bd1c8c742bd1b5e8df8835540a3679d07",
+      "before": "489c30a10fac5709ecc79d245d77c42bd1c8c742bd1b5e8df8835540a3679d07",
+      "disposition": "unchanged"
+    }
+  },
+  "outcome_revision_witnesses": {
+    "after": {
+      "2026-w13": "df6fc456ead0ef44d1c3b6dba13f3a75c2241ab186ac139491307d2653e76905"
+    },
+    "before": {
+      "2026-w13": "df6fc456ead0ef44d1c3b6dba13f3a75c2241ab186ac139491307d2653e76905"
+    },
+    "equal": true
+  },
+  "point_origins": {
+    "after": {
+      "6894e30222fd6523c31a4bcc726deadd91375fb3": "1e0dc2fcc71030579526e84e962d4f892ea7c73ad90d79201a8cecf1c5eca9fb",
+      "c218236cc3a5ddeeb449828f11ea382caa35db1e": "a26d82c78781bdc7ad371a1be61d62c43aa90160b2ec2bd69a7f52b0b016d1ae",
+      "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f": "580d4659b4f7f63b5d33255aeedcabcfcad72c8ad910607a7af5a048d25760de"
+    },
+    "before": {
+      "6894e30222fd6523c31a4bcc726deadd91375fb3": "1e0dc2fcc71030579526e84e962d4f892ea7c73ad90d79201a8cecf1c5eca9fb",
+      "c218236cc3a5ddeeb449828f11ea382caa35db1e": "a26d82c78781bdc7ad371a1be61d62c43aa90160b2ec2bd69a7f52b0b016d1ae",
+      "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f": "580d4659b4f7f63b5d33255aeedcabcfcad72c8ad910607a7af5a048d25760de"
+    },
+    "equal": true
+  },
+  "selection": {
+    "after": "b28bb109840f470730d190b341f7a15d4bde3aaab9421bbef66bd09ab8565c3d",
+    "before": "b28bb109840f470730d190b341f7a15d4bde3aaab9421bbef66bd09ab8565c3d",
+    "equal": true
+  },
+  "slot": "2026-w13",
+  "source_after": "9f0fb2cecde7692f09b1df467b24536ad77bf0c3",
+  "source_before": "715454e841cdf7e54428893c3fede7e2a4a396ba"
+}

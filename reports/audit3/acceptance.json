@@ -1,0 +1,427 @@
+{
+  "audited_commit": "9f0fb2cecde7692f09b1df467b24536ad77bf0c3",
+  "scope": "Sections 40–61 as of the December 3 integrated source checkpoint. Prior 196 individually evidenced gates retain their historical audit revision; the supplement documents subsequent advances.",
+  "definitions": {
+    "PASS": "Evidence satisfies this bounded requirement.",
+    "PARTIAL": "Part of the required scientific or operating outcome is supported.",
+    "FAIL": "An observed requirement was missed or contradicted.",
+    "BLOCKED": "Missing evidence, authority, timing or coverage prevents the outcome.",
+    "NOT STARTED": "No executed implementation or study found for this specific work."
+  },
+  "prior_matrix": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/complete-audit-20261203/NFL_LAB_REQUIREMENT_MATRIX.json",
+  "counts": {
+    "PASS": 16,
+    "PARTIAL": 16,
+    "BLOCKED": 4,
+    "NOT STARTED": 1
+  },
+  "requirements": [
+    {
+      "id": "40.01",
+      "section": 40,
+      "requirement": "Independently reproduce native defensive and team-score measures",
+      "status": "PASS",
+      "finding": "6,656 defensive and 416 team scoring records agreed. A separate SQL reference matched 4,608 of 4,608 current values or ranks, including ties and interception orientation.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/rank-support.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/README.md"
+      ]
+    },
+    {
+      "id": "40.02",
+      "section": 40,
+      "requirement": "Reconcile player, opportunity and complete whole-game denominators",
+      "status": "PARTIAL",
+      "finding": "15,459/15,587 appearance-category cases and 5,520/5,728 strict group totals qualified. Withheld roles and 128 cases have no single defensible replacement.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/rank-support.json"
+      ]
+    },
+    {
+      "id": "40.03",
+      "section": 40,
+      "requirement": "Starter, context, personnel and predictive defensive adjustments",
+      "status": "PARTIAL",
+      "finding": "A 50% offensive-snap exposure view and prior-opponent efficiency residuals exist. Starter and personnel-adjusted predictive ratings still require separately qualified evidence.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/README.md"
+      ]
+    },
+    {
+      "id": "41.01",
+      "section": 41,
+      "requirement": "Measure offensive and defensive efficiencies for all teams",
+      "status": "PASS",
+      "finding": "Both sides of 32 teams have descriptive EPA, success, opportunity, pace and situation measures separate from total team scoring.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/measurement-counts.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/README.md"
+      ]
+    },
+    {
+      "id": "41.02",
+      "section": 41,
+      "requirement": "Validate whether opponent-adjusted strength improves forecasts",
+      "status": "PARTIAL",
+      "finding": "Registered yardage adjustments worsened MAE in all three examined categories. Opponent-conditioned team passing and rushing volumes beat offense-only history, with no resolved advantage over league references.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/README.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/independent-qa.json"
+      ]
+    },
+    {
+      "id": "42.01",
+      "section": 42,
+      "requirement": "Inspect and reconcile the full 2026 pre-Week-13 play archive",
+      "status": "PASS",
+      "finding": "31,236 plays and 30,324 FTN rows across 179 qualified games. 6,086/6,086 team-game credit comparisons match. ESPN had 15 target disagreements across the 24 retained boxes.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/README.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/measurement-counts.json"
+      ]
+    },
+    {
+      "id": "42.02",
+      "section": 42,
+      "requirement": "Rush direction/gap, passing location/depth and tactical player views",
+      "status": "PASS",
+      "finding": "Qualified offensive, defensive, QB, rusher and receiver breakdowns use actual source fields and give unknown groups, counted opportunities and games.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/lab/tactical_plays.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/field-coverage.json"
+      ]
+    },
+    {
+      "id": "42.03",
+      "section": 42,
+      "requirement": "Receiver alignment, routes and yards per route",
+      "status": "BLOCKED",
+      "finding": "Current-season sources do not bind exact receiver alignment and route denominators. Middle-field throws and generic depth-chart slots cannot establish them.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/source-readback.json"
+      ]
+    },
+    {
+      "id": "43.01",
+      "section": 43,
+      "requirement": "Source-qualified historical and current charting",
+      "status": "PARTIAL",
+      "finding": "FTN flags and pressure proxies have documented coverage. Historical 2025 participation is available. The 2026 full participation edition, current coverage assignments and transfer across coaches remain unresolved.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/field-coverage.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/README.md"
+      ]
+    },
+    {
+      "id": "44.01",
+      "section": 44,
+      "requirement": "Independently reproduce published Classic and existing rate methods",
+      "status": "PASS",
+      "finding": "All 1,498 issued factors and points matched. Independent v0/OAR replay covered 2,996 current and 2,998 original targets, with distinct eligibility contracts.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/peer-reference.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/factor-support.json"
+      ]
+    },
+    {
+      "id": "44.02",
+      "section": 44,
+      "requirement": "Compare comparable-player definitions and strength",
+      "status": "PARTIAL",
+      "finding": "The registered equal-game role-peer challenger had lower MAE in one of ten observed categories. Its adjusted interval crossed zero there. Candidate admission and prospective value are open.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/README.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/docs/registrations/role-peer-control-v1.json"
+      ]
+    },
+    {
+      "id": "45.01",
+      "section": 45,
+      "requirement": "Authenticate expected workload, injury, venue and weather clocks",
+      "status": "PARTIAL",
+      "finding": "Prior-workload controls and late-context rejection were tested. Actual per-game roof position, contemporaneous historical player-status clocks, and independent player-level weather effects remain incomplete.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/context-cutoffs.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/environment.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/workload-study.md"
+      ]
+    },
+    {
+      "id": "46.01",
+      "section": 46,
+      "requirement": "Preregister and execute strong-baseline tactical comparisons",
+      "status": "PASS",
+      "finding": "Fixed numerical, saved probability-law and peer comparisons ran with preserved controls. Team, player and half-count diagnostics used distinct cohorts and scores.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/README.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/docs/registrations/tactical-matchups-v1.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/docs/registrations/tactical-saved-law-v1.json"
+      ]
+    },
+    {
+      "id": "46.02",
+      "section": 46,
+      "requirement": "Achieve prospective numerical, probability and ticket improvements",
+      "status": "BLOCKED",
+      "finding": "The first Week 13 kickoff was still ahead at verification. All original issues, 851 supported threshold targets and 144 abstentions remain frozen. No prospective advantage, venue settlement or calibrated joint ticket was demonstrated.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/README.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/w13-statistical-shadow.md"
+      ]
+    },
+    {
+      "id": "47.01",
+      "section": 47,
+      "requirement": "Clarify rank meanings, direction, denominators and tables",
+      "status": "PASS",
+      "finding": "Visible definitions and side-by-side native, corrected and group measures, tactical/period tables and selection evidence are served. Browser tests cover desktop and 320, 390 and 768 pixel widths.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/site/app.js",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/tests/browser_ui.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/rank-support.md"
+      ]
+    },
+    {
+      "id": "48.01",
+      "section": 48,
+      "requirement": "Implement supported analyses and publish reproducible audit",
+      "status": "PARTIAL",
+      "finding": "Bound ranks, source plays, graded historical controls, published UI and owner replay are implemented. Scheduled writer, newly authenticated finals and owner scientific admission remain external gates.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/README.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/independent-qa.json"
+      ]
+    },
+    {
+      "id": "49.01",
+      "section": 49,
+      "requirement": "Freeze a coherent offense-versus-defense empirical play distribution",
+      "status": "PASS",
+      "finding": "Before kickoff 28 sides in 14 games were frozen. Overlapping FTN flags were corrected in a separate pregame issue. Named player plus remaining-bucket means conserve each of 84 opportunity budgets across 6,048 empirical scenarios.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/docs/receipts/play-distribution-2026-w13-first.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/docs/receipts/play-distribution-2026-w13-ftn-correction.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/docs/receipts/play-distribution-2026-w13-allocations.json"
+      ]
+    },
+    {
+      "id": "49.02",
+      "section": 49,
+      "requirement": "Demonstrate distribution calibration and downstream player value",
+      "status": "PARTIAL",
+      "finding": "Team attempts improved over offense-only history. League comparisons were inconclusive and player yardage errors were mixed. Future-week auto-issuance and prospective distributional performance remain open.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/independent-qa.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/README.md"
+      ]
+    },
+    {
+      "id": "50.01",
+      "section": 50,
+      "requirement": "Original and additional target registry and descriptive figures",
+      "status": "PARTIAL",
+      "finding": "53 contracts, 4,209 player-games and 33,969 player-periods. Available player, quarter and special-teams targets are calculated. Alignment, time-to-throw, qualified player contact and some extended outcomes remain unavailable or unvalidated.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/period-checks.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/field-coverage.json"
+      ]
+    },
+    {
+      "id": "51.01",
+      "section": 51,
+      "requirement": "Official passing, first-five, extrema, sacks, punts and denominator contracts",
+      "status": "PASS",
+      "finding": "Passing rating uses bounded components and one-decimal precision. Zero-attempt cases remain undefined. Signed first-five carries and length retain actual play IDs. Sacks and official punt components were reconciled.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/period-checks.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/lab/period_stats.py"
+      ]
+    },
+    {
+      "id": "51.02",
+      "section": 51,
+      "requirement": "Predictive joint rating and longest-play probability distributions",
+      "status": "NOT STARTED",
+      "finding": "Correct historical credits are available. A calibrated joint passing or maximum-value predictive product has not been evaluated or issued.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/README.md"
+      ]
+    },
+    {
+      "id": "52.01",
+      "section": 52,
+      "requirement": "Calculate and publish period production, opportunity and rankings",
+      "status": "PASS",
+      "finding": "33,969 player-periods and 12,672 team/position period ranking observations retain observed quarters, halves, regulation and separately eligible OT. Source table distinguishes known zeros and periods without observed OT.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/period-checks.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/README.md"
+      ]
+    },
+    {
+      "id": "52.02",
+      "section": 52,
+      "requirement": "Predict periods and both 100-yard halves coherently",
+      "status": "PARTIAL",
+      "finding": "A three-state empirical half-count comparison scored 183/244 historical QB appearances. Recent private-player history lost to league history and assigned zero probability to 19 observed outcomes. Prospective period issues await finals.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/README.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/docs/registrations/play-distribution-period-v1.json"
+      ]
+    },
+    {
+      "id": "53.01",
+      "section": 53,
+      "requirement": "Team, special-teams and scoring profile and rank-versus-magnitude test",
+      "status": "PARTIAL",
+      "finding": "358 team-games reconciled sack, punt and other credited components. Rank-to-yardage was worse than using yardage magnitudes on 200 QB-side cases. No RB week met all-32 completeness. Situational and cross-season predictive effects remain open.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/README.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/docs/registrations/offense-rank-vs-value-v1.json"
+      ]
+    },
+    {
+      "id": "54.01",
+      "section": 54,
+      "requirement": "Field-level acquisition and predictive-value inventory",
+      "status": "PARTIAL",
+      "finding": "1,532 fields across 19 source families were inventoried. All 2026 plays at cutoff and 46,452 prior-season plays from 272 games were inspected. Unavailable release fields and pregame clocks limit the evaluable population.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/field-coverage.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/source-readback.json"
+      ]
+    },
+    {
+      "id": "55.01",
+      "section": 55,
+      "requirement": "Deliver staged, verified expansion and evaluate new targets",
+      "status": "PARTIAL",
+      "finding": "Live revised tables, source manifests and independent tests cover supported calculations. Prospective scheduled graded results, some official component inputs and scientific validation of further targets remain open.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/README.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/independent-qa.json"
+      ]
+    },
+    {
+      "id": "56.01",
+      "section": 56,
+      "requirement": "Independently reconcile all current raw/rate ranks and quantify instability",
+      "status": "PASS",
+      "finding": "512 rows were independently reconstructed. 457 player-game production ranks and 361 efficiency ranks changed after corroborated fills. All corrected rows exceed the diagnostic 80% threshold, yet 501 change under at least one leave-one-game check.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/rank-support.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/rank-support.json"
+      ]
+    },
+    {
+      "id": "56.02",
+      "section": 56,
+      "requirement": "Complete every missing observation and every position group",
+      "status": "PARTIAL",
+      "finding": "128 native-cohort outcomes and 208 strict position-group totals remain unresolved. Conditional role bounds collapse for 5,650/5,728 totals; they do not replace the 5,520 strict totals.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/rank-support.json"
+      ]
+    },
+    {
+      "id": "57.01",
+      "section": 57,
+      "requirement": "Audit Classic saturation, neutrality, clipping and independent games",
+      "status": "PASS",
+      "finding": "92 upper, six lower, 26 unsupported neutral and eight supported rounded neutral. Only 20 upper bounds survive all single-game deletions within the original graph. Exact protected peer identities and public support summaries are bound.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/factor-support.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/factor-support.json"
+      ]
+    },
+    {
+      "id": "57.02",
+      "section": 57,
+      "requirement": "Determine prospective performance of extreme factors",
+      "status": "PARTIAL",
+      "finding": "In 556 historical graded upper-bound cases raw was closer 345 times and full 210, with one tie. Current extreme rows remain prospective. Historical factors have multiple issue versions.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/factor-support.md"
+      ]
+    },
+    {
+      "id": "58.01",
+      "section": 58,
+      "requirement": "Compare tactical and role features with the unchanged strong forecasts",
+      "status": "PASS",
+      "finding": "Three tactical MAEs worsened and corrected tactical Brier was 0.279949 versus 0.279412 for raw and 0.250000 for neutral. Workload replacement had already lost eight comparisons. Tests preserve every adverse result.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/selection-sensitivity.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/README.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/workload-study.md"
+      ]
+    },
+    {
+      "id": "58.02",
+      "section": 58,
+      "requirement": "Verify calibrated exact-offer and joint ticket improvement",
+      "status": "BLOCKED",
+      "finding": "Statistical conditional scores, order, eligibility and capacity are available. All 2,303 H1 cases lack verified actual bookmaker settlement. Four exposed weeks and unresolved dependency prevent admitting a joint law.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/selection-sensitivity.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/first-six-dependence.md"
+      ]
+    },
+    {
+      "id": "59.01",
+      "section": 59,
+      "requirement": "Version the improved-data export and test compatible projections",
+      "status": "PASS",
+      "finding": "16 public products, 85,543 rows, 192 public partitions. Four permissioned projections have 22,603 rows. Authenticated sender readback verified four minimized files and the separate 2,303-ID C crosswalk.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/shared-evidence.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/owner-exchange-delivery.json"
+      ]
+    },
+    {
+      "id": "59.02",
+      "section": 59,
+      "requirement": "Obtain independent owner dispositions and demonstrate operational savings",
+      "status": "PARTIAL",
+      "finding": "C previously independently read the earlier team forecasts, and B reviewed a 21-case subset. A previously found zero native replay matches. New edition acceptance, trained-model compatibility and measured savings require owner-owned receipts.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/issues/1",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/shared-evidence.md"
+      ]
+    },
+    {
+      "id": "60.01",
+      "section": 60,
+      "requirement": "Separate numerical, probability and selection accuracy under corrected labels",
+      "status": "PASS",
+      "finding": "Raw led observed MAE in eight of ten numeric categories, half in two. Scaled-gap Top Under none/half/full finished 33–14–1, 36–11–1 and 37–9–2 counting DNP last. All first-six Under lists had one all-hit week of four.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/selection-sensitivity.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/outcome-repairs.json"
+      ]
+    },
+    {
+      "id": "60.02",
+      "section": 60,
+      "requirement": "Verify scheduled and prospective improvement",
+      "status": "BLOCKED",
+      "finding": "Push-triggered site verification and independent HTTP readback establish publication. The standalone schedule gate and untouched future grades require their own receipts.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/workflows/research.yml?query=event%3Aschedule",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/README.md"
+      ]
+    },
+    {
+      "id": "61.01",
+      "section": 61,
+      "requirement": "Use coordinated subagents with single integration owner and independent QA",
+      "status": "PASS",
+      "finding": "Six bounded agents verified ranks, factors/publication, selections, consumer contracts, adversarial QA and clean replay. The primary writer preserved immutable issues, reviewed results, ran 280 integrated tests and documented delegation in AGENTS.md.",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/README.md#coordinated-execution-and-verification",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/AGENTS.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/9f0fb2cecde7692f09b1df467b24536ad77bf0c3/reports/audit3/independent-qa.json"
+      ]
+    }
+  ]
+}
