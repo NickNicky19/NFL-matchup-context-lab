@@ -1,5 +1,8 @@
 const indices = [
   ['research', './data/research/manifest.json'],
+  ['periods','./data/periods/index.json'],
+  ['play_grades','./data/play_grades/index.json'],
+  ['tactical', './data/tactical/index.json'],
   ['stability', './data/stability/index.json'],
   ['studies', './data/studies/index.json'],
   ['monitoring', './data/monitoring/index.json'],
@@ -86,6 +89,17 @@ export function compare(a, b, dir = 'asc') {
   const sign = bothNumeric ? Number(a) - Number(b) : sortText.compare(String(a),String(b));
   return dir === 'asc' ? sign : -sign;
 }
+const presentation = {
+  players: {rank:'Matchup difficulty rank (1 toughest)'},
+  rate_factors: {rank:'Experimental matchup difficulty rank (1 toughest)'},
+  defense: {rank:'Production allowed rank (per known player-game)',rate_rank:'Efficiency rank (per opportunity)'},
+  adjusted_defense: {rank:'Opponent-adjusted efficiency rank'},
+};
+const definitions = {
+  players:'Compare players within one position and category. A factor of 1.10 increases the numerical base by 10%. A higher interception factor indicates greater interception pressure. Original points and factors are shown at their source issuance.',
+  defense:'Native Website history. Production allowed is a mean per known opposing player-game. Efficiency pools production across matched positive opportunities. More interceptions represent greater pressure. A blank outcome stays unknown.',
+  adjusted_defense:'Observed production divided by expected production at prior player rates and observed workload, shrunk by distinct peer games. Compare one model, position and category at a time. For interceptions higher pressure ranks first.',
+};
 async function loadManifest(kind, path) {
   const url = new URL(path, document.baseURI);
   const response = await fetch(url, {cache:'no-cache'});
@@ -103,7 +117,8 @@ async function loadManifest(kind, path) {
     }
     const columns = ds.columns.map(c=> typeof c === 'string' ? {key:c,label:words(c)} : c);
     if (columns.some(c=>typeof c.key !== 'string' || !c.key)) throw Error('Invalid column definition in ' + ds.id);
-    checked.push({...ds, columns, manifestUrl:url.href, pack:kind, as_of:ds.as_of || index.as_of});
+    for (const c of columns) c.label=presentation[ds.id]?.[c.key] || c.label;
+    checked.push({...ds, description:definitions[ds.id] || ds.description, columns, manifestUrl:url.href, pack:kind, as_of:ds.as_of || index.as_of});
   }
   for (const ds of checked) datasets.set(ds.id, ds);
   manifests.set(kind, {...index, url:url.href});

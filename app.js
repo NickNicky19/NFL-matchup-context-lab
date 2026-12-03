@@ -8,10 +8,10 @@ import {
 const $ = selector => document.querySelector(selector);
 const page = $('#page');
 const size = 30;
-const fields = ['season','week','position','category','team','opponent','player','event','model','context_type','status','side','arm','strength','cohort','period','book'];
+const fields = ['season','week','position','category','team','opponent','player','event','model','context_type','status','side','arm','strength','cohort','period','book','group','capacity','source_dataset'];
 const commonFields = ['position','category','team'];
-const labels = {player_id:'Player ID', status:'Qualification', event:'Event', model:'Model version', context_type:'Context type'};
-const plural = {position:'positions', category:'categories', team:'teams', opponent:'opponents', player:'players', event:'events', model:'models', context_type:'context types', status:'statuses', season:'seasons', week:'weeks', side:'sides',arm:'arms',strength:'strengths',cohort:'cohorts',period:'periods',book:'books'};
+const labels = {player_id:'Player ID', status:'Qualification', event:'Event', model:'Model version', context_type:'Context type',group:'Tendency group',capacity:'Selection capacity',source_dataset:'Source dataset'};
+const plural = {position:'positions', category:'categories', team:'teams', opponent:'opponents', player:'players', event:'events', model:'models', context_type:'context types', status:'statuses', season:'seasons', week:'weeks', side:'sides',arm:'arms',strength:'strengths',cohort:'cohorts',period:'periods',book:'books',group:'groups',capacity:'capacities',source_dataset:'source datasets'};
 const repo = 'https://github.com/NickNicky19/NFL-matchup-context-lab';
 let seq = 0;
 let view;
@@ -259,7 +259,7 @@ function releaseStamp(ds) {
   const name={research:'Producer board',studies:'Pinned research study',reviewed:'Pinned reviewed evidence',
     monitoring:'Issued-board monitoring',environment:'Pinned environmental research',laws:'Pinned probability study',
     stability:'Exposed week-block sensitivity',weather_live:'Operational weather',
-    selections:'Prospective Lab-observed selection origin',probability_audit:'Development-exposed probability replay',
+    tactical:'Fixed defensive and play-by-play research edition',selections:'Prospective Lab-observed selection origin',probability_audit:'Development-exposed probability replay',
     statistical_results:'Prospective statistical grading',
     statistical_shadow:'Pregame statistical thresholds',
     review35:'Reviewed Website and Session C deliveries',
@@ -280,6 +280,21 @@ async function explorer(name,params,token) {
   const [title, ids, description]=sections[name];
   const candidates=ids.map(id=>datasets.get(id)).filter(Boolean);
   const active=candidates.find(d=>d.id===params.get('dataset')) || candidates[0];
+  // Start each ranking at a comparable cohort. Explicit link filters take precedence.
+  if (active && [...params.keys()].every(k=>['dataset','season','week'].includes(k))) {
+    const defaults = {
+      period_defense:{side:name==='offense'?'offense':'defense',position:'QB',category:'pass_yd',period:'H1',sort:'production_rank'},
+      prospective_play_distributions:{category:'plays'},
+      defense_rank_comparison:{position:'QB',category:'pass_yd',sort:'native_mean_rank'},
+      defense:{position:'QB',category:'pass_yd',sort:'rank'},
+      current_peer_reference:{position:'QB',category:'pass_yd',model:'OAR-DIAG-v1',sort:'rank'},
+      adjusted_defense:{position:'QB',category:'pass_yd',model:'OAR-DIAG-v1',sort:'rank'},
+      run_directions:{side:name==='offense'?'offense':'defense',context_type:'location',group:'left',sort:'efficiency_rank'},
+      pass_directions:{side:name==='offense'?'offense':'defense',context_type:'position',group:'WR',sort:'efficiency_rank'},
+      team_play_efficiency:{side:name==='offense'?'offense':'defense',sort:'epa_rank'},
+    };
+    for (const [k,v] of Object.entries(defaults[active.id] || {})) params.set(k,v);
+  }
   const isProfile=name==='profiles' && !!params.get('player_id');
   const isTeam=name==='team' && !!params.get('team');
   const titleText=isTeam ? params.get('team')+' team profile' : isProfile ? ('Player '+params.get('player_id')) : title;
