@@ -5,6 +5,7 @@ from pathlib import Path
 import unittest
 
 from lab.evaluate import ActionLaw, BINARY_DECISIVE, TERNARY_ACTION, UNCONDITIONAL, UnconditionalLaw, probability_scores
+from lab.probability_audit_scores import score_panel
 from lab.probability_audit_selectors import bind_outcomes
 
 ROOT = Path(__file__).resolve().parents[1] / 'site/data/probability_audit'
@@ -70,6 +71,25 @@ class ProbabilityScale(unittest.TestCase):
 
 
 class FrozenAudit(unittest.TestCase):
+    def test_point_probability_and_direction_have_separate_denominators(self):
+        # C stores its law as Under, Push, Over. A known outcome can later
+        # arrive for a case lacking a point, a probability, or both.
+        rows = []
+        for identity, point, law in (
+            ('point_only', 0, None),
+            ('probability_only', None, [.25, 0, .75]),
+            ('intentional_tie', 5, [.5, 0, .5]),
+            ('outcome_only', None, None),
+        ):
+            rows.append({'id': identity, 'g': 'game', 'actual': 2, 'verdict': 'OVER', 'y': 1,
+                         'points': {'1': point}, 'probs': {'1_cal': law}})
+        report = score_panel(rows, '1_cal')
+        self.assertEqual((report['eligible'], report['known'], report['available'], report['unavailable']),
+                         (4, 4, 2, 2))
+        self.assertEqual((report['scored'], report['ties_abstained'], report['over_wins']), (2, 1, 1))
+        self.assertAlmostEqual(report['brier_binary'], (.0625 + .25) / 2)
+        self.assertEqual(report['point_mae'], 2.5)
+
     def test_ordinal_and_zero_settlement(self):
         case = {'id': 2, 'line': .5}
         zero = {'id': 2, 'actual': 0, 'participation': 'played', 'state': 'known', 'over_result': 0}

@@ -39,7 +39,9 @@ def score_panel(rows, method):
         if r["verdict"] in ("OVER", "UNDER"):
             strength = method.split("_")[0]
             if strength in STRENGTHS:
-                residuals.append(r["points"][strength] - r["actual"])
+                point = r["points"].get(strength)
+                if point is not None:
+                    residuals.append(point - r["actual"])
         if law is None:
             continue
         if law.push != 0:

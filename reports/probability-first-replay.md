@@ -11,7 +11,8 @@ The Lab independently fetched and compared the five pregrade bodies at C commit 
 | Half-point offers W9–12 | 2,303 |
 | DK / Sleeper | 2,201 / 102 |
 | Represented player-games / games / weeks | 753 / 56 / 4 |
-| Numerical estimates available per strength | 2,301 |
+| Numerical point forecasts available per strength | 2,303 |
+| Residual probability forecasts available per strength | 2,301 |
 | Statistically decided Over / Under | 1,024 / 936 |
 | Played with unresolved statistical outcome | 282 |
 | Unresolved participation | 59 |
@@ -21,7 +22,9 @@ The Lab independently fetched and compared the five pregrade bodies at C commit 
 | Venue action and void counts | Unknown |
 | Qualified unconditional settlement laws | 0 |
 
-The two forecast abstentions had unknown outcomes. A DNP preserved in the historical source under its statistical “void” branch remains a DNP in the Lab. A venue void requires its own evidence. No base model, calibrator or selector was fit during this replay. The Lab recomputed and checked 505 C score panels and 340 stratified panels, the 137 matched binary Brier differences and unknown-outcome bounds, plus the ordered selections. B’s independent review also checked the game-cluster resampling, per-week effects and native-source coverage. The Lab carries those paired confidence intervals with their source attribution. [B’s independent review](https://github.com/NickNicky19/NFL-forecasting-V2/blob/9bff986f6f2935050ec8f0a581cd8276dd34f09e/reports/probability-first-20261202/B/HISTORICAL_RESULT_REVIEW_V1.md)
+Two offers had point forecasts at every strength and no corresponding residual probability. One was for receptions and one for receiving yards. Both had unknown outcomes. Among the 2,301 available probabilities, the no-, half- and full-strength calibrated procedures intentionally abstained on direction 8, 3 and 0 times. The neutral control supplied all 2,303 probabilities and abstained on every direction. The missing probabilities and tied decisions have separate denominators. [Reviewed coverage by product](https://nicknicky19.github.io/NFL-matchup-context-lab/#/accuracy?dataset=reviewed_h1_panels)
+
+The source labeled two statistical DNP category views for one player-game under its “void” branch. Venue voids require independent settlement evidence. The Lab replayed the saved forecasts and selectors, checked 505 C score panels, 340 stratified panels, 137 matched binary Brier differences, unknown-outcome bounds and the ordered selections. B’s independent review checked game-cluster resampling, per-week effects and native-source coverage. [B’s independent review](https://github.com/NickNicky19/NFL-forecasting-V2/blob/9bff986f6f2935050ec8f0a581cd8276dd34f09e/reports/probability-first-20261202/B/HISTORICAL_RESULT_REVIEW_V1.md)
 
 ## Scoring contract
 
@@ -82,4 +85,4 @@ diff -qr /tmp/nfl-probability-audit site/data/probability_audit
 python -m unittest discover -s tests -p test_probability_audit.py -v
 ```
 
-The independently rebuilt export contains 3,265 rows, 40 partitions and 12 datasets. Manifest SHA-256 is `8f2a9548a6949ad31900bc13a21ad3fe58f4ad921f251b077123822bbadc18b8`. Prospective checkpoints still require a common native origin, exact lawful offer and action contract, genuinely frozen issuance, earlier training/calibration inputs, a reviewed joint-ticket model and independent admission.
+The independently rebuilt export contains 3,265 rows across 40 partitions and 12 datasets. All 40 partition files matched the original audit release byte for byte. Clarifying the point and probability denominators changed the manifest SHA-256 from `8f2a9548a6949ad31900bc13a21ad3fe58f4ad921f251b077123822bbadc18b8` to `671d196780c6605e5a25eaa0999a42a5574f06e568f1690764cc01a7d0d05528`. Prospective exact-offer evaluation still requires a common forecast origin, exact offer and action contracts, pregame issuance and earlier training and calibration inputs. Joint-ticket probabilities require separate review and admission.
