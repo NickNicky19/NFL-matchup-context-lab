@@ -1,0 +1,34 @@
+{
+  "registration": "period-opportunity-defense-controls-v1",
+  "parent": "0ad10c83f367b27f14e05b8afd0caa0173fe9e67",
+  "scope": "Prespecified fixed methods on exposed historical outcomes. No fitting, market pricing, prospective issue or admission.",
+  "inputs": {
+    "manifest": "reports/audit4/expanded-inputs.json",
+    "derived_players.json": "4c248a23bddc212dc1426561313572e64faa58d0c6ed3a67914639c7f58a86d8",
+    "derived_teams.json": "1690719ea04be0bd4b4c131a9d3fafbbcc9bd0f28c54b7ea1b80a25db8a6bbdd",
+    "derived_schedule.json": "089fa49bd2cc5b8709aba38d78f470c08c52c960880aff93fd73402ff3ba8fd0",
+    "previous_case_forecasts_gzip": "de6f1c4c6ed705ea2e32952e10c896d525e19a865532cbc80ea4563d25e47289"
+  },
+  "time": "Same-season completed regular-season weeks strictly before target week. 2025 W6–18 development comparison and 2026 W6–12 later season evaluation reported separately. Both populations were previously research-exposed. Audited final-credit data has retrospective availability. No new estimates on the evaluation labels.",
+  "eligibility": "Use Audit 4 positive offensive participation and same-team, stable-role target rule for players (latest observed role within four weeks and at least three earlier appearances). Team targets are all scheduled sides. Retain unmatched appearances, unavailable cells, zeros, identities, origin and outcome scope. Donors require complete quarter yardage and corresponding attempt counts. Minimum three complete own prior games from the last eight eligible appearances, and three opposing prior games. Match all arms on the same issued cases.",
+  "targets": {
+    "qb_pass": ["QB passing yards", "official pass attempts", 50],
+    "rb_rush": ["RB rushing yards", "official rushing attempts", 15],
+    "team_pass": ["all-position offensive-team gross passing yards", "official team pass attempts", 50],
+    "team_rush": ["all-position offensive-team rushing yards", "official team rush attempts", 25]
+  },
+  "periods": "Q1, Q2, Q3, Q4, H1, H2, REG. Individual joint historical four-quarter vectors are summed without rounding. Each target's threshold is greater than or equal to its stated quarter value, twice that for a half and four times that for regulation. Statistical thresholds, with no implied offer, action or settlement.",
+  "first_five": "Separate team target for signed official rush yard credits over the offense's first five official rushing attempts across all ballcarriers, including qualified QB and team carries. Count one official attempt per ordered team play, sum all associated signed team rush yard credits including laterals. Retain every qualifying sequence identity and incomplete count/partial separately. Withhold grade if team attempts or yards disagree with the final team box, chronology is missing, or any unassigned rush yards cannot be tied to a team rush attempt. Score only complete fives at the fixed >=20-yards threshold. Compare own, league, opponent and own/opponent 50:50 mixture. Opportunity is defined as five in every graded case.",
+  "arms": {
+    "own8": "Empirical outcomes of up to eight eligible earlier same-team player appearances or team games, equally weighted. For qualified player yardage this reuses the registered Audit 4 player_quarters baseline. Recheck its original points.",
+    "league": "All earlier same-target donor outcomes. Equal weight per contributing earlier NFL game, then equal per eligible role appearance or team side within that game.",
+    "defense8": "Actual production against target opponent across its eight most recent earlier games, equal weight per contributing game then per eligible player or team-side within game.",
+    "opportunity": "Rescale each own8 donor's signed yardage within each quarter by mean attempts in the most recent three eligible own games divided by the corresponding own8 mean attempts. If own8 attempts sum to zero, leave the observed donor vector unchanged. This preserves donor efficiency and cross-period co-movement conditional on a fixed earlier-information opportunity change. It does not assume independent opportunity and efficiency or remove injury-shortened observations.",
+    "mix": "Equal mixture of the opportunity-rescaled own law and the defense8 law. For team first-five, use equal mixture of own8 and defense8.",
+    "neutral": "Constant 0.50 binary reference for every statistical threshold. No numerical forecast."
+  },
+  "probability": "Threshold event frequency in the complete joint empirical law. Keep raw frequency plus the prespecified binary scoring probability (n*p+0.5)/(n+1), with n distinct donor games per arm and the smaller effective game count for the mixture. Smoothing acts only on separately scored threshold probabilities. It is a fixed diagnostic control, not a fitted calibration.",
+  "inference": "Measure MAE, RMSE, signed forecast-minus-outcome bias, binary Brier and natural-log binary loss. Publish issued/graded/missing/zero, distinct players/games/weeks, observed threshold prevalence. For each later-season regulation target preregister the paired mix-minus-own8 MAE and Brier differences (eight primary contrasts, Bonferroni simultaneous 95% family). Provide whole-game and whole-week clustered intervals and leave-one-week-out sensitivity. Describe other periods and first-five as exploratory. No post hoc optimization.",
+  "provider": "Provider market is FULL including overtime; no direct comparator for REG, quarters, halves, first five or all-team targets. If event/team/GSIS/category/original raw point match, make a separate 2026 FULL-only player point comparison using Audit 4 player_quarters FULL and the literal raw provider, retaining eligible players, repetitions and outcome discrepancies explicitly. No fabricated partial-game provider point and no post-hoc exclusion of overtime games.",
+  "privacy": "Publish aggregates, code and hashes. Keep event/subject paired evidence, exact original provider evidence and official source bodies in the owner replay."
+}
