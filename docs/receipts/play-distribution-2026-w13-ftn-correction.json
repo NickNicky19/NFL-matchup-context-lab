@@ -1,0 +1,12 @@
+{
+  "bytes": 28043,
+  "chart_sha256": "00568131a65a920930b876b4bca2f7b8e801169ac55dd6238138c58971d2ee62",
+  "cutoff_utc": "2026-12-03T20:08:38.257575+00:00",
+  "first_kickoff": "2026-12-04T01:15Z",
+  "issued_utc": "2026-12-03T20:08:38.257575+00:00",
+  "parent_sha256": "cb8be32169c693a20fcca24a4c75c076525c6bf271e684e6c975248489c03e91",
+  "path": "evidence-public/play-distribution/2026-w13-ftn-ordinary-v2.json",
+  "sha256": "3939d8bcab2cf888daa594c5fa499f5c827166b7407d24047abd33af26fe4c6a",
+  "targets": 112,
+  "version": "play-distribution-ftn-ordinary-v2"
+}
