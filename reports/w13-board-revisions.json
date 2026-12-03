@@ -1,0 +1,271 @@
+{
+  "scope": "Source revision audit. Later selection lists do not replace the original frozen cohort.",
+  "issues": [
+    {
+      "season": 2026,
+      "week": 13,
+      "revision": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+      "model": "sleeper-matchup-classic-verified-history-v3",
+      "issued_at": "2026-12-02T12:24:12.954391+00:00",
+      "first_captured_at": "2026-12-02T22:21:59.193637+00:00",
+      "board_blob": "58414b695b8937d78ff6dcf582da21b23889bb3f",
+      "sha256": "37e907a800133ccdb52f3a0794023746aea91eb28bef9dfda257e63f3301c133",
+      "cutoff": "2026-12-02T12:24:07.051918+00:00",
+      "events": 14,
+      "point_cases": 1499,
+      "distinct_exact_offers": 837
+    },
+    {
+      "season": 2026,
+      "week": 13,
+      "revision": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f",
+      "model": "sleeper-matchup-classic-verified-history-v3",
+      "issued_at": "2026-12-02T23:47:46.350613+00:00",
+      "first_captured_at": "2026-12-03T00:13:23.198364+00:00",
+      "board_blob": "763283b2aee29d918ecd606eaa46a6c27a17f05a",
+      "sha256": "d53e6a9ac763bfe3f956aa591222e6daab50abbc529104194d3918bdd1c55527",
+      "cutoff": "2026-12-02T23:47:42.078334+00:00",
+      "events": 14,
+      "point_cases": 1498,
+      "distinct_exact_offers": 901
+    }
+  ],
+  "numerical": {
+    "previous": 1499,
+    "reissue": 1498,
+    "matched": 1482,
+    "absent_from_reissue": 17,
+    "new_in_reissue": 16,
+    "changed_on_matched": {
+      "base": 794,
+      "base_source": 24,
+      "factor": 0,
+      "kickoff": 0,
+      "opponent": 0,
+      "peer_count": 0,
+      "point": 789,
+      "position": 0,
+      "team": 0
+    }
+  },
+  "categories": {
+    "pass_att": {
+      "previous": 49,
+      "reissue": 49,
+      "matched": 48,
+      "absent_from_reissue": 1,
+      "new_in_reissue": 1,
+      "changed_on_matched": {
+        "base": 25,
+        "base_source": 0,
+        "factor": 0,
+        "kickoff": 0,
+        "opponent": 0,
+        "peer_count": 0,
+        "point": 25,
+        "position": 0,
+        "team": 0
+      }
+    },
+    "pass_cmp": {
+      "previous": 48,
+      "reissue": 48,
+      "matched": 47,
+      "absent_from_reissue": 1,
+      "new_in_reissue": 1,
+      "changed_on_matched": {
+        "base": 25,
+        "base_source": 0,
+        "factor": 0,
+        "kickoff": 0,
+        "opponent": 0,
+        "peer_count": 0,
+        "point": 25,
+        "position": 0,
+        "team": 0
+      }
+    },
+    "pass_int": {
+      "previous": 39,
+      "reissue": 39,
+      "matched": 38,
+      "absent_from_reissue": 1,
+      "new_in_reissue": 1,
+      "changed_on_matched": {
+        "base": 11,
+        "base_source": 0,
+        "factor": 0,
+        "kickoff": 0,
+        "opponent": 0,
+        "peer_count": 0,
+        "point": 11,
+        "position": 0,
+        "team": 0
+      }
+    },
+    "pass_td": {
+      "previous": 41,
+      "reissue": 41,
+      "matched": 40,
+      "absent_from_reissue": 1,
+      "new_in_reissue": 1,
+      "changed_on_matched": {
+        "base": 19,
+        "base_source": 0,
+        "factor": 0,
+        "kickoff": 0,
+        "opponent": 0,
+        "peer_count": 0,
+        "point": 19,
+        "position": 0,
+        "team": 0
+      }
+    },
+    "pass_yd": {
+      "previous": 48,
+      "reissue": 48,
+      "matched": 47,
+      "absent_from_reissue": 1,
+      "new_in_reissue": 1,
+      "changed_on_matched": {
+        "base": 25,
+        "base_source": 0,
+        "factor": 0,
+        "kickoff": 0,
+        "opponent": 0,
+        "peer_count": 0,
+        "point": 25,
+        "position": 0,
+        "team": 0
+      }
+    },
+    "rec": {
+      "previous": 395,
+      "reissue": 395,
+      "matched": 392,
+      "absent_from_reissue": 3,
+      "new_in_reissue": 3,
+      "changed_on_matched": {
+        "base": 140,
+        "base_source": 6,
+        "factor": 0,
+        "kickoff": 0,
+        "opponent": 0,
+        "peer_count": 0,
+        "point": 139,
+        "position": 0,
+        "team": 0
+      }
+    },
+    "rec_yd": {
+      "previous": 395,
+      "reissue": 395,
+      "matched": 392,
+      "absent_from_reissue": 3,
+      "new_in_reissue": 3,
+      "changed_on_matched": {
+        "base": 239,
+        "base_source": 6,
+        "factor": 0,
+        "kickoff": 0,
+        "opponent": 0,
+        "peer_count": 0,
+        "point": 237,
+        "position": 0,
+        "team": 0
+      }
+    },
+    "rush_att": {
+      "previous": 113,
+      "reissue": 113,
+      "matched": 112,
+      "absent_from_reissue": 1,
+      "new_in_reissue": 1,
+      "changed_on_matched": {
+        "base": 63,
+        "base_source": 4,
+        "factor": 0,
+        "kickoff": 0,
+        "opponent": 0,
+        "peer_count": 0,
+        "point": 62,
+        "position": 0,
+        "team": 0
+      }
+    },
+    "rush_rec_yd": {
+      "previous": 210,
+      "reissue": 209,
+      "matched": 207,
+      "absent_from_reissue": 3,
+      "new_in_reissue": 2,
+      "changed_on_matched": {
+        "base": 152,
+        "base_source": 4,
+        "factor": 0,
+        "kickoff": 0,
+        "opponent": 0,
+        "peer_count": 0,
+        "point": 151,
+        "position": 0,
+        "team": 0
+      }
+    },
+    "rush_yd": {
+      "previous": 161,
+      "reissue": 161,
+      "matched": 159,
+      "absent_from_reissue": 2,
+      "new_in_reissue": 2,
+      "changed_on_matched": {
+        "base": 95,
+        "base_source": 4,
+        "factor": 0,
+        "kickoff": 0,
+        "opponent": 0,
+        "peer_count": 0,
+        "point": 95,
+        "position": 0,
+        "team": 0
+      }
+    }
+  },
+  "exact_offer_identity": "Same NFL event, source player, category, full-game book and threshold.",
+  "common_exact_offers": 574,
+  "exact_offers_left": 263,
+  "exact_offers_entered": 327,
+  "source_list_comparison": {
+    "over": {
+      "6": {
+        "previous": 6,
+        "reissue": 6,
+        "same_player_event_category": 3,
+        "same_exact_offer": 2,
+        "same_exact_offer_and_rank": 0
+      },
+      "12": {
+        "previous": 12,
+        "reissue": 12,
+        "same_player_event_category": 8,
+        "same_exact_offer": 6,
+        "same_exact_offer_and_rank": 2
+      }
+    },
+    "under": {
+      "6": {
+        "previous": 6,
+        "reissue": 6,
+        "same_player_event_category": 5,
+        "same_exact_offer": 3,
+        "same_exact_offer_and_rank": 3
+      },
+      "12": {
+        "previous": 12,
+        "reissue": 12,
+        "same_player_event_category": 8,
+        "same_exact_offer": 4,
+        "same_exact_offer_and_rank": 3
+      }
+    }
+  }
+}

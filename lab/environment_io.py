@@ -11,7 +11,10 @@ import json
 import os
 from pathlib import Path
 import tempfile
+from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
+
+from .sources import read_url
 
 REGISTRY = Path(__file__).resolve().parents[1] / "registry/environment-sources.json"
 USER_AGENT = "NFL Matchup Context Lab (https://github.com/NickNicky19/NFL-matchup-context-lab)"
@@ -28,6 +31,9 @@ def timestamp():
 
 
 def get(url):
+    parsed = urlsplit(url)
+    if (parsed.scheme, parsed.netloc) == ("https", "api.github.com"):
+        return read_url(url, maximum=32 * 1024 * 1024)
     with urlopen(Request(url, headers={"User-Agent": USER_AGENT}), timeout=35) as response:
         data = response.read(32 * 1024 * 1024 + 1)
         if len(data) > 32 * 1024 * 1024:

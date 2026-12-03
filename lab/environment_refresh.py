@@ -8,6 +8,8 @@ import json
 from pathlib import Path
 import re
 import tempfile
+from urllib.error import HTTPError
+from urllib.parse import urlsplit
 
 from .environment import DESCRIPTIONS, LABELS, PACKET_SHA, forecast_rows
 from .environment_io import REGISTRY, encoded, get, sealed, sha, timestamp
@@ -192,7 +194,9 @@ def refresh(root, cache_root):
                 status.update(status="Current" if good==count else "Partial",last_qualified_at=packet["completed_at"],
                               message=f"{good} complete area forecasts across {count} upcoming games inside seven days. Unknown conditions remain in the event table.")
         except (ValueError,OSError,KeyError,TypeError,IndexError) as exc:
-            status.update(status="Degraded",message=f"Weather intake failed ({type(exc).__name__}). Showing last qualified windows.")
+            reason = (f"{urlsplit(exc.geturl()).hostname} returned HTTP {exc.code}"
+                      if isinstance(exc, HTTPError) else type(exc).__name__)
+            status.update(status="Degraded",message=f"Weather intake failed ({reason}). Showing last qualified windows.")
             print("Weather intake failed:",exc)
         publish(out,previous,table,status)
         print(status["status"],status["message"])

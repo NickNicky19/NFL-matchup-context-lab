@@ -224,17 +224,13 @@ class Replay:
         check(tests.returncode==0,tests.stderr.decode(errors="replace")[-3500:])
         summary=next((line for line in tests.stderr.decode().splitlines() if line.startswith("Ran ")),"suite passed")
         self.record("Bundled regression suite passed. "+summary)
+        original = json.loads((r/"initial-board-checkpoint.json").read_bytes())
         first = next(o["first_lab_persistence"]["commit"] for o in json.loads((w/"origins.json").read_bytes())["origins"]
                      if o["revision"]==self.meta["checkpoint_revision"])
-        pinned=w/"initial-board-layout"
-        pinned.mkdir()
-        (pinned/"manifest.json").write_bytes(self.call(["git","show",first+":site/data/research/manifest.json"]))
-        fixture = ("import sys,unittest\nfrom pathlib import Path\nsys.path.insert(0,'tests')\n"
-                   "import test_sources\ntest_sources.PUBLIC=Path(sys.argv[1])\n"
-                   "t=test_sources.PublishedContract('test_pinned_checkpoint_when_served')\n"
-                   "res=t.run(); assert res.wasSuccessful() and not res.skipped\n")
-        self.call([self.python,"-B","-c",fixture,pinned])
-        self.record("Initial-board parity test passed on its own first Git manifest.")
+        raw=self.call(["git","show",first+":site/data/research/manifest.json"])
+        check(first==original["lab_commit"] and hashlib.sha256(raw).hexdigest()==original["manifest_sha256"]
+              and json.loads(raw)["summary"]==original["summary"],"Original board checkpoint evidence mismatch")
+        self.record("Original board summary matched every field of its first Git manifest.")
 
 
 def main():

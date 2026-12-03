@@ -1,5 +1,6 @@
 """Offline acceptance checks for published context and ablation boundaries."""
 import hashlib
+import io
 import json
 from pathlib import Path
 import sqlite3
@@ -10,13 +11,25 @@ from unittest.mock import patch
 from lab.environment import PACKET_SHA, PUBLIC_WEATHER
 from lab.environment_analysis import contrast, station_context, workload
 from lab.environment_db import SCHEMA, start_utc, team_binding
-from lab.environment_io import REGISTRY, encoded, obtain, sealed, verify
+from lab.environment_io import REGISTRY, encoded, get, obtain, sealed, verify
 from lab.environment_refresh import cached_observations, forecast_rows_live, publish, window_state
 from lab.environment_weather import Venues, bind, capture_key, clock, faa_center, km_between
 from lab.release import validate_pack
 
 
 class HistoricalResearch(unittest.TestCase):
+    def test_weather_intake_uses_github_identity_only_for_github_api(self):
+        with patch.dict("os.environ", {"GITHUB_TOKEN": "test-identity"}):
+            with patch("lab.sources.urlopen", return_value=io.BytesIO(b"schedule")) as service:
+                self.assertEqual(get("https://api.github.com/repos/nflverse/nfldata/git/ref/heads/master"), b"schedule")
+                request = service.call_args.args[0]
+                self.assertEqual(request.unredirected_hdrs["Authorization"], "Bearer test-identity")
+                self.assertNotIn("Authorization", request.headers)
+            for url in ("https://api.weather.gov/points/40,-74", "https://site.api.espn.com/sports"):
+                with patch("lab.environment_io.urlopen", return_value=io.BytesIO(b"public")) as service:
+                    self.assertEqual(get(url), b"public")
+                    self.assertIsNone(service.call_args.args[0].get_header("Authorization"))
+
     def test_immutability_and_rejected_source_revision(self):
         with tempfile.TemporaryDirectory() as tmp:
             dest = Path(tmp)/"source"
