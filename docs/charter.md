@@ -73,3 +73,12 @@ The December 2 corrective specification continues the preceding 26 sections. The
 ### Owner expansion, Sections 49–55
 
 Section 49 extends the Lab to separately issued pregame joint offense-versus-defense play distributions. Section 50 adds QB, RB, receiver and team targets while retaining all twelve original categories. Section 51 requires exact official credit, ordered-play, denominator, sack, punt, passer-rating and venue contracts. Section 52 adds Q1–Q4, regulation halves, overtime, regulation and full-game views and coherent period forecasts. Section 53 adds team offense, defense, special teams and comparisons against numerical and rank-based controls. Section 54 requires field-level provenance, timing, availability, rights and incremental predictive value. Section 55 prioritizes statistical verification, real prospective evidence and independent reproduction. Existing producer ownership, prospective cohorts, fit coordination and historical records remain authoritative.
+
+### Independent audit supplement, Sections 56–61
+
+56. Verify all 512 Week 13 defensive groups. Show eligible and observed populations, zeros and missingness, distinct games, attribution, rank stability and conditional bounds. An 80% row-coverage threshold is a diagnostic.
+57. Review upper and lower factor saturation against peer selection, missing zero and nonzero credits, historical role, player-game versus game shrinkage, and observed predictive errors. Retain the existing role-peer protocol.
+58. Test incremental tactical and workload information against the raw provider and compatible existing owners on common cohorts, including coherent, separately frozen team and player opportunity budgets. Preserve adverse scores and prior marginal forecasts.
+59. Supply Website, A, B and C with immutable qualified feature contracts and allowed projections. Record the actual recipient scope and disposition. Each forecasting owner controls compatibility and admission.
+60. Coordinate the saved-law corrected-label sensitivity with C. Distinguish W9–12 v1 from W12 v2, point loss from direction and selection, original from retrospective labels, and statistical DNP from venue settlement. Preserve the scheduled-refresh requirement and the Sheets monitor.
+61. Use bounded, coordinated parallel agents when helpful. Keep a single writer, disjoint ownership, independent empirical checks, integrated regression and a documented assignment and disposition for each participant.

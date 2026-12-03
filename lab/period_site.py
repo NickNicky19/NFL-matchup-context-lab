@@ -10,6 +10,7 @@ from . import tactical_inputs as src
 from .tactical_export import ASOF, SCORES
 from .release import validate_pack
 from .play_grade import load_packet
+from .opportunity_allocation import load as load_allocation
 
 LAB = "https://github.com/NickNicky19/NFL-matchup-context-lab"
 REG = LAB + "/blob/53122cf/docs/registrations/play-distribution-period-v1.json"
@@ -47,13 +48,19 @@ V = {
     ),
     "prospective_play_distributions": (
         "Frozen Week 13 team play forecasts",
-        "Each row was issued before kickoff. The mixture samples complete earlier team-game vectors, half from the offense and half from the opposing defense. Count means share a joint sample. Marginal 10th/90th percentiles need not add. Actuals and grades have a separate revision.",
-        "team opponent category point share p10 p90 support_games source_mass share_denominator model event nflverse_game kickoff issuance cutoff season week status",
+        "Each row was issued before kickoff. The mixture samples complete earlier team-game vectors, half from the offense and half from the opposing defense. Exclusive snaps share a joint sample. Contributing games are measured for each target. The frozen pool size includes games with missing values. Marginal 10th/90th percentiles need not add. Actuals and grades have a separate revision.",
+        "team opponent category point share p10 p90 support_games pool_games source_mass share_denominator model event nflverse_game kickoff issuance cutoff season week status",
         URL,
+    ),
+    "coherent_player_opportunities": (
+        "Frozen player shares of each team’s opportunity budget",
+        "In each scenario, players plus all remaining or unassigned credits equal the team total. Each player mean includes earlier games without individual opportunities. Percentiles show variation across earlier scenario counts and shares. Pass attempts, rush attempts and targets have separate budgets. There is no venue action assumption.",
+        "team opponent category player player_id position point team_budget share p10 p90 event kickoff issuance cutoff model status season week",
+        LAB + "/blob/c8de9b6/docs/registrations/coherent-opportunity-allocation-v1.json",
     ),
     "prospective_player_periods": (
         "Frozen Week 13 player period controls",
-        "Conditional on offensive appearance and at least three recent games for the same player, team and role. QB probabilities use both regulation halves from the same prior game. Longest-play and five-carry means condition on qualifying opportunities. Unbound or lightly observed players abstain.",
+        "Conditional on offensive appearance and at least three recent games for the same player, team and role. QB probabilities use both regulation halves from the same prior game. Longest-play and five-carry means condition on qualifying opportunities. Separate player means can exceed a team budget when added. Use the coherent opportunities table for team allocations. Unbound or lightly observed players abstain.",
         "player team opponent position category period point p0 p1 p2 prior_games player_id event kickoff issuance cutoff status season week",
         URL,
     ),
@@ -158,9 +165,21 @@ def tables(inp, pkt):
                 )
             )
     issued = dict(issuance=pkt["issued_utc"], cutoff=pkt["cutoff_utc"], season=2026, week=13)
+    vector = {(r["event"], r["team"]): r["v"] for r in read("distribution_vectors")}
+
+    def support(row):
+        sample = pkt["sampling_support"][row["event"] + "/" + row["team"]]
+        games = {
+            ident.rsplit("/", 1)[0]
+            for ident, _ in sample
+            if vector[tuple(ident.rsplit("/", 1))].get(row["category"]) is not None
+        }
+        return dict(pool_games=row["support_games"], support_games=len(games))
+
     pre = [
         dict(
             r,
+            **support(r),
             **issued,
             model=pkt["version"],
             status="Superseded FTN sample mask"
@@ -248,7 +267,31 @@ def tables(inp, pkt):
                         point=y.get("point") if isinstance(y, dict) else y,
                     )
                 )
+    allocation = load_allocation(src.ROOT)
+    allocation_rows = []
+    for g in allocation["groups"]:
+        total = g["budget"]["point"]
+        for m in g["members"]:
+            allocation_rows.append(
+                dict(
+                    m,
+                    team=g["team"],
+                    opponent=g["opponent"],
+                    event=g["event"],
+                    category=g["category"],
+                    team_budget=total,
+                    share=m["point"] / total if total else None,
+                    kickoff=g["kickoff"],
+                    issuance=allocation["issued_utc"],
+                    cutoff=allocation["cutoff_utc"],
+                    model=allocation["version"],
+                    status="Frozen pregame opportunity allocation",
+                    season=2026,
+                    week=13,
+                )
+            )
     return dict(
+        coherent_player_opportunities=allocation_rows,
         period_defense=read("period_ranks"),
         period_players=profiles,
         expanded_player_stats=expanded,
@@ -305,8 +348,14 @@ def publish(inputs, destination):
                 columns=[dict(key=k, label=k.replace("_", " ").capitalize()) for k in cols],
                 rows=len(members),
                 partitions=parts,
-                as_of=pkt["issued_utc"] if id.startswith("prospective") else ASOF,
-                status="Prospective research" if id.startswith("prospective") else "Retrospective research",
+                as_of=members[0]["issuance"]
+                if id == "coherent_player_opportunities"
+                else pkt["issued_utc"]
+                if id.startswith("prospective")
+                else ASOF,
+                status="Prospective research"
+                if id.startswith("prospective") or id == "coherent_player_opportunities"
+                else "Retrospective research",
             )
         )
     src.put(destination / "index.json", dict(schema_version=1, revision=src.BOARD, as_of=ASOF, datasets=meta))

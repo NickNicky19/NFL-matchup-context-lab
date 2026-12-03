@@ -10,6 +10,8 @@ import json
 
 from . import tactical_inputs as src
 from .period_stats import EXCLUSIVE, GROUPS
+from .environment_db import start_utc
+from .evaluate import instant
 from .tactical_credits import team
 from .tactical_probability import block_interval
 from .tactical_run import verified_archives
@@ -353,6 +355,9 @@ def make_packet(data, players, board, schedule, issued, bindings):
         datetime.fromisoformat(r["observed_at"]) for r in src.REVISIONS.values()
     ):
         raise ValueError("Issue must follow evidence collection with a known UTC clock")
+    week = int(board.get("week", 13))
+    data = [r for r in data if r["week"] < week]
+    players = [r for r in players if r["week"] < week]
     sides = {}
     case_rows = []
     p_rows = []
@@ -361,7 +366,8 @@ def make_packet(data, players, board, schedule, issued, bindings):
     def origin_id(r):
         return r["event"] + "/" + r["team"]
 
-    upcoming = {}
+    upcoming_events = set()
+    player_ids = set()
     for g in board["games"]:
         key = str(g["id"])
         time = datetime.fromisoformat(g["kickoff"].replace("Z", "+00:00"))
@@ -370,6 +376,17 @@ def make_packet(data, players, board, schedule, issued, bindings):
         if key not in schedule:
             raise ValueError("Missing official upcoming schedule")
         sport = schedule[key]
+        if (
+            key in upcoming_events
+            or sport["espn"] != key
+            or sport["game_type"] != "REG"
+            or int(sport["season"]) != 2026
+            or int(sport["week"]) != week
+            or start_utc(sport) is None
+            or instant(start_utc(sport)) != time
+        ):
+            raise ValueError("Repeated game or independent schedule identity/kickoff mismatch")
+        upcoming_events.add(key)
         clubs = [team(g["home"]), team(g["away"])]
         if clubs != [team(sport["home_team"]), team(sport["away_team"])]:
             raise ValueError("Scheduled event side mismatch")
@@ -395,7 +412,6 @@ def make_packet(data, players, board, schedule, issued, bindings):
                         support_games=len({r["event"] for r, w in sc}),
                     )
                 )
-            upcoming[key, t] = points
             for k in PRIMARY:
                 sides[key, t, k] = points[k]["point"]
     for athlete in board["players"]:
@@ -405,6 +421,15 @@ def make_packet(data, players, board, schedule, issued, bindings):
         event = str(athlete["game_id"])
         if pos not in GROUPS:
             continue
+        identity = (event, str(athlete["id"]))
+        if (
+            identity in player_ids
+            or (event, t, "plays") not in sides
+            or (event, o, "plays") not in sides
+            or t == o
+        ):
+            raise ValueError("Duplicate player or invalid team/opponent in forecast event")
+        player_ids.add(identity)
         p = bindings.get((t, str(athlete["id"])))
         hist = sorted(
             (r for r in players if p and r["gsis_id"] == p and r["team"] == t and r["position"] == pos),
@@ -502,11 +527,14 @@ def run(inputs, website, external, science, out, origin, create=False):
     positions = get(inputs / "period_position_games.json")
     players = get(inputs / "period_player_games.json")
     data = game_vectors(teams, positions)
-    schedule = {
-        r["espn"]: r
+    schedule_rows = [
+        r
         for r in src.table(external, src.SCHEDULE)
         if r["season"] == "2026" and r["week"] == "13" and r["game_type"] == "REG"
-    }
+    ]
+    schedule = {r["espn"]: r for r in schedule_rows}
+    if len(schedule) != len(schedule_rows):
+        raise ValueError("Duplicate NFL schedule identity")
     lookup = defaultdict(set)
     for r in src.table(external, src.ROLE):
         if r["week"] == "13" and r["sleeper_id"] and r["gsis_id"]:
