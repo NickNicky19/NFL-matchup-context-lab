@@ -1,0 +1,17 @@
+{
+  "as_of": "2026-12-03T22:02:51Z",
+  "inputs": {
+    "context-qualification.json": "f7b4ab97b7191d5f0f8b7a5a8597e545acfd71c055681dbcdf3347425782e219",
+    "expanded-results.json": "274992f14368c22f486bffbdce21a49660b29dceca22b1df393a6947d731bc60",
+    "expanded-target-matrix.json": "4db2bf7ba8f67031792fc56554a23d5c7f174ffb16c61468cdf637541ccf269a",
+    "expanded-w13-issue.json": "90837597545974a8273f07f9f5275122a3df7e9914156ffb0a67785d81fbcdec",
+    "integrity-ranks.json": "09ee3444c3eb9193b1a660437cdd81f16c99654fb19b63b854686cf70ccbeaf0",
+    "integrity-summary.json": "b07f3ea64c0ea04102ff17b8bb12c3fd02b774837d3b520197c638034912fcf0",
+    "opportunity-dependence.json": "06f091715503b79fe31a89468948b39cf51fc617b970f33041b8b868c2ace564",
+    "probability-diagnosis.json": "1c8c11c4fdf6c2fc678fc2384800b51a3252cd020cdfdc003c2b0dfa900108fe",
+    "probability-final-labels.json": "222877ccd225b309b29d5b7180454c2d97039dd14f83367135cbd3382060e29b",
+    "support-historical.json": "114ba6826982491e98d8f4a0b6be50dc0c5c3e65aaaabe73486a312eb1092c3b",
+    "support-w13-issue.json": "d7549a36e0fa533f36c247c9b2747e97971aeb7b70d5332f9e7b8587744996ac"
+  },
+  "revision": "f08971546e9b8fc2d8b8a9f467593aa294789dec"
+}

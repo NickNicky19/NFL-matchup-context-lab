@@ -74,7 +74,7 @@ def season_slice(cache,stat,fetch,*,private_cases=None):
     return cases,actuals
 
 
-def event_status(case,batches,stat_at):
+def event_status(case,batches,stat_at,*,season=2026,week=13):
     """Require both an independent final and a version of the player statistics available after it."""
     observed_final=None
     disposition='Awaiting final'
@@ -82,11 +82,13 @@ def event_status(case,batches,stat_at):
         game=batch.games.get(case['espn'])
         if not game:
             continue
-        season, week, away, home = case['game'].split('_')
+        game_season, game_week, away, home = case['game'].split('_')
         expected_venue = environment_db.franchise(home), environment_db.franchise(away)
         actual_venue = environment_db.franchise(game['home']), environment_db.franchise(game['away'])
         teams = {environment_db.franchise(t) for t in (case['team'],case['opponent'])}
-        if (season!='2026' or week!='13' or actual_venue!=expected_venue or set(actual_venue)!=teams
+        if (game_season!=str(season) or game_week!=f'{week:02}' or
+                batch.receipt.get('season',season)!=season or batch.receipt.get('week',week)!=week or
+                actual_venue!=expected_venue or set(actual_venue)!=teams
                 or instant(game['kickoff'])!=instant(case['kickoff'])):
             observed_final=None;disposition='Event or kickoff changed'
         elif game.get('state')!='post' or game.get('completed') is not True or str(game.get('detail','')).lower().strip() in {

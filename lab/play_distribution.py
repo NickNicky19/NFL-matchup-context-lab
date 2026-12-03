@@ -62,7 +62,8 @@ OTHER = (
     + tuple("target_location_" + x for x in ("left", "middle", "right", "unknown"))
     + tuple("target_role_" + x for x in ("RB", "WR", "TE", "QB", "FB", "Other", "Unknown"))
     + tuple(
-        "target_depth_" + x for x in ("behind line", "short 0–9", "intermediate 10–19", "deep 20+", "unknown")
+        "target_depth_" + x
+        for x in ("behind line", "short 0–9", "intermediate 10–19", "deep 20+", "unknown")
     )
     + tuple("script_" + x for x in ("ahead", "behind", "tied", "pass_ahead", "pass_behind", "pass_tied"))
 )
@@ -162,6 +163,14 @@ def summarize(values, actual=None):
         crps=absolute - spread if actual is not None else None,
         source_mass=weight,
     )
+
+
+def mass_function(values):
+    weights = defaultdict(float)
+    for value, mass in values:
+        weights[value] += mass
+    total = sum(weights.values())
+    return [[value, weight / total] for value, weight in sorted(weights.items())] if total else []
 
 
 def unit_denominator(k):
@@ -348,14 +357,25 @@ def half_results(players):
     return scores, cases
 
 
-def make_packet(data, players, board, schedule, issued, bindings):
+def make_packet(
+    data,
+    players,
+    board,
+    schedule,
+    issued,
+    bindings,
+    *,
+    board_revision=src.BOARD,
+    source_revisions=None,
+    retain_laws=False,
+):
     stamp = datetime.fromisoformat(issued)
     cut = stamp
-    if not stamp.tzinfo or cut <= max(
-        datetime.fromisoformat(r["observed_at"]) for r in src.REVISIONS.values()
-    ):
+    revisions = src.REVISIONS if source_revisions is None else source_revisions
+    if not stamp.tzinfo or cut <= max(datetime.fromisoformat(r["observed_at"]) for r in revisions.values()):
         raise ValueError("Issue must follow evidence collection with a known UTC clock")
     week = int(board.get("week", 13))
+    season = int(board.get("season", 2026))
     data = [r for r in data if r["week"] < week]
     players = [r for r in players if r["week"] < week]
     sides = {}
@@ -380,7 +400,7 @@ def make_packet(data, players, board, schedule, issued, bindings):
             key in upcoming_events
             or sport["espn"] != key
             or sport["game_type"] != "REG"
-            or int(sport["season"]) != 2026
+            or int(sport["season"]) != season
             or int(sport["week"]) != week
             or start_utc(sport) is None
             or instant(start_utc(sport)) != time
@@ -391,7 +411,10 @@ def make_packet(data, players, board, schedule, issued, bindings):
         if clubs != [team(sport["home_team"]), team(sport["away_team"])]:
             raise ValueError("Scheduled event side mismatch")
         for t, o in (clubs, clubs[::-1]):
-            sc = scenarios(data, 13, t, o)["matchup"]
+            arms = scenarios(data, week, t, o)
+            if "matchup" not in arms:
+                raise ValueError("Insufficient earlier history on a scheduled side")
+            sc = arms["matchup"]
             key2 = key + "/" + t
             samples[key2] = [(origin_id(r), w) for r, w in sc]
             points = {k: summarize(law(sc, k)) for k in sc[0][0]["v"]}
@@ -409,7 +432,17 @@ def make_packet(data, players, board, schedule, issued, bindings):
                         share=v["point"] / denom if v and denom else None,
                         share_denominator=" + ".join(d) if d else None,
                         kickoff=g["kickoff"],
-                        support_games=len({r["event"] for r, w in sc}),
+                        support_games=len(
+                            {r["event"] for r, w in sc if not retain_laws or r["v"].get(k) is not None}
+                        ),
+                        **(
+                            {
+                                "empirical_mass": mass_function(law(sc, k)),
+                                "pool_games": len({r["event"] for r, w in sc}),
+                            }
+                            if retain_laws
+                            else {}
+                        ),
                     )
                 )
             for k in PRIMARY:
@@ -446,7 +479,9 @@ def make_packet(data, players, board, schedule, issued, bindings):
             gsis=p,
             sample=[r["event"] for r in hist],
             prior_games=len(hist),
-            status="Appearance-conditioned" if eligible else "Abstained: fewer than three bound prior games",
+            status="Appearance-conditioned"
+            if eligible
+            else "Abstained: fewer than three bound prior games",
         )
         output = {}
         if eligible:
@@ -495,13 +530,13 @@ def make_packet(data, players, board, schedule, issued, bindings):
     return dict(
         schema=1,
         version=MODEL,
-        season=2026,
-        week=13,
-        source_board=src.BOARD,
-        feature_source_sha256={k: v["sha256"] for k, v in src.REVISIONS.items()},
+        season=season,
+        week=week,
+        source_board=board_revision,
+        feature_source_sha256={k: v["sha256"] for k, v in revisions.items()},
         cutoff_utc=issued,
         issued_utc=issued,
-        source_week_end=12,
+        source_week_end=week - 1,
         forecast_scope="Separate Lab pregame research issue",
         team_forecasts=case_rows,
         player_forecasts=p_rows,

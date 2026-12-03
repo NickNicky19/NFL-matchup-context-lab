@@ -45,7 +45,28 @@ EXCLUSIVE = (
 )
 
 
+RATING_RETAINED_V1 = "nfl-passer-rating-decimal-half-up-v1"
+RATING_EXACT_V2 = "nfl-passer-rating-rational-half-up-v2"
+
+
+def rating_exact_v2(c, a, y, td, i):
+    """Grade the registered four-component statistic with an exact rational half-up tie.
+
+    Each component is represented over 8 × official attempts until its bound
+    has been applied. Publishing to one decimal is the only rounding operation.
+    """
+    if any(x is None for x in (c, a, y, td, i)) or a <= 0:
+        return None
+    if not 0 <= c <= a or not 0 <= td <= c or not 0 <= i <= a or c + i > a:
+        raise ValueError("Inconsistent credited passing components")
+    numerators = (40*c - 12*a, 2*(y - 3*a), 160*td, 19*a - 200*i)
+    bounded_sum = sum(min(19*a, max(0, numerator)) for numerator in numerators)
+    denominator = 48*a
+    return (2000*bounded_sum + denominator) // (2*denominator) / 10
+
+
 def rating(c, a, y, td, i):
+    """Reproduce the immutable v1 decimal series, including its five known QB midpoint differences."""
     if any(x is None for x in (c, a, y, td, i)) or a <= 0:
         return None
     if not 0 <= c <= a or not 0 <= td <= c or not 0 <= i <= a or c + i > a:
@@ -100,11 +121,14 @@ def extra_credits(frame, games):
     return credits
 
 
-def profile_rates(st):
+def profile_rates(st, *, rating_rule=RATING_RETAINED_V1):
+    methods = {RATING_RETAINED_V1: rating, RATING_EXACT_V2: rating_exact_v2}
+    if rating_rule not in methods:
+        raise ValueError("Unrecognized passer-rating version")
     a, c, y, td, i = (st.get(k, 0) for k in ("pass_att", "pass_cmp", "pass_yd", "pass_td", "pass_int"))
     return dict(
         completion_pct=100 * c / a if a else None,
-        passer_rating=rating(c, a, y, td, i),
+        passer_rating=methods[rating_rule](c, a, y, td, i),
         pass_ypa=divide(y, a),
         pass_ypc=divide(y, c),
         pass_td_rate=divide(td, a),
@@ -131,7 +155,7 @@ def classify(record, credits):
     return "other_scrimmage"
 
 
-def build(external, prior_result, out, *, ledger=None, read=src.table, group_rows=None):
+def build(external, prior_result, out, *, ledger=None, read=src.table, group_rows=None, rating_rule=RATING_RETAINED_V1):
     src.private(out)
     ledger = ledger or Ledger(external, external / "play_stats_2026.rds")
     extra = extra_credits(rds_file(external / "play_stats_2026.rds"), ledger.games)
@@ -402,7 +426,7 @@ def build(external, prior_result, out, *, ledger=None, read=src.table, group_row
                     offense_snaps=off,
                     appearance="Positive offensive participation",
                     halves_100=int(h1 >= 100) + int(h2 >= 100) if None not in (h1, h2) else None,
-                    **profile_rates(line),
+                    **profile_rates(line,rating_rule=rating_rule),
                     **carry,
                     **mx,
                 )
@@ -421,6 +445,8 @@ def build(external, prior_result, out, *, ledger=None, read=src.table, group_row
         rb_appearances=sum(r["position"] == "RB" for r in profiles),
         scoring_unclassified=sum(abs(r["periods"]["FULL"].get("points_unclassified", 0)) for r in team_games),
     )
+    if rating_rule != RATING_RETAINED_V1:
+        receipt["passer_rating_rule"] = rating_rule
     for n, body in [
         ("period_receipt", receipt),
         ("period_credit_plays", row_evidence),

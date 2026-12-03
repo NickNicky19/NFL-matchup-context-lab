@@ -75,6 +75,25 @@ def released_records(page, manifest, dataset):
     }""",[manifest,dataset])
 
 
+def check_predictive_audit(page, url):
+    page.goto(url+'#/accuracy?dataset=expanded_matched_effects&season=2026&category=longest_reception')
+    expect(page.locator('#result-count')).to_contain_text('1 matching')
+    expect(page.locator('#table-wrap tbody tr')).to_contain_text('654')
+    page.goto(url+'#/offers?dataset=h1_grade_diagnostics&view=final&category=all&model=neutral')
+    expect(page.locator('#result-count')).to_contain_text('1 matching')
+    expect(page.locator('#table-wrap tbody tr')).to_contain_text('2,242')
+    page.goto(url+'#/offers?dataset=h1_confidence_thresholds&view=final&category=all&model=1_cal&side=chosen')
+    expect(page.locator('#result-count')).to_contain_text('3 matching')
+    expect(page.locator('#table-wrap')).to_contain_text('0.3333')
+    page.goto(url+'#/sources?dataset=expanded_target_stages&stage_name=Scientific+admission')
+    expect(page.locator('#result-count')).to_contain_text('53 matching')
+    page.goto(url+'#/defense?dataset=integrity_game_groups')
+    expect(page.locator('#result-count')).to_contain_text('32 matching')
+    page.goto(url+'#/status?dataset=weekly_play_issue_status')
+    expect(page.locator('#table-wrap')).to_contain_text('2026')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
+
 def check_evidence_lanes(page, url, mobile=False):
     required = {'Published points':'players', 'Frozen selection cohorts':'frozen_selection_members',
                 'Prospective point grading':'forward_grading', 'Historical Top Picks':'selection_capacity',
@@ -371,6 +390,7 @@ def run(args):
             if dataset=='top_picks':
                 expect(page.locator('.ticket-cards')).to_contain_text('36–9')
         print(f'Exercised {len(routes)} registered tables, including the matched pilot, reliability diagram and frozen ticket controls.')
+        check_predictive_audit(page,url)
         check_tactical_periods(page,url)
         check_evidence_lanes(page,url)
         check_selection_members(page,url)
@@ -395,6 +415,7 @@ def run(args):
                 expect(page.locator('.mini tbody tr').first).to_be_visible()
                 page.screenshot(path=args.screenshots/'dashboard-mobile.png', full_page=True)
             if width == 390:
+                check_predictive_audit(page,url)
                 check_tactical_periods(page,url)
                 check_evidence_lanes(page,url,mobile=True)
                 check_selection_members(page,url)
@@ -434,6 +455,7 @@ def run(args):
         print(f'Passed Chromium desktop and 320/390/768px checks on {season} W{week} ({len(board):,} real forecasts).')
         print('Checked 19 sections, seven evidence lanes, ordered membership, first-six flags, player/team deep links, sorting, filtering, pagination, downloads and evidence dialogs.')
         print('Verified Leaf, H1 and workload reliability coordinates, sample sizes, uncertainty intervals and empty confidence bins on desktop and mobile.')
+        print('Verified corrected H1 scores, confidence-group outcomes, 53 target admission rows, matched longest-reception results, defensive support and weekly issuance on desktop and mobile.')
 
 
 if __name__ == '__main__':

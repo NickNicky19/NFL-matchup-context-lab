@@ -1,5 +1,7 @@
 const indices = [
   ['research', './data/research/manifest.json'],
+  ['audit4', './data/audit4/index.json'],
+  ['weekly_play', './data/weekly_play_research/index.json'],
   ['supplement','./data/supplement/index.json'],
   ['rank_support','./data/rank-support/manifest.json'],
   ['periods','./data/periods/index.json'],

@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 import json
 from . import sources, tactical_inputs as src, opportunity_allocation
 from .external_store import records
-from .period_stats import build
+from .period_stats import build, RATING_EXACT_V2, rating_exact_v2
 from .play_distribution import game_vectors
 from .tactical_credits import Ledger
 from .tactical_ranks import position_games
@@ -103,6 +103,7 @@ def exact_grades(packet, amendment, vectors, players):
         for k, p in r["forecasts"].items():
             cat, _, period = k.partition(".")
             y = None
+            rule = {}
             if period:
                 y = a["periods"].get(period, {}).get(cat)
             elif k == "halves_100_joint":
@@ -126,7 +127,14 @@ def exact_grades(packet, amendment, vectors, players):
                     else int(a["periods"][k[:2].upper()]["pass_yd"] >= 100)
                 )
             elif k == "expected_passer_rating":
-                y = a["passer_rating"]
+                full = a["periods"].get("FULL", {})
+                values = [full.get(c) for c in ("pass_cmp", "pass_att", "pass_yd", "pass_td", "pass_int")]
+                y = rating_exact_v2(*values) if all(v is not None for v in values) else None
+                rule = dict(
+                    outcome_rule=RATING_EXACT_V2,
+                    rating_components=values,
+                    retained_rating_v1=a["passer_rating"],
+                )
             elif k == "first_five_mean_given_five":
                 y = a["first_five_qualified"]
             elif k == "p_five_given_appearance":
@@ -150,11 +158,14 @@ def exact_grades(packet, amendment, vectors, players):
                 player_id=r["player_id"],
                 position=r["position"],
                 player=r["player"],
+                **rule,
             )
     return out
 
 
-def collect(root, packet, batches, cache, *, acquired=None, amended=None, allocated=None):
+def collect(
+    root, packet, batches, cache, *, acquired=None, amended=None, allocated=None, on_qualified=None
+):
     # Source tables come from independent release assets. A partial publishing cycle cannot certify missing plays.
     names = (
         src.PLAY,
@@ -180,12 +191,19 @@ def collect(root, packet, batches, cache, *, acquired=None, amended=None, alloca
         key=instant,
     )
     finals = {}
+    season, week = packet.get("season", 2026), packet.get("week", 13)
+
+    def final(case, stamp):
+        if (season, week) == (2026, 13):
+            return event_status(case, batches, stamp)
+        return event_status(case, batches, stamp, season=season, week=week)
+
     for r in packet["team_forecasts"]:
         g = r["nflverse_game"]
         if g in finals:
             continue
         case = dict(espn=r["event"], game=g, team=r["team"], opponent=r["opponent"], kickoff=r["kickoff"])
-        if event_status(case, batches, stat_time) == "Qualified final":
+        if final(case, stat_time) == "Qualified final":
             finals[g] = case
     if not finals:
         return [], refs
@@ -247,6 +265,8 @@ def collect(root, packet, batches, cache, *, acquired=None, amended=None, alloca
         def get(name):
             return json.loads((folder / (name + ".json")).read_bytes())
 
+        if on_qualified is not None:
+            on_qualified(qualified, get("period_player_games"), get("period_team_games"), refs)
         vectors = game_vectors(get("period_team_games"), get("period_position_games"), ordinary_chart=True)
         if amended is None:
             from .play_grade import ORIGIN
@@ -263,5 +283,5 @@ def collect(root, packet, batches, cache, *, acquired=None, amended=None, alloca
             r
             for r in results
             if r["category"] not in FLAGS
-            or event_status(esp[r["event"]], batches, refs[src.CHART]["updated_at"]) == "Qualified final"
+            or final(esp[r["event"]], refs[src.CHART]["updated_at"]) == "Qualified final"
         ], refs

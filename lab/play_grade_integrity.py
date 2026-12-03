@@ -68,11 +68,22 @@ def targets(packet, amended, allocation):
         attrs = {k: r[k] for k in ("player_id", "player", "position")}
         for k, value in r["forecasts"].items():
             if k == "halves_100_joint":
-                if not isinstance(value, list) or len(value) != 3 or abs(sum(value) - 1) > 1e-10:
+                if (
+                    not isinstance(value, list)
+                    or len(value) != 3
+                    or any(not number(p) or not 0 <= p <= 1 for p in value)
+                    or abs(sum(value) - 1) > 1e-10
+                ):
                     raise ValueError("Invalid frozen half-count classes")
                 for i, v in enumerate(value):
                     add(r, f"{k}.{i}", v, packet["version"], **attrs)
             else:
+                if (
+                    value is not None
+                    and k in {"h1_ge100", "h2_ge100", "both_ge100", "p_five_given_appearance"}
+                    and (not number(value) or not 0 <= value <= 1)
+                ):
+                    raise ValueError("Invalid frozen binary event probability")
                 add(r, k, value["point"] if isinstance(value, dict) else value, packet["version"], **attrs)
     for g in allocation["groups"]:
         add(g, g["category"], g["budget"]["point"], allocation["version"])
@@ -89,7 +100,9 @@ def source_bundle(root, batches, assets):
         str(path): digest((root / path).read_bytes())
         for path in (play_grade.ORIGIN, chart_amendment.REL, opportunity_allocation.REL)
     }
-    return dict(packets=packets, outcome_receipts=[digest(encode(b.receipt)) for b in batches], assets=assets)
+    return dict(
+        packets=packets, outcome_receipts=[digest(encode(b.receipt)) for b in batches], assets=assets
+    )
 
 
 def validate_source(source, expected_packets, batches, observed_at):
@@ -120,7 +133,9 @@ def validate_source(source, expected_packets, batches, observed_at):
     return prefix
 
 
-def validate_rows(rows, source, revision, observed_at, expected, batches, expected_packets):
+def validate_rows(
+    rows, source, revision, observed_at, expected, batches, expected_packets, *, season=2026, week=13
+):
     if revision != digest(encode(source)):
         raise ValueError("Statistical revision differs from the bound source")
     prefix = validate_source(source, expected_packets, batches, observed_at)
@@ -150,12 +165,27 @@ def validate_rows(rows, source, revision, observed_at, expected, batches, expect
             or r.get("stat_revision") != revision
             or r.get("status") != "Authenticated final statistic"
             or r.get("graded") != 1
-            or r.get("season") != 2026
-            or r.get("week") != 13
+            or r.get("season") != season
+            or r.get("week") != week
             or instant(case["kickoff"]) >= instant(observed_at)
         ):
             raise ValueError("Grade differs from its original point, identity, error or observation clock")
         cat = r["category"]
+        if cat == "expected_passer_rating":
+            from .period_stats import RATING_EXACT_V2, rating_exact_v2, rating
+
+            inputs = r.get("rating_components")
+            if (
+                r.get("outcome_rule") != RATING_EXACT_V2
+                or not isinstance(inputs, list)
+                or len(inputs) != 5
+                or any(not number(v) or v != int(v) for v in inputs)
+                or r["actual"] != rating_exact_v2(*inputs)
+                or r.get("retained_rating_v1") != rating(*inputs)
+            ):
+                raise ValueError(
+                    "Final passer rating differs from the versioned official-component contract"
+                )
         if cat in {"h1_ge100", "h2_ge100", "both_ge100", "p_five_given_appearance"} or cat.startswith(
             "halves_100_joint."
         ):
@@ -166,9 +196,9 @@ def validate_rows(rows, source, revision, observed_at, expected, batches, expect
         if r["model"] == "coherent-opportunity-allocation-v1":
             if r["actual"] < 0 or r["actual"] != int(r["actual"]):
                 raise ValueError("Invalid official allocation count")
-            allocations.setdefault((r["event"], r["team"], cat, r["model"]), {})[r.get("player_id", "")] = r[
-                "actual"
-            ]
+            allocations.setdefault((r["event"], r["team"], cat, r["model"]), {})[r.get("player_id", "")] = (
+                r["actual"]
+            )
         method = r.get("grade_source")
         if method not in clocks or ((r["category"] in CHART_FLAGS) != (method == "reconciled_chart")):
             raise ValueError("Incompatible grading method")
@@ -180,7 +210,7 @@ def validate_rows(rows, source, revision, observed_at, expected, batches, expect
             raise ValueError("An official team box cannot settle this target")
         check = (case["espn"], case["team"], method)
         if check not in qualified:
-            qualified[check] = event_status(case, prefix, clocks[method])
+            qualified[check] = event_status(case, prefix, clocks[method], season=season, week=week)
         if qualified[check] != "Qualified final":
             raise ValueError("Grade lacks an independently authenticated final at this asset revision")
     if any(len(labels) != 3 or sum(labels) != 1 for labels in halves.values()):
@@ -219,8 +249,8 @@ def record(source, rows, observed_at, previous):
     )
 
 
-def history(root, now, *, git_check=True):
-    directory = root / FOLDER
+def history(root, now, *, git_check=True, folder=FOLDER):
+    directory = root / folder
     records = {}
     persisted = set()
     first_commits = {}
@@ -236,7 +266,7 @@ def history(root, now, *, git_check=True):
             "--format=",
             "--name-only",
             "--",
-            str(FOLDER),
+            str(folder),
         ).strip():
             raise ValueError("A previously persisted play grade changed or was removed")
         additions = git(
@@ -247,14 +277,14 @@ def history(root, now, *, git_check=True):
             "--format=FIRST %cI",
             "--name-only",
             "--",
-            str(FOLDER),
+            str(folder),
         ).decode()
         for line in additions.splitlines():
             if line.startswith("FIRST "):
                 clock = instant(line.split(" ", 1)[1])
             elif line.strip():
                 first_commits[Path(line).stem] = clock
-        for entry in git(root, "ls-tree", "-r", "HEAD", "--", str(FOLDER)).decode().splitlines():
+        for entry in git(root, "ls-tree", "-r", "HEAD", "--", str(folder)).decode().splitlines():
             obj, rel = entry.split("\t")
             mode, kind, blob = obj.split()
             file = root / rel
@@ -339,7 +369,9 @@ def current_allocations(rows):
             group = (r["event"], r["team"], r["category"])
             if r["stat_revision"] != budgets.get(group):
                 r = dict(
-                    r, graded=0, status="Last known member outcome · revised budget awaits player attribution"
+                    r,
+                    graded=0,
+                    status="Last known member outcome · revised budget awaits player attribution",
                 )
         display.append(r)
     return display
