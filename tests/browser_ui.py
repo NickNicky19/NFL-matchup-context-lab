@@ -198,6 +198,32 @@ def check_audit_diagrams(page,url):
     check_reliability(page,url,'reliability',{'category':'pass_td'},leaf,'./data/laws/manifest.json')
 
 
+def check_tactical_periods(page,url):
+    page.goto(url+'#/defense')
+    expect(page.locator('#dataset-select')).to_have_value('defense_rank_comparison')
+    selected_records(page,32)
+    expect(page.locator('[data-filter="category"]')).to_have_value('pass_yd')
+    expect(page.locator('[data-sort="native_mean_rank"]')).to_contain_text('per known player-game')
+    page.goto(url+'#/defense?dataset=defense_rank_comparison&team=MIN&position=QB&category=pass_yd')
+    selected_records(page,1)
+    keys=page.locator('#table-wrap th button[data-sort]').evaluate_all('(buttons)=>buttons.map(b=>b.dataset.sort)')
+    cells=page.locator('#table-wrap tbody tr').first.locator('td')
+    assert cells.nth(keys.index('native_mean_rank')).inner_text()=='1'
+    assert cells.nth(keys.index('group_mean_rank')).inner_text()=='2'
+    assert cells.nth(keys.index('efficiency_rank')).inner_text()=='14'
+    page.goto(url+'#/defense?dataset=run_directions')
+    selected_records(page,32)
+    expect(page.locator('[data-filter="group"]')).to_have_value('left')
+    page.goto(url+'#/defense?dataset=period_defense')
+    selected_records(page,32)
+    expect(page.locator('[data-filter="period"]')).to_have_value('H1')
+    page.goto(url+'#/offense?dataset=prospective_play_distributions')
+    selected_records(page,28)
+    page.goto(url+'#/sources?dataset=field_matrix&q=run_gap')
+    expect(page.locator('#table-wrap tbody tr').first).to_contain_text('run_gap')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
+
 def run(args):
     site = args.site.resolve()
     url = args.url.rstrip('/') + '/' if args.url else LOCAL
@@ -332,6 +358,7 @@ def run(args):
             if dataset=='top_picks':
                 expect(page.locator('.ticket-cards')).to_contain_text('36–9')
         print(f'Exercised {len(routes)} registered tables, including the matched pilot, reliability diagram and frozen ticket controls.')
+        check_tactical_periods(page,url)
         check_evidence_lanes(page,url)
         check_selection_members(page,url)
         check_audit_diagrams(page,url)
@@ -355,6 +382,7 @@ def run(args):
                 expect(page.locator('.mini tbody tr').first).to_be_visible()
                 page.screenshot(path=args.screenshots/'dashboard-mobile.png', full_page=True)
             if width == 390:
+                check_tactical_periods(page,url)
                 check_evidence_lanes(page,url,mobile=True)
                 check_selection_members(page,url)
                 check_audit_diagrams(page,url)

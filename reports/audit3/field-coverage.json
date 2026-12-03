@@ -1,0 +1,173 @@
+{
+  "advstats_week_def_2026.csv.gz": {
+    "fields": 29,
+    "games": 178,
+    "known_fields": 29,
+    "rows": 5019,
+    "season_weeks": 12,
+    "sha256": "c7f3216466f41b08697caa6a141f44f573dc20ef96e5621cd009f6f113444cbc",
+    "years": "2026\u20132026"
+  },
+  "advstats_week_pass_2026.csv.gz": {
+    "fields": 24,
+    "games": 178,
+    "known_fields": 19,
+    "rows": 416,
+    "season_weeks": 12,
+    "sha256": "e589ffb0b1c3eb1966d711fbaee16ef143f202a7cf6b3dc35347ece1226aff33",
+    "years": "2026\u20132026"
+  },
+  "advstats_week_rec_2026.csv.gz": {
+    "fields": 17,
+    "games": 178,
+    "known_fields": 14,
+    "rows": 2844,
+    "season_weeks": 12,
+    "sha256": "752326718df962ddcbf6f5f34cb44eb43440097dde76ec480181f277dd07be18",
+    "years": "2026\u20132026"
+  },
+  "advstats_week_rush_2026.csv.gz": {
+    "fields": 16,
+    "games": 178,
+    "known_fields": 15,
+    "rows": 1434,
+    "season_weeks": 12,
+    "sha256": "32a937179500ce92775e890dc7ec3dea95b7d2ed80a7b5a2f85dba32befc5ad7",
+    "years": "2026\u20132026"
+  },
+  "depth_charts_2026.csv.gz": {
+    "fields": 12,
+    "games": 0,
+    "known_fields": 12,
+    "rows": 867369,
+    "season_weeks": 0,
+    "sha256": "114eea56c7d560d63d049564a0bfe2c8a55f9c663aa29cdc522fa214b72d2381",
+    "years": "See release dataset season"
+  },
+  "ep_weekly_2026.csv": {
+    "fields": 159,
+    "games": 179,
+    "known_fields": 159,
+    "rows": 3766,
+    "season_weeks": 12,
+    "sha256": "774d266c7b28ce46739efe8400d0e46a8278effb2b1df4eb619c9fc0b4583705",
+    "years": "2026\u20132026"
+  },
+  "ftn_charting_2026.csv": {
+    "fields": 29,
+    "games": 179,
+    "known_fields": 29,
+    "rows": 30324,
+    "season_weeks": 12,
+    "sha256": "00568131a65a920930b876b4bca2f7b8e801169ac55dd6238138c58971d2ee62",
+    "years": "2026\u20132026"
+  },
+  "games.csv.gz": {
+    "fields": 46,
+    "games": 7239,
+    "known_fields": 46,
+    "rows": 7239,
+    "season_weeks": 482,
+    "sha256": "52c86b8b9a1f6046afe6448c8028c739f2644375f841cf639a543875c4c9d61a",
+    "years": "1999\u20132026"
+  },
+  "injuries_2026.csv.gz": {
+    "fields": 16,
+    "games": 0,
+    "known_fields": 16,
+    "rows": 3857,
+    "season_weeks": 13,
+    "sha256": "b41230e5a28a1c18a89c27eb964078e98ccfa183183f6486da3a4f2c8da37980",
+    "years": "2026\u20132026"
+  },
+  "ngs_passing.csv.gz": {
+    "fields": 29,
+    "games": 0,
+    "known_fields": 29,
+    "rows": 6091,
+    "season_weeks": 198,
+    "sha256": "d07708168ee02585d6c6c4fd1281b198c090e6c3ab9a643084eaad35a30472e0",
+    "years": "2016\u20132026"
+  },
+  "ngs_receiving.csv.gz": {
+    "fields": 23,
+    "games": 0,
+    "known_fields": 23,
+    "rows": 15047,
+    "season_weeks": 198,
+    "sha256": "03cbae2149768befaebad226caaa56972e86e13f0d4360d70996acd61710a55b",
+    "years": "2016\u20132026"
+  },
+  "ngs_rushing.csv.gz": {
+    "fields": 22,
+    "games": 0,
+    "known_fields": 22,
+    "rows": 6230,
+    "season_weeks": 198,
+    "sha256": "ea12f7d67be51c2d3c9bb3bc70b83e48fba02886919a114bd4b80eaeef9fcd96",
+    "years": "2016\u20132026"
+  },
+  "pbp_participation_2025.csv": {
+    "fields": 26,
+    "games": 285,
+    "known_fields": 25,
+    "rows": 45184,
+    "season_weeks": 0,
+    "sha256": "59069adfee7b0f464befba8a5e8be331e523633cc6a7ab403d37bcbcdfbe66ac",
+    "years": "2025\u20132025"
+  },
+  "play_by_play_2025.csv.gz": {
+    "fields": 372,
+    "games": 272,
+    "known_fields": 359,
+    "rows": 46452,
+    "season_weeks": 18,
+    "sha256": "c5d8ea60b5b9163a6db133a0a7a868fb4a325cda03a22e9e1cf620a6868ac280",
+    "years": "2025\u20132025"
+  },
+  "play_by_play_2026.csv.gz": {
+    "fields": 372,
+    "games": 179,
+    "known_fields": 353,
+    "rows": 31236,
+    "season_weeks": 12,
+    "sha256": "c0693dbdc1d1fa0b3a0f723361918afaf778b295594fa377517cf7f94bcdffa2",
+    "years": "2026\u20132026"
+  },
+  "roster_weekly_2026.csv.gz": {
+    "fields": 36,
+    "games": 0,
+    "known_fields": 36,
+    "rows": 31556,
+    "season_weeks": 13,
+    "sha256": "829906fbb5d4e4ccf0254571258545e2b497f2c445a7f56e12d531acfd5f1ccf",
+    "years": "2026\u20132026"
+  },
+  "snap_counts_2026.csv.gz": {
+    "fields": 16,
+    "games": 179,
+    "known_fields": 16,
+    "rows": 16709,
+    "season_weeks": 12,
+    "sha256": "0430d1ab75ff536bb6b793a4ef932a2dcd5eaf16f02f6ff0aa88718724410b57",
+    "years": "2026\u20132026"
+  },
+  "stats_player_week_2026.csv.gz": {
+    "fields": 150,
+    "games": 179,
+    "known_fields": 150,
+    "rows": 12445,
+    "season_weeks": 12,
+    "sha256": "82efd6799566f99c0e8e6c85ebe7e594d6cddb9f63e2f5d622e72b1ee969dd3d",
+    "years": "2026\u20132026"
+  },
+  "stats_team_week_2026.csv.gz": {
+    "fields": 138,
+    "games": 179,
+    "known_fields": 138,
+    "rows": 358,
+    "season_weeks": 12,
+    "sha256": "770d115e449c7a94020cee6f155cb08988fd219d317b3b0a639e26a4f78f02f0",
+    "years": "2026\u20132026"
+  }
+}

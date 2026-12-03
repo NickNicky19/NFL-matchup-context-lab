@@ -1,0 +1,15 @@
+{
+  "cases": 2303,
+  "externally_checked_website_ordered_slots": 96,
+  "freeze_sha256": "a653d635cf33a340c17049cb7464566f54aba08906b608d49039c825bc0d144a",
+  "known": 1960,
+  "modified": 872,
+  "new_fits": 0,
+  "new_lists": 16,
+  "order_sha256": "0934dab4fb93050c2795c8f977882ba68bda8d082acb62ce3c0084bb63687a73",
+  "pregrade_commit": "121de616ada5c0298e387044fd49f40118c9bc4d",
+  "probability_rows_sha256": "cd95a78049ebb7ecbfd98a981e7d94352349b5cee1e39512661b70dfd712f28f",
+  "saved_lists": 56,
+  "venue_settlements": 0,
+  "website_reference_sha256": "eda2ab4d1e633e6c1eb1f4974a7f299d53107dabdf1595f8bbfd903da4ad3dba"
+}

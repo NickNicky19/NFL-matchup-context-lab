@@ -1,0 +1,70 @@
+{
+  "charting-dictionary": {
+    "bytes": 12378,
+    "retrieved": "2026-12-03T19:29:51.622026+00:00",
+    "sha256": "94dbf1b6ac70c932227f54e91d28c5ff77416b0461353892bdb1563b9d1e52df",
+    "url": "https://nflreadr.nflverse.com/articles/dictionary_ftn_charting.html"
+  },
+  "data-schedule": {
+    "bytes": 22570,
+    "retrieved": "2026-12-03T19:29:51.601521+00:00",
+    "sha256": "284a9f2fb5143cc9d92359e20c1207d844289e570cd56455da3edfde928bdfaa",
+    "url": "https://nflreadr.nflverse.com/articles/nflverse_data_schedule.html"
+  },
+  "ftn_charting": {
+    "bytes": 33394,
+    "current_assets": [
+      {
+        "bytes": 5202362,
+        "digest": "sha256:00568131a65a920930b876b4bca2f7b8e801169ac55dd6238138c58971d2ee62",
+        "id": 820857977,
+        "name": "ftn_charting_2026.csv",
+        "updated_at": "2026-12-02T06:00:52Z"
+      }
+    ],
+    "retrieved": "2026-12-03T19:29:52.171342+00:00",
+    "sha256": "7b32f0f18c83f16e4cfb2582c55ceb6dbb7ef0e7009b0665458226580f22ce43",
+    "url": "https://api.github.com/repos/nflverse/nflverse-data/releases/tags/ftn_charting"
+  },
+  "participation-dictionary": {
+    "bytes": 11448,
+    "retrieved": "2026-12-03T19:29:51.656657+00:00",
+    "sha256": "fa74ce737e694ba8b337145adf83a4039834c639d44b97ac88ebf6a444659301",
+    "url": "https://nflreadr.nflverse.com/articles/dictionary_participation.html"
+  },
+  "pbp": {
+    "bytes": 261706,
+    "current_assets": [
+      {
+        "bytes": 62918969,
+        "digest": "sha256:943e1086143aa9156fcc7f0460fd70731247ca2e359607a9e6424dc9217d6d32",
+        "id": 826857201,
+        "name": "play_by_play_2026.csv",
+        "updated_at": "2026-12-03T11:19:17Z"
+      },
+      {
+        "bytes": 12545463,
+        "digest": "sha256:c0693dbdc1d1fa0b3a0f723361918afaf778b295594fa377517cf7f94bcdffa2",
+        "id": 826857214,
+        "name": "play_by_play_2026.csv.gz",
+        "updated_at": "2026-12-03T11:19:15Z"
+      }
+    ],
+    "retrieved": "2026-12-03T19:29:52.286457+00:00",
+    "sha256": "cd6ebc28caf1dd2e2eef6d0cdbf07fb76ed4bf35f53ae9c984c642b88a70dca8",
+    "url": "https://api.github.com/repos/nflverse/nflverse-data/releases/tags/pbp"
+  },
+  "pbp-fields": {
+    "bytes": 45084,
+    "retrieved": "2026-12-03T19:29:51.614986+00:00",
+    "sha256": "9a97a905332093b336d5f26fbc777a6325c28cc704acb22f6373c753be8180b2",
+    "url": "https://nflfastr.com/articles/field_descriptions.html"
+  },
+  "pbp_participation": {
+    "bytes": 68840,
+    "current_assets": [],
+    "retrieved": "2026-12-03T19:29:51.980391+00:00",
+    "sha256": "9ac36946ec2793993fd218c597f2f194ba10c20aae1cf75ca107f147d47a908f",
+    "url": "https://api.github.com/repos/nflverse/nflverse-data/releases/tags/pbp_participation"
+  }
+}

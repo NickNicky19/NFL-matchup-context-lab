@@ -1,0 +1,17 @@
+{
+  "current_supplements": 48,
+  "current_support": {
+    "OAR-DIAG-v1": 915,
+    "opportunity-rate-exploratory-v0": 652
+  },
+  "current_targets": 2996,
+  "current_team_rows": 1024,
+  "mismatches": 0,
+  "original_supplements": 48,
+  "original_support": {
+    "OAR-DIAG-v1": 919,
+    "opportunity-rate-exploratory-v0": 656
+  },
+  "original_targets": 2998,
+  "original_team_rows": 1024
+}

@@ -1,0 +1,146 @@
+{
+  "espn-box-401872658.json": {
+    "bytes": 2680,
+    "original_sha256": "7764dd9eddf22393ec7fbfc291e2ca0b3438d3ebeeb0643963b6abbe4946ae17",
+    "sha256": "a36041292c6a5789e859a9087cf3f90245ae1bdb94291a17777ab77c4bfa2708",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872658"
+  },
+  "espn-box-401872660.json": {
+    "bytes": 3140,
+    "original_sha256": "729f96936f97469902fcfd856fb863ea3e378b923af8064bdcfda5e8ad5695d2",
+    "sha256": "21643181109b79a0f15a414b6c0ad425e0ad40ac21779ad6cd3425fd99c282d4",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872660"
+  },
+  "espn-box-401872934.json": {
+    "bytes": 3018,
+    "original_sha256": "e97233978837c176148b68b7068eb48d6f1205af6c3d9059196ca9ac55e53b85",
+    "sha256": "b384e47ae92bf77be3c3816a955bdd91382c8845038c8766fba02f4c0a39d600",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872934"
+  },
+  "espn-box-401872937.json": {
+    "bytes": 2886,
+    "original_sha256": "167f5df0ef4e02c9cf09a0464d668bfceb2e7db61b07e4b758e8c924f39fe121",
+    "sha256": "1d944579a2764c368f82df2924e49a8961dc9c33cf2963410f24bf47259b3e04",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872937"
+  },
+  "espn-box-401872939.json": {
+    "bytes": 3182,
+    "original_sha256": "36aa538e7e5b3f57e977efa4725243978cae20fd27cb95215e44119878f5feeb",
+    "sha256": "ddd05b65da439560d221cd89f3d2a4e9e5ae51f60ea15232da80ed7f6a09bb91",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872939"
+  },
+  "espn-box-401872940.json": {
+    "bytes": 3250,
+    "original_sha256": "17d548080c66aab79f9b5fd7c475642018d31774a589c5287a1ca37a0686a78d",
+    "sha256": "037d698e321b4d350ebfea0e97f8b7fe8e238ae46ceabd5a7bbb0f7af2f6f593",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872940"
+  },
+  "espn-box-401872947.json": {
+    "bytes": 3008,
+    "original_sha256": "7b9905302bb06fba14ec42bf8010fb91f4cb8be33fe28d41ad0b33174f98a7d4",
+    "sha256": "f0f9a4c4f5fede83ce45867f0714833dfdb3064f5f0e6af212fbba878c8c54e4",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872947"
+  },
+  "espn-box-401872951.json": {
+    "bytes": 2985,
+    "original_sha256": "402c81fba6dccf67c8ce9294b01bbe3e1cdceefb97573fede22111ecc4197e41",
+    "sha256": "b21ddef1e177754a661fb0697c0cb2675bebbc118cdf946973058420577f11ea",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872951"
+  },
+  "espn-box-401872952.json": {
+    "bytes": 2929,
+    "original_sha256": "9790661b5207aa54c003c9174f20d28133ab6ff13552991d6f97f253054fcef6",
+    "sha256": "fe1d9d0b6c1050861a57f825c743d7ad0ffb0cd55d2f2f8ecdf6ce604aea4af8",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872952"
+  },
+  "espn-box-401872961.json": {
+    "bytes": 2926,
+    "original_sha256": "d91650937f59d7f2de09e6923cfc743e34ae8dcbebfa6b6fd5cd4e12ad165f9a",
+    "sha256": "d64a33b26635155c62a85b58e872a46e680b73d497b9b557eeb496ff1a6480ac",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872961"
+  },
+  "espn-box-401872997.json": {
+    "bytes": 2981,
+    "original_sha256": "3e03ca72614b8fd4e5370b7b97765091e542a4d6e3118b1830f1274f6287b622",
+    "sha256": "a3054d06d06157ceb5c37b4309564ad9cd356f8c588c12e49e4cf8910396413f",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872997"
+  },
+  "espn-box-401872998.json": {
+    "bytes": 2932,
+    "original_sha256": "160ffb71e18ac8e96c80a55f79724b5238a8c10f558bb6ff82158db65b9ac689",
+    "sha256": "b0e8d9d090f0ec2537e8968edfc39b0f5621e6b5645168c6fc3a0b8b3f3a0f44",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872998"
+  },
+  "espn-box-401873000.json": {
+    "bytes": 3270,
+    "original_sha256": "4559d095dcce2717b2a39a2eb81b854d40ce51d5658fc0f1d0433c27a6c9f57d",
+    "sha256": "c28afb3f2a9ed6c1c6717526bdb0d368e8a438da9aa391e95de36316af9fff36",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873000"
+  },
+  "espn-box-401873005.json": {
+    "bytes": 2988,
+    "original_sha256": "1c6a689f2e2c90a8da44b417dd60a8db73cf5f473e9c044ac08c605334e90a5b",
+    "sha256": "ab35e2b9a16f258c50f43ca87402125b791df4fd0d4f8a8a2f9ec4e4d8a5b743",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873005"
+  },
+  "espn-box-401873013.json": {
+    "bytes": 2794,
+    "original_sha256": "58a3ff338e7757001c8c6a4177b639fccd25c80c0878622353f02c7ad4b28a2a",
+    "sha256": "f5103d69ef34bda02d15bd67c416f895986c3110862308979491795cbcfc221a",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873013"
+  },
+  "espn-box-401873021.json": {
+    "bytes": 3072,
+    "original_sha256": "a346dfabdde04536cf6f4dcc9373323a9a19b1f273e8556104ec19edb7d7e509",
+    "sha256": "9781f4a7711463521da239feab1e08f0718f2c9e4552c1a1cea157317c4ccbe0",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873021"
+  },
+  "espn-box-401873027.json": {
+    "bytes": 2878,
+    "original_sha256": "12c11a9154e2dec57b8f0a3e7d3ed2788553cf54c91e938cc331dc190f984475",
+    "sha256": "8574c71b84f4835ce6c65daca7898967e842dc4a593ddcd8cded5ffd5e6bdcb4",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873027"
+  },
+  "espn-box-401873034.json": {
+    "bytes": 2919,
+    "original_sha256": "55a20517cc1b44ec9165d66ea1b893ebd103633e6025446021df803b6a45166e",
+    "sha256": "507d1c4cc4f2119cdf6b507798964bef48c12f422b50b0ae2583cce2ac9b6b46",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873034"
+  },
+  "espn-box-401873044.json": {
+    "bytes": 3078,
+    "original_sha256": "d56130f9b719330ce461a10dc68d975d079e176c0da92f8b80693a3eb247dde8",
+    "sha256": "44b8f3b7eb3d1a43cc928d78c91d243de3459662a4e835dc8a096fc9300a4624",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873044"
+  },
+  "espn-box-401873046.json": {
+    "bytes": 3361,
+    "original_sha256": "c1988ad40f7cf8a7bac7dd9f17ba8adfff51fbf7fdd74feb9219b8c6e53dd2f0",
+    "sha256": "c20155827af7d72ffb216ee9f4590eaac9e41788144633007a86c7e2c1e57190",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873046"
+  },
+  "espn-box-401873058.json": {
+    "bytes": 3002,
+    "original_sha256": "de2123ee0396d7b4f2d03282703d0c21eb84ddcb6f6f77d4aded2edcc47ae5de",
+    "sha256": "4f031f8f6050520d3776f0df602e41d25e881b9bea5ee7d09ffadebfd91c7348",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873058"
+  },
+  "espn-box-401873069.json": {
+    "bytes": 3280,
+    "original_sha256": "4b418c4b8b8b65f51004198dad5c860c805b78b7b86d57d287ca04cdfe646f68",
+    "sha256": "164337b2972c0599eaa3f21ef63fa25c63f975fb44c69c511fbf215cf1031c87",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873069"
+  },
+  "espn-box-401873090.json": {
+    "bytes": 3266,
+    "original_sha256": "2484beb903c1bc84bec0402e52ff294b2d6bce52ffe6765572597db94320dc9f",
+    "sha256": "550628cabeee72e19c9a8a13d5ec8f65a8a1d05a84ba32ee502bda5820f0f854",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873090"
+  },
+  "espn-box-401873091.json": {
+    "bytes": 2737,
+    "original_sha256": "33c4acd0cbfa0749b4538913c7ef682b68cd3cff950c5106fc460b5f9509c6d9",
+    "sha256": "07dbf2d2d47da9afabfb729c98d29d94432ee4bb0450d0aa586d5d72e90d9513",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873091"
+  }
+}

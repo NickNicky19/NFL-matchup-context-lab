@@ -92,6 +92,13 @@ jobs:
           else
             exit "$rc"
           fi
+      - name: Grade the frozen team play distribution from independent final revisions
+        if: github.event_name != 'push' && steps.refresh.outputs.degraded != 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python -m pip install pyreadr==0.5.4 pandas==2.2.3 numpy==2.3.5
+          python -m lab.play_grade --cache "$RUNNER_TEMP/qualified-inputs"
       - name: Update source-specific operational clocks
         if: github.event_name != 'push'
         run: python -m lab.freshness

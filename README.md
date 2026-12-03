@@ -37,3 +37,7 @@ The original Week 13 selection packet and later numerical issuances have separat
 - [Section 35 Website and Session C import, venue crosswalk and scoring contracts](reports/reviewed-deliveries-35.md)
 - [Prospective Week 13 statistical controls and their original issuance](reports/w13-statistical-shadow.md)
 - [Independent audit release, deployment and owner replay](reports/independent-audit-1.md)
+
+## Defensive integrity, periods and pregame play distributions
+
+The Week 13 defensive comparison shows native player-game ranks, credit-complete position-group totals, positive-opportunity efficiency and prior-opponent residuals side by side. Period tables, first-five carries, passing efficiency and the new prospective team and player distributions use separate contracts. The December 3 report includes the eleven owner examples, exposed results, evidence exclusions and prospective registrations. [Audit and study results](reports/audit3/README.md) · [Defensive ranks](https://nicknicky19.github.io/NFL-matchup-context-lab/#/defense) · [Frozen play forecasts](https://nicknicky19.github.io/NFL-matchup-context-lab/#/offense?dataset=prospective_play_distributions) · [Expanded statistical contracts](registry/statistical-targets-v1.json)

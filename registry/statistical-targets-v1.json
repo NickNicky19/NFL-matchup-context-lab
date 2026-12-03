@@ -1,0 +1,536 @@
+{
+  "version": "expanded-nfl-targets-v1",
+  "eligibility": "An unobserved period, DNP, zero eligible plays, verified statistical zero, and venue action are distinct states. No offer settlement implied.",
+  "targets": [
+    {
+      "id": "pass_yd",
+      "role": "Inherited roles",
+      "definition": "signed passing yards",
+      "source": "GSIS individual credits and reconciled official team box",
+      "qualification": "Verified statistical total; appearance and venue action tracked separately",
+      "forecast": "Existing published Classic and separate statistical research",
+      "periods": "Full game; credited quarter/half where supported",
+      "priority": "Original twelve"
+    },
+    {
+      "id": "pass_td",
+      "role": "Inherited roles",
+      "definition": "credited passing touchdowns",
+      "source": "GSIS individual credits and reconciled official team box",
+      "qualification": "Verified statistical total; appearance and venue action tracked separately",
+      "forecast": "Existing published Classic and separate statistical research",
+      "periods": "Full game; credited quarter/half where supported",
+      "priority": "Original twelve"
+    },
+    {
+      "id": "pass_cmp",
+      "role": "Inherited roles",
+      "definition": "official completions",
+      "source": "GSIS individual credits and reconciled official team box",
+      "qualification": "Verified statistical total; appearance and venue action tracked separately",
+      "forecast": "Existing published Classic and separate statistical research",
+      "periods": "Full game; credited quarter/half where supported",
+      "priority": "Original twelve"
+    },
+    {
+      "id": "pass_att",
+      "role": "Inherited roles",
+      "definition": "official pass attempts",
+      "source": "GSIS individual credits and reconciled official team box",
+      "qualification": "Verified statistical total; appearance and venue action tracked separately",
+      "forecast": "Existing published Classic and separate statistical research",
+      "periods": "Full game; credited quarter/half where supported",
+      "priority": "Original twelve"
+    },
+    {
+      "id": "pass_int",
+      "role": "Inherited roles",
+      "definition": "interceptions thrown",
+      "source": "GSIS individual credits and reconciled official team box",
+      "qualification": "Verified statistical total; appearance and venue action tracked separately",
+      "forecast": "Existing published Classic and separate statistical research",
+      "periods": "Full game; credited quarter/half where supported",
+      "priority": "Original twelve"
+    },
+    {
+      "id": "rush_yd",
+      "role": "Inherited roles",
+      "definition": "signed rushing yards",
+      "source": "GSIS individual credits and reconciled official team box",
+      "qualification": "Verified statistical total; appearance and venue action tracked separately",
+      "forecast": "Existing published Classic and separate statistical research",
+      "periods": "Full game; credited quarter/half where supported",
+      "priority": "Original twelve"
+    },
+    {
+      "id": "rush_att",
+      "role": "Inherited roles",
+      "definition": "official rushing attempts",
+      "source": "GSIS individual credits and reconciled official team box",
+      "qualification": "Verified statistical total; appearance and venue action tracked separately",
+      "forecast": "Existing published Classic and separate statistical research",
+      "periods": "Full game; credited quarter/half where supported",
+      "priority": "Original twelve"
+    },
+    {
+      "id": "rec",
+      "role": "Inherited roles",
+      "definition": "credited receptions",
+      "source": "GSIS individual credits and reconciled official team box",
+      "qualification": "Verified statistical total; appearance and venue action tracked separately",
+      "forecast": "Existing published Classic and separate statistical research",
+      "periods": "Full game; credited quarter/half where supported",
+      "priority": "Original twelve"
+    },
+    {
+      "id": "rec_yd",
+      "role": "Inherited roles",
+      "definition": "signed receiving yards",
+      "source": "GSIS individual credits and reconciled official team box",
+      "qualification": "Verified statistical total; appearance and venue action tracked separately",
+      "forecast": "Existing published Classic and separate statistical research",
+      "periods": "Full game; credited quarter/half where supported",
+      "priority": "Original twelve"
+    },
+    {
+      "id": "rush_rec_yd",
+      "role": "Inherited roles",
+      "definition": "sum of two separately known signed yardage components",
+      "source": "GSIS individual credits and reconciled official team box",
+      "qualification": "Verified statistical total; appearance and venue action tracked separately",
+      "forecast": "Existing published Classic and separate statistical research",
+      "periods": "Full game; credited quarter/half where supported",
+      "priority": "Original twelve"
+    },
+    {
+      "id": "anytime_td",
+      "role": "Inherited eligible scorers",
+      "definition": "At least one touchdown under the inherited event-specific scoring contract",
+      "source": "Original producer event contract",
+      "qualification": "Separate binary event product",
+      "forecast": "Existing published TD event",
+      "periods": "Full game",
+      "priority": "Original twelve"
+    },
+    {
+      "id": "fpts",
+      "role": "Inherited roles",
+      "definition": "Exact inherited chart-PPR formula and participation contract",
+      "source": "Original producer contract",
+      "qualification": "Withheld when a required scoring component or rule is unknown",
+      "forecast": "No equivalent-provider substitution",
+      "periods": "Full game",
+      "priority": "Original twelve"
+    },
+    {
+      "id": "sacks_taken",
+      "role": "QB",
+      "definition": "Code 20 counts one sack suffered",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Qualified descriptive statistic; see separate frozen packet for supported counts",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "sack_yards",
+      "role": "QB",
+      "definition": "Signed code-20 yardage, normally negative; absolute loss available by negation",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Qualified descriptive statistic; see separate frozen packet for supported counts",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "def_sacks",
+      "role": "Defender",
+      "definition": "Count code 83 as one and 84 as half; retain individual credits",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Qualified descriptive statistic; see separate frozen packet for supported counts",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "completion_pct",
+      "role": "QB",
+      "definition": "100 × credited completions / official attempts; zero attempts is undefined",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Qualified descriptive statistic; see separate frozen packet for supported counts",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "passer_rating",
+      "role": "QB",
+      "definition": "Four individually bounded components: 5(C/A−.30), (Y/A−3)/4, 20TD/A, 2.375−25INT/A. Clip each to [0,2.375], sum ×100/6, round to one decimal; zero attempts undefined",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Fixed empirical own-history law, research only",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "pass_ypa",
+      "role": "QB",
+      "definition": "Signed passing yards / official pass attempts",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Qualified descriptive statistic; see separate frozen packet for supported counts",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "pass_ypc",
+      "role": "QB",
+      "definition": "Signed passing yards / completions",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Qualified descriptive statistic; see separate frozen packet for supported counts",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "pass_td_rate",
+      "role": "QB",
+      "definition": "Passing touchdowns / attempts",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Qualified descriptive statistic; see separate frozen packet for supported counts",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "interception_rate",
+      "role": "QB",
+      "definition": "Interceptions thrown / attempts",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Qualified descriptive statistic; see separate frozen packet for supported counts",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "longest_completion",
+      "role": "QB",
+      "definition": "Maximum passing yards on an officially credited completion; retain all tied play IDs",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Fixed empirical own-history law, research only",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "longest_reception",
+      "role": "WR TE RB",
+      "definition": "Maximum individual credited receiving yards on plays with a credited reception; separate lateral-only credits",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Fixed empirical own-history law, research only",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "longest_rush",
+      "role": "RB QB",
+      "definition": "Maximum signed yards on an officially credited individual carry; retain all tied plays",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Fixed empirical own-history law, research only",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "rush_ypc",
+      "role": "RB QB",
+      "definition": "Signed rushing yards / official rushing attempts",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Qualified descriptive statistic; see separate frozen packet for supported counts",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "first_five_qualified",
+      "role": "RB",
+      "definition": "Sum signed yards on this player’s first five official carries in order_sequence order; fewer than five is undefined",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Fixed empirical own-history law, research only",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "first_five_partial",
+      "role": "RB",
+      "definition": "Signed total over one to five observed first carries with exact sequence and count; no carry yields undefined",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Qualified descriptive statistic; see separate frozen packet for supported counts",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "halves_100",
+      "role": "QB",
+      "definition": "Number of regulation halves with at least 100 passing yards, in {0,1,2}. Both halves preserved and OT excluded",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Fixed empirical own-history law, research only",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "rec_tgt",
+      "role": "RB WR TE",
+      "definition": "Official targeted player credits, independent ESPN discrepancies retained",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Qualified descriptive statistic; see separate frozen packet for supported counts",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "target_share",
+      "role": "RB WR TE",
+      "definition": "Credited player targets / credited team targets for the same period",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Qualified descriptive statistic; see separate frozen packet for supported counts",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "rec_ypt",
+      "role": "RB WR TE",
+      "definition": "Credited receiving yards / credited targets",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Qualified descriptive statistic; see separate frozen packet for supported counts",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "rec_ypr",
+      "role": "RB WR TE",
+      "definition": "Credited receiving yards / receptions",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Qualified descriptive statistic; see separate frozen packet for supported counts",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "rush_td",
+      "role": "RB QB",
+      "definition": "Credited rushing touchdowns",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Qualified descriptive statistic; see separate frozen packet for supported counts",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "rec_td",
+      "role": "RB WR TE",
+      "definition": "Credited receiving touchdowns",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Qualified descriptive statistic; see separate frozen packet for supported counts",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "punts",
+      "role": "Punter / offense",
+      "definition": "Individual punt-attempt codes 29,31,32. Code 2 blocked is withheld from official attempts under the source rule",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Qualified descriptive statistic; see separate frozen packet for supported counts",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "punts_forced",
+      "role": "Defense",
+      "definition": "Opposing official punt attempts under the same event contract; opportunity and blocked-punt views separate",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Qualified descriptive statistic; see separate frozen packet for supported counts",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "derived_dropbacks",
+      "role": "QB / offense",
+      "definition": "Recorded PBP dropback flag kept separate from mutually exclusive snap partition",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Qualified descriptive statistic; see separate frozen packet for supported counts",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "scrambles",
+      "role": "QB",
+      "definition": "Recorded ordinary scrambles",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Qualified descriptive statistic; see separate frozen packet for supported counts",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "non_scramble_runs",
+      "role": "QB",
+      "definition": "QB credited runs other than kneels and flagged scrambles. Designed assignment remains unverified",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Qualified descriptive statistic; see separate frozen packet for supported counts",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "rush_explosive",
+      "role": "RB",
+      "definition": "Ordinary official carries of at least ten yards",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Qualified descriptive statistic; see separate frozen packet for supported counts",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "red_zone_usage",
+      "role": "Eligible players",
+      "definition": "Tactical carries or targets with yardline_100 ≤20",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Qualified descriptive statistic; see separate frozen packet for supported counts",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "goal_line_usage",
+      "role": "Eligible players",
+      "definition": "Tactical carries or targets with yardline_100 ≤5",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Qualified descriptive statistic; see separate frozen packet for supported counts",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "air_yards",
+      "role": "WR TE RB",
+      "definition": "Known targeted air yards relative to line of scrimmage",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Qualified descriptive statistic; see separate frozen packet for supported counts",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "yac",
+      "role": "WR TE RB",
+      "definition": "Source-reported known yards after catch on credited catches",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Qualified descriptive statistic; see separate frozen packet for supported counts",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "rush_location",
+      "role": "Player / teams",
+      "definition": "Recorded direction and gap, including unknown; no blocking-assignment claim",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Qualified descriptive statistic; see separate frozen packet for supported counts",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "target_location_depth",
+      "role": "Player / teams",
+      "definition": "Recorded pass location and air-yard depth with an explicit unknown group",
+      "source": "nflverse GSIS credits, schedule, play-by-play and weekly boxes",
+      "qualification": "Research only; keep missing, DNP, undefined denominator and settlement separate",
+      "forecast": "Qualified descriptive statistic; see separate frozen packet for supported counts",
+      "periods": "Q1–4, H1/H2, regulation, OT, full for additive credited totals; whole game for ordered/ratio targets",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "time_to_throw",
+      "role": "QB",
+      "definition": "NGS average time to throw",
+      "source": "Source registry and field matrix",
+      "qualification": "Historical/source-limited; exact 2026 play assignments and numeric forecasts withheld where unsupported",
+      "forecast": "No admitted forecasting method",
+      "periods": "Full game",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "pressure",
+      "role": "QB / defense",
+      "definition": "Historical NGS/PFR or FTN charting",
+      "source": "Source registry and field matrix",
+      "qualification": "Historical/source-limited; exact 2026 play assignments and numeric forecasts withheld where unsupported",
+      "forecast": "No admitted forecasting method",
+      "periods": "Full game",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "yards_after_contact",
+      "role": "RB",
+      "definition": "PFR weekly rushing yards after contact",
+      "source": "Source registry and field matrix",
+      "qualification": "Historical/source-limited; exact 2026 play assignments and numeric forecasts withheld where unsupported",
+      "forecast": "No admitted forecasting method",
+      "periods": "Full game",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "routes",
+      "role": "WR TE",
+      "definition": "Independently qualified routes run",
+      "source": "Source registry and field matrix",
+      "qualification": "Historical/source-limited; exact 2026 play assignments and numeric forecasts withheld where unsupported",
+      "forecast": "No admitted forecasting method",
+      "periods": "Full game",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "verified_alignment",
+      "role": "WR TE",
+      "definition": "Play-level observed X, Z, slot or outside",
+      "source": "Source registry and field matrix",
+      "qualification": "Historical/source-limited; exact 2026 play assignments and numeric forecasts withheld where unsupported",
+      "forecast": "No admitted forecasting method",
+      "periods": "Full game",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "yards_per_route_run",
+      "role": "WR TE",
+      "definition": "Credited yards / verified routes, including nontarget routes",
+      "source": "Source registry and field matrix",
+      "qualification": "Historical/source-limited; exact 2026 play assignments and numeric forecasts withheld where unsupported",
+      "forecast": "No admitted forecasting method",
+      "periods": "Full game",
+      "priority": "Expanded research"
+    },
+    {
+      "id": "current_coverage",
+      "role": "Defense",
+      "definition": "Man/zone, shell and personnel assignment",
+      "source": "Source registry and field matrix",
+      "qualification": "Historical/source-limited; exact 2026 play assignments and numeric forecasts withheld where unsupported",
+      "forecast": "No admitted forecasting method",
+      "periods": "Full game",
+      "priority": "Expanded research"
+    }
+  ]
+}

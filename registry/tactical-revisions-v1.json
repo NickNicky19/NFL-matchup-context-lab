@@ -1,0 +1,79 @@
+{
+  "archive": "latest observed release revisions at acquisition; outcome-time descriptive only",
+  "edition": "2026-W13-audit3",
+  "files": {
+    "ftn_charting_2026.csv": {
+      "asset_id": 820857977,
+      "bytes": 5202362,
+      "observed_at": "2026-12-03T19:35:16.557111+00:00",
+      "previous_sha256": "00568131a65a920930b876b4bca2f7b8e801169ac55dd6238138c58971d2ee62",
+      "sha256": "00568131a65a920930b876b4bca2f7b8e801169ac55dd6238138c58971d2ee62",
+      "updated_at": "2026-12-02T06:00:52Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2026.csv"
+    },
+    "games.csv.gz": {
+      "asset_id": 828645830,
+      "bytes": 518356,
+      "observed_at": "2026-12-03T19:35:16.148279+00:00",
+      "previous_sha256": "1563df29815013e192eb67536440be2b799da9c610945afd72b82b6ee70e3f4e",
+      "sha256": "52c86b8b9a1f6046afe6448c8028c739f2644375f841cf639a543875c4c9d61a",
+      "updated_at": "2026-12-03T19:16:03Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv.gz"
+    },
+    "play_by_play_2026.csv.gz": {
+      "asset_id": 826857214,
+      "bytes": 12545463,
+      "observed_at": "2026-12-03T19:35:15.103169+00:00",
+      "previous_sha256": "25c39b2855bc4f8e7af500bbca424bbb5284941f94456c9ec81c56e0d478ffeb",
+      "sha256": "c0693dbdc1d1fa0b3a0f723361918afaf778b295594fa377517cf7f94bcdffa2",
+      "updated_at": "2026-12-03T11:19:15Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
+    },
+    "play_stats_2026.rds": {
+      "asset_id": 826857544,
+      "bytes": 631352,
+      "observed_at": "2026-12-03T19:35:16.281062+00:00",
+      "previous_sha256": "a305579490b09087d79bf5682877288225f08909e999103f2238e5b38c8a14db",
+      "sha256": "6985d265e6e67d546c24d4f5ce8c135a07aceae5795080a1f149e911ee10c5b0",
+      "updated_at": "2026-12-03T11:19:20Z",
+      "url": "https://github.com/nflverse/nflverse-pbp/releases/download/playstats/play_stats_2026.rds"
+    },
+    "roster_weekly_2026.csv.gz": {
+      "asset_id": 825984824,
+      "bytes": 623286,
+      "observed_at": "2026-12-03T19:35:15.954722+00:00",
+      "previous_sha256": "e75a1ec73bb9aaf13d9f63ebce203a3115513326a6bd1129e53f25522b5177b0",
+      "sha256": "829906fbb5d4e4ccf0254571258545e2b497f2c445a7f56e12d531acfd5f1ccf",
+      "updated_at": "2026-12-03T07:03:41Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.csv.gz"
+    },
+    "snap_counts_2026.csv.gz": {
+      "asset_id": 817234225,
+      "bytes": 316233,
+      "observed_at": "2026-12-03T19:35:15.804248+00:00",
+      "previous_sha256": "0430d1ab75ff536bb6b793a4ef932a2dcd5eaf16f02f6ff0aa88718724410b57",
+      "sha256": "0430d1ab75ff536bb6b793a4ef932a2dcd5eaf16f02f6ff0aa88718724410b57",
+      "updated_at": "2026-12-01T12:01:31Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.csv.gz"
+    },
+    "stats_player_week_2026.csv.gz": {
+      "asset_id": 826860399,
+      "bytes": 806601,
+      "observed_at": "2026-12-03T19:35:15.887254+00:00",
+      "previous_sha256": "9965441e498f196037fba1493bd58739d9f8df87364f2db717a2ccfe21d3914e",
+      "sha256": "82efd6799566f99c0e8e6c85ebe7e594d6cddb9f63e2f5d622e72b1ee969dd3d",
+      "updated_at": "2026-12-03T11:20:04Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv.gz"
+    },
+    "stats_team_week_2026.csv.gz": {
+      "asset_id": 826860581,
+      "bytes": 48802,
+      "observed_at": "2026-12-03T19:35:15.257039+00:00",
+      "previous_sha256": "c83a3ce79840840774161baa4ea8ce8a3b424377ba1d673f8df60e20bd70e82a",
+      "sha256": "770d115e449c7a94020cee6f155cb08988fd219d317b3b0a639e26a4f78f02f0",
+      "updated_at": "2026-12-03T11:20:06Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2026.csv.gz"
+    }
+  },
+  "source_registry": "registry/external-inputs.json"
+}

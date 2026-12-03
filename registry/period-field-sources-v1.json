@@ -1,0 +1,174 @@
+{
+  "checked_at": "2026-12-03T20:00:18.737567+00:00",
+  "dictionary_commit": "10e751341f37a9d18b05b05c8033b6858bed809f",
+  "files": {
+    "dictionary_combine.csv": {
+      "bytes": 968,
+      "git_blob": "81f55c9236450f414f0b3e3663aba499cd39b51f",
+      "sha256": "a78920141b4545636d5263198bbc284f47a5eb083de60f8e59cfab8166d71675",
+      "source": "nflreadr data dictionary",
+      "url": "https://raw.githubusercontent.com/nflverse/nflreadr/10e751341f37a9d18b05b05c8033b6858bed809f/data-raw/dictionary_combine.csv"
+    },
+    "dictionary_contracts.csv": {
+      "bytes": 4971,
+      "git_blob": "9e6e1ce4a8ccbf799e7b409b6a74484072e144dc",
+      "sha256": "fda9f69778193ec6ba31030acd3ac2da8b5bd7540b0c5e7f1bd61a444b17ff33",
+      "source": "nflreadr data dictionary",
+      "url": "https://raw.githubusercontent.com/nflverse/nflreadr/10e751341f37a9d18b05b05c8033b6858bed809f/data-raw/dictionary_contracts.csv"
+    },
+    "dictionary_depth_charts.csv": {
+      "bytes": 825,
+      "git_blob": "b063dd3f0f0b3479f15864405fda24fc270f03bf",
+      "sha256": "faf36b0e8e943127d232edc36ccd11125a39d278e2ff42404038e0a3763bf165",
+      "source": "nflreadr data dictionary",
+      "url": "https://raw.githubusercontent.com/nflverse/nflreadr/10e751341f37a9d18b05b05c8033b6858bed809f/data-raw/dictionary_depth_charts.csv"
+    },
+    "dictionary_draft_picks.csv": {
+      "bytes": 1688,
+      "git_blob": "1284d85915de742443ce80df6457fd4206abc455",
+      "sha256": "d142f72d7f2c2d6597d0294437990e967c71cffc5234a65f21c74f93a1ce15e3",
+      "source": "nflreadr data dictionary",
+      "url": "https://raw.githubusercontent.com/nflverse/nflreadr/10e751341f37a9d18b05b05c8033b6858bed809f/data-raw/dictionary_draft_picks.csv"
+    },
+    "dictionary_espn_qbr.csv": {
+      "bytes": 1535,
+      "git_blob": "3d086d5d3c76df25b12488d77dc1b4857760de10",
+      "sha256": "c3b3babda9d9e344c238f41913d5e4e58ef132f930760b33f070aa1df1901be3",
+      "source": "nflreadr data dictionary",
+      "url": "https://raw.githubusercontent.com/nflverse/nflreadr/10e751341f37a9d18b05b05c8033b6858bed809f/data-raw/dictionary_espn_qbr.csv"
+    },
+    "dictionary_ff_playerids.csv": {
+      "bytes": 2957,
+      "git_blob": "aff608a64c37a73bad7c4fccef04f484846848b8",
+      "sha256": "cc4ea52d4705e7045ea2f07fb0ec198c1b8d9fd84f1a84abab29a4206cee8505",
+      "source": "nflreadr data dictionary",
+      "url": "https://raw.githubusercontent.com/nflverse/nflreadr/10e751341f37a9d18b05b05c8033b6858bed809f/data-raw/dictionary_ff_playerids.csv"
+    },
+    "dictionary_ff_rankings.csv": {
+      "bytes": 1858,
+      "git_blob": "36897cee913ff0c554b17855d1e2663ed4891ef7",
+      "sha256": "6c395bf28698ab36d0e0b356ae3e047953bdab3543b21d36c8ab34945e89c101",
+      "source": "nflreadr data dictionary",
+      "url": "https://raw.githubusercontent.com/nflverse/nflreadr/10e751341f37a9d18b05b05c8033b6858bed809f/data-raw/dictionary_ff_rankings.csv"
+    },
+    "dictionary_ffopps.csv": {
+      "bytes": 29965,
+      "git_blob": "f0168e0391bd63944bc3fc317710a9d675d7d35f",
+      "sha256": "7fdd0a8d451555686d5aea74806397d6a7e0ccb2a5c46905e7a183e9e17224a7",
+      "source": "nflreadr data dictionary",
+      "url": "https://raw.githubusercontent.com/nflverse/nflreadr/10e751341f37a9d18b05b05c8033b6858bed809f/data-raw/dictionary_ffopps.csv"
+    },
+    "dictionary_ftn_charting.csv": {
+      "bytes": 2551,
+      "git_blob": "ca2278443124d0db2644ba74e13f90a43b599907",
+      "sha256": "561f76818200cd6bb88a1fa3a74a4640c80e5e0fcf59ade9d01dac18c312e1f4",
+      "source": "nflreadr data dictionary",
+      "url": "https://raw.githubusercontent.com/nflverse/nflreadr/10e751341f37a9d18b05b05c8033b6858bed809f/data-raw/dictionary_ftn_charting.csv"
+    },
+    "dictionary_injuries.csv": {
+      "bytes": 1107,
+      "git_blob": "ab6c09ff679b55b68c33dbc9f3758aec4ce5b49a",
+      "sha256": "b0580b5f30eb4fcd80c376233906f65e87e8ebe473e334f38c73e349d1f24b93",
+      "source": "nflreadr data dictionary",
+      "url": "https://raw.githubusercontent.com/nflverse/nflreadr/10e751341f37a9d18b05b05c8033b6858bed809f/data-raw/dictionary_injuries.csv"
+    },
+    "dictionary_nextgenstats.csv": {
+      "bytes": 5681,
+      "git_blob": "43df7bb4da2b056cef776bafa45290497f106d55",
+      "sha256": "3a62d89416f639448ee91b77a197e1c940eda539ca0e0aaafcc8f38641a999ab",
+      "source": "nflreadr data dictionary",
+      "url": "https://raw.githubusercontent.com/nflverse/nflreadr/10e751341f37a9d18b05b05c8033b6858bed809f/data-raw/dictionary_nextgenstats.csv"
+    },
+    "dictionary_participation.csv": {
+      "bytes": 3213,
+      "git_blob": "1279238de6701de383558be782f7ce3b400d2976",
+      "sha256": "ea1f390aab499695b33c0fc3411da239a63c9777b5e5468d1baddd9417b2f835",
+      "source": "nflreadr data dictionary",
+      "url": "https://raw.githubusercontent.com/nflverse/nflreadr/10e751341f37a9d18b05b05c8033b6858bed809f/data-raw/dictionary_participation.csv"
+    },
+    "dictionary_pbp.csv": {
+      "bytes": 39127,
+      "git_blob": "2ef5a47b3c5e30079b4cd52f3659a2d5c91e106c",
+      "sha256": "137f3c1ae4794e2a1a4bc55ac543d807d36c6c3c24c8088e0489dd7a5c156f33",
+      "source": "nflreadr data dictionary",
+      "url": "https://raw.githubusercontent.com/nflverse/nflreadr/10e751341f37a9d18b05b05c8033b6858bed809f/data-raw/dictionary_pbp.csv"
+    },
+    "dictionary_pfr_passing.csv": {
+      "bytes": 1125,
+      "git_blob": "a8095206d682b3fc8379b2f058f121815ada321a",
+      "sha256": "a38582f1fe0f1efbf035e33d471fa24c8689e2d3352ebfdaf3b8f25ba1f9f2bc",
+      "source": "nflreadr data dictionary",
+      "url": "https://raw.githubusercontent.com/nflverse/nflreadr/10e751341f37a9d18b05b05c8033b6858bed809f/data-raw/dictionary_pfr_passing.csv"
+    },
+    "dictionary_players.csv": {
+      "bytes": 2310,
+      "git_blob": "ec93c486f633dd6913b7d3319d49e1f586726cb6",
+      "sha256": "443f48d1e44a08d81ae9b7517919588682fdd2f6ed1611b64a0678e83ddea2e0",
+      "source": "nflreadr data dictionary",
+      "url": "https://raw.githubusercontent.com/nflverse/nflreadr/10e751341f37a9d18b05b05c8033b6858bed809f/data-raw/dictionary_players.csv"
+    },
+    "dictionary_playerstats.csv": {
+      "bytes": 4171,
+      "git_blob": "cacb46d37c3d8d81cf879d1ba4019f11cdcb5bff",
+      "sha256": "d735b5cf04af2a1770421d671c5fc2f86b130b90a326bd495ed1a1a203c71c84",
+      "source": "nflreadr data dictionary",
+      "url": "https://raw.githubusercontent.com/nflverse/nflreadr/10e751341f37a9d18b05b05c8033b6858bed809f/data-raw/dictionary_playerstats.csv"
+    },
+    "dictionary_playerstats_def.csv": {
+      "bytes": 1988,
+      "git_blob": "32bfe2f5b9308f16a34cd7e195cafdf5c59ca3d0",
+      "sha256": "38a4435d5a89e20a45f3ed5c59fe4c93186fcc03bc1dc444f58883a2fc6c9436",
+      "source": "nflreadr data dictionary",
+      "url": "https://raw.githubusercontent.com/nflverse/nflreadr/10e751341f37a9d18b05b05c8033b6858bed809f/data-raw/dictionary_playerstats_def.csv"
+    },
+    "dictionary_roster_status.csv": {
+      "bytes": 1132,
+      "git_blob": "701af49f405e3d0e37478a51085fce61e118e71e",
+      "sha256": "50081cbd3e02a8b7f9a86e9e4f16843b59290fb253f5cfea1e66022f4c09c6f9",
+      "source": "nflreadr data dictionary",
+      "url": "https://raw.githubusercontent.com/nflverse/nflreadr/10e751341f37a9d18b05b05c8033b6858bed809f/data-raw/dictionary_roster_status.csv"
+    },
+    "dictionary_rosters.csv": {
+      "bytes": 2450,
+      "git_blob": "a597a6bc2131c1c1dc8f1c8619b5475626b085ca",
+      "sha256": "86c058e9053066ee50ddf573164591dcc6eb16bf6c8b1c6fe7a48803a870d799",
+      "source": "nflreadr data dictionary",
+      "url": "https://raw.githubusercontent.com/nflverse/nflreadr/10e751341f37a9d18b05b05c8033b6858bed809f/data-raw/dictionary_rosters.csv"
+    },
+    "dictionary_schedules.csv": {
+      "bytes": 4516,
+      "git_blob": "42d1f5c4fe3485d3ee0910be1db51f168d3e179f",
+      "sha256": "f07a07a0b569b2526c2e3944d6da4f0d0b479cd1ead22fcff7a2fc164e0cf0f4",
+      "source": "nflreadr data dictionary",
+      "url": "https://raw.githubusercontent.com/nflverse/nflreadr/10e751341f37a9d18b05b05c8033b6858bed809f/data-raw/dictionary_schedules.csv"
+    },
+    "dictionary_snap_counts.csv": {
+      "bytes": 723,
+      "git_blob": "781335d5403059f572c6813f8fc8872f3af26ef5",
+      "sha256": "7c9702fcd3b5b46af97cef51da048502a6de40b59b7f2ad198f8a16690b8c614",
+      "source": "nflreadr data dictionary",
+      "url": "https://raw.githubusercontent.com/nflverse/nflreadr/10e751341f37a9d18b05b05c8033b6858bed809f/data-raw/dictionary_snap_counts.csv"
+    },
+    "dictionary_trades.csv": {
+      "bytes": 654,
+      "git_blob": "58a50c991f98a6114584ff46c314e12715be8707",
+      "sha256": "2d4e522773f4545a4345db7aa2d1a3d6bc62177beddc14f02c1d2360558c094e",
+      "source": "nflreadr data dictionary",
+      "url": "https://raw.githubusercontent.com/nflverse/nflreadr/10e751341f37a9d18b05b05c8033b6858bed809f/data-raw/dictionary_trades.csv"
+    },
+    "passer-rating-reference.html": {
+      "bytes": 196766,
+      "sha256": "da622a794d83ce66d6b9f820079b4a487c84d90ce078514a49735d693c9cc4e9",
+      "source": "Pro Football Hall of Fame",
+      "url": "https://www.profootballhof.com/news/nfl-s-passer-rating/"
+    },
+    "play_by_play_2025.csv.gz": {
+      "asset_id": 805683994,
+      "bytes": 19582786,
+      "sha256": "c5d8ea60b5b9163a6db133a0a7a868fb4a325cda03a22e9e1cf620a6868ac280",
+      "source": "nflverse-data",
+      "updated_at": "2026-11-28T19:12:15Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2025.csv.gz"
+    }
+  }
+}
