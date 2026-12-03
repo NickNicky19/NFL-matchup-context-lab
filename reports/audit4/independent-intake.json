@@ -1,0 +1,98 @@
+{
+  "archive_sha256": "53df551184484cbfd5baa7988fb4ce3d8320ed715ba3b2c23749e1b4951268bd",
+  "archive_size": 223921055,
+  "audited_source": "cfebd2e6b0df548346f48e648445218d82b8a72b",
+  "auditor_independently_reported": {
+    "added_requirements": 20,
+    "archived_final_website_response_hashes_compared_to_git": 1273,
+    "archived_scheduled_response_hashes_compared": 52,
+    "archived_website_bytes": 114477345,
+    "attachment_count": 8,
+    "automated_tests_completed": 364,
+    "automated_tests_passed": 364,
+    "detached_sha256_entries_matched": 7,
+    "effective_dispositions": {
+      "BLOCKED": 13,
+      "FAIL": 1,
+      "NOT STARTED": 1,
+      "PARTIAL": 62,
+      "PASS": 176
+    },
+    "exit_code": 0,
+    "finding": "No material numerical discrepancies were reported in the independently recalculated results.",
+    "independent_steps": [
+      "Scientific calculations",
+      "Independent reference reconstructions",
+      "Git connectivity and source verification",
+      "Website dataset rebuild",
+      "Requirement matrix verification"
+    ],
+    "independently_executed_offline_replay": true,
+    "interpreter": "CPython 3.12.14",
+    "new_manifest_payloads_matched": 217,
+    "preceding_manifest_payloads_matched": 395,
+    "preserved_historical_requirements": 233,
+    "publisher_schedule_and_independent_verifier_authenticated": true,
+    "scientific_spot_checks": [
+      "Historical provider outcomes of 7,886 numerical, 608 statistical DNP and 170 unresolved",
+      "All 30 category-by-adjustment mean absolute errors",
+      "Corrected half-point probability scores and the 7/21 high-confidence result",
+      "Original Website full-strength Under selections and the 1/4 original first-six all-hit weeks",
+      "Expanded quarterback half-count and longest-reception comparisons in 2025 and 2026"
+    ],
+    "source_files_matched_to_git": 2023,
+    "sqlite": "3.53.1",
+    "verified_archive_manifest_sha256": "30871c61302c6fd1a38abda6a6c347e915a13979b9ea1bbc7c20c14cbd5ffb6a"
+  },
+  "date_verified_utc": "2026-12-03 22:25:06 UTC",
+  "limitations": [
+    "The recipient checked archived website responses and committed Git content. Codex performed the fresh live Chromium desktop and mobile verification.",
+    "The historical research results remain exposed. Prospective forecasting superiority, calibrated high-confidence selection and a production policy change were not admitted."
+  ],
+  "manifest_sha256": "30871c61302c6fd1a38abda6a6c347e915a13979b9ea1bbc7c20c14cbd5ffb6a",
+  "pages_commit": "19fb794af6e3e623bccc45039e2aac5e2305c617",
+  "public_report_commit": "1cae7054db598e4162606a3bb8c69f024031eb8e",
+  "schema": "nfl-lab-independent-recipient-audit/4.1",
+  "sent_files": [
+    {
+      "bytes": 1397,
+      "name": "NFL_LAB_AUDIT4_ARCHIVE_RECEIPT.json",
+      "sha256": "4d23167dfa533c8aa748aa8d73f3f506a81bbe4bf0d8b65af97c9a2baf362279"
+    },
+    {
+      "bytes": 43625,
+      "name": "NFL_LAB_AUDIT4_CHECKPOINT.md",
+      "sha256": "f7addc82d457e83735cdc238704fa33440f949afbda2ff8e93cb63d000a91661"
+    },
+    {
+      "bytes": 50531,
+      "name": "NFL_LAB_AUDIT4_DEPLOYMENT.json",
+      "sha256": "1ecdb3e47b6add17ad1c245ab2034c326ed28ee4c7805a0edd8003941af4d32c"
+    },
+    {
+      "bytes": 16966,
+      "name": "NFL_LAB_AUDIT4_FIRST_SCHEDULED_REFRESH.json",
+      "sha256": "43663cdc46358d94b96b928658bb7c69b99aadfe2a57b632bbb352a6ab44c358"
+    },
+    {
+      "bytes": 82299,
+      "name": "NFL_LAB_AUDIT4_OFFLINE_REPLAY.json",
+      "sha256": "b9e0aea3ec011ed30e2b0839f671049173c9e0974500c491376b8917219244b6"
+    },
+    {
+      "bytes": 223921055,
+      "name": "NFL_LAB_AUDIT4_OWNER_20261203.zip",
+      "sha256": "53df551184484cbfd5baa7988fb4ce3d8320ed715ba3b2c23749e1b4951268bd"
+    },
+    {
+      "bytes": 200534,
+      "name": "NFL_LAB_AUDIT4_REQUIREMENT_MATRIX.json",
+      "sha256": "9577e489f0f8b026ca892b9fb8986385762504024835e08375a4c5b220fab720"
+    },
+    {
+      "bytes": 710,
+      "name": "NFL_LAB_AUDIT4_SHA256SUMS.txt",
+      "sha256": "ffb2aa796e67522d479edc934368db6e3aa88deb277049a5406994d2c7df9b97"
+    }
+  ]
+}

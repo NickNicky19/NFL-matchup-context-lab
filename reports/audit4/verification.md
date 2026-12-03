@@ -1,5 +1,7 @@
 # Audit 4 publication and verification
 
+The independent auditor received all eight attachments and executed the supplied cold replay in a separate environment. All 364 tests passed. The auditor matched the 217 current and 395 preceding manifest payloads, all 2,023 source files and all 1,273 archived website response hashes. Its numerical checks reproduced the historical scores, original first-six results and the two expanded-target improvements. Codex ran the live desktop and mobile browser tests. [Independent recipient receipt](independent-intake.json)
+
 The audited implementation on the Lab’s main branch is `cfebd2e6b0df548346f48e648445218d82b8a72b`. GitHub Pages deployed `19fb794af6e3e623bccc45039e2aac5e2305c617`. At 2026-12-03T22:10:51.356+00:00, the public site matched Git tree `8e35bb00438edf6cac3f90ce75948209748befd4` on both sides of a complete HTTPS readback. [Audited implementation](https://github.com/NickNicky19/NFL-matchup-context-lab/commit/cfebd2e6b0df548346f48e648445218d82b8a72b) · [Pages revision](https://github.com/NickNicky19/NFL-matchup-context-lab/commit/19fb794af6e3e623bccc45039e2aac5e2305c617) · [Served research site](https://nicknicky19.github.io/NFL-matchup-context-lab/) · [Machine-readable deployment receipt](deployment-receipt.json)
 
 ## Website and regression evidence
