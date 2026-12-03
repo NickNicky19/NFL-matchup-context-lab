@@ -1,0 +1,145 @@
+{
+  "files": {
+    "roof-2026_09_DAL_IND-prior_to_kickoff.json": {
+      "as_of": "2026-11-08T17:59:59Z",
+      "bytes": 45812,
+      "captured_at": "2026-12-03T21:42:09.787416+00:00",
+      "game": "2026_09_DAL_IND",
+      "revision": 1383996446,
+      "sha256": "8c536085da244bc5cc30f7a032d5f7ee34e54a7dfad9040b98f47c410da01528",
+      "source_updated": "2026-11-06T01:47:33Z",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=ids%7Ctimestamp%7Ccontent&rvslots=main&format=json&formatversion=2&titles=2026+Indianapolis+Colts+season&rvstart=2026-11-08T17%3A59%3A59Z&rvlimit=1",
+      "which": "prior_to_kickoff"
+    },
+    "roof-2026_09_DAL_IND-wednesday.json": {
+      "as_of": "2026-11-04T14:30:00Z",
+      "bytes": 45893,
+      "captured_at": "2026-12-03T21:42:09.760129+00:00",
+      "game": "2026_09_DAL_IND",
+      "revision": 1383724178,
+      "sha256": "a570406d2d714c7e0ce3b5bcb9bef06ea6c3d58a5f717f14778c89f526910007",
+      "source_updated": "2026-11-04T12:01:45Z",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=ids%7Ctimestamp%7Ccontent&rvslots=main&format=json&formatversion=2&titles=2026+Indianapolis+Colts+season&rvstart=2026-11-04T14%3A30%3A00Z&rvlimit=1",
+      "which": "wednesday"
+    },
+    "roof-2026_10_MIA_IND-prior_to_kickoff.json": {
+      "as_of": "2026-11-15T17:59:59Z",
+      "bytes": 47629,
+      "captured_at": "2026-12-03T21:42:09.956572+00:00",
+      "game": "2026_10_MIA_IND",
+      "revision": 1385750588,
+      "sha256": "cfa07c961363f237b4478d0415c78db0f4362c47408670cf3ebc5f1b68b02c5f",
+      "source_updated": "2026-11-15T01:52:20Z",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=ids%7Ctimestamp%7Ccontent&rvslots=main&format=json&formatversion=2&titles=2026+Indianapolis+Colts+season&rvstart=2026-11-15T17%3A59%3A59Z&rvlimit=1",
+      "which": "prior_to_kickoff"
+    },
+    "roof-2026_10_MIA_IND-wednesday.json": {
+      "as_of": "2026-11-11T14:30:00Z",
+      "bytes": 47727,
+      "captured_at": "2026-12-03T21:42:09.724143+00:00",
+      "game": "2026_10_MIA_IND",
+      "revision": 1384958344,
+      "sha256": "e66aa252f486e09d3207b0c0688f4033d786f14162865b02411af1a2ca40a67d",
+      "source_updated": "2026-11-11T01:21:37Z",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=ids%7Ctimestamp%7Ccontent&rvslots=main&format=json&formatversion=2&titles=2026+Indianapolis+Colts+season&rvstart=2026-11-11T14%3A30%3A00Z&rvlimit=1",
+      "which": "wednesday"
+    },
+    "roof-2026_11_IND_HOU-prior_to_kickoff.json": {
+      "as_of": "2026-11-20T01:14:59Z",
+      "bytes": 49367,
+      "captured_at": "2026-12-03T21:42:10.040345+00:00",
+      "game": "2026_11_IND_HOU",
+      "revision": 1386506888,
+      "sha256": "fec6757298a6cc0e3ebd8081f02d05547a4e91b6a0ece1a96614a4e4f5373850",
+      "source_updated": "2026-11-18T22:49:42Z",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=ids%7Ctimestamp%7Ccontent&rvslots=main&format=json&formatversion=2&titles=2026+Indianapolis+Colts+season&rvstart=2026-11-20T01%3A14%3A59Z&rvlimit=1",
+      "which": "prior_to_kickoff"
+    },
+    "roof-2026_11_IND_HOU-wednesday.json": {
+      "as_of": "2026-11-18T14:30:00Z",
+      "bytes": 49276,
+      "captured_at": "2026-12-03T21:42:10.127901+00:00",
+      "game": "2026_11_IND_HOU",
+      "revision": 1386283846,
+      "sha256": "7b1893639a1d0a6195bea0ffd9b453a8ba5b1ce5ed9b6505a340424da875dd71",
+      "source_updated": "2026-11-17T18:32:06Z",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=ids%7Ctimestamp%7Ccontent&rvslots=main&format=json&formatversion=2&titles=2026+Indianapolis+Colts+season&rvstart=2026-11-18T14%3A30%3A00Z&rvlimit=1",
+      "which": "wednesday"
+    },
+    "roof-2026_12_NYG_IND-prior_to_kickoff.json": {
+      "as_of": "2026-11-29T17:59:59Z",
+      "bytes": 52060,
+      "captured_at": "2026-12-03T21:42:10.388486+00:00",
+      "game": "2026_12_NYG_IND",
+      "revision": 1388532044,
+      "sha256": "42db98d55567683a745c341fe5792798b450afd56c46860ff08c3764a159e26b",
+      "source_updated": "2026-11-28T17:16:12Z",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=ids%7Ctimestamp%7Ccontent&rvslots=main&format=json&formatversion=2&titles=2026+Indianapolis+Colts+season&rvstart=2026-11-29T17%3A59%3A59Z&rvlimit=1",
+      "which": "prior_to_kickoff"
+    },
+    "roof-2026_12_NYG_IND-wednesday.json": {
+      "as_of": "2026-11-25T14:30:00Z",
+      "bytes": 52102,
+      "captured_at": "2026-12-03T21:42:10.263899+00:00",
+      "game": "2026_12_NYG_IND",
+      "revision": 1387617152,
+      "sha256": "898e968425c75dcef019527c45acf20b29e53109481c8043030f0bbba6b65470",
+      "source_updated": "2026-11-24T21:11:32Z",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=ids%7Ctimestamp%7Ccontent&rvslots=main&format=json&formatversion=2&titles=2026+Indianapolis+Colts+season&rvstart=2026-11-25T14%3A30%3A00Z&rvlimit=1",
+      "which": "wednesday"
+    },
+    "roof-complete-retained.json": {
+      "as_of": null,
+      "bytes": 54264,
+      "captured_at": "2026-12-03T21:42:10.467195+00:00",
+      "game": "complete",
+      "revision": 1389080599,
+      "sha256": "bb70d48fe2b3f293c9d661313ace2d671d1eee93cdf16978b65c0be6eaede696",
+      "source_updated": "2026-12-01T18:16:41Z",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=ids%7Ctimestamp%7Ccontent&rvslots=main&format=json&formatversion=2&revids=1389080599",
+      "which": "retained"
+    }
+  },
+  "license": "CC BY-SA 4.0, Wikipedia contributors, 2026 Indianapolis Colts season. Only factual game conditions are published; copyrighted NFL gamebooks are linked for manual verification and are not redistributed.",
+  "other_press_readback": {
+    "status": "HTTP 402. Article contents excluded.",
+    "url": "https://www.houstonchronicle.com/sports/texans/article/colts-game-roof-open-reliant-stadium-history-22538552.php"
+  },
+  "pregame_press_receipts": {
+    "2026_09_DAL_IND": {
+      "first_observed": "2026-12-03T21:50:22.004917+00:00",
+      "method": "Read publicly accessible publisher timestamp and specific intended roof status. Source HTTP body retained by hash only. No historical Lab observation or independently witnessed original publisher body.",
+      "primary_social_post": "2119197022293270761",
+      "reported_intended_state": "open",
+      "reported_modified": "2026-11-07T23:08:09Z",
+      "reported_published": "2026-11-07T23:08:09Z",
+      "response_bytes": 579846,
+      "retained_body_sha256": "943e70a6a9771d1dc2c5a3292477e393abe561cde3165594fd50892e3a65cbc6",
+      "url": "https://sports.yahoo.com/articles/lucas-oil-stadium-roof-open-230809922.html"
+    },
+    "2026_10_MIA_IND": {
+      "first_observed": "2026-12-03T21:50:22.230741+00:00",
+      "method": "Read publicly accessible publisher timestamp and specific intended roof status. Source HTTP body retained by hash only. No historical Lab observation or independently witnessed original publisher body.",
+      "primary_social_post": "2121612607383605731",
+      "reported_intended_state": "closed",
+      "reported_modified": "2026-11-14T17:23:35+00:00",
+      "reported_published": "2026-11-14T17:23:35+00:00",
+      "response_bytes": 620312,
+      "retained_body_sha256": "39ab0aff30481e92e851a951c28fa717268e23f8e142a47bb614fa9f0d30b2a7",
+      "url": "https://www.aol.com/articles/lucas-oil-stadium-roof-open-172335000.html"
+    }
+  },
+  "primary_references": {
+    "2026_09_DAL_IND": "https://static.www.nfl.com/gamecenter/ab38123a-4feb-11f1-abca-2c54536568a9.pdf",
+    "2026_10_MIA_IND": "https://static.www.nfl.com/image/upload/v1794829723/gamecenter/ab789365-4feb-11f1-abca-2c54536568a9.pdf",
+    "2026_11_IND_HOU": "https://static.www.nfl.com/image/upload/v1795147937/gamecenter/ab997d97-4feb-11f1-abca-2c54536568a9.pdf",
+    "2026_12_NYG_IND": "https://static.www.nfl.com/image/upload/v1796039330/gamecenter/abdfccbb-4feb-11f1-abca-2c54536568a9.pdf"
+  },
+  "primary_review": "First page manually checked for teams, venue, date and explicit game roof state. No gamebook body redistributed.",
+  "status_states": {
+    "2026_09_DAL_IND": "open",
+    "2026_10_MIA_IND": "closed",
+    "2026_11_IND_HOU": "open",
+    "2026_12_NYG_IND": "closed"
+  }
+}

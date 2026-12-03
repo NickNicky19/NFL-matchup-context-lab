@@ -1,0 +1,133 @@
+{
+  "schema": "audit4-owner-consumption/1",
+  "observed_at": "2026-12-03T21:46:47.927214+00:00",
+  "tracker": "https://github.com/NickNicky19/NFL-matchup-context-lab/issues/1",
+  "verified_public_receipts": [
+    {
+      "name": "Website_report",
+      "url": "https://raw.githubusercontent.com/NickNicky19/nicks-expert-nfl-picks/5e19c35616f4e6dd1746ac0998276c4759edf06c/reports/probability-first-website-v1/DEC03_SOURCE_AND_ORIGIN_INTAKE_V1.json",
+      "sha256": "6628b0dd5376ad999c6e17720cea9d0d21a854b08c8bd6e4b96f8a1fb1e0c204",
+      "historical_sha256": "6628b0dd5376ad999c6e17720cea9d0d21a854b08c8bd6e4b96f8a1fb1e0c204",
+      "match": true,
+      "bytes": 12255,
+      "read_utc": "2026-12-03T21:46:08.083032+00:00"
+    },
+    {
+      "name": "B_qualified_history",
+      "url": "https://raw.githubusercontent.com/NickNicky19/NFL-forecasting-V2/a6b72a2f869e3b900944ba3fb7f4f4fe6c372bbd/reports/history-repair-weekly-20261201/B/weekly/w13-source-handoff-v1/QUALIFIED_HISTORY_V2.json",
+      "sha256": "f85e93f7ec5c167878e3f9d1ffd939f5d9a5434c3c8162f26c5e161c50a0fd1f",
+      "historical_sha256": "f85e93f7ec5c167878e3f9d1ffd939f5d9a5434c3c8162f26c5e161c50a0fd1f",
+      "match": true,
+      "bytes": 2232,
+      "read_utc": "2026-12-03T21:46:08.040211+00:00"
+    },
+    {
+      "name": "C:7363620426",
+      "url": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/pull/65#issuecomment-7363620426",
+      "sha256": "bd4950401a3bc2b21090e497ddd5732b90ef5b5f3c6a2eea1f760ae1e27d052a",
+      "historical_sha256": "bd4950401a3bc2b21090e497ddd5732b90ef5b5f3c6a2eea1f760ae1e27d052a",
+      "match": true,
+      "bytes": 1412,
+      "read_utc": "2026-12-03T21:46:08.227303+00:00"
+    },
+    {
+      "name": "Website:7391004994",
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/pull/1#issuecomment-7391004994",
+      "sha256": "576b550d3f35b7984288e72d76127bf0fd55ec60f85833f6be76e6e49299442f",
+      "historical_sha256": "576b550d3f35b7984288e72d76127bf0fd55ec60f85833f6be76e6e49299442f",
+      "match": true,
+      "bytes": 4109,
+      "read_utc": "2026-12-03T21:46:08.316066+00:00"
+    },
+    {
+      "name": "B:7390984818",
+      "url": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/pull/65#issuecomment-7390984818",
+      "sha256": "11cadf1b4e698966f79c95c77b177a59af37829a0c6718c3bf613ba44c7f379e",
+      "historical_sha256": "11cadf1b4e698966f79c95c77b177a59af37829a0c6718c3bf613ba44c7f379e",
+      "match": true,
+      "bytes": 1389,
+      "read_utc": "2026-12-03T21:46:08.773446+00:00"
+    },
+    {
+      "name": "A:7363562938",
+      "url": "https://github.com/NickNicky19/NFL-forecasting/pull/1#issuecomment-7363562938",
+      "sha256": "779610c0dd5a2ef258a88b590b82b22e22c8d434b5e9452fe45e51fda1f2d15f",
+      "historical_sha256": "779610c0dd5a2ef258a88b590b82b22e22c8d434b5e9452fe45e51fda1f2d15f",
+      "match": true,
+      "bytes": 2064,
+      "read_utc": "2026-12-03T21:46:08.808460+00:00"
+    },
+    {
+      "name": "A_reuse",
+      "url": "https://raw.githubusercontent.com/NickNicky19/NFL-forecasting/844e70d6c955a7d1ebb98d02bb02758b7ff7f96e/reports/abc-championship/weekly-qualified-inputs-v3/A/CONTEXT_LAB_REUSE_AND_EVIDENCE_V1.md",
+      "sha256": "8122452bd8f6f89ae0e3f64ebf2f4440f6056de7d3dc8947f745c3c19c63385e",
+      "historical_sha256": "8122452bd8f6f89ae0e3f64ebf2f4440f6056de7d3dc8947f745c3c19c63385e",
+      "match": true,
+      "bytes": 15910,
+      "read_utc": "2026-12-03T21:46:08.760446+00:00"
+    },
+    {
+      "name": "C_report",
+      "url": "https://raw.githubusercontent.com/NickNicky19/NFL-forecasting-NGS-C/d53108cebfe6af7fc4476c9026606e1dd055e6de/reports/abc-championship/weekly-forecast-20261201/cross-project-value-v1/README.md",
+      "sha256": "381b30def791709f43896bc8a1e415526054f55233872f75581deb4d52060856",
+      "historical_sha256": "381b30def791709f43896bc8a1e415526054f55233872f75581deb4d52060856",
+      "match": true,
+      "bytes": 13979,
+      "read_utc": "2026-12-03T21:46:08.955096+00:00"
+    },
+    {
+      "name": "C_reg",
+      "url": "https://raw.githubusercontent.com/NickNicky19/NFL-forecasting-NGS-C/d53108cebfe6af7fc4476c9026606e1dd055e6de/reports/abc-championship/weekly-forecast-20261201/cross-project-value-v1/REGISTRATION.json",
+      "sha256": "25a3aa28a4d02a84c62f4f914637dc653f888cd2a7c16932b3ca066c511856ff",
+      "historical_sha256": "25a3aa28a4d02a84c62f4f914637dc653f888cd2a7c16932b3ca066c511856ff",
+      "match": true,
+      "bytes": 40873,
+      "read_utc": "2026-12-03T21:46:09.102621+00:00"
+    }
+  ],
+  "contract_registry_sha256": "f3d246e11fe59bd5d2d5bbefe5263c1df4c52390430c09e750332ed1734c61aa",
+  "scope": "20 previously bound feature contracts, 16 public and four owner-private. Each new label version requires a separate disposition. No measured acquisition, storage or execution savings.",
+  "owner_heads": {
+    "Website": {
+      "head": "81c3fc2a612ced916f4c54814f978c509058bca5",
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/pull/1",
+      "observed_access": "Retrieved earlier Lab outcome reports, registries and owner offline receipt, confirmed 7159/20/1485 at 0994032d and 8b0589ee. Requested exact source-key, participation, clocks and revision binding.",
+      "new_product_disposition": "Awaiting a product-specific recipient response at this observation."
+    },
+    "A": {
+      "head": "cae6121e2d4dd0fc5a6c7d2217a93cd242533de7",
+      "url": "https://github.com/NickNicky19/NFL-forecasting/pull/1",
+      "observed_access": "A checked 17 prior Lab registry objects and four public catalogs. Zero retained native replay fingerprints matched. A accepts versioned labels or aggregates for research, requires native authority and original inputs for its protected process, and demonstrated no new acquisition, compute or storage savings.",
+      "new_product_disposition": "Awaiting a product-specific recipient response at this observation."
+    },
+    "B": {
+      "head": "99f47afc5b8c6388a0de9d5df5a27b47eebbc56b",
+      "url": "https://github.com/NickNicky19/NFL-forecasting-V2/pull/1",
+      "observed_access": "Verified older 166-game history, and asked for the distinct frozen external ID and later-grade join with memberships and historical horizon retained.",
+      "new_product_disposition": "Awaiting a product-specific recipient response at this observation."
+    },
+    "C": {
+      "head": "d53108cebfe6af7fc4476c9026606e1dd055e6de",
+      "url": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/pull/65",
+      "observed_access": "Confirmed the historical Lab 505-panel intake and its distinct-source handling. C owns the separate forecast agreement registration.",
+      "new_product_disposition": "Awaiting a product-specific recipient response at this observation."
+    }
+  },
+  "C_witness": "C reopened the 84-group allocation witness. Consumption of its full allocation body and of the first 2,303-ID private projection has not been independently acknowledged in the checked owner records.",
+  "C_owner_only": "C retains v2 scoring and forecast-body custody. Its owner-reported preflight linked 618 W12 v2 cases to W12 v1 inside its scope. Lab has independently verified only permitted identities and v1 statistics.",
+  "B_witness": "C and B independently bound the narrower four-game, 177-offer, 21-revision witness. That witness provides no readback on the entire later bridge.",
+  "A_native": "A reported zero native-input fingerprint matches. Data reuse does not establish native model compatibility.",
+  "actual_status": "No observed recipient has demonstrated incremental forecast performance or operational savings from all 20 products.",
+  "additional_C_grade_delivery": {
+    "sha256": "65677771a5b187056203d1bacefac5c5056b4e2c2464ad67e4de01c5a0d601ab",
+    "uncompressed_sha256": "e8db4575a0b6d1a766f75fb70fd20eb870c398fbd75849ffebf26a079778f801",
+    "compressed_bytes": 11025,
+    "created": "2026-12-03T21:51:48.034Z",
+    "checked_utc": "2026-12-03T21:52:22.452748+00:00",
+    "permitted_scope": "83 changes for 2,303 original C H1 v1 IDs, using the old minimized bridge. 44 additional numerical grades and 39 statistical DNPs. No prices or private model bodies.",
+    "previous_projection_sha256": "57eccbd7a4c8bf1b55e5cc1c9ceb900a537b7ca791300c5bb74e110174d139cd",
+    "stored_owner_scope": "Existing private C exchange, owner permission",
+    "sender_verification": "Authenticated file download matched SHA-256.",
+    "recipient_state": "Awaiting C-owned acknowledgement of the actual amended bytes and feature disposition."
+  }
+}

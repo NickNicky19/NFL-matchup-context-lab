@@ -1,0 +1,26 @@
+{
+  "external_assets": [
+    "advstats_week_pass_2026.csv.gz",
+    "advstats_week_rush_2026.csv.gz",
+    "advstats_week_def_2026.csv.gz",
+    "play_by_play_2026.csv.gz",
+    "pbp_participation_2025.csv"
+  ],
+  "hashes": {
+    "advstats_week_def_2026.csv.gz": "c7f3216466f41b08697caa6a141f44f573dc20ef96e5621cd009f6f113444cbc",
+    "advstats_week_pass_2026.csv.gz": "e589ffb0b1c3eb1966d711fbaee16ef143f202a7cf6b3dc35347ece1226aff33",
+    "advstats_week_rush_2026.csv.gz": "32a937179500ce92775e890dc7ec3dea95b7d2ed80a7b5a2f85dba32befc5ad7",
+    "history": "3ec0229bf6edfd21ed3e8f7465671fd05f16b8d8f3197da8b6929d5074e82139",
+    "pbp25": "c5d8ea60b5b9163a6db133a0a7a868fb4a325cda03a22e9e1cf620a6868ac280",
+    "pbp_participation_2025.csv": "59069adfee7b0f464befba8a5e8be331e523633cc6a7ab403d37bcbcdfbe66ac",
+    "periods": "377e5c8c07bc58ab18dca74f6b9a6abb72f3349b1e59d14284a1a847e2dea518",
+    "play_by_play_2026.csv.gz": "25c39b2855bc4f8e7af500bbca424bbb5284941f94456c9ec81c56e0d478ffeb",
+    "provider": "31836c39ea2973c4fdd58bfe8efdea77692684c88540cced986e6ca29c9b3e4b",
+    "registration": "c2cf354c682c68842eb7becfeee8154466450256cf44a6be82480bcf86600b4e"
+  },
+  "parent_registered_db_sha256": "41ee738835d2fd529b48c0639ec6dfa3eaca27f945b45904e8f3414ed0342365",
+  "projection_sha256": "a9272b9117429eef2e10a81b423fa14fc96e195b25353b76468b0c77bff810d1",
+  "projection_size": 5066752,
+  "source_registry": "registry/external-inputs.json",
+  "version": "context-qualification-audit4-v1"
+}

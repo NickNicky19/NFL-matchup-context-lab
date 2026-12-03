@@ -1,0 +1,23 @@
+{
+  "abstentions": 650,
+  "case_gzip_sha256": "cbb263e6d88fc1845574889e9e466b8324412098fcb47df27826c6604295625a",
+  "case_ndjson_sha256": "bd1fcc8ed98b892f9e9a50571b4299ee98c06aecb9e3f007992e3b0205204f62",
+  "discrepancies": 0,
+  "earliest_kickoff": "2026-12-04T01:15Z",
+  "first_commit": "1b8420dd866bfae31c7074750bcac47586604273",
+  "git_utc": "2026-12-03T21:40:38Z",
+  "github_readback_utc": "2026-12-03T21:41:12.053900+00:00",
+  "independent_period_projection_comparisons": 13394,
+  "issuance": "2026-12-03T21:39:29.986268+00:00",
+  "issue_sha256": "90837597545974a8273f07f9f5275122a3df7e9914156ffb0a67785d81fbcdec",
+  "keys": 8489,
+  "new_arm_estimates": 14740,
+  "normalized_laws_and_means": 1003,
+  "official_games": 14,
+  "players": 375,
+  "prior_offensive_player_observations": 4209,
+  "prior_player_histories_verified": 375,
+  "schema": "audit4-independent-expanded-issue/1",
+  "scope": "Independent original case, prior-player history, period forecast, uncertainty-law and clock verification. The issuer separately recomputes all numerical arms. No Week 13 outcome evaluated.",
+  "supported": 7839
+}

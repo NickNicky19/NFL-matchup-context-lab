@@ -1,0 +1,23 @@
+{
+  "abstained": 0,
+  "actual_events": 14,
+  "alpha_half": 452,
+  "case_sha256": "a280dcf9d5b363a2961554e85c4954e38a7301383a7a9fd66113a06ad9bc7ba8",
+  "changed_point": 439,
+  "distinct_players": 449,
+  "earliest_kickoff": "2026-12-04T01:15:00+00:00",
+  "first_git_commit": "8ca7917d6c61c3bc417a682538b6d42e8011fb1a",
+  "first_git_utc": "2026-12-03T21:33:14Z",
+  "independent_github_observed_at": "2026-12-03T21:34:37.783411+00:00",
+  "issue_sha256": "d7549a36e0fa533f36c247c9b2747e97971aeb7b70d5332f9e7b8587744996ac",
+  "issued_at": "2026-12-03T21:32:26.990600+00:00",
+  "new_point_comparisons": 1498,
+  "numerical_discrepancies": 0,
+  "original_points_compared": 4494,
+  "registration_commit": "b1373d42a825bf26a9ca481caced4f8585501fac",
+  "remote_evidence_sha256": "d62d51ef3ddebe97870a4b0fc13da67c9a7262034aaea1fd2bee0c0c9edaf824",
+  "schema": "audit4-independent-frozen-support-comparison/1",
+  "scope": "Independent calculation from the previously sealed Classic peer identities, prior-game statistics and original forecast base. Pregame commitment and content verified. No prospective final result or predictive benefit established.",
+  "source_revision": "c218236cc3a5ddeeb449828f11ea382caa35db1e",
+  "verified_cases": 1498
+}

@@ -1,0 +1,17 @@
+{
+  "observed_utc": "2026-12-03T21:48:16.652940+00:00",
+  "source": "Read-only task metadata, owner account",
+  "cutover": "Pending genuine independently verified scheduled run and separate owner authorization",
+  "tasks": [
+    {
+      "title": "First NFL scheduled refresh receipt",
+      "state": "active",
+      "last_run_utc": "2026-12-03T21:17:36.711829+00:00"
+    },
+    {
+      "title": "NFL Matchup Dashboard",
+      "state": "active",
+      "last_run_utc": "2026-12-03T21:07:52.210180+00:00"
+    }
+  ]
+}

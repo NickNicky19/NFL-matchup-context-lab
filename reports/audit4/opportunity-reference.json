@@ -1,0 +1,1 @@
+{"case_sha256": "60ddaebcbb1dbc4a8ad276e35993ec0fe79fd2962fa33cbcd40809b40e9ac3b0", "eligible": 3394, "issued_compared": 2381, "largest_absolute_discrepancy": 1.7053025658242404e-13, "mae_counts": {"pass_yd": 164, "rec_yd": 1385, "rush_yd": 542}}

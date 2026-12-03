@@ -1,0 +1,116 @@
+{
+  "files": {
+    "games.csv.gz": {
+      "asset_id": 828645830,
+      "bytes": 518356,
+      "observed_at": "2026-12-03T19:35:16.148279+00:00",
+      "sha256": "52c86b8b9a1f6046afe6448c8028c739f2644375f841cf639a543875c4c9d61a",
+      "updated_at": "2026-12-03T19:16:03Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv.gz"
+    },
+    "halves_cases.json": {
+      "bytes": 37349,
+      "revision": "820ea95885c53cb35ffe8e3cce0bc2a408a37976",
+      "sha256": "b71651e4b5796e0a6b8c0d74f3d4d052f4b9fd6279748f58c98f1bedfca796b8",
+      "source": "Owner audit3 reproduced derived file; public receipt and replay bind prior origin"
+    },
+    "period_credit_plays.json": {
+      "bytes": 2535582,
+      "revision": "820ea95885c53cb35ffe8e3cce0bc2a408a37976",
+      "sha256": "bd9b2a6fc3cabad908d0b99a95558f21aa631626e29ff69decfb49d68a117c6a",
+      "source": "Owner audit3 reproduced derived file; public receipt and replay bind prior origin"
+    },
+    "period_independent_assertions.json": {
+      "bytes": 534242,
+      "revision": "820ea95885c53cb35ffe8e3cce0bc2a408a37976",
+      "sha256": "626408b1eb7b28dbcfb49fc5bda33f4f3ed4bb32072ec001927c816e59f479a6",
+      "source": "Owner audit3 reproduced derived file; public receipt and replay bind prior origin"
+    },
+    "period_player_games.json": {
+      "bytes": 10310736,
+      "revision": "820ea95885c53cb35ffe8e3cce0bc2a408a37976",
+      "sha256": "377e5c8c07bc58ab18dca74f6b9a6abb72f3349b1e59d14284a1a847e2dea518",
+      "source": "Owner audit3 reproduced derived file; public receipt and replay bind prior origin"
+    },
+    "period_position_games.json": {
+      "bytes": 12501784,
+      "revision": "820ea95885c53cb35ffe8e3cce0bc2a408a37976",
+      "sha256": "42e1a2fe077937b28889dc8db0fd002bedc94c6c59c985b8f1601d706976b255",
+      "source": "Owner audit3 reproduced derived file; public receipt and replay bind prior origin"
+    },
+    "period_receipt.json": {
+      "bytes": 1025,
+      "revision": "820ea95885c53cb35ffe8e3cce0bc2a408a37976",
+      "sha256": "5e05b5e081e26b7661c25bb741ef3bc3c52db01915449f6d087978b1c2efea83",
+      "source": "Owner audit3 reproduced derived file; public receipt and replay bind prior origin"
+    },
+    "period_team_games.json": {
+      "bytes": 3860895,
+      "revision": "820ea95885c53cb35ffe8e3cce0bc2a408a37976",
+      "sha256": "fd7c6054845c11ced4a41e5eaf66ea3bb3d1193e4dd112e4377f46d142ce4238",
+      "source": "Owner audit3 reproduced derived file; public receipt and replay bind prior origin"
+    },
+    "play_by_play_2025.csv.gz": {
+      "asset_id": 805683994,
+      "bytes": 19582786,
+      "sha256": "c5d8ea60b5b9163a6db133a0a7a868fb4a325cda03a22e9e1cf620a6868ac280",
+      "source": "nflverse-data",
+      "updated_at": "2026-11-28T19:12:15Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2025.csv.gz"
+    },
+    "play_stats_2025.rds": {
+      "asset_id": 805684237,
+      "bytes": 977137,
+      "collected_at": "2026-12-03T00:05:57.458175+00:00",
+      "sha256": "102324d19880f43230b1c3fb10b10eb25b63e8675b0b9517e26d68e54d52b210",
+      "source_updated_at": "2026-11-28T19:12:20Z",
+      "url": "https://github.com/nflverse/nflverse-pbp/releases/download/playstats/play_stats_2025.rds"
+    },
+    "players.csv.gz": {
+      "asset_id": 820818088,
+      "bytes": 2628992,
+      "observed_at": "2026-12-03T00:10:32.547798+00:00",
+      "sha256": "b9769e24682296eee80c8309b61540c851003246e82e161c354e250ab2cd588b",
+      "source_updated_at": "2026-12-02T05:46:19Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/players/players.csv.gz"
+    },
+    "provider_cases.json": {
+      "bytes": 3707555,
+      "revision": "820ea95885c53cb35ffe8e3cce0bc2a408a37976",
+      "sha256": "31836c39ea2973c4fdd58bfe8efdea77692684c88540cced986e6ca29c9b3e4b",
+      "source": "Owner audit3 reproduced derived file; public receipt and replay bind prior origin"
+    },
+    "roster_weekly_2025.csv.gz": {
+      "asset_id": 373640794,
+      "bytes": 708144,
+      "observed_at": "2026-12-03T00:03:29.949279+00:00",
+      "sha256": "f3fbe6bb1b56a0f51c4b6d5793f8bc3b46da2d54c070572144b8771912eeaaec",
+      "source_updated_at": "2026-03-14T07:33:06Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2025.csv.gz"
+    },
+    "snap_counts_2025.csv.gz": {
+      "asset_id": 585953440,
+      "bytes": 504063,
+      "observed_at": "2026-12-03T00:03:31.919387+00:00",
+      "sha256": "66e3e0ff4c61856101718c770a6378112ad0788b10587d25cb574a6bfa17d6a8",
+      "source_updated_at": "2026-09-24T12:50:32Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2025.csv.gz"
+    },
+    "stats_player_week_2025.csv.gz": {
+      "asset_id": 805709216,
+      "bytes": 1262292,
+      "sha256": "ad847cdaa9bccb89b70116ab0174bf57c6f75abc1268885009e106ca98955b76",
+      "updated_at": "2026-11-28T19:21:12Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2025.csv.gz"
+    },
+    "stats_team_week_2025.csv.gz": {
+      "asset_id": 805709314,
+      "asset_updated_at": "2026-11-28T19:21:13Z",
+      "bytes": 76530,
+      "observed_at": "2026-12-03T21:29:29.534600+00:00",
+      "sha256": "a2f0b0f3d30f601a050d8c06efa6f7591795ec8db00719467258f27b8cc6e746",
+      "url": "https://api.github.com/repos/nflverse/nflverse-data/releases/assets/805709314"
+    }
+  },
+  "schema": "expanded-controls-input-lock-v1"
+}
