@@ -704,6 +704,25 @@
     "state": "Pregame",
     "supported": 7839
   },
+  "expanded_block_laws": {
+    "original_commit": "9311f315c114b4c06e537bc5a0838c2038c246ec",
+    "issue_sha256": "fa01abca9fd7b57c7750d8ad9e28a8028753509e0088df7eca9cee3d0dbe666e",
+    "case_sha256": "0fa9b988a6d8951f50d831ca26ac97590a086b24b7d7e94c70e9c5f22ff4e0cf",
+    "issued": "2026-12-03T23:24:44.329758+00:00",
+    "github_commit_clock": "2026-12-03T23:25:05Z",
+    "independent_tree_observation": "2026-12-03T23:26:38.905971+00:00",
+    "first_kickoff": "2026-12-04T01:15Z",
+    "games": 14,
+    "grade": {
+      "halves_issued": 39,
+      "known_games": 0,
+      "known_keys": 0,
+      "longest_abstained": 121,
+      "longest_eligible": 253,
+      "longest_issued": 132,
+      "state": "Awaiting first kickoff"
+    }
+  },
   "site": {
     "pages_commit": "19fb794af6e3e623bccc45039e2aac5e2305c617",
     "board_checked_utc": "2026-12-03T21:46:39.232694+00:00",

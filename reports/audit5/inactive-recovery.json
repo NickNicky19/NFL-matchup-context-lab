@@ -1,0 +1,98 @@
+{
+  "adjudication_sha256": "2f38afa111efbb8ce1f7f740abf95cb9104f70158251e9296e01b90fa8e9082a",
+  "defense_dispositions": {
+    "Game/team absent from Sunday article": 2,
+    "No exact player entry on this club list": 14
+  },
+  "defense_remaining": 16,
+  "dispositions": {
+    "Corroborated final statistical DNP": 5,
+    "Game/team absent from Sunday article": 34,
+    "No exact player entry on this club list": 131
+  },
+  "edition": "official-inactive-witness-v1",
+  "editions": {
+    "dnp": 5,
+    "unknown": 165
+  },
+  "evidence_sha256": "4ff4b6fe4e2cbe5c08173e20520a71d8383138d78fac18b9bc62120e8706bd06",
+  "input_sha256": {
+    "result/defense-residuals.json": "a9f76b9987c4c42f9abb1be7b8b5e393623bd4f2d1c8bdc2607f41b5bdda12d4",
+    "result/provider-residuals.json": "8edc1ca5e7121489d967ecdc5ce26db004f2e13b7fff7cbc9f19a1f37dea7eda",
+    "sources/final-events.json": "d9d1718729b5ac22bd7f179ebd3a6273ef2ea34922844004c9f2c38df95a6307",
+    "sources/sleeper-bios.json": "621692cd14f348409acaa95c7b2a6dd1c1f53a5a90c3ae48aaa1fa49be1ebfc9"
+  },
+  "parent": "statistical-completion-v3",
+  "player_games": 49,
+  "previous_dnp": 608,
+  "previous_numeric": 7886,
+  "previous_unknown": 170,
+  "projection_sha256": "0d761c7d22998ff25a229a67f6f9a2144e982513fd86758b6996e4b50adda02b",
+  "provider_opportunities": 8664,
+  "scope": "Later retrospective final statistical DNP checks against retained original identities and named club/game. Absence from a list supplies no grade. Venue action and settlement unknown.",
+  "source_receipts": [
+    {
+      "bytes": 885784,
+      "collected_at": "2026-12-03T23:26:02.483465+00:00",
+      "final_url": "https://www.nfl.com/news/nfl-week-6-inactives-players-ruled-out-sunday-2026-season",
+      "sha256": "61c45aa5e6963f39cf680e10060785a2dfa69d6fe05f40796fb394c8c1c29a2c",
+      "status": 200,
+      "url": "https://www.nfl.com/news/nfl-week-6-inactives-players-ruled-out-sunday-2026-season",
+      "week": 6
+    },
+    {
+      "bytes": 880554,
+      "collected_at": "2026-12-03T23:26:02.463484+00:00",
+      "final_url": "https://www.nfl.com/news/nfl-week-7-inactives-players-ruled-out-sunday-2026-season",
+      "sha256": "071f5e2fdde32a65bd68a05c9467873e446c55de7fa3706b4c5d3ea6a52b2647",
+      "status": 200,
+      "url": "https://www.nfl.com/news/nfl-week-7-inactives-players-ruled-out-sunday-2026-season",
+      "week": 7
+    },
+    {
+      "bytes": 884508,
+      "collected_at": "2026-12-03T23:26:02.429983+00:00",
+      "final_url": "https://www.nfl.com/news/nfl-week-8-inactives-players-ruled-out-sunday-2026-season",
+      "sha256": "853f00c76026555370580aa6a8249597befe51edd184c7330ec36c7b78ef7e13",
+      "status": 200,
+      "url": "https://www.nfl.com/news/nfl-week-8-inactives-players-ruled-out-sunday-2026-season",
+      "week": 8
+    },
+    {
+      "bytes": 900269,
+      "collected_at": "2026-12-03T23:26:02.409845+00:00",
+      "final_url": "https://www.nfl.com/news/nfl-week-9-inactives-players-ruled-out-sunday-2026-season",
+      "sha256": "c2a6057840ef10d00784e5729a3ac00e9752816f8867e82e5445c51be7fa5e40",
+      "status": 200,
+      "url": "https://www.nfl.com/news/nfl-week-9-inactives-players-ruled-out-sunday-2026-season",
+      "week": 9
+    },
+    {
+      "bytes": 884809,
+      "collected_at": "2026-12-03T23:26:03.009941+00:00",
+      "final_url": "https://www.nfl.com/news/nfl-week-10-inactives-players-ruled-out-sunday-2026-season",
+      "sha256": "34f1098b2a2af9afdc848e7e6c24f27ccad72406aaf9cc28829fefc5b7225c90",
+      "status": 200,
+      "url": "https://www.nfl.com/news/nfl-week-10-inactives-players-ruled-out-sunday-2026-season",
+      "week": 10
+    },
+    {
+      "bytes": 869132,
+      "collected_at": "2026-12-03T23:26:02.586265+00:00",
+      "final_url": "https://www.nfl.com/news/nfl-week-11-inactives-players-ruled-out-sunday-2026-season",
+      "sha256": "ce2d5ff9813ef6dc609689a596308f529a86e4dd9b8d150da7c08f69c88485df",
+      "status": 200,
+      "url": "https://www.nfl.com/news/nfl-week-11-inactives-players-ruled-out-sunday-2026-season",
+      "week": 11
+    },
+    {
+      "bytes": 875235,
+      "collected_at": "2026-12-03T23:26:02.650852+00:00",
+      "final_url": "https://www.nfl.com/news/nfl-week-12-inactives-players-ruled-out-sunday-2026-season",
+      "sha256": "ccf2839ce3f3b6ff49e79303d54a4fc6a4e674ce2c132ed56779e49615524c1d",
+      "status": 200,
+      "url": "https://www.nfl.com/news/nfl-week-12-inactives-players-ruled-out-sunday-2026-season",
+      "week": 12
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "b_freeze": {
+    "bytes": 251,
+    "git_blob": "5a29b685d84608920a586de9dfa1579e3133d713",
+    "owner": "B",
+    "path": "reports/championship-20261030f/offer-expansion/full-pool-v1/K_MEMBERSHIP_FREEZE_RECEIPT.json",
+    "sha256": "fc28221f2080ba5368af4ab9f9e3bb31cda31efa4e05fdbae08a3d8615c0a92e",
+    "url": "https://raw.githubusercontent.com/NickNicky19/NFL-forecasting-V2/99f47afc5b8c6388a0de9d5df5a27b47eebbc56b/reports/championship-20261030f/offer-expansion/full-pool-v1/K_MEMBERSHIP_FREEZE_RECEIPT.json"
+  },
+  "b_protocol": {
+    "bytes": 3567,
+    "git_blob": "47743d837f34229820d36fba7217debb3815e52e",
+    "owner": "B",
+    "path": "reports/championship-20261030f/offer-expansion/full-pool-v1/FROZEN_PROTOCOL.json",
+    "sha256": "9b718b35e4b4123dd9c45fb94688d1aa927a7c6a3def38c31cdc574e8e3caace",
+    "url": "https://raw.githubusercontent.com/NickNicky19/NFL-forecasting-V2/99f47afc5b8c6388a0de9d5df5a27b47eebbc56b/reports/championship-20261030f/offer-expansion/full-pool-v1/FROZEN_PROTOCOL.json"
+  },
+  "b_scores": {
+    "bytes": 676448,
+    "git_blob": "fa8c9e7535909c2d6e353b7d906c075aa4560ac1",
+    "owner": "B",
+    "path": "reports/championship-20261030f/offer-expansion/full-pool-v1/TOPK_VIEWS.csv",
+    "sha256": "2db832e18efcf9e1af90da0358b16b26ee5c166f81635e9de5c0c790c870628a",
+    "url": "https://raw.githubusercontent.com/NickNicky19/NFL-forecasting-V2/99f47afc5b8c6388a0de9d5df5a27b47eebbc56b/reports/championship-20261030f/offer-expansion/full-pool-v1/TOPK_VIEWS.csv"
+  },
+  "b_separate_witness": {
+    "bytes": 3361,
+    "git_blob": "6ac70fc96292cf2ec85c2b01d631df25a2d8f17d",
+    "owner": "B",
+    "path": "reports/wave-closure-next-comparison-20261114/B/selector-review/RAW_ZERO_AND_MEMBERSHIP_SUPPLEMENT_V1.json",
+    "sha256": "9b1b3c53fdedc6432ff284c9050220048b6f34771d42af33611765d27713c563",
+    "url": "https://raw.githubusercontent.com/NickNicky19/NFL-forecasting-V2/99f47afc5b8c6388a0de9d5df5a27b47eebbc56b/reports/wave-closure-next-comparison-20261114/B/selector-review/RAW_ZERO_AND_MEMBERSHIP_SUPPLEMENT_V1.json"
+  },
+  "c_lookback": {
+    "bytes": 14253,
+    "git_blob": "829743fdf85f0a218188e055bef17dda1dc8e077",
+    "owner": "C",
+    "path": "reports/player-context-matchup-01/completion-decision-v1/lookback/TOPK_DIAGNOSTIC.json.gz",
+    "sha256": "eb074a28ca09f683b78cbde855347f4cdfc73440f21442f63e6d0c219b28df69",
+    "url": "https://raw.githubusercontent.com/NickNicky19/NFL-forecasting-NGS-C/d53108cebfe6af7fc4476c9026606e1dd055e6de/reports/player-context-matchup-01/completion-decision-v1/lookback/TOPK_DIAGNOSTIC.json.gz"
+  },
+  "c_members": {
+    "bytes": 424896,
+    "git_blob": "8e3d3f17c207cc7b0b59eb0c48e567a73aa9a9b1",
+    "owner": "C",
+    "path": "artifacts/topk-reference-v9/MEMBERSHIP.json.gz",
+    "sha256": "79905868eb4de2a0a79ecff241be391668f1d514b842caeed48f465f2da99919",
+    "url": "https://raw.githubusercontent.com/NickNicky19/NFL-forecasting-NGS-C/d53108cebfe6af7fc4476c9026606e1dd055e6de/artifacts/topk-reference-v9/MEMBERSHIP.json.gz"
+  },
+  "c_pooled": {
+    "bytes": 126317,
+    "git_blob": "e102fa018dae29710d6d04c90460c9bc14ae6d65",
+    "owner": "C",
+    "path": "reports/topk-reference-v9/CUMULATIVE.json.gz",
+    "sha256": "ee3b2e92482558b9a5e537e1732676a384ca99d2970990210bf5ddfff8046175",
+    "url": "https://raw.githubusercontent.com/NickNicky19/NFL-forecasting-NGS-C/d53108cebfe6af7fc4476c9026606e1dd055e6de/reports/topk-reference-v9/CUMULATIVE.json.gz"
+  },
+  "c_protocol": {
+    "bytes": 3090,
+    "git_blob": "82315bafc33b54e408b3d707e679207561278230",
+    "owner": "C",
+    "path": "protocol/TOPK_REFERENCE_AUDIT_V9.json",
+    "sha256": "d51db3598949fcc4b3256ddaf2d6823bb37debbd738796475a56d586bed959f8",
+    "url": "https://raw.githubusercontent.com/NickNicky19/NFL-forecasting-NGS-C/d53108cebfe6af7fc4476c9026606e1dd055e6de/protocol/TOPK_REFERENCE_AUDIT_V9.json"
+  },
+  "c_weekly": {
+    "bytes": 262126,
+    "git_blob": "72d70b00824e8ab88b44136fd4c3fe3c4864341d",
+    "owner": "C",
+    "path": "reports/topk-reference-v9/WEEKLY_RESULTS.json.gz",
+    "sha256": "b95d6beb0bdc56ad1fb536ee516a6aae41728bff0ad0b5f950fd2dea5beb29ed",
+    "url": "https://raw.githubusercontent.com/NickNicky19/NFL-forecasting-NGS-C/d53108cebfe6af7fc4476c9026606e1dd055e6de/reports/topk-reference-v9/WEEKLY_RESULTS.json.gz"
+  }
+}

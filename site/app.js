@@ -8,10 +8,10 @@ import {
 const $ = selector => document.querySelector(selector);
 const page = $('#page');
 const size = 30;
-const fields = ['season','week','position','category','team','opponent','player','event','model','context_type','status','side','arm','strength','cohort','period','book','group','capacity','source_dataset','view','stage_name'];
+const fields = ['season','week','position','category','team','opponent','player','event','model','context_type','status','side','arm','strength','cohort','period','book','group','capacity','source_dataset','view','stage_name','objective','origin','mask','window','minimum_probability'];
 const commonFields = ['position','category','team'];
-const labels = {player_id:'Player ID', status:'Qualification', event:'Event', model:'Model version', context_type:'Context type',group:'Tendency group',capacity:'Selection capacity',source_dataset:'Source dataset',stage_name:'Scientific stage'};
-const plural = {position:'positions', category:'categories', team:'teams', opponent:'opponents', player:'players', event:'events', model:'models', context_type:'context types', status:'statuses', season:'seasons', week:'weeks', side:'sides',arm:'arms',strength:'strengths',cohort:'cohorts',period:'periods',book:'books',group:'groups',capacity:'capacities',source_dataset:'source datasets',view:'grade editions',stage_name:'scientific stages'};
+const labels = {player_id:'Player ID', status:'Qualification', event:'Event', model:'Model version', context_type:'Context type',group:'Tendency group',capacity:'Selection capacity',source_dataset:'Source dataset',stage_name:'Scientific stage',origin:'Forecast origin',mask:'Eligibility and comparison',view:'Grade edition',minimum_probability:'Minimum probability',window:'Evaluation window'};
+const plural = {position:'positions', category:'categories', team:'teams', opponent:'opponents', player:'players', event:'events', model:'models', context_type:'context types', status:'statuses', season:'seasons', week:'weeks', side:'sides',arm:'arms',strength:'strengths',cohort:'cohorts',period:'periods',book:'books',group:'groups',capacity:'capacities',source_dataset:'source datasets',view:'grade editions',stage_name:'scientific stages',objective:'objectives',origin:'forecast origins',mask:'eligibility rules',window:'evaluation windows',minimum_probability:'thresholds'};
 const repo = 'https://github.com/NickNicky19/NFL-matchup-context-lab';
 let seq = 0;
 let view;
@@ -27,6 +27,7 @@ const categoryNames = {
 };
 function display(key,value) {
   if (key==='season' && Number.isInteger(value)) return String(value);
+  if (view?.ds.id.startsWith('leader_') && ['observed_hit','coverage','minimum_probability'].includes(key) && value!=null && Number.isFinite(Number(value))) return new Intl.NumberFormat('en-US',{style:'percent',maximumFractionDigits:2}).format(Number(value));
   if (key==='week' && value==='~') return 'Pooled / unspecified';
   if (key==='category' && value!=null) return categoryNames[value] || words(value);
   return format(value);
@@ -102,6 +103,7 @@ function researchOrigins() {
     ['Published points','players','players','Latest Website forecast issuance'],
     ['Frozen selection cohorts','picks','frozen_selection_members','Original slots, order and pregame cutoffs'],
     ['Prospective point grading','accuracy','forward_grading','Statistical results as each outcome qualifies'],
+    ['Scientific leaderboard','leaderboard','leader_points','Point errors, probability scores, rankings and tickets'],
     ['Historical Top Picks','picks','selection_capacity','Exposed W9–12 comparisons'],
     ['Statistical probabilities','offers','h1_scores','Case-level replay on historical thresholds'],
     ['Exact-offer qualification','offers','probability_research','Settlement, calibration and missing coverage'],
@@ -260,7 +262,7 @@ function syncURL(params) {
 function releaseStamp(ds) {
   const m=manifests.get(ds.pack);
   if (!m) return '';
-  const name={research:'Producer board',studies:'Pinned research study',reviewed:'Pinned reviewed evidence',
+  const name={audit5_leader:'Objective-specific research comparisons',research:'Producer board',studies:'Pinned research study',reviewed:'Pinned reviewed evidence',
     monitoring:'Issued-board monitoring',environment:'Pinned environmental research',laws:'Pinned probability study',
     stability:'Exposed week-block sensitivity',weather_live:'Operational weather',
     tactical:'Fixed defensive and play-by-play research edition',selections:'Prospective Lab-observed selection origin',probability_audit:'Development-exposed probability replay',
@@ -287,6 +289,12 @@ async function explorer(name,params,token) {
   // Start each ranking at a comparable cohort. Explicit link filters take precedence.
   if (active && [...params.keys()].every(k=>['dataset','season','week'].includes(k))) {
     const defaults = {
+      leader_points:{objective:'MAE',origin:'Website archived literal provider forecasts',view:'revised',category:'pass_yd',sort:'rank'},
+      leader_distributions:{objective:'Binary Over Brier',origin:'Audit 5 fixed historical H1 replay',view:'final',category:'all',sort:'rank'},
+      leader_ordinary:{origin:'Audit 5 fixed historical H1 replay',view:'final',category:'all',side:'over',sort:'rank'},
+      leader_selections:{origin:'Session C frozen H1 retrospective replay',view:'final',category:'all',side:'under',capacity:'12',mask:'Same Website eligibility and side',sort:'rank'},
+      leader_confidence:{origin:'Audit 5 fixed historical H1 replay',view:'final',category:'all',side:'chosen',minimum_probability:'0.9',sort:'model'},
+      leader_tickets:{origin:'Session C frozen H1 retrospective replay',view:'final',category:'all',side:'under',capacity:'6',mask:'Own procedure at equal weekly capacity',sort:'rank'},
       period_defense:{side:name==='offense'?'offense':'defense',position:'QB',category:'pass_yd',period:'H1',sort:'production_rank'},
       prospective_play_distributions:{category:'plays'},
       h1_grade_diagnostics:{view:'final',category:'all'},
@@ -320,8 +328,14 @@ async function explorer(name,params,token) {
   const notes='<details class="source-details"><summary>'+icon('source')+'Source &amp; denominator</summary><div><p>'+esc(active.denominator || 'See the row fields and linked source for the measurement definition.')+'</p>'+
     '<dl class="metadata"><div><dt>Qualification</dt><dd>'+esc(prettyStatus(active.status))+'</dd></div><div><dt>Source timestamp</dt><dd>'+esc(active.as_of || 'Unknown')+'</dd></div><div><dt>Release size</dt><dd>'+nf.format(rowsCount(active))+' records</dd></div></dl>'+
     '<div class="note-links">'+sourceLink(active.source_url,'Versioned source')+(active.manifestUrl?link(active.manifestUrl,'Release index (JSON)','text-link'):'')+'</div></div></details>';
+  const leaderboardLinks=name==='leaderboard' ? '<nav class="note-links" aria-label="Leaderboard comparisons">'+[
+    ['Mixed Top 6 by book',{dataset:'leader_selections',origin:'C v9, last-recorded lines by book and event',category:'all',book:'pinnacle',side:'mixed',capacity:6,sort:'rank'}],
+    ['Original first-six Unders',{dataset:'leader_tickets',origin:'Session C frozen H1 retrospective replay',side:'under',capacity:6,view:'final',mask:'Same Website eligibility and side',sort:'rank'}],
+    ['90% confidence calls',{dataset:'leader_confidence',origin:'Audit 5 fixed historical H1 replay',category:'all',view:'final',side:'chosen',minimum_probability:0.9}],
+    ['Venue settlement',{dataset:'leader_qualifications'}],
+  ].map(([label,choice])=>link(route('leaderboard',choice),esc(label),'btn small')).join('')+'</nav>' : '';
   const tabs=candidates.length>1?'<label class="dataset-choice"><span>Dataset</span><select id="dataset-select">'+candidates.map(d=>option(d.id,d.title,active.id)).join('')+'</select></label>':'';
-  page.innerHTML=header+'<section class="panel workspace"><div class="workspace-head"><div><div class="eyebrow">'+esc(activeGroup(name))+'</div><h2>'+esc(active.title)+'</h2></div>'+tabs+'</div><p class="dataset-desc">'+esc(active.description || description)+'</p>'+releaseStamp(active)+notes+
+  page.innerHTML=header+'<section class="panel workspace"><div class="workspace-head"><div><div class="eyebrow">'+esc(activeGroup(name))+'</div><h2>'+esc(active.title)+'</h2></div>'+tabs+'</div><p class="dataset-desc">'+esc(active.description || description)+'</p>'+releaseStamp(active)+leaderboardLinks+notes+
     '<div id="explorer-body"><p class="loading">Loading selected research records…</p></div></section>'+
     (extraNotes[name]?'<p class="scope-note">'+icon('info')+esc(extraNotes[name])+'</p>':'')+noteBlocks;
   // Dataset selection remains available even if a partition fails verification.
@@ -361,8 +375,9 @@ function initializeControls() {
       if (values.length) dims.set(key,dimField(key,values,params.get(key)||'*'));
     }
   }
-  const primary=[...periodControls,...commonFields.filter(k=>dims.has(k)).map(k=>dims.get(k))];
-  const secondary=[...dims].filter(([k])=>!commonFields.includes(k)).map(([,v])=>v);
+  const primaryFields=ds.id.startsWith('leader_') ? ['objective','origin','view','category','model','side','capacity','mask'] : commonFields;
+  const primary=[...periodControls,...primaryFields.filter(k=>dims.has(k)).map(k=>dims.get(k))];
+  const secondary=[...dims].filter(([k])=>!primaryFields.includes(k)).map(([,v])=>v);
   const expanded=secondary.some(x=>x.includes(' selected')&&!x.includes('value="*" selected'));
   const links=!ds.localRows && periods.parts.length?'<details class="partition-links"><summary>'+icon('download')+'Partition downloads</summary><ul>'+periods.parts.map(p=>'<li>'+link(partitionUrl(ds,p),esc(p.path))+' <small>('+nf.format(p.rows)+' records)</small></li>').join('')+'</ul></details>':'';
   $('#explorer-body').innerHTML='<div class="filters"><div class="search-row"><label class="searchbox">'+icon('search')+'<input id="q" type="search" autocomplete="off" aria-label="Search selected records" placeholder="Search selected records" value="'+esc(params.get('q')||'')+'"></label>'+
@@ -388,6 +403,13 @@ function drawResults() {
     players:['rank','player','position','team','opponent','category','factor','point'],
     integrity_game_groups:['team','position','category','production_rank','prior_production_rank','known','appearances','group_rank','complete','scheduled_games','efficiency_rank','opportunities'],
     h1_grade_diagnostics:['view','category','model','eligible','available','graded','scored_games','binary_brier','natural_log_loss','calibration_bias'],
+    leader_points:['rank','model','value','signed_bias','scored','games','category','objective','mask'],
+    leader_distributions:['rank','model','value','value_state','scored','games','objective','mask'],
+    leader_ordinary:['rank','model','side','eligible','issued','wins','losses','observed_hit','coverage','scored'],
+    leader_selections:['rank','model','side','capacity','wins','losses','unknown','dnp','observed_hit','unfilled','value'],
+    leader_tickets:['rank','model','side','capacity','weeks','tickets_won','tickets_lost','tickets_unresolved','tickets_unfilled','value'],
+    leader_confidence:['model','minimum_probability','issued','scored','wins','losses','value','coverage','ci_low','ci_high'],
+    leader_qualifications:['objective','category','model','eligible','scored','detail'],
     h1_confidence_thresholds:['view','category','model','side','minimum_probability','issued','graded','graded_games','mean_named_probability_graded','observed_hit','ci_low','ci_high'],
     expanded_target_stages:['category','role','stage','stage_name','status','evidence'],
     expanded_matched_effects:['season','category','period','metric','model','baseline','matched','games','delta','ci_low','ci_high'],

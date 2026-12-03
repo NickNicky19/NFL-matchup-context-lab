@@ -1,0 +1,58 @@
+{
+  "schema": "cross-owner-audit5-readback-v1",
+  "observed_utc": "2026-12-03T23:36:23.484340+00:00",
+  "source": "https://github.com/NickNicky19/NFL-matchup-context-lab/issues/1",
+  "parent_sha256": "987c0ea3946373a16eef1037bd9688dc0599f558469b9f2743a323377f367924",
+  "registered_contracts": 20,
+  "consumers": {
+    "A": {
+      "pr": "https://github.com/NickNicky19/NFL-forecasting/pull/1",
+      "read_head": "cae6121e2d4dd0fc5a6c7d2217a93cd242533de7",
+      "unchanged_since_parent": true,
+      "latest_default": [
+        "9c90b5d4043bb881cdbd73b76bd85aaed3a0abbf",
+        "2026-11-12T17:32:05Z"
+      ],
+      "last_qualified_disposition": "A checked 17 prior Lab registry objects and four public catalogs. Zero retained native replay fingerprints matched. A accepts versioned labels or aggregates for research, requires native authority and original inputs for its protected process, and demonstrated no new acquisition, compute or storage savings."
+    },
+    "B": {
+      "pr": "https://github.com/NickNicky19/NFL-forecasting-V2/pull/1",
+      "read_head": "99f47afc5b8c6388a0de9d5df5a27b47eebbc56b",
+      "unchanged_since_parent": true,
+      "latest_default": [
+        "948cb4c5d7a9431e079caac5d345c23602603e43",
+        "2026-10-29T21:30:48Z"
+      ],
+      "last_qualified_disposition": "Verified older 166-game history, and asked for the distinct frozen external ID and later-grade join with memberships and historical horizon retained."
+    },
+    "C": {
+      "pr": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/pull/65",
+      "read_head": "d53108cebfe6af7fc4476c9026606e1dd055e6de",
+      "unchanged_since_parent": true,
+      "latest_default": [
+        "b76e800146ba46dd5adec2d59cdfc578a1680539",
+        "2026-11-22T19:45:35Z"
+      ],
+      "last_qualified_disposition": "Confirmed the historical Lab 505-panel intake and its distinct-source handling. C owns the separate forecast agreement registration."
+    },
+    "Website": {
+      "pr": "https://github.com/NickNicky19/nicks-expert-nfl-picks/pull/1",
+      "read_head": "81c3fc2a612ced916f4c54814f978c509058bca5",
+      "unchanged_since_parent": true,
+      "latest_default": [
+        "c218236cc3a5ddeeb449828f11ea382caa35db1e",
+        "2026-12-03T16:29:10Z"
+      ],
+      "last_qualified_disposition": "Retrieved earlier Lab outcome reports, registries and owner offline receipt, confirmed 7159/20/1485 at 0994032d and 8b0589ee. Requested exact source-key, participation, clocks and revision binding."
+    }
+  },
+  "request": {
+    "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/issues/1#issuecomment-7395627062",
+    "created_at": "2026-12-03T23:29:52Z",
+    "body_sha256": "2b0a9f385780f927f5b673c5e114f8a0df4797f756b53e7201b5824b96bd715f",
+    "acknowledging_later_comments": []
+  },
+  "private_exclusions": "C v2 forecast bodies, exact quotes and owner execution metadata retained by originating owners.",
+  "smallest_fit_proposal": "advanced-fit-request.json",
+  "current_disposition": "No separate consumer attestation to the new 83-row amendment or duplicate-fit disposition among checked incoming receipts."
+}

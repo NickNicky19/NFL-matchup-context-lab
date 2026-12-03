@@ -20,7 +20,7 @@ SUBPATH = '/NFL-matchup-context-lab/'
 LOCAL = 'https://nfl-lab.test' + SUBPATH
 SECTIONS = ('players', 'defense', 'offense', 'profiles', 'factors', 'adjustments', 'comparables',
             'workload', 'injuries', 'weather', 'splits', 'offers', 'accuracy', 'picks',
-            'experiments', 'sources', 'coverage', 'status')
+            'experiments', 'sources', 'coverage', 'status','leaderboard')
 
 
 def intercept_local(page, site, transform=None):
@@ -96,7 +96,7 @@ def check_predictive_audit(page, url):
 
 def check_evidence_lanes(page, url, mobile=False):
     required = {'Published points':'players', 'Frozen selection cohorts':'frozen_selection_members',
-                'Prospective point grading':'forward_grading', 'Historical Top Picks':'selection_capacity',
+                'Scientific leaderboard':'leader_points','Prospective point grading':'forward_grading', 'Historical Top Picks':'selection_capacity',
                 'Statistical probabilities':'h1_scores', 'Exact-offer qualification':'probability_research',
                 'Source freshness':'source_freshness'}
     for label,dataset in required.items():
@@ -204,6 +204,35 @@ def check_reliability(page, url, dataset, filters, compare, manifest):
             if row[n]==0:
                 expect(cells.nth(i).locator('td').nth(3)).to_have_text('—')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
+
+def check_scientific_leaderboard(page,url):
+    page.goto(url+'#/leaderboard')
+    expect(page.locator('h1')).to_have_text('Scientific leaderboard')
+    selected_records(page,3)
+    expect(page.locator('#table-wrap tbody tr').first).to_contain_text('56.3389')
+    page.get_by_role('link',name='Mixed Top 6 by book').click()
+    selected_records(page,3)
+    expect(page.locator('#table-wrap tbody tr').first).to_contain_text('P3_DIRECT')
+    set_filter(page,'book','draftkings')
+    selected_records(page,3)
+    expect(page.locator('#table-wrap tbody tr').first).to_contain_text('P2_LAW')
+    page.locator('[data-record="0"]').click()
+    expect(page.locator('#detail')).to_contain_text('C v9, last-recorded lines by book and event')
+    expect(page.locator('#detail')).to_contain_text('Statistical last-line diagnostic')
+    page.get_by_role('button',name='Close record').click()
+    page.get_by_role('link',name='Original first-six Unders').click()
+    selected_records(page,5)
+    page.get_by_role('link',name='90% confidence calls').click()
+    expect(page.locator('#dataset-select')).to_have_value('leader_confidence')
+    expect(page.locator('[data-sort=minimum_probability]')).to_be_visible()
+    selected_records(page,5)
+    set_filter(page,'model','1_cal')
+    selected_records(page,1)
+    expect(page.locator('#table-wrap tbody')).to_contain_text('21')
+    page.get_by_role('link',name='Venue settlement').click()
+    expect(page.locator('#table-wrap')).to_contain_text('Verified exact venue settlements')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
 
 
 def check_audit_diagrams(page,url):
@@ -395,6 +424,7 @@ def run(args):
         check_evidence_lanes(page,url)
         check_selection_members(page,url)
         check_audit_diagrams(page,url)
+        check_scientific_leaderboard(page,url)
         if args.screenshots:
             page.goto(url + '#/players')
             expect(page.locator('#result-count')).to_be_visible()
@@ -420,6 +450,7 @@ def run(args):
                 check_evidence_lanes(page,url,mobile=True)
                 check_selection_members(page,url)
                 check_audit_diagrams(page,url)
+                check_scientific_leaderboard(page,url)
                 if args.screenshots:
                     page.goto(url+'#/offers?'+urlencode({'dataset':'h1_confidence','cohort':'Frozen Top 12 selections','side':'under','model':'1'}))
                     chart=page.locator('.reliability-chart')
@@ -453,7 +484,7 @@ def run(args):
         assert not errors, errors
         browser.close()
         print(f'Passed Chromium desktop and 320/390/768px checks on {season} W{week} ({len(board):,} real forecasts).')
-        print('Checked 19 sections, seven evidence lanes, ordered membership, first-six flags, player/team deep links, sorting, filtering, pagination, downloads and evidence dialogs.')
+        print('Checked 20 sections, evidence lanes, matched leaderboard panels, ordered membership, first-six flags, player/team deep links, sorting, filtering, pagination, downloads and evidence dialogs.')
         print('Verified Leaf, H1 and workload reliability coordinates, sample sizes, uncertainty intervals and empty confidence bins on desktop and mobile.')
         print('Verified corrected H1 scores, confidence-group outcomes, 53 target admission rows, matched longest-reception results, defensive support and weekly issuance on desktop and mobile.')
 

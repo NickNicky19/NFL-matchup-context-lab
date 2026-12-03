@@ -1,0 +1,305 @@
+{
+  "schema": "independent-fixed-method-reference/1",
+  "scope": "Three preregistered, development-exposed scientific comparisons. Binary Over Brier, three-class sum Brier and discrete-yardage CRPS keep their original units. No training or venue qualification.",
+  "numerical": {
+    "registration": "saved-yardage-consensus-v1",
+    "all_provider_keys": 8664,
+    "source_sha256": {
+      "provider_cases.json": "31836c39ea2973c4fdd58bfe8efdea77692684c88540cced986e6ca29c9b3e4b",
+      "role_peer_cases.json": "1fdc9042ac9c8a8802595b95cc9f6cca38f1ad896f07ab2dc63a5f516519da8d",
+      "provider-grades.json": "f4469b18544ff4d3a4e5402d4368a5a5f830012eea7dea5c3e37cf7fc5f3df34"
+    },
+    "case_sha256": "fb4b88a1e49e7201612aea796616fe9d4dc6a2e60c1d6037fa24448add72ca46",
+    "comparisons": [
+      {
+        "category": "pass_yd",
+        "eligible": 201,
+        "issued": 158,
+        "matched": 154,
+        "games": 97,
+        "median_minus_raw_mae": 1.364220779220787,
+        "metrics": {
+          "equal_game": {
+            "mae": 59.06876623376623,
+            "rmse": 75.03654875259988,
+            "bias": 4.325
+          },
+          "full": {
+            "mae": 60.04077922077923,
+            "rmse": 75.74018819485603,
+            "bias": 2.44142857142857
+          },
+          "half": {
+            "mae": 57.59461038961039,
+            "rmse": 73.1088687169001,
+            "bias": 2.7751298701298692
+          },
+          "median": {
+            "mae": 57.182662337662336,
+            "rmse": 73.03549816054137,
+            "bias": 4.311233766233767
+          },
+          "none": {
+            "mae": 55.81844155844155,
+            "rmse": 71.35854631694464,
+            "bias": 3.1507792207792193
+          },
+          "tactical": {
+            "mae": 57.606688311688316,
+            "rmse": 73.4313571373903,
+            "bias": 5.320454545454546
+          }
+        }
+      },
+      {
+        "category": "rec_yd",
+        "eligible": 2350,
+        "issued": 1194,
+        "matched": 1125,
+        "games": 100,
+        "median_minus_raw_mae": 0.115866666666669,
+        "metrics": {
+          "equal_game": {
+            "mae": 20.970746666666667,
+            "rmse": 28.51662600113991,
+            "bias": -0.7252533333333334
+          },
+          "full": {
+            "mae": 21.088515555555556,
+            "rmse": 28.759261498786014,
+            "bias": -1.2349688888888888
+          },
+          "half": {
+            "mae": 20.861902222222223,
+            "rmse": 28.4229815372467,
+            "bias": -0.93424
+          },
+          "median": {
+            "mae": 20.838515555555556,
+            "rmse": 28.353479744116065,
+            "bias": -0.6044355555555555
+          },
+          "none": {
+            "mae": 20.722648888888887,
+            "rmse": 28.270023445338705,
+            "bias": -0.6337777777777778
+          },
+          "tactical": {
+            "mae": 20.830284444444445,
+            "rmse": 28.316054704786197,
+            "bias": -0.4752266666666666
+          }
+        }
+      },
+      {
+        "category": "rush_yd",
+        "eligible": 843,
+        "issued": 506,
+        "matched": 464,
+        "games": 100,
+        "median_minus_raw_mae": 0.10941810344827729,
+        "metrics": {
+          "equal_game": {
+            "mae": 21.203491379310346,
+            "rmse": 29.485464902511566,
+            "bias": -0.6810775862068965
+          },
+          "full": {
+            "mae": 21.64336206896552,
+            "rmse": 30.193675919259007,
+            "bias": -0.8405172413793104
+          },
+          "half": {
+            "mae": 21.352090517241383,
+            "rmse": 29.68502415810439,
+            "bias": -0.7675646551724136
+          },
+          "median": {
+            "mae": 21.26086206896552,
+            "rmse": 29.524614015404516,
+            "bias": -0.6756896551724138
+          },
+          "none": {
+            "mae": 21.15144396551724,
+            "rmse": 29.40937290849109,
+            "bias": -0.6946336206896552
+          },
+          "tactical": {
+            "mae": 21.270193965517244,
+            "rmse": 29.613131155847878,
+            "bias": -0.6701508620689653
+          }
+        }
+      }
+    ]
+  },
+  "probability": {
+    "registered": "lab-h1-fixed-probability-contraction-v1",
+    "rows": 2303,
+    "source_corrected_rows": 83,
+    "outcomes_and_forecasts": {
+      "0;forecast=True": 1204,
+      "1;forecast=True": 1038,
+      "dnp;forecast=True": 53,
+      "unknown;forecast=True": 6,
+      "dnp;forecast=False": 2
+    },
+    "cases_sha256": "d9514bde247dc3583934728f99493392cb27cd8e5cd93823ca0f3234b3c1599b",
+    "reference": "Earlier public H1 study + fixed independent final delta; all target-game forecasts excluded from the leave-game-out mean.",
+    "primary": [
+      {
+        "candidate": "fixed_half_deviation",
+        "baseline": "1_cal",
+        "scored": 2242,
+        "games": 56,
+        "binary_brier_delta": -0.024591869551804993,
+        "log_delta": -0.06522808765414001
+      },
+      {
+        "candidate": "same_issue_centered_half",
+        "baseline": "1_cal",
+        "scored": 2242,
+        "games": 56,
+        "binary_brier_delta": -0.029134439708724286,
+        "log_delta": -0.07483768320495825
+      },
+      {
+        "candidate": "fixed_half_deviation",
+        "baseline": "neutral",
+        "scored": 2242,
+        "games": 56,
+        "binary_brier_delta": 0.008368830535039883,
+        "log_delta": 0.017521413371631992
+      },
+      {
+        "candidate": "same_issue_centered_half",
+        "baseline": "neutral",
+        "scored": 2242,
+        "games": 56,
+        "binary_brier_delta": 0.0038262603781205936,
+        "log_delta": 0.007911817820813748
+      },
+      {
+        "candidate": "same_issue_centered_half",
+        "baseline": "fixed_half_deviation",
+        "scored": 2242,
+        "games": 56,
+        "binary_brier_delta": -0.00454257015691929,
+        "log_delta": -0.009609595550818244
+      }
+    ]
+  },
+  "expanded": {
+    "registration": "expanded-opportunity-block-v1",
+    "matched_original_historical_keys": 5875,
+    "matched_original_prospective_keys": 253,
+    "historical_case_sha256": "54dcd4b27191db36e50f42bf9cf11d29e7163dbe69af3da40a94dc3c494f2028",
+    "prospective_case_sha256": "0fa9b988a6d8951f50d831ca26ac97590a086b24b7d7e94c70e9c5f22ff4e0cf",
+    "forecast_only_role_and_volume_checks": {
+      "own_volume": 2701,
+      "matchup_and_blend": 2701
+    },
+    "historical_source_player_games": 10559,
+    "primary": [
+      {
+        "season": 2025,
+        "contrast": "half_vs_league",
+        "metric": "brier",
+        "eligible": 544,
+        "available": 544,
+        "known": 384,
+        "games": 194,
+        "delta": 0.0038239887897298652
+      },
+      {
+        "season": 2025,
+        "contrast": "own_block_vs_iid",
+        "metric": "crps",
+        "eligible": 3359,
+        "available": 1751,
+        "known": 1330,
+        "games": 194,
+        "delta": 0.41658682681459064
+      },
+      {
+        "season": 2025,
+        "contrast": "opponent_increment",
+        "metric": "crps",
+        "eligible": 3359,
+        "available": 1751,
+        "known": 1330,
+        "games": 194,
+        "delta": 0.00031497942944041667
+      },
+      {
+        "season": 2025,
+        "contrast": "blend_vs_iid",
+        "metric": "crps",
+        "eligible": 3359,
+        "available": 1751,
+        "known": 1330,
+        "games": 194,
+        "delta": 0.11423624058864076
+      },
+      {
+        "season": 2026,
+        "contrast": "half_vs_league",
+        "metric": "brier",
+        "eligible": 243,
+        "available": 243,
+        "known": 182,
+        "games": 99,
+        "delta": -0.009334696923568708
+      },
+      {
+        "season": 2026,
+        "contrast": "own_block_vs_iid",
+        "metric": "crps",
+        "eligible": 1729,
+        "available": 818,
+        "known": 654,
+        "games": 100,
+        "delta": 0.5901092308892497
+      },
+      {
+        "season": 2026,
+        "contrast": "opponent_increment",
+        "metric": "crps",
+        "eligible": 1729,
+        "available": 818,
+        "known": 654,
+        "games": 100,
+        "delta": -0.015463583794822072
+      },
+      {
+        "season": 2026,
+        "contrast": "blend_vs_iid",
+        "metric": "crps",
+        "eligible": 1729,
+        "available": 818,
+        "known": 654,
+        "games": 100,
+        "delta": 0.18730911549303744
+      }
+    ]
+  },
+  "missing_outcomes": {
+    "point_panels": 20,
+    "probability_panels": 110,
+    "pooled_full_calibrated_minus_neutral": {
+      "eligible": 2303,
+      "available": 2301,
+      "decided": 2242,
+      "unknown": 6,
+      "statistical_dnp": 53,
+      "games": 56,
+      "known_brier_delta": 0.032960700086844874,
+      "all_completion_range": [
+        0.032583749245207946,
+        0.033272745630444786
+      ]
+    },
+    "scope": "All integer point-loss and binary probability-loss bounds were checked using an independent optional-DNP fractional optimization. These are finite-population missing-label bounds, separate from sampling uncertainty."
+  },
+  "limitations": "The score and mask reducers are independent code. The shared source cases and previously recovered statistical labels are common evidence. Statistical credits, sampling interval estimates and original historical availability are not independently certified at every upstream step."
+}

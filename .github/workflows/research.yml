@@ -102,6 +102,7 @@ jobs:
           python -m lab.play_grade --cache "$RUNNER_TEMP/qualified-inputs"
           python -m lab.support_adjustment_grades --cache "$RUNNER_TEMP/qualified-inputs" --persist
           python -m lab.expanded_controls_hosted_grades --cache "$RUNNER_TEMP/qualified-inputs" --persist
+          python -m lab.a5_expanded_grades --cache "$RUNNER_TEMP/qualified-inputs" --persist
       - name: Prepare the first qualified successor week using the verified producer
         id: weekly
         if: github.event_name != 'push' && steps.refresh.outputs.degraded != 'true'

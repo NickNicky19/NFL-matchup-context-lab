@@ -1,0 +1,27 @@
+{
+  "schema": "matched-chronology-mutation-tests/1",
+  "scope": "Private in-memory mutations on the actual historical and frozen frames. The test performs no collection, issuance, outcome writes or model fit.",
+  "h1": {
+    "original_week": 9,
+    "week_rows": 603,
+    "all_issue_rows": 2303,
+    "previous_laws_sha256": "2f6756c484c5699465349d4c1b7011a14865ac6befaaf62c4a0a04f71d16053e",
+    "future_issue_and_input_order_invariant": true
+  },
+  "expanded": {
+    "original_keys": 253,
+    "supported": 132,
+    "mutated_same_week_and_future_rows": 506,
+    "whole_earlier_laws_sha256": "2eb1f0a7049e632d9b0b3dd251d8033971bc9fc0ea6c53485bd2fce31fd1dbfd",
+    "future_and_source_order_invariant": true,
+    "invalid_target_self_history_rejection": "Late or incompatible role in player history"
+  },
+  "consensus": {
+    "all_case_rows": 8664,
+    "supported_rows": 1858,
+    "original_point_and_identity_sha256": "8ed73b651ecd00b0112d02fd525ad481291c82dee8466a7eb228c105ed56158a",
+    "replaced_historical_numeric_grades": 7886,
+    "outcome_values_and_source_order_invariant": true,
+    "same_week_source_rejection": "inconsistent week horizon, opponent or team"
+  }
+}

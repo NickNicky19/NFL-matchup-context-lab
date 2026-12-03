@@ -3,11 +3,12 @@ export const groups = [
   {name: 'Players', icon: 'players', pages: ['players', 'profiles', 'factors', 'comparables', 'workload']},
   {name: 'Teams', icon: 'shield', pages: ['defense', 'offense', 'splits']},
   {name: 'Game context', icon: 'stadium', pages: ['injuries', 'weather', 'offers']},
-  {name: 'Evaluation', icon: 'chart', pages: ['adjustments', 'accuracy', 'picks', 'experiments']},
+  {name: 'Evaluation', icon: 'chart', pages: ['leaderboard', 'adjustments', 'accuracy', 'picks', 'experiments']},
   {name: 'Operations', icon: 'database', pages: ['sources', 'coverage', 'status']},
 ];
 
 export const sections = {
+  leaderboard: ['Scientific leaderboard', ['leader_points','leader_distributions','leader_ordinary','leader_selections','leader_confidence','leader_tickets','leader_qualifications'], 'Compare methods on one forecast objective, source, evaluation window and grade edition. Ranks apply within the selected eligibility rules and capacity.'],
   players: ['Player matchups', ['players', 'live_factors', 'td_events'], 'Explore numerical forecasts by player, opponent, position and statistical category.'],
   profiles: ['Player profiles', ['history', 'expanded_player_stats', 'period_players', 'prospective_player_periods', 'coherent_player_opportunities', 'players', 'live_factors', 'td_events', 'factors', 'rate_factors', 'factor_support', 'workload', 'comparables', 'oar_comparables', 'frozen_selection_members', 'outcome_repairs'], 'Trace a player’s retained appearances, forecasts, workload and matchup evidence.'],
   factors: ['Historical factors', ['factors', 'classic_bounds', 'factor_size_errors', 'live_factors', 'rate_factors', 'factor_support', 'player_factor_audit'], 'Inspect saved factors and later experimental calculations with their original attribution.'],

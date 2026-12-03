@@ -93,3 +93,13 @@ Section 49 extends the Lab to separately issued pregame joint offense-versus-def
 67. Trace all 53 statistical contracts from their definitions through historical and prospective qualification to scientific admission. Check positive denominators, joint probabilities, longest plays, first-five qualification, regulation halves, overtime and period reconciliation using compatible multiple-season evidence.
 68. Use bounded independent verification, case-level replay, leakage and chronology tests, protected-source boundaries, and exact consumer readback under the 20-product protocol. Record actual runtimes, review scopes and measured contribution.
 69. Protect frozen issues first, publish qualified positive and adverse results, and keep historical, operational, predictive, selection and independent-validation measures distinct. Preserve 233 earlier requirement records at their original revisions and the missed Wednesday-primary gate.
+
+### Advanced predictive research and prospective competition, Sections 70–76
+
+70. Use the corrected editions, their remaining coverage gaps and negative strong-baseline results to prioritize incremental predictive performance across the original twelve categories and the 53 target contracts.
+71. Inventory A/B/C/Website capabilities, evaluate qualified frozen forecasts, and submit separately costed Lab fits to the owner after consumer coordination. Exposed outcomes cannot authorize a new fit or support an independent validation claim.
+72. Diagnose statistical probability bias, dispersion and high confidence on matched forecast origins using proper scores, earlier prevalence, eligible market references and dependence-aware uncertainty.
+73. Maintain distinct outcome, probability, selector and ticket competitions. Preserve original pregame issues and list membership. Report matched-mask and own-policy results separately.
+74. Challenge the two historically replicated expanded-target candidates against the stronger league half-count distribution and qualified whole-game reception-count and opponent information. Preserve existing prospective issues.
+75. Track consumer-specific proof of exact incoming bytes and model compatibility, recover qualified remaining outcomes and quantify measured exchange savings under the applicable contract.
+76. Preserve prior acceptance records, scheduled-run evidence, independent review and owner-private reproduction. Each checkpoint reports actual prospective grades, scientific effects, uncertainty and blocked authorizations.
