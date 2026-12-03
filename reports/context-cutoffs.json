@@ -1,0 +1,95 @@
+{
+  "board_blob": "58414b695b8937d78ff6dcf582da21b23889bb3f",
+  "board_revision": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+  "first_personnel_persistence": {
+    "commit": "ae7d2e612cb86c285ac9a686fa86f7d780a61582",
+    "committed_at": "2026-12-02T22:25:46Z"
+  },
+  "first_weather_persistence": {
+    "commit": "80007aed8b0b06b03474742d6c05fda62400e71d",
+    "committed_at": "2026-12-02T22:28:50Z",
+    "packet_sha256": "26ca04ad9a7f3b7b731de9a99b301f6dd7b9662c24ff2dc58c023a1c0ab5ae4e"
+  },
+  "later_counterfactual_cutoff": "2026-12-02T22:28:51+00:00",
+  "later_eligibility_only": {
+    "forecast_weather": {
+      "eligible": 14,
+      "examined": 14
+    },
+    "pregame_injury_report": {
+      "eligible": 370,
+      "examined": 370
+    },
+    "pregame_roster": {
+      "eligible": 648,
+      "examined": 648
+    }
+  },
+  "original_context_admission": {
+    "forecast_weather": {
+      "eligible": 0,
+      "examined": 14
+    },
+    "pregame_injury_report": {
+      "eligible": 0,
+      "examined": 370
+    },
+    "pregame_roster": {
+      "eligible": 0,
+      "examined": 648
+    }
+  },
+  "original_cutoff": "2026-12-02T12:24:07.051918+00:00",
+  "original_issue": "2026-12-02T12:24:12.954391+00:00",
+  "rank_mutation": {
+    "focal_baseline": {
+      "defense": {
+        "all_fields_sha256": "1447209cc3a4b72a92d1e70857a3bfd2b578193b3b77d3916f655eda7ca8cdbc",
+        "rank_order_sha256": "e8b0ebd30538f665582353643b5153acb67eaa7ff69440890a37febdb07bbc34",
+        "rows": 512
+      },
+      "offense": {
+        "all_fields_sha256": "6f09613e7b09873457328481714c269f0c3e7d8a571599eebb0a1a89e9920cd8",
+        "rank_order_sha256": "b71c14cd92925bce631e35cee0460101f2001f7fb6a2b0333cfbbcab915e1548",
+        "rows": 32
+      }
+    },
+    "focal_week": 10,
+    "following_week_positive_control": {
+      "defense": {
+        "baseline": {
+          "all_fields_sha256": "a4c9331ec432d13137015deaec955da755f3a897f78f3621f4b4344635e63f25",
+          "rank_order_sha256": "ba143dd2fa09656e4a2077c777d9fe2ea2a1096b74331468cf4ed109c70f6bce",
+          "rows": 512
+        },
+        "changed": {
+          "all_fields_sha256": "d61e4c465d6425231f92a794daf120b9f3040cc776e4fcfa9aacf808ba1108dc",
+          "rank_order_sha256": "1332c27d693de6f215d4647ab93246f2d6133fc294c1b7d199f063af6c730783",
+          "rows": 512
+        }
+      },
+      "offense": {
+        "baseline": {
+          "all_fields_sha256": "382dd3126db52d4f9f7d9ca9ecf1e184db7ad4c87951198ac186a8e6ea128918",
+          "rank_order_sha256": "c9b4df50a2f6751563500edb5c9038c6cc17b0c7845fb19e31527ca8d8d19416",
+          "rows": 32
+        },
+        "changed": {
+          "all_fields_sha256": "fc541da76434dfbd5050e154978935f8a5a7a4e8566d58e6a66642179565453a",
+          "rank_order_sha256": "93c35f3ee0269dd28fcf321282ea188d17c71a32e1dacc85bf899205117ed73d",
+          "rows": 32
+        }
+      }
+    },
+    "held_weeks": [
+      10,
+      11,
+      12
+    ],
+    "prior_and_focal_partitions_unchanged": 20,
+    "row_permutation_partitions_unchanged": 26,
+    "season": 2026
+  },
+  "source_scope": "Numerical W13 origin, Website dated reports and board-listed depth, NWS FAA-bound area weather.",
+  "version": "inherited-context-clock-audit-v1"
+}

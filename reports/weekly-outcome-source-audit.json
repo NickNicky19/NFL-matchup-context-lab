@@ -1,0 +1,26 @@
+{
+  "season": 2026,
+  "week": 12,
+  "frame": "All ten numerical components per source player entry with strict native participation and explicit fields. Both observed W12 file-revisions also changed the Website board. W13 currently has no weekly outcome file.",
+  "inputs": [
+    {
+      "revision": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+      "git_blob": "527980d5928856232d81a92017d86afdfe000764",
+      "sha256": "d1d6b1f24c3dce87c3b0eb7a59a447f337c89eb296e350cfacd59a9e875fd2e3",
+      "players": 478,
+      "final_events": 16,
+      "known_numerical_raw_components": 883
+    },
+    {
+      "revision": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f",
+      "git_blob": "591007ac9f3bc7aa2aaed2dc51a999622511d85e",
+      "sha256": "2b3a3da5d11929db316ae6de8d9bc94990dd53283741690b719025dc6e23f8e5",
+      "players": 478,
+      "final_events": 16,
+      "known_numerical_raw_components": 883
+    }
+  ],
+  "key_comparison": {
+    "equal": 4780
+  }
+}

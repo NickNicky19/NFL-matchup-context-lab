@@ -1,0 +1,59 @@
+{
+  "evidence": {
+    "board_commit": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+    "peer_crosswalk_sha256": "02d6baf577f69fff059af17f5b4b3d9dd9e9101eeef73aae993ae1472cfd5dd7",
+    "source_registry_sha256": {
+      "repair-inputs.json": "0d9ede905c4e705fb8fc42d540b0650d6932a3b3a5b6a60a8cb81f3c6893fa59",
+      "repair-ticket-inputs.json": "7b41bd71630fc9fb6d4f4613281e40474ddb9a866aeac5c31e5b74854e82d402"
+    },
+    "study_definition_sha256": "dd5c184e7206823d5cd9df9a4e16afbcd67deeac2edf2aa42ef43cea29019e44",
+    "top_picks_sha256": "dfbb533920cf8c1974dae65b59f30a4da98ea95d93840a15194f0949b208729f"
+  },
+  "focused_tests": {
+    "command": "python -m unittest discover -s tests -p 'test_outcome_repairs.py' -v",
+    "passed": 9
+  },
+  "private_artifact_sha256": {
+    "anonymous-groups.json": "1056a55f13966560e9887232077bbe7aa78f4bf2498cf891f22fa4e71855114e",
+    "later-participation-grading.json": "5831aacd63752769cceed164096fc4a7b49779e639752a71ec36393a21deb7ea",
+    "peer-bindings.json": "f79443ad4be6f1a69a788c4126f03f0c5e6ebc2f9b7865cc511f56e70e787969",
+    "player-game-impacts.json": "0d98286c39f35ead3dbe8d4b9b0756ed05c6de13cf44a53cf633a4130ecc2f2b",
+    "repairs.sqlite3": "ef6bdd4d505f7f9f01da62b84e47bcdac4fafe63ed14dac6c5688cb85e21a639",
+    "stat-overlay.json": "6e0b322539078ff71feeb3d9fcd7e1f6326512e45b5303336c5c0ee2dcc47f5d"
+  },
+  "private_sqlite": {
+    "foreign_key_violations": 0,
+    "integrity": "ok",
+    "rows": {
+      "later_stat_revision": 12733,
+      "missing_id_group": 170,
+      "peer_revision": 23,
+      "player_game": 3775,
+      "source": 58,
+      "stat_assertion": 25532
+    }
+  },
+  "public_report_sha256": "4a9ff48ad49321a835301cdddb429fd0768cfbea91c3ec2cf4e00e375fc5bcfb",
+  "public_site_sha256": {
+    "index.json": "ff0964fe209b05d5a70b0d3f18a83015bd228c131553484a4f7bdeeb7869974c",
+    "outcome_repairs/summary.json": "63a467671d795be96ad2325483822a583859b5d58f0b6327a40e80d447992f21",
+    "repair_impact/summary.json": "17ce2f5b776c6f74e14dbe92f8ea2b192228d5b665c6ceac817fff25c7bf2c1e",
+    "repair_tickets/summary.json": "84fc92f69f1cd5e79fbcb06ea3dc8a9f3bd2bd8d2053f4b4ae71198dcead5913"
+  },
+  "publication": "Public aggregates, source revisions and digests. Private source files and row-level comparisons remain in the owner audit cache.",
+  "reproduction": {
+    "game_cluster_draws": 1000,
+    "identical_private_files": 6,
+    "identical_public_report": true,
+    "identical_site_files": 4,
+    "offline_runs": 2,
+    "pandas": "2.2.3",
+    "pyreadr": "0.5.4",
+    "python": "3.12.14",
+    "seed": 20261202,
+    "sqlite": "3.53.1"
+  },
+  "schema_version": 1,
+  "scope": "Two local offline rebuilds from locked owner-held inputs; exact report and data partition comparisons",
+  "study": "retrospective-source-adjudication-v1"
+}

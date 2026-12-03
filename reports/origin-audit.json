@@ -1,0 +1,57 @@
+{
+  "origins": [
+    {
+      "board_blob": "58414b695b8937d78ff6dcf582da21b23889bb3f",
+      "board_bytes": 5351570,
+      "board_sha256": "37e907a800133ccdb52f3a0794023746aea91eb28bef9dfda257e63f3301c133",
+      "canonical_origin_sha256": "1e0dc2fcc71030579526e84e962d4f892ea7c73ad90d79201a8cecf1c5eca9fb",
+      "canonical_points_sha256": "cfa24b26a83cfc4abd073e038a67e62925a516c082fbc73c44f09f82fe2d0e2a",
+      "category_counts": {
+        "pass_att": 49,
+        "pass_cmp": 48,
+        "pass_int": 39,
+        "pass_td": 41,
+        "pass_yd": 48,
+        "rec": 395,
+        "rec_yd": 395,
+        "rush_att": 113,
+        "rush_rec_yd": 210,
+        "rush_yd": 161
+      },
+      "event_count": 14,
+      "first_captured_at": "2026-12-02T22:21:59.193637+00:00",
+      "first_lab_persistence": {
+        "commit": "ae7d2e612cb86c285ac9a686fa86f7d780a61582",
+        "factor_input_sha256": "263553fe651d0ed2bb9bdd9fcd6e49b30250e51b5a3e5c016fe5b26cf905c8ab",
+        "git_blob": "1ebeac844e37fe56d937673ac3c4f3556d421f90",
+        "git_committed_at": "2026-12-02T22:25:46Z",
+        "origin_bytes": 113385,
+        "origin_sha256": "1e0dc2fcc71030579526e84e962d4f892ea7c73ad90d79201a8cecf1c5eca9fb",
+        "producer_sha256": "956d8e292c72f9c0788f432f0777751ab14b4b7d4b4c9413f8a9350840be0ddd",
+        "research_manifest_sha256": "b67fb5ac2ffffbd12f6ba1ffd92b687d0662e75b01f9ed42f565a50ec0b7195c",
+        "source_manifest_sha256": "201f5ff1051930618faa74a67cd2365e5d8601fed586894b069a8e9cfae5b5a4",
+        "status_sha256": "4a60b95978189233942c14c6970f3a5730a05eb65df5cd8c3fc97a3f84c4cb48"
+      },
+      "forecast_cutoff": "2026-12-02T12:24:07.051918+00:00",
+      "grading_points_sha256": "cfa24b26a83cfc4abd073e038a67e62925a516c082fbc73c44f09f82fe2d0e2a",
+      "grading_scopes": {
+        "OBSERVED_PREGAME": 1499
+      },
+      "issued_at": "2026-12-02T12:24:12.954391+00:00",
+      "model": "sleeper-matchup-classic-verified-history-v3",
+      "point_count": 1499,
+      "recorded_scopes": {
+        "OBSERVED_PREGAME": 1499
+      },
+      "revision": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+      "schema_version": "lab-point-origin-audit-v1",
+      "season": 2026,
+      "source_committed_at": "2026-12-02T12:24:38Z",
+      "source_repository": "NickNicky19/nicks-expert-nfl-picks",
+      "source_tree": "6f6c9a49d399914446b1753aff59e76fbbfceb43",
+      "source_url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/6894e30222fd6523c31a4bcc726deadd91375fb3/output/data/week.json",
+      "week": 13
+    }
+  ],
+  "schema_version": 1
+}

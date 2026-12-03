@@ -71,10 +71,63 @@ def no_vig_decimal(over_price, under_price, *, common_quote, two_way_no_push):
     return ActionLaw(over/(over+under), under/(over+under), 0)
 
 
-def probability_scores(records):
-    """One row per already matched exact offer. Missing laws and ungraded records count in coverage."""
+BINARY_DECISIVE = 'binary_over_given_decisive'
+TERNARY_ACTION = 'over_under_push_given_action_multiclass_sum'
+UNCONDITIONAL = 'over_under_push_void_unconditional_multiclass_sum'
+
+
+@dataclass(frozen=True)
+class UnconditionalLaw:
+    """The caller must bind a verified action probability and venue disposition contract."""
+    over: float
+    under: float
+    push: float
+    void: float
+    contract: str
+
+    def __post_init__(self):
+        if not isinstance(self.contract, str) or not self.contract.strip():
+            raise ValueError('verified exact venue settlement contract required')
+        if not all(map(valid_probability, self.vector)) or not isclose(fsum(self.vector), 1, rel_tol=0, abs_tol=1e-9):
+            raise ValueError('invalid unconditional settlement distribution')
+
+    @classmethod
+    def from_action(cls, conditional, action, *, nonaction_disposition, contract):
+        if not isinstance(conditional, ActionLaw):
+            raise ValueError('verified conditional action law required')
+        values = conditional.unconditional(action, nonaction_disposition)
+        return cls(*(values[k] for k in (*OUTCOMES, 'VOID')), contract=contract)
+
+    @property
+    def vector(self):
+        return (self.over, self.under, self.push, self.void)
+
+
+def score_vector(law, convention):
+    if convention == UNCONDITIONAL:
+        if not isinstance(law, UnconditionalLaw):
+            raise ValueError('qualified unconditional settlement law required')
+        return law.vector
+    if not isinstance(law, ActionLaw):
+        raise ValueError('conditional action law required')
+    if convention == BINARY_DECISIVE:
+        decisive = law.over + law.under
+        return (law.over / decisive, law.under / decisive) if decisive else None
+    return law.vector
+
+
+def probability_scores(records, *, convention=TERNARY_ACTION):
+    """Score one exact offer per row. The default preserves the original multiclass-sum scale."""
+    regions = {
+        BINARY_DECISIVE: ('OVER', 'UNDER'), TERNARY_ACTION: OUTCOMES,
+        UNCONDITIONAL: (*OUTCOMES, 'VOID'),
+    }
+    if convention not in regions:
+        raise ValueError('unknown Brier convention')
+    classes = regions[convention]
     counts, briers, losses = Counter(), [], []
-    bins = {side: [[0, 0, 0.] for _ in range(10)] for side in OUTCOMES}
+    available = known = endpoints = forecasted_unresolved = 0
+    bins = {side: [[0, 0, 0.] for _ in range(10)] for side in classes}
     seen = set()
     for key, disposition, law in records:
         if key in seen:
@@ -83,25 +136,46 @@ def probability_scores(records):
         if disposition not in (*OUTCOMES, 'UNKNOWN', 'VOID', 'DNP'):
             raise ValueError('unknown settlement disposition')
         counts[disposition] += 1
+        known += int(disposition in classes)
         if law is None:
             counts['ABSTENTION'] += 1
-        if law is None or disposition not in OUTCOMES:
             continue
-        d = OUTCOMES.index(disposition)
-        briers.append(fsum((p - int(i == d))**2 for i, p in enumerate(law.vector)))
-        p = law.vector[d]
-        losses.append(-log(p) if p else float('inf'))
-        for i, prob in enumerate(law.vector):
+        vector = score_vector(law, convention)
+        if vector is None:
+            counts['NO_DECISIVE_MASS'] += 1
+            continue
+        available += 1
+        if disposition not in classes:
+            forecasted_unresolved += int(disposition == 'UNKNOWN')
+            continue
+        d = classes.index(disposition)
+        if convention == BINARY_DECISIVE:
+            briers.append((vector[0] - int(d == 0))**2)
+        else:
+            briers.append(fsum((p - int(i == d))**2 for i, p in enumerate(vector)))
+        realized = vector[d]
+        endpoints += int(realized == 0)
+        losses.append(-log(realized) if realized else float('inf'))
+        for i, prob in enumerate(vector):
             bucket = min(int(prob * 10), 9)
-            row = bins[OUTCOMES[i]][bucket]
+            row = bins[classes[i]][bucket]
             row[0] += 1
             row[1] += int(i == d)
             row[2] += prob
+    eligible, scored = len(seen), len(briers)
+    average = mean(briers) if briers else None
     return {
-        'eligible': len(seen), 'graded': len(briers), 'dispositions': dict(counts),
-        'coverage': len(briers)/len(seen) if seen else None,
-        'brier_multiclass_sum': mean(briers) if briers else None,
-        'log_loss': mean(losses) if losses else None,
+        'convention': convention, 'eligible': eligible, 'graded': scored, 'dispositions': dict(counts),
+        'forecast_available': available, 'forecast_unavailable': eligible - available,
+        'scoreable_outcomes': known, 'scoreable_without_forecast': known - scored,
+        'forecasted_unknown_outcome': forecasted_unresolved,
+        'forecast_coverage': available/eligible if eligible else None,
+        'outcome_coverage': known/eligible if eligible else None,
+        'coverage': scored/eligible if eligible else None,
+        'brier': average, 'brier_multiclass_sum': average if convention != BINARY_DECISIVE else None,
+        'brier_binary_decisive': average if convention == BINARY_DECISIVE else None,
+        'log_loss': mean(losses) if losses else None, 'zero_actual_mass': endpoints,
+        'log_loss_state': 'infinite' if endpoints else 'finite' if scored else 'unscored',
         'reliability': {side: [
             {'lower': BINS[i], 'upper': BINS[i+1], 'n': n, 'mean_prediction': total/n if n else None,
              'observed_frequency': hits/n if n else None} for i, (n, hits, total) in enumerate(rows)]

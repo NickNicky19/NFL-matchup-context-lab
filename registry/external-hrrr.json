@@ -1,0 +1,105 @@
+{
+  "binding": {
+    "event": "401873069",
+    "faa_packet_sha256": "26ca04ad9a7f3b7b731de9a99b301f6dd7b9662c24ff2dc58c023a1c0ab5ae4e",
+    "latitude": 40.8135,
+    "longitude": -74.0744,
+    "official_schedule": "2026_11_JAX_NYG",
+    "public_partitions": {
+      "event_identity": {
+        "bytes": 71450,
+        "path": "event_identity/2026-535c56937ad5.json",
+        "rows": 193,
+        "season": 2026,
+        "sha256": "535c56937ad58a43ef187000febd3abd369d7a4de6d5c9b5f71f2a86d9e694b7",
+        "week": null
+      },
+      "station_observations": {
+        "bytes": 4898,
+        "path": "station_observations/2026-21ffe7c9939b.json",
+        "rows": 11,
+        "season": 2026,
+        "sha256": "21ffe7c9939b42342a1e42006dd7cc586f1b42437987f840e7afc8f4e857a433",
+        "week": null
+      }
+    },
+    "venue": "MetLife Stadium",
+    "venue_id": "NYC01"
+  },
+  "catalog": "https://registry.opendata.aws/noaa-hrrr-pds/",
+  "decoder_receipt": {
+    "decoder": "GDAL 3.10.3 (GRIB driver)",
+    "grid": [
+      1799,
+      1059
+    ],
+    "method": "gdallocationinfo -xml -wgs84, nearest grid pixel",
+    "reference_epoch": 1795219200,
+    "temperature_c": 15.5566040039063,
+    "units": "\u00b0C",
+    "valid_epoch": 1795381200,
+    "wgs84_pixel": [
+      1550,
+      360
+    ]
+  },
+  "files": {
+    "hrrr-idx.doc": {
+      "bytes": 10570,
+      "headers": {
+        "Content-Length": "10570",
+        "Date": "Thu, 03 Dec 2026 00:27:49 GMT",
+        "ETag": "\"57351bfc977c8c027d3574b758de7d1d\"",
+        "Last-Modified": "Sat, 21 Nov 2026 01:54:05 GMT",
+        "x-amz-storage-class": null,
+        "x-amz-version-id": null
+      },
+      "http": 200,
+      "observed_at": "2026-12-03T00:27:49.701026+00:00",
+      "sha256": "a8d69c95c7d3e7745db21b5172b6f3c0139ed2479b1f8709c80cb139337a5e1a",
+      "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261121/conus/hrrr.t00z.wrfsfcf45.grib2.idx"
+    },
+    "hrrr-metlife-tmp2m.grib2": {
+      "bytes": 1188082,
+      "headers": {
+        "Content-Length": "1188082",
+        "Content-Range": "bytes 50570040-51758121/179789033",
+        "Date": "Thu, 03 Dec 2026 00:28:33 GMT",
+        "ETag": "\"0d23c76f18d6837ce7591a921650e0de\"",
+        "Last-Modified": "Sat, 21 Nov 2026 01:54:00 GMT",
+        "x-amz-version-id": null
+      },
+      "http": 206,
+      "observed_at": "2026-12-03T00:28:33.152759+00:00",
+      "sha256": "f26bcd0c3415eacca84e303e42c030c1f9e8e0b99d328baa470dd7d3cb45d86d",
+      "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261121/conus/hrrr.t00z.wrfsfcf45.grib2"
+    }
+  },
+  "head": {
+    "bytes": 0,
+    "headers": {
+      "Content-Length": "179789033",
+      "Date": "Thu, 03 Dec 2026 00:27:50 GMT",
+      "ETag": "\"0d23c76f18d6837ce7591a921650e0de\"",
+      "Last-Modified": "Sat, 21 Nov 2026 01:54:00 GMT",
+      "x-amz-storage-class": null,
+      "x-amz-version-id": null
+    },
+    "http": 200,
+    "observed_at": "2026-12-03T00:27:49.698139+00:00",
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261121/conus/hrrr.t00z.wrfsfcf45.grib2"
+  },
+  "origin": {
+    "field": "2 m temperature",
+    "initialized": "2026-11-21T00:00:00+00:00",
+    "lead_hours": 45,
+    "level": "2 m above ground",
+    "valid": "2026-11-22T21:00:00+00:00",
+    "variable": "TMP"
+  },
+  "overlap": "Open-Meteo NCEP HRRR is sourced from the same numerical model, with separate grid and processing. Native archive clocks do not transfer to Open-Meteo publication.",
+  "retrieval": "One index, object HEAD, and conditional GRIB range. No credentials or original user data.",
+  "source": "NOAA NCEP High-Resolution Rapid Refresh at AWS Open Data",
+  "terms": "NOAA/NCEP operational US government weather field, distributed through NOAA Open Data Dissemination. Credit NOAA/NCEP and the AWS Open Data archive.",
+  "version": "native-noaa-hrrr-metlife-20261122-v1"
+}

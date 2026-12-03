@@ -10,7 +10,7 @@ import os
 from pathlib import Path
 import shutil
 from urllib.error import HTTPError
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlencode, urlsplit
 from urllib.request import Request, urlopen
 
 from playwright.sync_api import expect, sync_playwright
@@ -67,6 +67,140 @@ def use_system_ca(page, url):
 
 def selected_records(page, expected):
     expect(page.locator('#result-count')).to_contain_text(f'{expected:,} matching')
+
+
+def released_records(page, manifest, dataset):
+    """Use the published partitions independently of the explorer's filter and chart logic."""
+    return page.evaluate("""async ([manifest, id]) => {
+      const url = new URL(manifest, document.baseURI);
+      const index = await (await fetch(url)).json();
+      const ds = index.datasets.find(item => item.id === id);
+      const chunks = await Promise.all(ds.partitions.map(async p => (await fetch(new URL(p.path,url))).json()));
+      return chunks.flat();
+    }""",[manifest,dataset])
+
+
+def check_evidence_lanes(page, url, mobile=False):
+    required = {'Published points':'players', 'Frozen selection cohorts':'frozen_selection_members',
+                'Prospective point grading':'forward_grading', 'Historical Top Picks':'selection_capacity',
+                'Statistical probabilities':'h1_scores', 'Exact-offer qualification':'probability_research',
+                'Source freshness':'source_freshness'}
+    for label,dataset in required.items():
+        page.goto(url+'#/overview')
+        lane = page.locator('.lane').filter(has=page.get_by_text(label,exact=True))
+        expect(lane).to_be_visible()
+        assert parse_qs(lane.get_attribute('href').split('?',1)[1])['dataset']==[dataset]
+        lane.click()
+        expect(page.locator('#dataset-select')).to_have_value(dataset)
+        expect(page.locator('#result-count')).to_be_visible(timeout=25000)
+        if mobile:
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), dataset
+
+
+def set_filter(page, key, value):
+    control=page.locator(f'[data-filter="{key}"]')
+    if not control.is_visible():
+        page.locator('.more-filters summary').click()
+    control.select_option(value)
+
+
+def check_selection_members(page, url):
+    dataset='frozen_selection_members'
+    page.goto(url+'#/picks?'+urlencode({'dataset':dataset,'season':2026,'week':13,'arm':'original','side':'under','sort':'rank','dir':'asc'}))
+    selected_records(page,12)
+    records=released_records(page,'./data/selections/index.json',dataset)
+    assert all(not {'line','book','score','over_price','under_price'} & r.keys() for r in records)
+    for arm,side in [('original','under'),('half','over')]:
+        set_filter(page,'arm',arm)
+        set_filter(page,'side',side)
+        selected_records(page,12)
+        rows=sorted((r for r in records if (r['season'],r['week'],r['arm'],r['side'])==(2026,13,arm,side)),key=lambda r:r['rank'])
+        assert [r['rank'] for r in rows]==list(range(1,13))
+        assert [r['first_six'] for r in rows]==[True]*6+[False]*6
+        assert page.locator('#table-wrap tbody a.player-link').all_inner_texts()==[r['player'] for r in rows]
+        page.locator('#columns').check()
+        columns=page.locator('#table-wrap th button[data-sort]').evaluate_all("(buttons) => buttons.map(b=>b.dataset.sort)")
+        for i,r in enumerate(rows):
+            cells=page.locator('#table-wrap tbody tr').nth(i).locator('td')
+            expect(cells.nth(columns.index('first_six'))).to_have_text('Yes' if i<6 else 'No')
+            expect(cells.nth(columns.index('statistical_grade'))).to_have_text(r['statistical_grade'])
+            expect(cells.nth(columns.index('venue_grade'))).to_have_text(r['venue_grade'])
+        page.locator('[data-record="0"]').click()
+        expect(page.locator('#detail')).to_contain_text(rows[0]['player_id'])
+        expect(page.locator('#detail')).to_contain_text(rows[0]['source_revision'])
+        expect(page.locator('#detail')).to_contain_text(rows[0]['event'])
+        page.get_by_role('button',name='Close record').click()
+    member=rows[0]
+    page.locator('#table-wrap tbody a.player-link').first.click()
+    expect(page.locator('.identity')).to_contain_text(member['player_id'])
+    page.locator('#dataset-select').select_option(dataset)
+    expected=sum(str(r['player_id'])==str(member['player_id']) and r['season']==2026 and r['week']==13 for r in records)
+    # Retain the specific freeze after a new weekly partition becomes the default.
+    page.goto(url+'#/profiles?'+urlencode({'dataset':dataset,'season':2026,'week':13,'player_id':member['player_id']}))
+    selected_records(page,expected)
+    assert set(page.locator('#table-wrap tbody a.player-link').all_inner_texts())=={member['player']}
+    page.goto(url+'#/picks?'+urlencode({'dataset':'selection_members','season':2026,'week':9,'model':'website','side':'under','sort':'rank','dir':'asc'}))
+    selected_records(page,12)
+    page.locator('.source-details summary').click()
+    expect(page.locator('.source-details')).to_contain_text('Retrospective',ignore_case=True)
+    page.locator('[data-record="0"]').click()
+    expect(page.locator('#detail')).to_contain_text('Statistical replay')
+    page.get_by_role('button',name='Close record').click()
+
+
+def check_reliability(page, url, dataset, filters, compare, manifest):
+    page.goto(url+'#/offers?'+urlencode({'dataset':dataset,**filters}))
+    chart=page.locator(f'.reliability-chart[data-study="{dataset}"]')
+    expect(chart).to_be_visible()
+    records=released_records(page,manifest,dataset)
+    for series in compare:
+        expected=[r for r in records if all(r.get(k)==v for k,v in {**filters,**series}.items())]
+        assert expected,(dataset,series)
+        if dataset=='h1_confidence':
+            keys=['2026 W9–12',series['cohort'],series['category'],series['side'],series['model']]
+            n, rate='n','observed_rate'
+        elif dataset=='workload_reliability':
+            keys=[series['period'],series['position'],series['category'],f"Over {series['threshold']}",series['model']]
+            n, rate='cases','observed_fraction'
+        else:
+            keys=[series['period'],series['category'],series['side'],series['model']]
+            n, rate='n','observed_rate'
+        choice=json.dumps(keys,ensure_ascii=False,separators=(',',':'))
+        chart.locator('#plot-series').select_option(choice)
+        selected_label=chart.locator('#plot-series option:checked').inner_text()
+        assert keys[0] in selected_label and series['model'] in selected_label
+        expect(chart.locator('svg')).to_have_attribute('aria-label', 'Observed frequency versus mean predicted probability · '+selected_label)
+        ordered=sorted(expected,key=lambda r:r['lower'] if 'lower' in r else int(r['probability_bin'].split('–')[0])/100)
+        valid=[r for r in ordered if r[n]>0]
+        count=sum(r[n] for r in valid)
+        expect(chart.locator('small')).to_contain_text(f"{count:,} known observation{'s' if count!=1 else ''} across {len(valid)} populated bin{'s' if len(valid)!=1 else ''}")
+        # Compare the actual data coordinates, including a true zero rate, independently of the row count.
+        points=chart.locator('svg circle').evaluate_all("(circles)=>circles.map(c=>[Number(c.getAttribute('cx')),Number(c.getAttribute('cy'))])")
+        assert len(points)==len(valid)
+        for (x,y),row in zip(points,valid):
+            assert abs(x-(50+320*row['mean_probability']))<1e-7 and abs(y-(183-154*row[rate]))<1e-7
+        if dataset=='h1_confidence':
+            assert chart.locator('.bin-interval').count()==sum(r.get('ci_low') is not None and r.get('ci_high') is not None for r in valid)
+        chart.locator('.chart-bins summary').click()
+        cells=chart.locator('.chart-bins tbody tr')
+        expect(cells).to_have_count(len(ordered))
+        assert {'60–70%','70–80%','80–90%','90–100%'}.issubset(set(chart.locator('.chart-bins tbody tr td:first-child').all_inner_texts()))
+        for i,row in enumerate(ordered):
+            expect(cells.nth(i).locator('td').nth(1)).to_have_text(f'{row[n]:,}')
+            if row[n]==0:
+                expect(cells.nth(i).locator('td').nth(3)).to_have_text('—')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
+
+def check_audit_diagrams(page,url):
+    h1=[{'cohort':'Frozen Top 12 selections','side':'under','model':'1','category':'All'},
+        {'cohort':'All available external offers','side':'under','model':'1_cal','category':'rec'}]
+    check_reliability(page,url,'h1_confidence',{'side':'under'},h1,'./data/probability_audit/manifest.json')
+    workload=[{'category':'receptions','position':p,'threshold':v,'period':period,'model':model} for p,v,period,model in (
+        ('WR',3.5,'2023–2025','threshold-player-empirical-v1'),('TE',2.5,'2026 W1–12','threshold-role-empirical-v1'))]
+    check_reliability(page,url,'workload_reliability',{'category':'receptions'},workload,'./data/workload_audit/index.json')
+    leaf=[{'category':'pass_td','model':'C02 Leaf · H-MULTI','side':s,'period':'2026 W5–7'} for s in ('Over','Push')]
+    check_reliability(page,url,'reliability',{'category':'pass_td'},leaf,'./data/laws/manifest.json')
 
 
 def run(args):
@@ -203,6 +337,9 @@ def run(args):
             if dataset=='top_picks':
                 expect(page.locator('.ticket-cards')).to_contain_text('36–9')
         print(f'Exercised {len(routes)} registered tables, including the matched pilot, reliability diagram and frozen ticket controls.')
+        check_evidence_lanes(page,url)
+        check_selection_members(page,url)
+        check_audit_diagrams(page,url)
         if args.screenshots:
             page.goto(url + '#/players')
             expect(page.locator('#result-count')).to_be_visible()
@@ -222,6 +359,16 @@ def run(args):
                 page.goto(url + '#/overview')
                 expect(page.locator('.mini tbody tr').first).to_be_visible()
                 page.screenshot(path=args.screenshots/'dashboard-mobile.png', full_page=True)
+            if width == 390:
+                check_evidence_lanes(page,url,mobile=True)
+                check_selection_members(page,url)
+                check_audit_diagrams(page,url)
+                if args.screenshots:
+                    page.goto(url+'#/offers?'+urlencode({'dataset':'h1_confidence','cohort':'Frozen Top 12 selections','side':'under','model':'1'}))
+                    chart=page.locator('.reliability-chart')
+                    expect(chart.locator('circle').first).to_be_visible()
+                    chart.locator('.chart-bins summary').click()
+                    chart.screenshot(path=args.screenshots/'reliability-mobile.png')
         if not args.url:
             damaged = browser.new_page()
             def corrupt(suffix, data):
@@ -249,7 +396,8 @@ def run(args):
         assert not errors, errors
         browser.close()
         print(f'Passed Chromium desktop and 320/390/768px checks on {season} W{week} ({len(board):,} real forecasts).')
-        print('Checked 19 sections, project subpath, player/team deep links, sorting, filtering, pagination, downloads, evidence dialogs and page errors.')
+        print('Checked 19 sections, seven evidence lanes, ordered membership, first-six flags, player/team deep links, sorting, filtering, pagination, downloads and evidence dialogs.')
+        print('Verified Leaf, H1 and workload reliability coordinates, sample sizes, uncertainty intervals and empty confidence bins on desktop and mobile.')
 
 
 if __name__ == '__main__':

@@ -1,0 +1,5038 @@
+{
+  "anonymous_groups": {
+    "exact_penalty_counts_and_yards": 170,
+    "multiple_games_in_blank_gsis_group": 170,
+    "multiple_penalty_credit_games": 169,
+    "qualified_player_assignments": 0,
+    "scope": "Source groups by season/week/GSIS ID and takes the first game and team per group.",
+    "seasons": 10,
+    "weekly_rows": 170,
+    "with_display_name": 0,
+    "with_nonzero_target_component": 0,
+    "with_short_name": 4
+  },
+  "injury_shortened": {
+    "classification": "Officially documented early exit; actual preserved",
+    "confirmed_completions": 3,
+    "confirmed_passing_attempts": 5,
+    "confirmed_passing_yards": 20,
+    "event": "401872947",
+    "offensive_snaps": 7,
+    "player": "Jaxson Dart",
+    "week": 2
+  },
+  "input_registry_sha256": {
+    "repair-inputs.json": "0d9ede905c4e705fb8fc42d540b0650d6932a3b3a5b6a60a8cb81f3c6893fa59",
+    "repair-ticket-inputs.json": "7b41bd71630fc9fb6d4f4613281e40474ddb9a866aeac5c31e5b74854e82d402"
+  },
+  "paired_impact": [
+    {
+      "after": {
+        "bias": 0.528051,
+        "known": 195,
+        "mae": 6.670615,
+        "rmse": 8.72227
+      },
+      "arm": "six",
+      "before": {
+        "bias": 0.528051,
+        "known": 195,
+        "mae": 6.670615,
+        "rmse": 8.72227
+      },
+      "category": "pass_att",
+      "changed_points": 0,
+      "cluster_interval": {
+        "draws": 1000,
+        "games": 100,
+        "high": 0.0,
+        "low": 0.0,
+        "seed": 20261202
+      },
+      "common_points": 201,
+      "direct_side_reversals": 0,
+      "distinct_games": 100,
+      "eligible": 201,
+      "lost_support": 0,
+      "mae_delta": 0.0,
+      "matched_known": 195,
+      "model": "opportunity-rate-exploratory-v0",
+      "newly_supported": 0,
+      "paired_saved_lines": 201,
+      "side_or_abstention_changed": 0,
+      "statistical_sides": {
+        "after_over": {
+          "hit": 42,
+          "miss": 43
+        },
+        "after_under": {
+          "hit": 64,
+          "miss": 46
+        },
+        "before_over": {
+          "hit": 42,
+          "miss": 43
+        },
+        "before_under": {
+          "hit": 64,
+          "miss": 46
+        }
+      },
+      "supported_after": 169,
+      "supported_before": 169,
+      "w13_factor_changes": 0,
+      "w13_support_after": 46,
+      "w13_support_before": 46,
+      "w13_targets": 49
+    },
+    {
+      "after": {
+        "bias": 0.512769,
+        "known": 195,
+        "mae": 6.676051,
+        "rmse": 8.720898
+      },
+      "arm": "components",
+      "before": {
+        "bias": 0.528051,
+        "known": 195,
+        "mae": 6.670615,
+        "rmse": 8.72227
+      },
+      "category": "pass_att",
+      "changed_points": 15,
+      "cluster_interval": {
+        "draws": 1000,
+        "games": 100,
+        "high": 0.027309644670050794,
+        "low": -0.014639175257731903,
+        "seed": 20261202
+      },
+      "common_points": 201,
+      "direct_side_reversals": 0,
+      "distinct_games": 100,
+      "eligible": 201,
+      "lost_support": 1,
+      "mae_delta": 0.005436,
+      "matched_known": 195,
+      "model": "opportunity-rate-exploratory-v0",
+      "newly_supported": 3,
+      "paired_saved_lines": 201,
+      "side_or_abstention_changed": 0,
+      "statistical_sides": {
+        "after_over": {
+          "hit": 42,
+          "miss": 43
+        },
+        "after_under": {
+          "hit": 64,
+          "miss": 46
+        },
+        "before_over": {
+          "hit": 42,
+          "miss": 43
+        },
+        "before_under": {
+          "hit": 64,
+          "miss": 46
+        }
+      },
+      "supported_after": 171,
+      "supported_before": 169,
+      "w13_factor_changes": 17,
+      "w13_support_after": 46,
+      "w13_support_before": 46,
+      "w13_targets": 49
+    },
+    {
+      "after": {
+        "bias": 0.512769,
+        "known": 195,
+        "mae": 6.676051,
+        "rmse": 8.720898
+      },
+      "arm": "target_sensitivity",
+      "before": {
+        "bias": 0.528051,
+        "known": 195,
+        "mae": 6.670615,
+        "rmse": 8.72227
+      },
+      "category": "pass_att",
+      "changed_points": 15,
+      "cluster_interval": {
+        "draws": 1000,
+        "games": 100,
+        "high": 0.027309644670050794,
+        "low": -0.014639175257731903,
+        "seed": 20261202
+      },
+      "common_points": 201,
+      "direct_side_reversals": 0,
+      "distinct_games": 100,
+      "eligible": 201,
+      "lost_support": 1,
+      "mae_delta": 0.005436,
+      "matched_known": 195,
+      "model": "opportunity-rate-exploratory-v0",
+      "newly_supported": 3,
+      "paired_saved_lines": 201,
+      "side_or_abstention_changed": 0,
+      "statistical_sides": {
+        "after_over": {
+          "hit": 42,
+          "miss": 43
+        },
+        "after_under": {
+          "hit": 64,
+          "miss": 46
+        },
+        "before_over": {
+          "hit": 42,
+          "miss": 43
+        },
+        "before_under": {
+          "hit": 64,
+          "miss": 46
+        }
+      },
+      "supported_after": 171,
+      "supported_before": 169,
+      "w13_factor_changes": 17,
+      "w13_support_after": 46,
+      "w13_support_before": 46,
+      "w13_targets": 49
+    },
+    {
+      "after": {
+        "bias": 0.448359,
+        "known": 195,
+        "mae": 4.731026,
+        "rmse": 6.081514
+      },
+      "arm": "six",
+      "before": {
+        "bias": 0.448359,
+        "known": 195,
+        "mae": 4.731026,
+        "rmse": 6.081514
+      },
+      "category": "pass_cmp",
+      "changed_points": 0,
+      "cluster_interval": {
+        "draws": 1000,
+        "games": 100,
+        "high": 0.0,
+        "low": 0.0,
+        "seed": 20261202
+      },
+      "common_points": 201,
+      "direct_side_reversals": 0,
+      "distinct_games": 100,
+      "eligible": 201,
+      "lost_support": 0,
+      "mae_delta": 0.0,
+      "matched_known": 195,
+      "model": "opportunity-rate-exploratory-v0",
+      "newly_supported": 0,
+      "paired_saved_lines": 201,
+      "side_or_abstention_changed": 0,
+      "statistical_sides": {
+        "after_over": {
+          "hit": 46,
+          "miss": 48
+        },
+        "after_under": {
+          "hit": 51,
+          "miss": 50
+        },
+        "before_over": {
+          "hit": 46,
+          "miss": 48
+        },
+        "before_under": {
+          "hit": 51,
+          "miss": 50
+        }
+      },
+      "supported_after": 167,
+      "supported_before": 167,
+      "w13_factor_changes": 0,
+      "w13_support_after": 46,
+      "w13_support_before": 46,
+      "w13_targets": 48
+    },
+    {
+      "after": {
+        "bias": 0.457487,
+        "known": 195,
+        "mae": 4.724051,
+        "rmse": 6.080231
+      },
+      "arm": "components",
+      "before": {
+        "bias": 0.448359,
+        "known": 195,
+        "mae": 4.731026,
+        "rmse": 6.081514
+      },
+      "category": "pass_cmp",
+      "changed_points": 21,
+      "cluster_interval": {
+        "draws": 1000,
+        "games": 100,
+        "high": 0.0041836734693877385,
+        "low": -0.021897435897435858,
+        "seed": 20261202
+      },
+      "common_points": 201,
+      "direct_side_reversals": 1,
+      "distinct_games": 100,
+      "eligible": 201,
+      "lost_support": 0,
+      "mae_delta": -0.006974,
+      "matched_known": 195,
+      "model": "opportunity-rate-exploratory-v0",
+      "newly_supported": 2,
+      "paired_saved_lines": 201,
+      "side_or_abstention_changed": 1,
+      "statistical_sides": {
+        "after_over": {
+          "hit": 46,
+          "miss": 49
+        },
+        "after_under": {
+          "hit": 50,
+          "miss": 50
+        },
+        "before_over": {
+          "hit": 46,
+          "miss": 48
+        },
+        "before_under": {
+          "hit": 51,
+          "miss": 50
+        }
+      },
+      "supported_after": 169,
+      "supported_before": 167,
+      "w13_factor_changes": 17,
+      "w13_support_after": 46,
+      "w13_support_before": 46,
+      "w13_targets": 48
+    },
+    {
+      "after": {
+        "bias": 0.457487,
+        "known": 195,
+        "mae": 4.724051,
+        "rmse": 6.080231
+      },
+      "arm": "target_sensitivity",
+      "before": {
+        "bias": 0.448359,
+        "known": 195,
+        "mae": 4.731026,
+        "rmse": 6.081514
+      },
+      "category": "pass_cmp",
+      "changed_points": 21,
+      "cluster_interval": {
+        "draws": 1000,
+        "games": 100,
+        "high": 0.0041836734693877385,
+        "low": -0.021897435897435858,
+        "seed": 20261202
+      },
+      "common_points": 201,
+      "direct_side_reversals": 1,
+      "distinct_games": 100,
+      "eligible": 201,
+      "lost_support": 0,
+      "mae_delta": -0.006974,
+      "matched_known": 195,
+      "model": "opportunity-rate-exploratory-v0",
+      "newly_supported": 2,
+      "paired_saved_lines": 201,
+      "side_or_abstention_changed": 1,
+      "statistical_sides": {
+        "after_over": {
+          "hit": 46,
+          "miss": 49
+        },
+        "after_under": {
+          "hit": 50,
+          "miss": 50
+        },
+        "before_over": {
+          "hit": 46,
+          "miss": 48
+        },
+        "before_under": {
+          "hit": 51,
+          "miss": 50
+        }
+      },
+      "supported_after": 169,
+      "supported_before": 167,
+      "w13_factor_changes": 17,
+      "w13_support_after": 46,
+      "w13_support_before": 46,
+      "w13_targets": 48
+    },
+    {
+      "after": {
+        "bias": -0.096872,
+        "known": 195,
+        "mae": 0.682308,
+        "rmse": 0.863276
+      },
+      "arm": "six",
+      "before": {
+        "bias": -0.096872,
+        "known": 195,
+        "mae": 0.682308,
+        "rmse": 0.863276
+      },
+      "category": "pass_int",
+      "changed_points": 0,
+      "cluster_interval": {
+        "draws": 1000,
+        "games": 100,
+        "high": 0.0,
+        "low": 0.0,
+        "seed": 20261202
+      },
+      "common_points": 201,
+      "direct_side_reversals": 0,
+      "distinct_games": 100,
+      "eligible": 201,
+      "lost_support": 0,
+      "mae_delta": 0.0,
+      "matched_known": 195,
+      "model": "opportunity-rate-exploratory-v0",
+      "newly_supported": 0,
+      "paired_saved_lines": 201,
+      "side_or_abstention_changed": 0,
+      "statistical_sides": {
+        "after_abstain": {
+          "unresolved": 3
+        },
+        "after_over": {
+          "hit": 71,
+          "miss": 52
+        },
+        "after_under": {
+          "hit": 35,
+          "miss": 34
+        },
+        "before_abstain": {
+          "unresolved": 3
+        },
+        "before_over": {
+          "hit": 71,
+          "miss": 52
+        },
+        "before_under": {
+          "hit": 35,
+          "miss": 34
+        }
+      },
+      "supported_after": 17,
+      "supported_before": 17,
+      "w13_factor_changes": 0,
+      "w13_support_after": 14,
+      "w13_support_before": 14,
+      "w13_targets": 39
+    },
+    {
+      "after": {
+        "bias": -0.091385,
+        "known": 195,
+        "mae": 0.698974,
+        "rmse": 0.880773
+      },
+      "arm": "components",
+      "before": {
+        "bias": -0.096872,
+        "known": 195,
+        "mae": 0.682308,
+        "rmse": 0.863276
+      },
+      "category": "pass_int",
+      "changed_points": 95,
+      "cluster_interval": {
+        "draws": 1000,
+        "games": 100,
+        "high": 0.027461928934010154,
+        "low": 0.006051282051282049,
+        "seed": 20261202
+      },
+      "common_points": 201,
+      "direct_side_reversals": 12,
+      "distinct_games": 100,
+      "eligible": 201,
+      "lost_support": 3,
+      "mae_delta": 0.016667,
+      "matched_known": 195,
+      "model": "opportunity-rate-exploratory-v0",
+      "newly_supported": 86,
+      "paired_saved_lines": 201,
+      "side_or_abstention_changed": 14,
+      "statistical_sides": {
+        "after_abstain": {
+          "unresolved": 3
+        },
+        "after_over": {
+          "hit": 70,
+          "miss": 51
+        },
+        "after_under": {
+          "hit": 37,
+          "miss": 34
+        },
+        "before_abstain": {
+          "unresolved": 3
+        },
+        "before_over": {
+          "hit": 71,
+          "miss": 52
+        },
+        "before_under": {
+          "hit": 35,
+          "miss": 34
+        }
+      },
+      "supported_after": 100,
+      "supported_before": 17,
+      "w13_factor_changes": 32,
+      "w13_support_after": 30,
+      "w13_support_before": 14,
+      "w13_targets": 39
+    },
+    {
+      "after": {
+        "bias": -0.091385,
+        "known": 195,
+        "mae": 0.698974,
+        "rmse": 0.880773
+      },
+      "arm": "target_sensitivity",
+      "before": {
+        "bias": -0.096872,
+        "known": 195,
+        "mae": 0.682308,
+        "rmse": 0.863276
+      },
+      "category": "pass_int",
+      "changed_points": 95,
+      "cluster_interval": {
+        "draws": 1000,
+        "games": 100,
+        "high": 0.027461928934010154,
+        "low": 0.006051282051282049,
+        "seed": 20261202
+      },
+      "common_points": 201,
+      "direct_side_reversals": 12,
+      "distinct_games": 100,
+      "eligible": 201,
+      "lost_support": 3,
+      "mae_delta": 0.016667,
+      "matched_known": 195,
+      "model": "opportunity-rate-exploratory-v0",
+      "newly_supported": 86,
+      "paired_saved_lines": 201,
+      "side_or_abstention_changed": 14,
+      "statistical_sides": {
+        "after_abstain": {
+          "unresolved": 3
+        },
+        "after_over": {
+          "hit": 70,
+          "miss": 51
+        },
+        "after_under": {
+          "hit": 37,
+          "miss": 34
+        },
+        "before_abstain": {
+          "unresolved": 3
+        },
+        "before_over": {
+          "hit": 71,
+          "miss": 52
+        },
+        "before_under": {
+          "hit": 35,
+          "miss": 34
+        }
+      },
+      "supported_after": 100,
+      "supported_before": 17,
+      "w13_factor_changes": 32,
+      "w13_support_after": 30,
+      "w13_support_before": 14,
+      "w13_targets": 39
+    },
+    {
+      "after": {
+        "bias": 0.028256,
+        "known": 195,
+        "mae": 0.930103,
+        "rmse": 1.160892
+      },
+      "arm": "six",
+      "before": {
+        "bias": 0.028256,
+        "known": 195,
+        "mae": 0.930103,
+        "rmse": 1.160892
+      },
+      "category": "pass_td",
+      "changed_points": 0,
+      "cluster_interval": {
+        "draws": 1000,
+        "games": 100,
+        "high": 0.0,
+        "low": 0.0,
+        "seed": 20261202
+      },
+      "common_points": 201,
+      "direct_side_reversals": 0,
+      "distinct_games": 100,
+      "eligible": 201,
+      "lost_support": 0,
+      "mae_delta": 0.0,
+      "matched_known": 195,
+      "model": "opportunity-rate-exploratory-v0",
+      "newly_supported": 0,
+      "paired_saved_lines": 201,
+      "side_or_abstention_changed": 0,
+      "statistical_sides": {
+        "after_abstain": {
+          "unresolved": 2
+        },
+        "after_over": {
+          "hit": 40,
+          "miss": 52
+        },
+        "after_under": {
+          "hit": 63,
+          "miss": 38
+        },
+        "before_abstain": {
+          "unresolved": 2
+        },
+        "before_over": {
+          "hit": 40,
+          "miss": 52
+        },
+        "before_under": {
+          "hit": 63,
+          "miss": 38
+        }
+      },
+      "supported_after": 75,
+      "supported_before": 75,
+      "w13_factor_changes": 0,
+      "w13_support_after": 22,
+      "w13_support_before": 22,
+      "w13_targets": 41
+    },
+    {
+      "after": {
+        "bias": 0.01559,
+        "known": 195,
+        "mae": 0.921231,
+        "rmse": 1.167286
+      },
+      "arm": "components",
+      "before": {
+        "bias": 0.028256,
+        "known": 195,
+        "mae": 0.930103,
+        "rmse": 1.160892
+      },
+      "category": "pass_td",
+      "changed_points": 125,
+      "cluster_interval": {
+        "draws": 1000,
+        "games": 100,
+        "high": 0.008711340206185587,
+        "low": -0.026482412060301497,
+        "seed": 20261202
+      },
+      "common_points": 201,
+      "direct_side_reversals": 14,
+      "distinct_games": 100,
+      "eligible": 201,
+      "lost_support": 9,
+      "mae_delta": -0.008872,
+      "matched_known": 195,
+      "model": "opportunity-rate-exploratory-v0",
+      "newly_supported": 55,
+      "paired_saved_lines": 201,
+      "side_or_abstention_changed": 17,
+      "statistical_sides": {
+        "after_abstain": {
+          "unresolved": 1
+        },
+        "after_over": {
+          "hit": 42,
+          "miss": 49
+        },
+        "after_under": {
+          "hit": 66,
+          "miss": 37
+        },
+        "before_abstain": {
+          "unresolved": 2
+        },
+        "before_over": {
+          "hit": 40,
+          "miss": 52
+        },
+        "before_under": {
+          "hit": 63,
+          "miss": 38
+        }
+      },
+      "supported_after": 121,
+      "supported_before": 75,
+      "w13_factor_changes": 37,
+      "w13_support_after": 36,
+      "w13_support_before": 22,
+      "w13_targets": 41
+    },
+    {
+      "after": {
+        "bias": 0.01559,
+        "known": 195,
+        "mae": 0.921231,
+        "rmse": 1.167286
+      },
+      "arm": "target_sensitivity",
+      "before": {
+        "bias": 0.028256,
+        "known": 195,
+        "mae": 0.930103,
+        "rmse": 1.160892
+      },
+      "category": "pass_td",
+      "changed_points": 125,
+      "cluster_interval": {
+        "draws": 1000,
+        "games": 100,
+        "high": 0.008711340206185587,
+        "low": -0.026482412060301497,
+        "seed": 20261202
+      },
+      "common_points": 201,
+      "direct_side_reversals": 14,
+      "distinct_games": 100,
+      "eligible": 201,
+      "lost_support": 9,
+      "mae_delta": -0.008872,
+      "matched_known": 195,
+      "model": "opportunity-rate-exploratory-v0",
+      "newly_supported": 55,
+      "paired_saved_lines": 201,
+      "side_or_abstention_changed": 17,
+      "statistical_sides": {
+        "after_abstain": {
+          "unresolved": 1
+        },
+        "after_over": {
+          "hit": 42,
+          "miss": 49
+        },
+        "after_under": {
+          "hit": 66,
+          "miss": 37
+        },
+        "before_abstain": {
+          "unresolved": 2
+        },
+        "before_over": {
+          "hit": 40,
+          "miss": 52
+        },
+        "before_under": {
+          "hit": 63,
+          "miss": 38
+        }
+      },
+      "supported_after": 121,
+      "supported_before": 75,
+      "w13_factor_changes": 37,
+      "w13_support_after": 36,
+      "w13_support_before": 22,
+      "w13_targets": 41
+    },
+    {
+      "after": {
+        "bias": 2.272051,
+        "known": 195,
+        "mae": 58.391026,
+        "rmse": 74.545497
+      },
+      "arm": "six",
+      "before": {
+        "bias": 2.272051,
+        "known": 195,
+        "mae": 58.391026,
+        "rmse": 74.545497
+      },
+      "category": "pass_yd",
+      "changed_points": 0,
+      "cluster_interval": {
+        "draws": 1000,
+        "games": 100,
+        "high": 0.0,
+        "low": 0.0,
+        "seed": 20261202
+      },
+      "common_points": 201,
+      "direct_side_reversals": 0,
+      "distinct_games": 100,
+      "eligible": 201,
+      "lost_support": 0,
+      "mae_delta": 0.0,
+      "matched_known": 195,
+      "model": "opportunity-rate-exploratory-v0",
+      "newly_supported": 0,
+      "paired_saved_lines": 201,
+      "side_or_abstention_changed": 0,
+      "statistical_sides": {
+        "after_over": {
+          "hit": 50,
+          "miss": 48
+        },
+        "after_under": {
+          "hit": 48,
+          "miss": 49
+        },
+        "before_over": {
+          "hit": 50,
+          "miss": 48
+        },
+        "before_under": {
+          "hit": 48,
+          "miss": 49
+        }
+      },
+      "supported_after": 163,
+      "supported_before": 163,
+      "w13_factor_changes": 0,
+      "w13_support_after": 44,
+      "w13_support_before": 44,
+      "w13_targets": 48
+    },
+    {
+      "after": {
+        "bias": 2.759701,
+        "known": 167,
+        "mae": 59.24509,
+        "rmse": 74.5251
+      },
+      "arm": "six",
+      "before": {
+        "bias": 2.759701,
+        "known": 167,
+        "mae": 59.24509,
+        "rmse": 74.5251
+      },
+      "category": "pass_yd",
+      "changed_points": 0,
+      "cluster_interval": {
+        "draws": 1000,
+        "games": 98,
+        "high": 0.0,
+        "low": 0.0,
+        "seed": 20261202
+      },
+      "common_points": 167,
+      "direct_side_reversals": 0,
+      "distinct_games": 98,
+      "eligible": 201,
+      "lost_support": 0,
+      "mae_delta": 0.0,
+      "matched_known": 167,
+      "model": "OAR-DIAG-v1",
+      "newly_supported": 0,
+      "paired_saved_lines": 167,
+      "side_or_abstention_changed": 0,
+      "statistical_sides": {
+        "after_over": {
+          "hit": 45,
+          "miss": 43
+        },
+        "after_under": {
+          "hit": 39,
+          "miss": 40
+        },
+        "before_over": {
+          "hit": 45,
+          "miss": 43
+        },
+        "before_under": {
+          "hit": 39,
+          "miss": 40
+        }
+      },
+      "supported_after": 167,
+      "supported_before": 167,
+      "w13_factor_changes": 0,
+      "w13_support_after": 45,
+      "w13_support_before": 45,
+      "w13_targets": 48
+    },
+    {
+      "after": {
+        "bias": 2.429385,
+        "known": 195,
+        "mae": 58.443128,
+        "rmse": 74.497574
+      },
+      "arm": "components",
+      "before": {
+        "bias": 2.272051,
+        "known": 195,
+        "mae": 58.391026,
+        "rmse": 74.545497
+      },
+      "category": "pass_yd",
+      "changed_points": 20,
+      "cluster_interval": {
+        "draws": 1000,
+        "games": 100,
+        "high": 0.44319796954314705,
+        "low": -0.2774489795918361,
+        "seed": 20261202
+      },
+      "common_points": 201,
+      "direct_side_reversals": 2,
+      "distinct_games": 100,
+      "eligible": 201,
+      "lost_support": 0,
+      "mae_delta": 0.052103,
+      "matched_known": 195,
+      "model": "opportunity-rate-exploratory-v0",
+      "newly_supported": 4,
+      "paired_saved_lines": 201,
+      "side_or_abstention_changed": 2,
+      "statistical_sides": {
+        "after_over": {
+          "hit": 50,
+          "miss": 48
+        },
+        "after_under": {
+          "hit": 48,
+          "miss": 49
+        },
+        "before_over": {
+          "hit": 50,
+          "miss": 48
+        },
+        "before_under": {
+          "hit": 48,
+          "miss": 49
+        }
+      },
+      "supported_after": 167,
+      "supported_before": 163,
+      "w13_factor_changes": 15,
+      "w13_support_after": 46,
+      "w13_support_before": 44,
+      "w13_targets": 48
+    },
+    {
+      "after": {
+        "bias": 2.876886,
+        "known": 167,
+        "mae": 59.239401,
+        "rmse": 74.500358
+      },
+      "arm": "components",
+      "before": {
+        "bias": 2.759701,
+        "known": 167,
+        "mae": 59.24509,
+        "rmse": 74.5251
+      },
+      "category": "pass_yd",
+      "changed_points": 19,
+      "cluster_interval": {
+        "draws": 1000,
+        "games": 98,
+        "high": 0.17166666666666636,
+        "low": -0.16664670658682626,
+        "seed": 20261202
+      },
+      "common_points": 167,
+      "direct_side_reversals": 2,
+      "distinct_games": 98,
+      "eligible": 201,
+      "lost_support": 0,
+      "mae_delta": -0.005689,
+      "matched_known": 167,
+      "model": "OAR-DIAG-v1",
+      "newly_supported": 1,
+      "paired_saved_lines": 167,
+      "side_or_abstention_changed": 2,
+      "statistical_sides": {
+        "after_over": {
+          "hit": 45,
+          "miss": 43
+        },
+        "after_under": {
+          "hit": 39,
+          "miss": 40
+        },
+        "before_over": {
+          "hit": 45,
+          "miss": 43
+        },
+        "before_under": {
+          "hit": 39,
+          "miss": 40
+        }
+      },
+      "supported_after": 168,
+      "supported_before": 167,
+      "w13_factor_changes": 15,
+      "w13_support_after": 45,
+      "w13_support_before": 45,
+      "w13_targets": 48
+    },
+    {
+      "after": {
+        "bias": 2.429385,
+        "known": 195,
+        "mae": 58.443128,
+        "rmse": 74.497574
+      },
+      "arm": "target_sensitivity",
+      "before": {
+        "bias": 2.272051,
+        "known": 195,
+        "mae": 58.391026,
+        "rmse": 74.545497
+      },
+      "category": "pass_yd",
+      "changed_points": 20,
+      "cluster_interval": {
+        "draws": 1000,
+        "games": 100,
+        "high": 0.44319796954314705,
+        "low": -0.2774489795918361,
+        "seed": 20261202
+      },
+      "common_points": 201,
+      "direct_side_reversals": 2,
+      "distinct_games": 100,
+      "eligible": 201,
+      "lost_support": 0,
+      "mae_delta": 0.052103,
+      "matched_known": 195,
+      "model": "opportunity-rate-exploratory-v0",
+      "newly_supported": 4,
+      "paired_saved_lines": 201,
+      "side_or_abstention_changed": 2,
+      "statistical_sides": {
+        "after_over": {
+          "hit": 50,
+          "miss": 48
+        },
+        "after_under": {
+          "hit": 48,
+          "miss": 49
+        },
+        "before_over": {
+          "hit": 50,
+          "miss": 48
+        },
+        "before_under": {
+          "hit": 48,
+          "miss": 49
+        }
+      },
+      "supported_after": 167,
+      "supported_before": 163,
+      "w13_factor_changes": 15,
+      "w13_support_after": 46,
+      "w13_support_before": 44,
+      "w13_targets": 48
+    },
+    {
+      "after": {
+        "bias": 2.876886,
+        "known": 167,
+        "mae": 59.239401,
+        "rmse": 74.500358
+      },
+      "arm": "target_sensitivity",
+      "before": {
+        "bias": 2.759701,
+        "known": 167,
+        "mae": 59.24509,
+        "rmse": 74.5251
+      },
+      "category": "pass_yd",
+      "changed_points": 19,
+      "cluster_interval": {
+        "draws": 1000,
+        "games": 98,
+        "high": 0.17166666666666636,
+        "low": -0.16664670658682626,
+        "seed": 20261202
+      },
+      "common_points": 167,
+      "direct_side_reversals": 2,
+      "distinct_games": 98,
+      "eligible": 201,
+      "lost_support": 0,
+      "mae_delta": -0.005689,
+      "matched_known": 167,
+      "model": "OAR-DIAG-v1",
+      "newly_supported": 1,
+      "paired_saved_lines": 167,
+      "side_or_abstention_changed": 2,
+      "statistical_sides": {
+        "after_over": {
+          "hit": 45,
+          "miss": 43
+        },
+        "after_under": {
+          "hit": 39,
+          "miss": 40
+        },
+        "before_over": {
+          "hit": 45,
+          "miss": 43
+        },
+        "before_under": {
+          "hit": 39,
+          "miss": 40
+        }
+      },
+      "supported_after": 168,
+      "supported_before": 167,
+      "w13_factor_changes": 15,
+      "w13_support_after": 45,
+      "w13_support_before": 45,
+      "w13_targets": 48
+    },
+    {
+      "after": {
+        "bias": -0.206294,
+        "known": 1762,
+        "mae": 1.23836,
+        "rmse": 1.696625
+      },
+      "arm": "six",
+      "before": {
+        "bias": -0.206305,
+        "known": 1762,
+        "mae": 1.238348,
+        "rmse": 1.696621
+      },
+      "category": "rec",
+      "changed_points": 2,
+      "cluster_interval": {
+        "draws": 1000,
+        "games": 100,
+        "high": 3.458213256484153e-05,
+        "low": 0.0,
+        "seed": 20261202
+      },
+      "common_points": 2350,
+      "direct_side_reversals": 0,
+      "distinct_games": 100,
+      "eligible": 2350,
+      "lost_support": 0,
+      "mae_delta": 1.1e-05,
+      "matched_known": 1762,
+      "model": "opportunity-rate-exploratory-v0",
+      "newly_supported": 2,
+      "paired_saved_lines": 2350,
+      "side_or_abstention_changed": 0,
+      "statistical_sides": {
+        "after_abstain": {
+          "unresolved": 8
+        },
+        "after_over": {
+          "hit": 404,
+          "miss": 328
+        },
+        "after_under": {
+          "hit": 609,
+          "miss": 413
+        },
+        "before_abstain": {
+          "unresolved": 8
+        },
+        "before_over": {
+          "hit": 404,
+          "miss": 328
+        },
+        "before_under": {
+          "hit": 609,
+          "miss": 413
+        }
+      },
+      "supported_after": 811,
+      "supported_before": 809,
+      "w13_factor_changes": 2,
+      "w13_support_after": 121,
+      "w13_support_before": 121,
+      "w13_targets": 395
+    },
+    {
+      "after": {
+        "bias": -0.208848,
+        "known": 1762,
+        "mae": 1.238882,
+        "rmse": 1.696242
+      },
+      "arm": "components",
+      "before": {
+        "bias": -0.206305,
+        "known": 1762,
+        "mae": 1.238348,
+        "rmse": 1.696621
+      },
+      "category": "rec",
+      "changed_points": 1020,
+      "cluster_interval": {
+        "draws": 1000,
+        "games": 100,
+        "high": 0.003250688705234158,
+        "low": -0.002048808172531205,
+        "seed": 20261202
+      },
+      "common_points": 2350,
+      "direct_side_reversals": 42,
+      "distinct_games": 100,
+      "eligible": 2350,
+      "lost_support": 71,
+      "mae_delta": 0.000533,
+      "matched_known": 1762,
+      "model": "opportunity-rate-exploratory-v0",
+      "newly_supported": 505,
+      "paired_saved_lines": 2350,
+      "side_or_abstention_changed": 54,
+      "statistical_sides": {
+        "after_abstain": {
+          "unresolved": 12
+        },
+        "after_over": {
+          "hit": 397,
+          "miss": 327
+        },
+        "after_under": {
+          "hit": 605,
+          "miss": 421
+        },
+        "before_abstain": {
+          "unresolved": 8
+        },
+        "before_over": {
+          "hit": 404,
+          "miss": 328
+        },
+        "before_under": {
+          "hit": 609,
+          "miss": 413
+        }
+      },
+      "supported_after": 1243,
+      "supported_before": 809,
+      "w13_factor_changes": 218,
+      "w13_support_after": 215,
+      "w13_support_before": 121,
+      "w13_targets": 395
+    },
+    {
+      "after": {
+        "bias": -0.208848,
+        "known": 1762,
+        "mae": 1.238882,
+        "rmse": 1.696242
+      },
+      "arm": "target_sensitivity",
+      "before": {
+        "bias": -0.206305,
+        "known": 1762,
+        "mae": 1.238348,
+        "rmse": 1.696621
+      },
+      "category": "rec",
+      "changed_points": 1020,
+      "cluster_interval": {
+        "draws": 1000,
+        "games": 100,
+        "high": 0.003250688705234158,
+        "low": -0.002048808172531205,
+        "seed": 20261202
+      },
+      "common_points": 2350,
+      "direct_side_reversals": 42,
+      "distinct_games": 100,
+      "eligible": 2350,
+      "lost_support": 71,
+      "mae_delta": 0.000533,
+      "matched_known": 1762,
+      "model": "opportunity-rate-exploratory-v0",
+      "newly_supported": 505,
+      "paired_saved_lines": 2350,
+      "side_or_abstention_changed": 54,
+      "statistical_sides": {
+        "after_abstain": {
+          "unresolved": 12
+        },
+        "after_over": {
+          "hit": 397,
+          "miss": 327
+        },
+        "after_under": {
+          "hit": 605,
+          "miss": 421
+        },
+        "before_abstain": {
+          "unresolved": 8
+        },
+        "before_over": {
+          "hit": 404,
+          "miss": 328
+        },
+        "before_under": {
+          "hit": 609,
+          "miss": 413
+        }
+      },
+      "supported_after": 1243,
+      "supported_before": 809,
+      "w13_factor_changes": 218,
+      "w13_support_after": 215,
+      "w13_support_before": 121,
+      "w13_targets": 395
+    },
+    {
+      "after": {
+        "bias": -2.128621,
+        "known": 1762,
+        "mae": 16.700505,
+        "rmse": 24.498738
+      },
+      "arm": "six",
+      "before": {
+        "bias": -2.132384,
+        "known": 1762,
+        "mae": 16.69958,
+        "rmse": 24.49897
+      },
+      "category": "rec_yd",
+      "changed_points": 7,
+      "cluster_interval": {
+        "draws": 1000,
+        "games": 100,
+        "high": 0.006362599771949827,
+        "low": -0.003552407932011315,
+        "seed": 20261202
+      },
+      "common_points": 2350,
+      "direct_side_reversals": 1,
+      "distinct_games": 100,
+      "eligible": 2350,
+      "lost_support": 4,
+      "mae_delta": 0.000925,
+      "matched_known": 1762,
+      "model": "opportunity-rate-exploratory-v0",
+      "newly_supported": 2,
+      "paired_saved_lines": 2350,
+      "side_or_abstention_changed": 1,
+      "statistical_sides": {
+        "after_abstain": {
+          "unresolved": 5
+        },
+        "after_over": {
+          "hit": 510,
+          "miss": 530
+        },
+        "after_under": {
+          "hit": 452,
+          "miss": 265
+        },
+        "before_abstain": {
+          "unresolved": 5
+        },
+        "before_over": {
+          "hit": 510,
+          "miss": 529
+        },
+        "before_under": {
+          "hit": 453,
+          "miss": 265
+        }
+      },
+      "supported_after": 841,
+      "supported_before": 843,
+      "w13_factor_changes": 3,
+      "w13_support_after": 140,
+      "w13_support_before": 141,
+      "w13_targets": 395
+    },
+    {
+      "after": {
+        "bias": -2.076101,
+        "known": 1762,
+        "mae": 16.731561,
+        "rmse": 24.522696
+      },
+      "arm": "components",
+      "before": {
+        "bias": -2.132384,
+        "known": 1762,
+        "mae": 16.69958,
+        "rmse": 24.49897
+      },
+      "category": "rec_yd",
+      "changed_points": 1184,
+      "cluster_interval": {
+        "draws": 1000,
+        "games": 100,
+        "high": 0.10647863247863251,
+        "low": -0.04175057208237988,
+        "seed": 20261202
+      },
+      "common_points": 2350,
+      "direct_side_reversals": 90,
+      "distinct_games": 100,
+      "eligible": 2350,
+      "lost_support": 64,
+      "mae_delta": 0.031981,
+      "matched_known": 1762,
+      "model": "opportunity-rate-exploratory-v0",
+      "newly_supported": 445,
+      "paired_saved_lines": 2350,
+      "side_or_abstention_changed": 93,
+      "statistical_sides": {
+        "after_abstain": {
+          "unresolved": 5
+        },
+        "after_over": {
+          "hit": 510,
+          "miss": 537
+        },
+        "after_under": {
+          "hit": 445,
+          "miss": 265
+        },
+        "before_abstain": {
+          "unresolved": 5
+        },
+        "before_over": {
+          "hit": 510,
+          "miss": 529
+        },
+        "before_under": {
+          "hit": 453,
+          "miss": 265
+        }
+      },
+      "supported_after": 1224,
+      "supported_before": 843,
+      "w13_factor_changes": 233,
+      "w13_support_after": 232,
+      "w13_support_before": 141,
+      "w13_targets": 395
+    },
+    {
+      "after": {
+        "bias": -2.076101,
+        "known": 1762,
+        "mae": 16.731561,
+        "rmse": 24.522696
+      },
+      "arm": "target_sensitivity",
+      "before": {
+        "bias": -2.132384,
+        "known": 1762,
+        "mae": 16.69958,
+        "rmse": 24.49897
+      },
+      "category": "rec_yd",
+      "changed_points": 1184,
+      "cluster_interval": {
+        "draws": 1000,
+        "games": 100,
+        "high": 0.10647863247863251,
+        "low": -0.04175057208237988,
+        "seed": 20261202
+      },
+      "common_points": 2350,
+      "direct_side_reversals": 90,
+      "distinct_games": 100,
+      "eligible": 2350,
+      "lost_support": 64,
+      "mae_delta": 0.031981,
+      "matched_known": 1762,
+      "model": "opportunity-rate-exploratory-v0",
+      "newly_supported": 445,
+      "paired_saved_lines": 2350,
+      "side_or_abstention_changed": 93,
+      "statistical_sides": {
+        "after_abstain": {
+          "unresolved": 5
+        },
+        "after_over": {
+          "hit": 510,
+          "miss": 537
+        },
+        "after_under": {
+          "hit": 445,
+          "miss": 265
+        },
+        "before_abstain": {
+          "unresolved": 5
+        },
+        "before_over": {
+          "hit": 510,
+          "miss": 529
+        },
+        "before_under": {
+          "hit": 453,
+          "miss": 265
+        }
+      },
+      "supported_after": 1224,
+      "supported_before": 843,
+      "w13_factor_changes": 233,
+      "w13_support_after": 232,
+      "w13_support_before": 141,
+      "w13_targets": 395
+    },
+    {
+      "after": {
+        "bias": -0.619413,
+        "known": 477,
+        "mae": 3.590734,
+        "rmse": 4.956005
+      },
+      "arm": "six",
+      "before": {
+        "bias": -0.617484,
+        "known": 477,
+        "mae": 3.592662,
+        "rmse": 4.957637
+      },
+      "category": "rush_att",
+      "changed_points": 7,
+      "cluster_interval": {
+        "draws": 1000,
+        "games": 100,
+        "high": 8.316008316008324e-05,
+        "low": -0.0047021276595744475,
+        "seed": 20261202
+      },
+      "common_points": 642,
+      "direct_side_reversals": 0,
+      "distinct_games": 100,
+      "eligible": 642,
+      "lost_support": 0,
+      "mae_delta": -0.001929,
+      "matched_known": 477,
+      "model": "opportunity-rate-exploratory-v0",
+      "newly_supported": 2,
+      "paired_saved_lines": 642,
+      "side_or_abstention_changed": 0,
+      "statistical_sides": {
+        "after_over": {
+          "hit": 118,
+          "miss": 110
+        },
+        "after_under": {
+          "hit": 144,
+          "miss": 105
+        },
+        "before_over": {
+          "hit": 118,
+          "miss": 110
+        },
+        "before_under": {
+          "hit": 144,
+          "miss": 105
+        }
+      },
+      "supported_after": 397,
+      "supported_before": 395,
+      "w13_factor_changes": 7,
+      "w13_support_after": 87,
+      "w13_support_before": 85,
+      "w13_targets": 113
+    },
+    {
+      "after": {
+        "bias": -0.625178,
+        "known": 477,
+        "mae": 3.59587,
+        "rmse": 4.964419
+      },
+      "arm": "components",
+      "before": {
+        "bias": -0.617484,
+        "known": 477,
+        "mae": 3.592662,
+        "rmse": 4.957637
+      },
+      "category": "rush_att",
+      "changed_points": 304,
+      "cluster_interval": {
+        "draws": 1000,
+        "games": 100,
+        "high": 0.013963039014373771,
+        "low": -0.007430997876857686,
+        "seed": 20261202
+      },
+      "common_points": 642,
+      "direct_side_reversals": 15,
+      "distinct_games": 100,
+      "eligible": 642,
+      "lost_support": 12,
+      "mae_delta": 0.003208,
+      "matched_known": 477,
+      "model": "opportunity-rate-exploratory-v0",
+      "newly_supported": 34,
+      "paired_saved_lines": 642,
+      "side_or_abstention_changed": 16,
+      "statistical_sides": {
+        "after_abstain": {
+          "unresolved": 1
+        },
+        "after_over": {
+          "hit": 116,
+          "miss": 111
+        },
+        "after_under": {
+          "hit": 142,
+          "miss": 107
+        },
+        "before_over": {
+          "hit": 118,
+          "miss": 110
+        },
+        "before_under": {
+          "hit": 144,
+          "miss": 105
+        }
+      },
+      "supported_after": 417,
+      "supported_before": 395,
+      "w13_factor_changes": 84,
+      "w13_support_after": 94,
+      "w13_support_before": 85,
+      "w13_targets": 113
+    },
+    {
+      "after": {
+        "bias": -0.625178,
+        "known": 477,
+        "mae": 3.59587,
+        "rmse": 4.964419
+      },
+      "arm": "target_sensitivity",
+      "before": {
+        "bias": -0.617484,
+        "known": 477,
+        "mae": 3.592662,
+        "rmse": 4.957637
+      },
+      "category": "rush_att",
+      "changed_points": 304,
+      "cluster_interval": {
+        "draws": 1000,
+        "games": 100,
+        "high": 0.013963039014373771,
+        "low": -0.007430997876857686,
+        "seed": 20261202
+      },
+      "common_points": 642,
+      "direct_side_reversals": 15,
+      "distinct_games": 100,
+      "eligible": 642,
+      "lost_support": 12,
+      "mae_delta": 0.003208,
+      "matched_known": 477,
+      "model": "opportunity-rate-exploratory-v0",
+      "newly_supported": 34,
+      "paired_saved_lines": 642,
+      "side_or_abstention_changed": 16,
+      "statistical_sides": {
+        "after_abstain": {
+          "unresolved": 1
+        },
+        "after_over": {
+          "hit": 116,
+          "miss": 111
+        },
+        "after_under": {
+          "hit": 142,
+          "miss": 107
+        },
+        "before_over": {
+          "hit": 118,
+          "miss": 110
+        },
+        "before_under": {
+          "hit": 144,
+          "miss": 105
+        }
+      },
+      "supported_after": 417,
+      "supported_before": 395,
+      "w13_factor_changes": 84,
+      "w13_support_after": 94,
+      "w13_support_before": 85,
+      "w13_targets": 113
+    },
+    {
+      "after": {
+        "bias": -3.549299,
+        "known": 1169,
+        "mae": 23.42846,
+        "rmse": 32.781062
+      },
+      "arm": "six",
+      "before": {
+        "bias": -3.549299,
+        "known": 1169,
+        "mae": 23.42846,
+        "rmse": 32.781062
+      },
+      "category": "rush_rec_yd",
+      "changed_points": 0,
+      "cluster_interval": {
+        "draws": 1000,
+        "games": 100,
+        "high": 0.0,
+        "low": 0.0,
+        "seed": 20261202
+      },
+      "common_points": 1474,
+      "direct_side_reversals": 0,
+      "distinct_games": 100,
+      "eligible": 1474,
+      "lost_support": 0,
+      "mae_delta": 0.0,
+      "matched_known": 1169,
+      "model": "opportunity-rate-exploratory-v0",
+      "newly_supported": 0,
+      "paired_saved_lines": 1474,
+      "side_or_abstention_changed": 0,
+      "statistical_sides": {
+        "after_abstain": {
+          "unresolved": 4
+        },
+        "after_over": {
+          "hit": 307,
+          "miss": 301
+        },
+        "after_under": {
+          "hit": 314,
+          "miss": 243
+        },
+        "before_abstain": {
+          "unresolved": 4
+        },
+        "before_over": {
+          "hit": 307,
+          "miss": 301
+        },
+        "before_under": {
+          "hit": 314,
+          "miss": 243
+        }
+      },
+      "supported_after": 117,
+      "supported_before": 117,
+      "w13_factor_changes": 0,
+      "w13_support_after": 24,
+      "w13_support_before": 24,
+      "w13_targets": 210
+    },
+    {
+      "after": {
+        "bias": -3.550231,
+        "known": 1169,
+        "mae": 23.551702,
+        "rmse": 32.939891
+      },
+      "arm": "components",
+      "before": {
+        "bias": -3.549299,
+        "known": 1169,
+        "mae": 23.42846,
+        "rmse": 32.781062
+      },
+      "category": "rush_rec_yd",
+      "changed_points": 1041,
+      "cluster_interval": {
+        "draws": 1000,
+        "games": 100,
+        "high": 0.3025043029259897,
+        "low": -0.05459965928449761,
+        "seed": 20261202
+      },
+      "common_points": 1474,
+      "direct_side_reversals": 197,
+      "distinct_games": 100,
+      "eligible": 1474,
+      "lost_support": 2,
+      "mae_delta": 0.123242,
+      "matched_known": 1169,
+      "model": "opportunity-rate-exploratory-v0",
+      "newly_supported": 932,
+      "paired_saved_lines": 1474,
+      "side_or_abstention_changed": 202,
+      "statistical_sides": {
+        "after_abstain": {
+          "unresolved": 1
+        },
+        "after_over": {
+          "hit": 284,
+          "miss": 292
+        },
+        "after_under": {
+          "hit": 325,
+          "miss": 267
+        },
+        "before_abstain": {
+          "unresolved": 4
+        },
+        "before_over": {
+          "hit": 307,
+          "miss": 301
+        },
+        "before_under": {
+          "hit": 314,
+          "miss": 243
+        }
+      },
+      "supported_after": 1047,
+      "supported_before": 117,
+      "w13_factor_changes": 185,
+      "w13_support_after": 185,
+      "w13_support_before": 24,
+      "w13_targets": 210
+    },
+    {
+      "after": {
+        "bias": -3.550231,
+        "known": 1169,
+        "mae": 23.551702,
+        "rmse": 32.939891
+      },
+      "arm": "target_sensitivity",
+      "before": {
+        "bias": -3.549299,
+        "known": 1169,
+        "mae": 23.42846,
+        "rmse": 32.781062
+      },
+      "category": "rush_rec_yd",
+      "changed_points": 1041,
+      "cluster_interval": {
+        "draws": 1000,
+        "games": 100,
+        "high": 0.3025043029259897,
+        "low": -0.05459965928449761,
+        "seed": 20261202
+      },
+      "common_points": 1474,
+      "direct_side_reversals": 197,
+      "distinct_games": 100,
+      "eligible": 1474,
+      "lost_support": 2,
+      "mae_delta": 0.123242,
+      "matched_known": 1169,
+      "model": "opportunity-rate-exploratory-v0",
+      "newly_supported": 932,
+      "paired_saved_lines": 1474,
+      "side_or_abstention_changed": 202,
+      "statistical_sides": {
+        "after_abstain": {
+          "unresolved": 1
+        },
+        "after_over": {
+          "hit": 284,
+          "miss": 292
+        },
+        "after_under": {
+          "hit": 325,
+          "miss": 267
+        },
+        "before_abstain": {
+          "unresolved": 4
+        },
+        "before_over": {
+          "hit": 307,
+          "miss": 301
+        },
+        "before_under": {
+          "hit": 314,
+          "miss": 243
+        }
+      },
+      "supported_after": 1047,
+      "supported_before": 117,
+      "w13_factor_changes": 185,
+      "w13_support_after": 185,
+      "w13_support_before": 24,
+      "w13_targets": 210
+    },
+    {
+      "after": {
+        "bias": -0.55814,
+        "known": 672,
+        "mae": 18.471265,
+        "rmse": 26.548467
+      },
+      "arm": "six",
+      "before": {
+        "bias": -0.562202,
+        "known": 672,
+        "mae": 18.472976,
+        "rmse": 26.545299
+      },
+      "category": "rush_yd",
+      "changed_points": 10,
+      "cluster_interval": {
+        "draws": 1000,
+        "games": 100,
+        "high": 0.010943113772454984,
+        "low": -0.01890243902439022,
+        "seed": 20261202
+      },
+      "common_points": 843,
+      "direct_side_reversals": 1,
+      "distinct_games": 100,
+      "eligible": 843,
+      "lost_support": 0,
+      "mae_delta": -0.001711,
+      "matched_known": 672,
+      "model": "opportunity-rate-exploratory-v0",
+      "newly_supported": 3,
+      "paired_saved_lines": 843,
+      "side_or_abstention_changed": 1,
+      "statistical_sides": {
+        "after_abstain": {
+          "unresolved": 1
+        },
+        "after_over": {
+          "hit": 201,
+          "miss": 235
+        },
+        "after_under": {
+          "hit": 140,
+          "miss": 95
+        },
+        "before_abstain": {
+          "unresolved": 1
+        },
+        "before_over": {
+          "hit": 200,
+          "miss": 235
+        },
+        "before_under": {
+          "hit": 140,
+          "miss": 96
+        }
+      },
+      "supported_after": 472,
+      "supported_before": 469,
+      "w13_factor_changes": 2,
+      "w13_support_after": 113,
+      "w13_support_before": 113,
+      "w13_targets": 161
+    },
+    {
+      "after": {
+        "bias": -0.560074,
+        "known": 672,
+        "mae": 18.470461,
+        "rmse": 26.565801
+      },
+      "arm": "components",
+      "before": {
+        "bias": -0.562202,
+        "known": 672,
+        "mae": 18.472976,
+        "rmse": 26.545299
+      },
+      "category": "rush_yd",
+      "changed_points": 227,
+      "cluster_interval": {
+        "draws": 1000,
+        "games": 100,
+        "high": 0.029389534883720793,
+        "low": -0.03261313868613145,
+        "seed": 20261202
+      },
+      "common_points": 843,
+      "direct_side_reversals": 3,
+      "distinct_games": 100,
+      "eligible": 843,
+      "lost_support": 3,
+      "mae_delta": -0.002515,
+      "matched_known": 672,
+      "model": "opportunity-rate-exploratory-v0",
+      "newly_supported": 21,
+      "paired_saved_lines": 843,
+      "side_or_abstention_changed": 4,
+      "statistical_sides": {
+        "after_abstain": {
+          "unresolved": 2
+        },
+        "after_over": {
+          "hit": 199,
+          "miss": 236
+        },
+        "after_under": {
+          "hit": 139,
+          "miss": 96
+        },
+        "before_abstain": {
+          "unresolved": 1
+        },
+        "before_over": {
+          "hit": 200,
+          "miss": 235
+        },
+        "before_under": {
+          "hit": 140,
+          "miss": 96
+        }
+      },
+      "supported_after": 487,
+      "supported_before": 469,
+      "w13_factor_changes": 76,
+      "w13_support_after": 116,
+      "w13_support_before": 113,
+      "w13_targets": 161
+    },
+    {
+      "after": {
+        "bias": -0.560074,
+        "known": 672,
+        "mae": 18.470461,
+        "rmse": 26.565801
+      },
+      "arm": "target_sensitivity",
+      "before": {
+        "bias": -0.562202,
+        "known": 672,
+        "mae": 18.472976,
+        "rmse": 26.545299
+      },
+      "category": "rush_yd",
+      "changed_points": 227,
+      "cluster_interval": {
+        "draws": 1000,
+        "games": 100,
+        "high": 0.029389534883720793,
+        "low": -0.03261313868613145,
+        "seed": 20261202
+      },
+      "common_points": 843,
+      "direct_side_reversals": 3,
+      "distinct_games": 100,
+      "eligible": 843,
+      "lost_support": 3,
+      "mae_delta": -0.002515,
+      "matched_known": 672,
+      "model": "opportunity-rate-exploratory-v0",
+      "newly_supported": 21,
+      "paired_saved_lines": 843,
+      "side_or_abstention_changed": 4,
+      "statistical_sides": {
+        "after_abstain": {
+          "unresolved": 2
+        },
+        "after_over": {
+          "hit": 199,
+          "miss": 236
+        },
+        "after_under": {
+          "hit": 139,
+          "miss": 96
+        },
+        "before_abstain": {
+          "unresolved": 1
+        },
+        "before_over": {
+          "hit": 200,
+          "miss": 235
+        },
+        "before_under": {
+          "hit": 140,
+          "miss": 96
+        }
+      },
+      "supported_after": 487,
+      "supported_before": 469,
+      "w13_factor_changes": 76,
+      "w13_support_after": 116,
+      "w13_support_before": 113,
+      "w13_targets": 161
+    }
+  ],
+  "panel_controls": {
+    "counts": {
+      "adjudicated_known": 4925,
+      "after_known": 6817,
+      "before_known": 4925,
+      "dnp": 3,
+      "dnp_independent_numeric_conflict": 0,
+      "existing_grade_numeric_conflict_preserved": 0,
+      "frame": 10517,
+      "later_new_known": 1892,
+      "later_new_zero": 1241,
+      "literal": 8664,
+      "native_known": 4893,
+      "nonliteral": 1853,
+      "reviewed_dnp": 3,
+      "unknown": 3736
+    },
+    "expanded_fixed_arms": [
+      {
+        "arm": "none",
+        "category": "pass_att",
+        "expanded": {
+          "bias": 0.488821,
+          "known": 195,
+          "mae": 6.853436,
+          "rmse": 8.782573
+        },
+        "original": {
+          "bias": 0.488821,
+          "known": 195,
+          "mae": 6.853436,
+          "rmse": 8.782573
+        },
+        "positive_offense": {
+          "bias": 0.488821,
+          "known": 195,
+          "mae": 6.853436,
+          "rmse": 8.782573
+        },
+        "statistical_sides": {
+          "dnp": 1,
+          "hit": 100,
+          "miss": 95,
+          "unresolved": 5
+        },
+        "total": 201
+      },
+      {
+        "arm": "half",
+        "category": "pass_att",
+        "expanded": {
+          "bias": 0.386462,
+          "known": 195,
+          "mae": 6.798256,
+          "rmse": 8.800604
+        },
+        "original": {
+          "bias": 0.386462,
+          "known": 195,
+          "mae": 6.798256,
+          "rmse": 8.800604
+        },
+        "positive_offense": {
+          "bias": 0.386462,
+          "known": 195,
+          "mae": 6.798256,
+          "rmse": 8.800604
+        },
+        "statistical_sides": {
+          "dnp": 1,
+          "hit": 96,
+          "miss": 98,
+          "unresolved": 6
+        },
+        "total": 201
+      },
+      {
+        "arm": "full",
+        "category": "pass_att",
+        "expanded": {
+          "bias": 0.283385,
+          "known": 195,
+          "mae": 6.801538,
+          "rmse": 8.93336
+        },
+        "original": {
+          "bias": 0.283385,
+          "known": 195,
+          "mae": 6.801538,
+          "rmse": 8.93336
+        },
+        "positive_offense": {
+          "bias": 0.283385,
+          "known": 195,
+          "mae": 6.801538,
+          "rmse": 8.93336
+        },
+        "statistical_sides": {
+          "dnp": 1,
+          "hit": 107,
+          "miss": 87,
+          "unresolved": 6
+        },
+        "total": 201
+      },
+      {
+        "arm": "none",
+        "category": "pass_cmp",
+        "expanded": {
+          "bias": 0.550308,
+          "known": 195,
+          "mae": 4.712564,
+          "rmse": 6.049188
+        },
+        "original": {
+          "bias": 0.352694,
+          "known": 193,
+          "mae": 4.558083,
+          "rmse": 5.742823
+        },
+        "positive_offense": {
+          "bias": 0.550308,
+          "known": 195,
+          "mae": 4.712564,
+          "rmse": 6.049188
+        },
+        "statistical_sides": {
+          "dnp": 1,
+          "hit": 99,
+          "miss": 96,
+          "unresolved": 5
+        },
+        "total": 201
+      },
+      {
+        "arm": "half",
+        "category": "pass_cmp",
+        "expanded": {
+          "bias": 0.487077,
+          "known": 195,
+          "mae": 4.697333,
+          "rmse": 6.083942
+        },
+        "original": {
+          "bias": 0.278705,
+          "known": 193,
+          "mae": 4.532591,
+          "rmse": 5.744322
+        },
+        "positive_offense": {
+          "bias": 0.487077,
+          "known": 195,
+          "mae": 4.697333,
+          "rmse": 6.083942
+        },
+        "statistical_sides": {
+          "dnp": 1,
+          "hit": 97,
+          "miss": 98,
+          "unresolved": 5
+        },
+        "total": 201
+      },
+      {
+        "arm": "full",
+        "category": "pass_cmp",
+        "expanded": {
+          "bias": 0.424051,
+          "known": 195,
+          "mae": 4.748462,
+          "rmse": 6.204629
+        },
+        "original": {
+          "bias": 0.20487,
+          "known": 193,
+          "mae": 4.574093,
+          "rmse": 5.836457
+        },
+        "positive_offense": {
+          "bias": 0.424051,
+          "known": 195,
+          "mae": 4.748462,
+          "rmse": 6.204629
+        },
+        "statistical_sides": {
+          "dnp": 1,
+          "hit": 97,
+          "miss": 98,
+          "unresolved": 5
+        },
+        "total": 201
+      },
+      {
+        "arm": "none",
+        "category": "pass_int",
+        "expanded": {
+          "bias": -0.097692,
+          "known": 195,
+          "mae": 0.681282,
+          "rmse": 0.862
+        },
+        "original": {
+          "bias": -0.380863,
+          "known": 139,
+          "mae": 0.711942,
+          "rmse": 0.9324
+        },
+        "positive_offense": {
+          "bias": -0.097692,
+          "known": 195,
+          "mae": 0.681282,
+          "rmse": 0.862
+        },
+        "statistical_sides": {
+          "dnp": 1,
+          "hit": 106,
+          "miss": 86,
+          "unresolved": 8
+        },
+        "total": 201
+      },
+      {
+        "arm": "half",
+        "category": "pass_int",
+        "expanded": {
+          "bias": -0.098974,
+          "known": 195,
+          "mae": 0.683692,
+          "rmse": 0.86447
+        },
+        "original": {
+          "bias": -0.384604,
+          "known": 139,
+          "mae": 0.713381,
+          "rmse": 0.93179
+        },
+        "positive_offense": {
+          "bias": -0.098974,
+          "known": 195,
+          "mae": 0.683692,
+          "rmse": 0.86447
+        },
+        "statistical_sides": {
+          "dnp": 1,
+          "hit": 110,
+          "miss": 84,
+          "unresolved": 6
+        },
+        "total": 201
+      },
+      {
+        "arm": "full",
+        "category": "pass_int",
+        "expanded": {
+          "bias": -0.099487,
+          "known": 195,
+          "mae": 0.687385,
+          "rmse": 0.868698
+        },
+        "original": {
+          "bias": -0.38777,
+          "known": 139,
+          "mae": 0.716115,
+          "rmse": 0.932414
+        },
+        "positive_offense": {
+          "bias": -0.099487,
+          "known": 195,
+          "mae": 0.687385,
+          "rmse": 0.868698
+        },
+        "statistical_sides": {
+          "dnp": 1,
+          "hit": 113,
+          "miss": 82,
+          "unresolved": 5
+        },
+        "total": 201
+      },
+      {
+        "arm": "none",
+        "category": "pass_td",
+        "expanded": {
+          "bias": 0.013436,
+          "known": 195,
+          "mae": 0.91641,
+          "rmse": 1.140283
+        },
+        "original": {
+          "bias": -0.405586,
+          "known": 145,
+          "mae": 0.808759,
+          "rmse": 1.081613
+        },
+        "positive_offense": {
+          "bias": 0.013436,
+          "known": 195,
+          "mae": 0.91641,
+          "rmse": 1.140283
+        },
+        "statistical_sides": {
+          "dnp": 1,
+          "hit": 105,
+          "miss": 90,
+          "unresolved": 5
+        },
+        "total": 201
+      },
+      {
+        "arm": "half",
+        "category": "pass_td",
+        "expanded": {
+          "bias": 0.016718,
+          "known": 195,
+          "mae": 0.931282,
+          "rmse": 1.162986
+        },
+        "original": {
+          "bias": -0.403034,
+          "known": 145,
+          "mae": 0.826897,
+          "rmse": 1.107006
+        },
+        "positive_offense": {
+          "bias": 0.016718,
+          "known": 195,
+          "mae": 0.931282,
+          "rmse": 1.162986
+        },
+        "statistical_sides": {
+          "dnp": 1,
+          "hit": 103,
+          "miss": 91,
+          "unresolved": 6
+        },
+        "total": 201
+      },
+      {
+        "arm": "full",
+        "category": "pass_td",
+        "expanded": {
+          "bias": 0.019538,
+          "known": 195,
+          "mae": 0.954205,
+          "rmse": 1.193491
+        },
+        "original": {
+          "bias": -0.401724,
+          "known": 145,
+          "mae": 0.855241,
+          "rmse": 1.140808
+        },
+        "positive_offense": {
+          "bias": 0.019538,
+          "known": 195,
+          "mae": 0.954205,
+          "rmse": 1.193491
+        },
+        "statistical_sides": {
+          "dnp": 1,
+          "hit": 103,
+          "miss": 87,
+          "unresolved": 10
+        },
+        "total": 201
+      },
+      {
+        "arm": "none",
+        "category": "pass_yd",
+        "expanded": {
+          "bias": 1.908462,
+          "known": 195,
+          "mae": 56.338923,
+          "rmse": 72.392501
+        },
+        "original": {
+          "bias": -0.404145,
+          "known": 193,
+          "mae": 54.590363,
+          "rmse": 69.030438
+        },
+        "positive_offense": {
+          "bias": 1.908462,
+          "known": 195,
+          "mae": 56.338923,
+          "rmse": 72.392501
+        },
+        "statistical_sides": {
+          "dnp": 1,
+          "hit": 105,
+          "miss": 90,
+          "unresolved": 5
+        },
+        "total": 201
+      },
+      {
+        "arm": "half",
+        "category": "pass_yd",
+        "expanded": {
+          "bias": 1.602154,
+          "known": 195,
+          "mae": 57.960513,
+          "rmse": 74.101437
+        },
+        "original": {
+          "bias": -0.790622,
+          "known": 193,
+          "mae": 56.151762,
+          "rmse": 70.583334
+        },
+        "positive_offense": {
+          "bias": 1.602154,
+          "known": 195,
+          "mae": 57.960513,
+          "rmse": 74.101437
+        },
+        "statistical_sides": {
+          "dnp": 1,
+          "hit": 102,
+          "miss": 93,
+          "unresolved": 5
+        },
+        "total": 201
+      },
+      {
+        "arm": "full",
+        "category": "pass_yd",
+        "expanded": {
+          "bias": 1.329641,
+          "known": 195,
+          "mae": 60.330667,
+          "rmse": 76.646203
+        },
+        "original": {
+          "bias": -1.143005,
+          "known": 193,
+          "mae": 58.46943,
+          "rmse": 73.022038
+        },
+        "positive_offense": {
+          "bias": 1.329641,
+          "known": 195,
+          "mae": 60.330667,
+          "rmse": 76.646203
+        },
+        "statistical_sides": {
+          "dnp": 1,
+          "hit": 103,
+          "miss": 92,
+          "unresolved": 5
+        },
+        "total": 201
+      },
+      {
+        "arm": "none",
+        "category": "rec",
+        "expanded": {
+          "bias": -0.176331,
+          "known": 1848,
+          "mae": 1.188214,
+          "rmse": 1.655709
+        },
+        "original": {
+          "bias": -0.525407,
+          "known": 1339,
+          "mae": 1.357849,
+          "rmse": 1.80754
+        },
+        "positive_offense": {
+          "bias": -0.1929,
+          "known": 1762,
+          "mae": 1.238246,
+          "rmse": 1.69439
+        },
+        "statistical_sides": {
+          "dnp": 4,
+          "hit": 1090,
+          "miss": 747,
+          "unresolved": 509
+        },
+        "total": 2350
+      },
+      {
+        "arm": "half",
+        "category": "rec",
+        "expanded": {
+          "bias": -0.182895,
+          "known": 1848,
+          "mae": 1.194464,
+          "rmse": 1.658784
+        },
+        "original": {
+          "bias": -0.538693,
+          "known": 1339,
+          "mae": 1.362248,
+          "rmse": 1.807345
+        },
+        "positive_offense": {
+          "bias": -0.2,
+          "known": 1762,
+          "mae": 1.244586,
+          "rmse": 1.697425
+        },
+        "statistical_sides": {
+          "dnp": 4,
+          "hit": 1071,
+          "miss": 758,
+          "unresolved": 517
+        },
+        "total": 2350
+      },
+      {
+        "arm": "full",
+        "category": "rec",
+        "expanded": {
+          "bias": -0.189448,
+          "known": 1848,
+          "mae": 1.207251,
+          "rmse": 1.673092
+        },
+        "original": {
+          "bias": -0.551979,
+          "known": 1339,
+          "mae": 1.375653,
+          "rmse": 1.820431
+        },
+        "positive_offense": {
+          "bias": -0.207089,
+          "known": 1762,
+          "mae": 1.257781,
+          "rmse": 1.711956
+        },
+        "statistical_sides": {
+          "dnp": 4,
+          "hit": 1057,
+          "miss": 782,
+          "unresolved": 507
+        },
+        "total": 2350
+      },
+      {
+        "arm": "none",
+        "category": "rec_yd",
+        "expanded": {
+          "bias": -1.83803,
+          "known": 1848,
+          "mae": 15.876147,
+          "rmse": 23.774964
+        },
+        "original": {
+          "bias": -5.590302,
+          "known": 1326,
+          "mae": 19.09733,
+          "rmse": 26.934506
+        },
+        "positive_offense": {
+          "bias": -2.015352,
+          "known": 1762,
+          "mae": 16.563422,
+          "rmse": 24.33572
+        },
+        "statistical_sides": {
+          "dnp": 4,
+          "hit": 1016,
+          "miss": 826,
+          "unresolved": 504
+        },
+        "total": 2350
+      },
+      {
+        "arm": "half",
+        "category": "rec_yd",
+        "expanded": {
+          "bias": -1.986255,
+          "known": 1848,
+          "mae": 15.974156,
+          "rmse": 23.892911
+        },
+        "original": {
+          "bias": -5.855626,
+          "known": 1326,
+          "mae": 19.175173,
+          "rmse": 27.033886
+        },
+        "positive_offense": {
+          "bias": -2.169194,
+          "known": 1762,
+          "mae": 16.667832,
+          "rmse": 24.457143
+        },
+        "statistical_sides": {
+          "dnp": 4,
+          "hit": 1003,
+          "miss": 839,
+          "unresolved": 504
+        },
+        "total": 2350
+      },
+      {
+        "arm": "full",
+        "category": "rec_yd",
+        "expanded": {
+          "bias": -2.13474,
+          "known": 1848,
+          "mae": 16.135011,
+          "rmse": 24.154278
+        },
+        "original": {
+          "bias": -6.121252,
+          "known": 1326,
+          "mae": 19.340664,
+          "rmse": 27.298066
+        },
+        "positive_offense": {
+          "bias": -2.323314,
+          "known": 1762,
+          "mae": 16.83815,
+          "rmse": 24.725449
+        },
+        "statistical_sides": {
+          "dnp": 4,
+          "hit": 942,
+          "miss": 899,
+          "unresolved": 505
+        },
+        "total": 2350
+      },
+      {
+        "arm": "none",
+        "category": "rush_att",
+        "expanded": {
+          "bias": -0.550439,
+          "known": 524,
+          "mae": 3.309027,
+          "rmse": 4.745414
+        },
+        "original": {
+          "bias": -0.88114,
+          "known": 430,
+          "mae": 3.822023,
+          "rmse": 5.18218
+        },
+        "positive_offense": {
+          "bias": -0.672662,
+          "known": 477,
+          "mae": 3.567086,
+          "rmse": 4.961519
+        },
+        "statistical_sides": {
+          "dnp": 1,
+          "hit": 306,
+          "miss": 216,
+          "unresolved": 119
+        },
+        "total": 642
+      },
+      {
+        "arm": "half",
+        "category": "rush_att",
+        "expanded": {
+          "bias": -0.568645,
+          "known": 524,
+          "mae": 3.320019,
+          "rmse": 4.752186
+        },
+        "original": {
+          "bias": -0.905581,
+          "known": 430,
+          "mae": 3.833163,
+          "rmse": 5.189329
+        },
+        "positive_offense": {
+          "bias": -0.692914,
+          "known": 477,
+          "mae": 3.57891,
+          "rmse": 4.968854
+        },
+        "statistical_sides": {
+          "dnp": 1,
+          "hit": 295,
+          "miss": 228,
+          "unresolved": 118
+        },
+        "total": 642
+      },
+      {
+        "arm": "full",
+        "category": "rush_att",
+        "expanded": {
+          "bias": -0.58708,
+          "known": 524,
+          "mae": 3.36437,
+          "rmse": 4.793679
+        },
+        "original": {
+          "bias": -0.930047,
+          "known": 430,
+          "mae": 3.885209,
+          "rmse": 5.234898
+        },
+        "positive_offense": {
+          "bias": -0.713291,
+          "known": 477,
+          "mae": 3.627505,
+          "rmse": 5.01258
+        },
+        "statistical_sides": {
+          "dnp": 1,
+          "hit": 284,
+          "miss": 237,
+          "unresolved": 120
+        },
+        "total": 642
+      },
+      {
+        "arm": "none",
+        "category": "rush_rec_yd",
+        "expanded": {
+          "bias": -3.115422,
+          "known": 1245,
+          "mae": 22.25102,
+          "rmse": 31.804242
+        },
+        "original": {
+          "bias": -10.438733,
+          "known": 371,
+          "mae": 28.109892,
+          "rmse": 38.468674
+        },
+        "positive_offense": {
+          "bias": -3.558666,
+          "known": 1169,
+          "mae": 23.45692,
+          "rmse": 32.787902
+        },
+        "statistical_sides": {
+          "dnp": 4,
+          "hit": 644,
+          "miss": 597,
+          "unresolved": 229
+        },
+        "total": 1474
+      },
+      {
+        "arm": "half",
+        "category": "rush_rec_yd",
+        "expanded": {
+          "bias": -3.222434,
+          "known": 1245,
+          "mae": 22.339574,
+          "rmse": 31.964597
+        },
+        "original": {
+          "bias": -10.660162,
+          "known": 371,
+          "mae": 28.372237,
+          "rmse": 38.774008
+        },
+        "positive_offense": {
+          "bias": -3.671163,
+          "known": 1169,
+          "mae": 23.552703,
+          "rmse": 32.954129
+        },
+        "statistical_sides": {
+          "dnp": 4,
+          "hit": 645,
+          "miss": 598,
+          "unresolved": 227
+        },
+        "total": 1474
+      },
+      {
+        "arm": "full",
+        "category": "rush_rec_yd",
+        "expanded": {
+          "bias": -3.329237,
+          "known": 1245,
+          "mae": 22.501992,
+          "rmse": 32.287558
+        },
+        "original": {
+          "bias": -10.879973,
+          "known": 371,
+          "mae": 28.783369,
+          "rmse": 39.283099
+        },
+        "positive_offense": {
+          "bias": -3.783473,
+          "known": 1169,
+          "mae": 23.727117,
+          "rmse": 33.28799
+        },
+        "statistical_sides": {
+          "dnp": 4,
+          "hit": 580,
+          "miss": 656,
+          "unresolved": 234
+        },
+        "total": 1474
+      },
+      {
+        "arm": "none",
+        "category": "rush_yd",
+        "expanded": {
+          "bias": -0.27096,
+          "known": 719,
+          "mae": 17.389597,
+          "rmse": 25.661228
+        },
+        "original": {
+          "bias": -1.640791,
+          "known": 594,
+          "mae": 19.736212,
+          "rmse": 27.842742
+        },
+        "positive_offense": {
+          "bias": -0.468185,
+          "known": 672,
+          "mae": 18.42756,
+          "rmse": 26.524658
+        },
+        "statistical_sides": {
+          "dnp": 2,
+          "hit": 375,
+          "miss": 342,
+          "unresolved": 124
+        },
+        "total": 843
+      },
+      {
+        "arm": "half",
+        "category": "rush_yd",
+        "expanded": {
+          "bias": -0.270083,
+          "known": 719,
+          "mae": 17.525967,
+          "rmse": 25.871716
+        },
+        "original": {
+          "bias": -1.660758,
+          "known": 594,
+          "mae": 19.880253,
+          "rmse": 28.062314
+        },
+        "positive_offense": {
+          "bias": -0.470878,
+          "known": 672,
+          "mae": 18.569836,
+          "rmse": 26.741501
+        },
+        "statistical_sides": {
+          "dnp": 2,
+          "hit": 371,
+          "miss": 347,
+          "unresolved": 123
+        },
+        "total": 843
+      },
+      {
+        "arm": "full",
+        "category": "rush_yd",
+        "expanded": {
+          "bias": -0.268762,
+          "known": 719,
+          "mae": 17.73338,
+          "rmse": 26.280422
+        },
+        "original": {
+          "bias": -1.680185,
+          "known": 594,
+          "mae": 20.110286,
+          "rmse": 28.500218
+        },
+        "positive_offense": {
+          "bias": -0.473185,
+          "known": 672,
+          "mae": 18.788036,
+          "rmse": 27.163277
+        },
+        "statistical_sides": {
+          "dnp": 2,
+          "hit": 354,
+          "miss": 363,
+          "unresolved": 124
+        },
+        "total": 843
+      }
+    ],
+    "expanded_frozen_lists": [
+      {
+        "arm": "0",
+        "legs": 12,
+        "newly_resolved": 0,
+        "original": {
+          "hit": 6,
+          "miss": 6
+        },
+        "original_first_six": {
+          "hit": 2,
+          "miss": 4
+        },
+        "reviewed": {
+          "hit": 6,
+          "miss": 6
+        },
+        "reviewed_first_six": {
+          "hit": 2,
+          "miss": 4
+        },
+        "side": "over",
+        "week": 9
+      },
+      {
+        "arm": "0",
+        "legs": 12,
+        "newly_resolved": 1,
+        "original": {
+          "hit": 9,
+          "miss": 2,
+          "unresolved": 1
+        },
+        "original_first_six": {
+          "hit": 5,
+          "miss": 1
+        },
+        "reviewed": {
+          "hit": 10,
+          "miss": 2
+        },
+        "reviewed_first_six": {
+          "hit": 5,
+          "miss": 1
+        },
+        "side": "under",
+        "week": 9
+      },
+      {
+        "arm": "0.5",
+        "legs": 12,
+        "newly_resolved": 1,
+        "original": {
+          "hit": 5,
+          "miss": 6,
+          "unresolved": 1
+        },
+        "original_first_six": {
+          "hit": 3,
+          "miss": 3
+        },
+        "reviewed": {
+          "dnp": 1,
+          "hit": 5,
+          "miss": 6
+        },
+        "reviewed_first_six": {
+          "hit": 3,
+          "miss": 3
+        },
+        "side": "over",
+        "week": 9
+      },
+      {
+        "arm": "0.5",
+        "legs": 12,
+        "newly_resolved": 2,
+        "original": {
+          "hit": 8,
+          "miss": 2,
+          "unresolved": 2
+        },
+        "original_first_six": {
+          "hit": 5,
+          "miss": 1
+        },
+        "reviewed": {
+          "hit": 10,
+          "miss": 2
+        },
+        "reviewed_first_six": {
+          "hit": 5,
+          "miss": 1
+        },
+        "side": "under",
+        "week": 9
+      },
+      {
+        "arm": "1",
+        "legs": 12,
+        "newly_resolved": 2,
+        "original": {
+          "hit": 5,
+          "miss": 5,
+          "unresolved": 2
+        },
+        "original_first_six": {
+          "hit": 2,
+          "miss": 3,
+          "unresolved": 1
+        },
+        "reviewed": {
+          "dnp": 1,
+          "hit": 5,
+          "miss": 6
+        },
+        "reviewed_first_six": {
+          "dnp": 1,
+          "hit": 2,
+          "miss": 3
+        },
+        "side": "over",
+        "week": 9
+      },
+      {
+        "arm": "1",
+        "legs": 12,
+        "newly_resolved": 1,
+        "original": {
+          "hit": 10,
+          "miss": 1,
+          "unresolved": 1
+        },
+        "original_first_six": {
+          "hit": 5,
+          "miss": 1
+        },
+        "reviewed": {
+          "hit": 11,
+          "miss": 1
+        },
+        "reviewed_first_six": {
+          "hit": 5,
+          "miss": 1
+        },
+        "side": "under",
+        "week": 9
+      },
+      {
+        "arm": "0",
+        "legs": 12,
+        "newly_resolved": 0,
+        "original": {
+          "hit": 8,
+          "miss": 4
+        },
+        "original_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "reviewed": {
+          "hit": 8,
+          "miss": 4
+        },
+        "reviewed_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "side": "over",
+        "week": 10
+      },
+      {
+        "arm": "0",
+        "legs": 12,
+        "newly_resolved": 2,
+        "original": {
+          "hit": 5,
+          "miss": 5,
+          "unresolved": 2
+        },
+        "original_first_six": {
+          "hit": 3,
+          "miss": 3
+        },
+        "reviewed": {
+          "dnp": 1,
+          "hit": 6,
+          "miss": 5
+        },
+        "reviewed_first_six": {
+          "hit": 3,
+          "miss": 3
+        },
+        "side": "under",
+        "week": 10
+      },
+      {
+        "arm": "0.5",
+        "legs": 12,
+        "newly_resolved": 1,
+        "original": {
+          "hit": 7,
+          "miss": 4,
+          "unresolved": 1
+        },
+        "original_first_six": {
+          "hit": 2,
+          "miss": 3,
+          "unresolved": 1
+        },
+        "reviewed": {
+          "hit": 7,
+          "miss": 5
+        },
+        "reviewed_first_six": {
+          "hit": 2,
+          "miss": 4
+        },
+        "side": "over",
+        "week": 10
+      },
+      {
+        "arm": "0.5",
+        "legs": 12,
+        "newly_resolved": 1,
+        "original": {
+          "hit": 8,
+          "miss": 3,
+          "unresolved": 1
+        },
+        "original_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "reviewed": {
+          "dnp": 1,
+          "hit": 8,
+          "miss": 3
+        },
+        "reviewed_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "side": "under",
+        "week": 10
+      },
+      {
+        "arm": "1",
+        "legs": 12,
+        "newly_resolved": 1,
+        "original": {
+          "hit": 7,
+          "miss": 4,
+          "unresolved": 1
+        },
+        "original_first_six": {
+          "hit": 2,
+          "miss": 3,
+          "unresolved": 1
+        },
+        "reviewed": {
+          "hit": 7,
+          "miss": 5
+        },
+        "reviewed_first_six": {
+          "hit": 2,
+          "miss": 4
+        },
+        "side": "over",
+        "week": 10
+      },
+      {
+        "arm": "1",
+        "legs": 12,
+        "newly_resolved": 1,
+        "original": {
+          "hit": 7,
+          "miss": 4,
+          "unresolved": 1
+        },
+        "original_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "reviewed": {
+          "dnp": 1,
+          "hit": 7,
+          "miss": 4
+        },
+        "reviewed_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "side": "under",
+        "week": 10
+      },
+      {
+        "arm": "0",
+        "legs": 12,
+        "newly_resolved": 0,
+        "original": {
+          "hit": 4,
+          "miss": 8
+        },
+        "original_first_six": {
+          "hit": 2,
+          "miss": 4
+        },
+        "reviewed": {
+          "hit": 4,
+          "miss": 8
+        },
+        "reviewed_first_six": {
+          "hit": 2,
+          "miss": 4
+        },
+        "side": "over",
+        "week": 11
+      },
+      {
+        "arm": "0",
+        "legs": 12,
+        "newly_resolved": 0,
+        "original": {
+          "hit": 6,
+          "miss": 6
+        },
+        "original_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "reviewed": {
+          "hit": 6,
+          "miss": 6
+        },
+        "reviewed_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "side": "under",
+        "week": 11
+      },
+      {
+        "arm": "0.5",
+        "legs": 12,
+        "newly_resolved": 2,
+        "original": {
+          "hit": 5,
+          "miss": 5,
+          "unresolved": 2
+        },
+        "original_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "reviewed": {
+          "hit": 5,
+          "miss": 7
+        },
+        "reviewed_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "side": "over",
+        "week": 11
+      },
+      {
+        "arm": "0.5",
+        "legs": 12,
+        "newly_resolved": 0,
+        "original": {
+          "hit": 6,
+          "miss": 6
+        },
+        "original_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "reviewed": {
+          "hit": 6,
+          "miss": 6
+        },
+        "reviewed_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "side": "under",
+        "week": 11
+      },
+      {
+        "arm": "1",
+        "legs": 12,
+        "newly_resolved": 1,
+        "original": {
+          "hit": 7,
+          "miss": 4,
+          "unresolved": 1
+        },
+        "original_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "reviewed": {
+          "hit": 7,
+          "miss": 5
+        },
+        "reviewed_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "side": "over",
+        "week": 11
+      },
+      {
+        "arm": "1",
+        "legs": 12,
+        "newly_resolved": 0,
+        "original": {
+          "hit": 8,
+          "miss": 4
+        },
+        "original_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "reviewed": {
+          "hit": 8,
+          "miss": 4
+        },
+        "reviewed_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "side": "under",
+        "week": 11
+      },
+      {
+        "arm": "0",
+        "legs": 12,
+        "newly_resolved": 0,
+        "original": {
+          "dnp": 1,
+          "hit": 9,
+          "miss": 2
+        },
+        "original_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "reviewed": {
+          "dnp": 1,
+          "hit": 9,
+          "miss": 2
+        },
+        "reviewed_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "side": "over",
+        "week": 12
+      },
+      {
+        "arm": "0",
+        "legs": 12,
+        "newly_resolved": 0,
+        "original": {
+          "hit": 11,
+          "miss": 1
+        },
+        "original_first_six": {
+          "hit": 6
+        },
+        "reviewed": {
+          "hit": 11,
+          "miss": 1
+        },
+        "reviewed_first_six": {
+          "hit": 6
+        },
+        "side": "under",
+        "week": 12
+      },
+      {
+        "arm": "0.5",
+        "legs": 12,
+        "newly_resolved": 0,
+        "original": {
+          "dnp": 1,
+          "hit": 6,
+          "miss": 5
+        },
+        "original_first_six": {
+          "dnp": 1,
+          "hit": 3,
+          "miss": 2
+        },
+        "reviewed": {
+          "dnp": 1,
+          "hit": 6,
+          "miss": 5
+        },
+        "reviewed_first_six": {
+          "dnp": 1,
+          "hit": 3,
+          "miss": 2
+        },
+        "side": "over",
+        "week": 12
+      },
+      {
+        "arm": "0.5",
+        "legs": 12,
+        "newly_resolved": 0,
+        "original": {
+          "hit": 12
+        },
+        "original_first_six": {
+          "hit": 6
+        },
+        "reviewed": {
+          "hit": 12
+        },
+        "reviewed_first_six": {
+          "hit": 6
+        },
+        "side": "under",
+        "week": 12
+      },
+      {
+        "arm": "1",
+        "legs": 12,
+        "newly_resolved": 1,
+        "original": {
+          "dnp": 1,
+          "hit": 5,
+          "miss": 5,
+          "unresolved": 1
+        },
+        "original_first_six": {
+          "hit": 3,
+          "miss": 3
+        },
+        "reviewed": {
+          "dnp": 2,
+          "hit": 5,
+          "miss": 5
+        },
+        "reviewed_first_six": {
+          "hit": 3,
+          "miss": 3
+        },
+        "side": "over",
+        "week": 12
+      },
+      {
+        "arm": "1",
+        "legs": 12,
+        "newly_resolved": 1,
+        "original": {
+          "hit": 11,
+          "unresolved": 1
+        },
+        "original_first_six": {
+          "hit": 6
+        },
+        "reviewed": {
+          "dnp": 1,
+          "hit": 11
+        },
+        "reviewed_first_six": {
+          "hit": 6
+        },
+        "side": "under",
+        "week": 12
+      }
+    ],
+    "extended_appearance": {
+      "additional_dnp_assertions": 17,
+      "by_appearance": {
+        "Explicit final offensive play, snap count unknown": 4,
+        "Nonoffensive snaps only": 338
+      },
+      "documented_dnp_player_games": 4,
+      "extra_numeric_outcomes": 342,
+      "extra_numeric_zeros": 341,
+      "known_statistical_outcomes": 7159,
+      "statistical_dnps": 20,
+      "unresolved": 1485
+    },
+    "extended_unresolved_reasons": [
+      {
+        "reason": "Missing stable player/event map",
+        "source_scope": "archive-only target",
+        "unresolved": 5
+      },
+      {
+        "reason": "Missing unambiguous event/roster binding",
+        "source_scope": "archive-only target",
+        "unresolved": 54
+      },
+      {
+        "reason": "No exact external player-game box",
+        "source_scope": "archive-only target",
+        "unresolved": 699
+      },
+      {
+        "reason": "Missing stable player/event map",
+        "source_scope": "retained player game",
+        "unresolved": 7
+      },
+      {
+        "reason": "No exact external player-game box",
+        "source_scope": "retained player game",
+        "unresolved": 718
+      },
+      {
+        "reason": "Positive offensive participation unresolved",
+        "source_scope": "retained player game",
+        "unresolved": 2
+      }
+    ],
+    "fixed_arms": [
+      {
+        "after": {
+          "bias": 0.488821,
+          "known": 195,
+          "mae": 6.853436,
+          "rmse": 8.782573
+        },
+        "arm": "none",
+        "before": {
+          "bias": 0.488821,
+          "known": 195,
+          "mae": 6.853436,
+          "rmse": 8.782573
+        },
+        "category": "pass_att",
+        "common_known_forecast_or_outcome_changes": 0,
+        "newly_resolved_statistical_sides": {},
+        "total": 201
+      },
+      {
+        "after": {
+          "bias": 0.386462,
+          "known": 195,
+          "mae": 6.798256,
+          "rmse": 8.800604
+        },
+        "arm": "half",
+        "before": {
+          "bias": 0.386462,
+          "known": 195,
+          "mae": 6.798256,
+          "rmse": 8.800604
+        },
+        "category": "pass_att",
+        "common_known_forecast_or_outcome_changes": 0,
+        "newly_resolved_statistical_sides": {},
+        "total": 201
+      },
+      {
+        "after": {
+          "bias": 0.283385,
+          "known": 195,
+          "mae": 6.801538,
+          "rmse": 8.93336
+        },
+        "arm": "full",
+        "before": {
+          "bias": 0.283385,
+          "known": 195,
+          "mae": 6.801538,
+          "rmse": 8.93336
+        },
+        "category": "pass_att",
+        "common_known_forecast_or_outcome_changes": 0,
+        "newly_resolved_statistical_sides": {},
+        "total": 201
+      },
+      {
+        "after": {
+          "bias": 0.550308,
+          "known": 195,
+          "mae": 4.712564,
+          "rmse": 6.049188
+        },
+        "arm": "none",
+        "before": {
+          "bias": 0.352694,
+          "known": 193,
+          "mae": 4.558083,
+          "rmse": 5.742823
+        },
+        "category": "pass_cmp",
+        "common_known_forecast_or_outcome_changes": 0,
+        "newly_resolved_statistical_sides": {
+          "hit": 1,
+          "miss": 1
+        },
+        "total": 201
+      },
+      {
+        "after": {
+          "bias": 0.487077,
+          "known": 195,
+          "mae": 4.697333,
+          "rmse": 6.083942
+        },
+        "arm": "half",
+        "before": {
+          "bias": 0.278705,
+          "known": 193,
+          "mae": 4.532591,
+          "rmse": 5.744322
+        },
+        "category": "pass_cmp",
+        "common_known_forecast_or_outcome_changes": 0,
+        "newly_resolved_statistical_sides": {
+          "hit": 1,
+          "miss": 1
+        },
+        "total": 201
+      },
+      {
+        "after": {
+          "bias": 0.424051,
+          "known": 195,
+          "mae": 4.748462,
+          "rmse": 6.204629
+        },
+        "arm": "full",
+        "before": {
+          "bias": 0.20487,
+          "known": 193,
+          "mae": 4.574093,
+          "rmse": 5.836457
+        },
+        "category": "pass_cmp",
+        "common_known_forecast_or_outcome_changes": 0,
+        "newly_resolved_statistical_sides": {
+          "miss": 2
+        },
+        "total": 201
+      },
+      {
+        "after": {
+          "bias": -0.097692,
+          "known": 195,
+          "mae": 0.681282,
+          "rmse": 0.862
+        },
+        "arm": "none",
+        "before": {
+          "bias": -0.380863,
+          "known": 139,
+          "mae": 0.711942,
+          "rmse": 0.9324
+        },
+        "category": "pass_int",
+        "common_known_forecast_or_outcome_changes": 0,
+        "newly_resolved_statistical_sides": {
+          "hit": 24,
+          "miss": 31,
+          "unresolved": 1
+        },
+        "total": 201
+      },
+      {
+        "after": {
+          "bias": -0.098974,
+          "known": 195,
+          "mae": 0.683692,
+          "rmse": 0.86447
+        },
+        "arm": "half",
+        "before": {
+          "bias": -0.384604,
+          "known": 139,
+          "mae": 0.713381,
+          "rmse": 0.93179
+        },
+        "category": "pass_int",
+        "common_known_forecast_or_outcome_changes": 0,
+        "newly_resolved_statistical_sides": {
+          "hit": 27,
+          "miss": 28,
+          "unresolved": 1
+        },
+        "total": 201
+      },
+      {
+        "after": {
+          "bias": -0.099487,
+          "known": 195,
+          "mae": 0.687385,
+          "rmse": 0.868698
+        },
+        "arm": "full",
+        "before": {
+          "bias": -0.38777,
+          "known": 139,
+          "mae": 0.716115,
+          "rmse": 0.932414
+        },
+        "category": "pass_int",
+        "common_known_forecast_or_outcome_changes": 0,
+        "newly_resolved_statistical_sides": {
+          "hit": 27,
+          "miss": 29
+        },
+        "total": 201
+      },
+      {
+        "after": {
+          "bias": 0.013436,
+          "known": 195,
+          "mae": 0.91641,
+          "rmse": 1.140283
+        },
+        "arm": "none",
+        "before": {
+          "bias": -0.405586,
+          "known": 145,
+          "mae": 0.808759,
+          "rmse": 1.081613
+        },
+        "category": "pass_td",
+        "common_known_forecast_or_outcome_changes": 0,
+        "newly_resolved_statistical_sides": {
+          "hit": 22,
+          "miss": 28
+        },
+        "total": 201
+      },
+      {
+        "after": {
+          "bias": 0.016718,
+          "known": 195,
+          "mae": 0.931282,
+          "rmse": 1.162986
+        },
+        "arm": "half",
+        "before": {
+          "bias": -0.403034,
+          "known": 145,
+          "mae": 0.826897,
+          "rmse": 1.107006
+        },
+        "category": "pass_td",
+        "common_known_forecast_or_outcome_changes": 0,
+        "newly_resolved_statistical_sides": {
+          "hit": 22,
+          "miss": 28
+        },
+        "total": 201
+      },
+      {
+        "after": {
+          "bias": 0.019538,
+          "known": 195,
+          "mae": 0.954205,
+          "rmse": 1.193491
+        },
+        "arm": "full",
+        "before": {
+          "bias": -0.401724,
+          "known": 145,
+          "mae": 0.855241,
+          "rmse": 1.140808
+        },
+        "category": "pass_td",
+        "common_known_forecast_or_outcome_changes": 0,
+        "newly_resolved_statistical_sides": {
+          "hit": 22,
+          "miss": 27,
+          "unresolved": 1
+        },
+        "total": 201
+      },
+      {
+        "after": {
+          "bias": 1.908462,
+          "known": 195,
+          "mae": 56.338923,
+          "rmse": 72.392501
+        },
+        "arm": "none",
+        "before": {
+          "bias": -0.404145,
+          "known": 193,
+          "mae": 54.590363,
+          "rmse": 69.030438
+        },
+        "category": "pass_yd",
+        "common_known_forecast_or_outcome_changes": 0,
+        "newly_resolved_statistical_sides": {
+          "hit": 1,
+          "miss": 1
+        },
+        "total": 201
+      },
+      {
+        "after": {
+          "bias": 1.602154,
+          "known": 195,
+          "mae": 57.960513,
+          "rmse": 74.101437
+        },
+        "arm": "half",
+        "before": {
+          "bias": -0.790622,
+          "known": 193,
+          "mae": 56.151762,
+          "rmse": 70.583334
+        },
+        "category": "pass_yd",
+        "common_known_forecast_or_outcome_changes": 0,
+        "newly_resolved_statistical_sides": {
+          "hit": 1,
+          "miss": 1
+        },
+        "total": 201
+      },
+      {
+        "after": {
+          "bias": 1.329641,
+          "known": 195,
+          "mae": 60.330667,
+          "rmse": 76.646203
+        },
+        "arm": "full",
+        "before": {
+          "bias": -1.143005,
+          "known": 193,
+          "mae": 58.46943,
+          "rmse": 73.022038
+        },
+        "category": "pass_yd",
+        "common_known_forecast_or_outcome_changes": 0,
+        "newly_resolved_statistical_sides": {
+          "hit": 1,
+          "miss": 1
+        },
+        "total": 201
+      },
+      {
+        "after": {
+          "bias": -0.1929,
+          "known": 1762,
+          "mae": 1.238246,
+          "rmse": 1.69439
+        },
+        "arm": "none",
+        "before": {
+          "bias": -0.525407,
+          "known": 1339,
+          "mae": 1.357849,
+          "rmse": 1.80754
+        },
+        "category": "rec",
+        "common_known_forecast_or_outcome_changes": 0,
+        "newly_resolved_statistical_sides": {
+          "hit": 287,
+          "miss": 134,
+          "unresolved": 2
+        },
+        "total": 2350
+      },
+      {
+        "after": {
+          "bias": -0.2,
+          "known": 1762,
+          "mae": 1.244586,
+          "rmse": 1.697425
+        },
+        "arm": "half",
+        "before": {
+          "bias": -0.538693,
+          "known": 1339,
+          "mae": 1.362248,
+          "rmse": 1.807345
+        },
+        "category": "rec",
+        "common_known_forecast_or_outcome_changes": 0,
+        "newly_resolved_statistical_sides": {
+          "hit": 283,
+          "miss": 135,
+          "unresolved": 5
+        },
+        "total": 2350
+      },
+      {
+        "after": {
+          "bias": -0.207089,
+          "known": 1762,
+          "mae": 1.257781,
+          "rmse": 1.711956
+        },
+        "arm": "full",
+        "before": {
+          "bias": -0.551979,
+          "known": 1339,
+          "mae": 1.375653,
+          "rmse": 1.820431
+        },
+        "category": "rec",
+        "common_known_forecast_or_outcome_changes": 0,
+        "newly_resolved_statistical_sides": {
+          "hit": 279,
+          "miss": 140,
+          "unresolved": 4
+        },
+        "total": 2350
+      },
+      {
+        "after": {
+          "bias": -2.015352,
+          "known": 1762,
+          "mae": 16.563422,
+          "rmse": 24.33572
+        },
+        "arm": "none",
+        "before": {
+          "bias": -5.590302,
+          "known": 1326,
+          "mae": 19.09733,
+          "rmse": 26.934506
+        },
+        "category": "rec_yd",
+        "common_known_forecast_or_outcome_changes": 0,
+        "newly_resolved_statistical_sides": {
+          "hit": 226,
+          "miss": 209,
+          "unresolved": 1
+        },
+        "total": 2350
+      },
+      {
+        "after": {
+          "bias": -2.169194,
+          "known": 1762,
+          "mae": 16.667832,
+          "rmse": 24.457143
+        },
+        "arm": "half",
+        "before": {
+          "bias": -5.855626,
+          "known": 1326,
+          "mae": 19.175173,
+          "rmse": 27.033886
+        },
+        "category": "rec_yd",
+        "common_known_forecast_or_outcome_changes": 0,
+        "newly_resolved_statistical_sides": {
+          "hit": 215,
+          "miss": 219,
+          "unresolved": 2
+        },
+        "total": 2350
+      },
+      {
+        "after": {
+          "bias": -2.323314,
+          "known": 1762,
+          "mae": 16.83815,
+          "rmse": 24.725449
+        },
+        "arm": "full",
+        "before": {
+          "bias": -6.121252,
+          "known": 1326,
+          "mae": 19.340664,
+          "rmse": 27.298066
+        },
+        "category": "rec_yd",
+        "common_known_forecast_or_outcome_changes": 0,
+        "newly_resolved_statistical_sides": {
+          "hit": 208,
+          "miss": 227,
+          "unresolved": 1
+        },
+        "total": 2350
+      },
+      {
+        "after": {
+          "bias": -0.672662,
+          "known": 477,
+          "mae": 3.567086,
+          "rmse": 4.961519
+        },
+        "arm": "none",
+        "before": {
+          "bias": -0.88114,
+          "known": 430,
+          "mae": 3.822023,
+          "rmse": 5.18218
+        },
+        "category": "rush_att",
+        "common_known_forecast_or_outcome_changes": 0,
+        "newly_resolved_statistical_sides": {
+          "hit": 35,
+          "miss": 12
+        },
+        "total": 642
+      },
+      {
+        "after": {
+          "bias": -0.692914,
+          "known": 477,
+          "mae": 3.57891,
+          "rmse": 4.968854
+        },
+        "arm": "half",
+        "before": {
+          "bias": -0.905581,
+          "known": 430,
+          "mae": 3.833163,
+          "rmse": 5.189329
+        },
+        "category": "rush_att",
+        "common_known_forecast_or_outcome_changes": 0,
+        "newly_resolved_statistical_sides": {
+          "hit": 35,
+          "miss": 12
+        },
+        "total": 642
+      },
+      {
+        "after": {
+          "bias": -0.713291,
+          "known": 477,
+          "mae": 3.627505,
+          "rmse": 5.01258
+        },
+        "arm": "full",
+        "before": {
+          "bias": -0.930047,
+          "known": 430,
+          "mae": 3.885209,
+          "rmse": 5.234898
+        },
+        "category": "rush_att",
+        "common_known_forecast_or_outcome_changes": 0,
+        "newly_resolved_statistical_sides": {
+          "hit": 37,
+          "miss": 9,
+          "unresolved": 1
+        },
+        "total": 642
+      },
+      {
+        "after": {
+          "bias": -3.558666,
+          "known": 1169,
+          "mae": 23.45692,
+          "rmse": 32.787902
+        },
+        "arm": "none",
+        "before": {
+          "bias": -10.438733,
+          "known": 371,
+          "mae": 28.109892,
+          "rmse": 38.468674
+        },
+        "category": "rush_rec_yd",
+        "common_known_forecast_or_outcome_changes": 0,
+        "newly_resolved_statistical_sides": {
+          "hit": 414,
+          "miss": 380,
+          "unresolved": 4
+        },
+        "total": 1474
+      },
+      {
+        "after": {
+          "bias": -3.671163,
+          "known": 1169,
+          "mae": 23.552703,
+          "rmse": 32.954129
+        },
+        "arm": "half",
+        "before": {
+          "bias": -10.660162,
+          "known": 371,
+          "mae": 28.372237,
+          "rmse": 38.774008
+        },
+        "category": "rush_rec_yd",
+        "common_known_forecast_or_outcome_changes": 0,
+        "newly_resolved_statistical_sides": {
+          "hit": 418,
+          "miss": 378,
+          "unresolved": 2
+        },
+        "total": 1474
+      },
+      {
+        "after": {
+          "bias": -3.783473,
+          "known": 1169,
+          "mae": 23.727117,
+          "rmse": 33.28799
+        },
+        "arm": "full",
+        "before": {
+          "bias": -10.879973,
+          "known": 371,
+          "mae": 28.783369,
+          "rmse": 39.283099
+        },
+        "category": "rush_rec_yd",
+        "common_known_forecast_or_outcome_changes": 0,
+        "newly_resolved_statistical_sides": {
+          "hit": 380,
+          "miss": 410,
+          "unresolved": 8
+        },
+        "total": 1474
+      },
+      {
+        "after": {
+          "bias": -0.468185,
+          "known": 672,
+          "mae": 18.42756,
+          "rmse": 26.524658
+        },
+        "arm": "none",
+        "before": {
+          "bias": -1.640791,
+          "known": 594,
+          "mae": 19.736212,
+          "rmse": 27.842742
+        },
+        "category": "rush_yd",
+        "common_known_forecast_or_outcome_changes": 0,
+        "newly_resolved_statistical_sides": {
+          "hit": 31,
+          "miss": 46,
+          "unresolved": 1
+        },
+        "total": 843
+      },
+      {
+        "after": {
+          "bias": -0.470878,
+          "known": 672,
+          "mae": 18.569836,
+          "rmse": 26.741501
+        },
+        "arm": "half",
+        "before": {
+          "bias": -1.660758,
+          "known": 594,
+          "mae": 19.880253,
+          "rmse": 28.062314
+        },
+        "category": "rush_yd",
+        "common_known_forecast_or_outcome_changes": 0,
+        "newly_resolved_statistical_sides": {
+          "hit": 31,
+          "miss": 46,
+          "unresolved": 1
+        },
+        "total": 843
+      },
+      {
+        "after": {
+          "bias": -0.473185,
+          "known": 672,
+          "mae": 18.788036,
+          "rmse": 27.163277
+        },
+        "arm": "full",
+        "before": {
+          "bias": -1.680185,
+          "known": 594,
+          "mae": 20.110286,
+          "rmse": 28.500218
+        },
+        "category": "rush_yd",
+        "common_known_forecast_or_outcome_changes": 0,
+        "newly_resolved_statistical_sides": {
+          "hit": 32,
+          "miss": 45,
+          "unresolved": 1
+        },
+        "total": 843
+      }
+    ],
+    "frozen_lists": [
+      {
+        "arm": "0",
+        "legs": 12,
+        "newly_resolved": 0,
+        "original": {
+          "hit": 6,
+          "miss": 6
+        },
+        "original_first_six": {
+          "hit": 2,
+          "miss": 4
+        },
+        "reviewed": {
+          "hit": 6,
+          "miss": 6
+        },
+        "reviewed_first_six": {
+          "hit": 2,
+          "miss": 4
+        },
+        "side": "over",
+        "week": 9
+      },
+      {
+        "arm": "0",
+        "legs": 12,
+        "newly_resolved": 1,
+        "original": {
+          "hit": 9,
+          "miss": 2,
+          "unresolved": 1
+        },
+        "original_first_six": {
+          "hit": 5,
+          "miss": 1
+        },
+        "reviewed": {
+          "hit": 10,
+          "miss": 2
+        },
+        "reviewed_first_six": {
+          "hit": 5,
+          "miss": 1
+        },
+        "side": "under",
+        "week": 9
+      },
+      {
+        "arm": "0.5",
+        "legs": 12,
+        "newly_resolved": 0,
+        "original": {
+          "hit": 5,
+          "miss": 6,
+          "unresolved": 1
+        },
+        "original_first_six": {
+          "hit": 3,
+          "miss": 3
+        },
+        "reviewed": {
+          "hit": 5,
+          "miss": 6,
+          "unresolved": 1
+        },
+        "reviewed_first_six": {
+          "hit": 3,
+          "miss": 3
+        },
+        "side": "over",
+        "week": 9
+      },
+      {
+        "arm": "0.5",
+        "legs": 12,
+        "newly_resolved": 2,
+        "original": {
+          "hit": 8,
+          "miss": 2,
+          "unresolved": 2
+        },
+        "original_first_six": {
+          "hit": 5,
+          "miss": 1
+        },
+        "reviewed": {
+          "hit": 10,
+          "miss": 2
+        },
+        "reviewed_first_six": {
+          "hit": 5,
+          "miss": 1
+        },
+        "side": "under",
+        "week": 9
+      },
+      {
+        "arm": "1",
+        "legs": 12,
+        "newly_resolved": 1,
+        "original": {
+          "hit": 5,
+          "miss": 5,
+          "unresolved": 2
+        },
+        "original_first_six": {
+          "hit": 2,
+          "miss": 3,
+          "unresolved": 1
+        },
+        "reviewed": {
+          "hit": 5,
+          "miss": 6,
+          "unresolved": 1
+        },
+        "reviewed_first_six": {
+          "hit": 2,
+          "miss": 3,
+          "unresolved": 1
+        },
+        "side": "over",
+        "week": 9
+      },
+      {
+        "arm": "1",
+        "legs": 12,
+        "newly_resolved": 1,
+        "original": {
+          "hit": 10,
+          "miss": 1,
+          "unresolved": 1
+        },
+        "original_first_six": {
+          "hit": 5,
+          "miss": 1
+        },
+        "reviewed": {
+          "hit": 11,
+          "miss": 1
+        },
+        "reviewed_first_six": {
+          "hit": 5,
+          "miss": 1
+        },
+        "side": "under",
+        "week": 9
+      },
+      {
+        "arm": "0",
+        "legs": 12,
+        "newly_resolved": 0,
+        "original": {
+          "hit": 8,
+          "miss": 4
+        },
+        "original_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "reviewed": {
+          "hit": 8,
+          "miss": 4
+        },
+        "reviewed_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "side": "over",
+        "week": 10
+      },
+      {
+        "arm": "0",
+        "legs": 12,
+        "newly_resolved": 1,
+        "original": {
+          "hit": 5,
+          "miss": 5,
+          "unresolved": 2
+        },
+        "original_first_six": {
+          "hit": 3,
+          "miss": 3
+        },
+        "reviewed": {
+          "hit": 6,
+          "miss": 5,
+          "unresolved": 1
+        },
+        "reviewed_first_six": {
+          "hit": 3,
+          "miss": 3
+        },
+        "side": "under",
+        "week": 10
+      },
+      {
+        "arm": "0.5",
+        "legs": 12,
+        "newly_resolved": 1,
+        "original": {
+          "hit": 7,
+          "miss": 4,
+          "unresolved": 1
+        },
+        "original_first_six": {
+          "hit": 2,
+          "miss": 3,
+          "unresolved": 1
+        },
+        "reviewed": {
+          "hit": 7,
+          "miss": 5
+        },
+        "reviewed_first_six": {
+          "hit": 2,
+          "miss": 4
+        },
+        "side": "over",
+        "week": 10
+      },
+      {
+        "arm": "0.5",
+        "legs": 12,
+        "newly_resolved": 0,
+        "original": {
+          "hit": 8,
+          "miss": 3,
+          "unresolved": 1
+        },
+        "original_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "reviewed": {
+          "hit": 8,
+          "miss": 3,
+          "unresolved": 1
+        },
+        "reviewed_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "side": "under",
+        "week": 10
+      },
+      {
+        "arm": "1",
+        "legs": 12,
+        "newly_resolved": 1,
+        "original": {
+          "hit": 7,
+          "miss": 4,
+          "unresolved": 1
+        },
+        "original_first_six": {
+          "hit": 2,
+          "miss": 3,
+          "unresolved": 1
+        },
+        "reviewed": {
+          "hit": 7,
+          "miss": 5
+        },
+        "reviewed_first_six": {
+          "hit": 2,
+          "miss": 4
+        },
+        "side": "over",
+        "week": 10
+      },
+      {
+        "arm": "1",
+        "legs": 12,
+        "newly_resolved": 0,
+        "original": {
+          "hit": 7,
+          "miss": 4,
+          "unresolved": 1
+        },
+        "original_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "reviewed": {
+          "hit": 7,
+          "miss": 4,
+          "unresolved": 1
+        },
+        "reviewed_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "side": "under",
+        "week": 10
+      },
+      {
+        "arm": "0",
+        "legs": 12,
+        "newly_resolved": 0,
+        "original": {
+          "hit": 4,
+          "miss": 8
+        },
+        "original_first_six": {
+          "hit": 2,
+          "miss": 4
+        },
+        "reviewed": {
+          "hit": 4,
+          "miss": 8
+        },
+        "reviewed_first_six": {
+          "hit": 2,
+          "miss": 4
+        },
+        "side": "over",
+        "week": 11
+      },
+      {
+        "arm": "0",
+        "legs": 12,
+        "newly_resolved": 0,
+        "original": {
+          "hit": 6,
+          "miss": 6
+        },
+        "original_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "reviewed": {
+          "hit": 6,
+          "miss": 6
+        },
+        "reviewed_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "side": "under",
+        "week": 11
+      },
+      {
+        "arm": "0.5",
+        "legs": 12,
+        "newly_resolved": 2,
+        "original": {
+          "hit": 5,
+          "miss": 5,
+          "unresolved": 2
+        },
+        "original_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "reviewed": {
+          "hit": 5,
+          "miss": 7
+        },
+        "reviewed_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "side": "over",
+        "week": 11
+      },
+      {
+        "arm": "0.5",
+        "legs": 12,
+        "newly_resolved": 0,
+        "original": {
+          "hit": 6,
+          "miss": 6
+        },
+        "original_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "reviewed": {
+          "hit": 6,
+          "miss": 6
+        },
+        "reviewed_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "side": "under",
+        "week": 11
+      },
+      {
+        "arm": "1",
+        "legs": 12,
+        "newly_resolved": 1,
+        "original": {
+          "hit": 7,
+          "miss": 4,
+          "unresolved": 1
+        },
+        "original_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "reviewed": {
+          "hit": 7,
+          "miss": 5
+        },
+        "reviewed_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "side": "over",
+        "week": 11
+      },
+      {
+        "arm": "1",
+        "legs": 12,
+        "newly_resolved": 0,
+        "original": {
+          "hit": 8,
+          "miss": 4
+        },
+        "original_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "reviewed": {
+          "hit": 8,
+          "miss": 4
+        },
+        "reviewed_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "side": "under",
+        "week": 11
+      },
+      {
+        "arm": "0",
+        "legs": 12,
+        "newly_resolved": 0,
+        "original": {
+          "dnp": 1,
+          "hit": 9,
+          "miss": 2
+        },
+        "original_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "reviewed": {
+          "dnp": 1,
+          "hit": 9,
+          "miss": 2
+        },
+        "reviewed_first_six": {
+          "hit": 4,
+          "miss": 2
+        },
+        "side": "over",
+        "week": 12
+      },
+      {
+        "arm": "0",
+        "legs": 12,
+        "newly_resolved": 0,
+        "original": {
+          "hit": 11,
+          "miss": 1
+        },
+        "original_first_six": {
+          "hit": 6
+        },
+        "reviewed": {
+          "hit": 11,
+          "miss": 1
+        },
+        "reviewed_first_six": {
+          "hit": 6
+        },
+        "side": "under",
+        "week": 12
+      },
+      {
+        "arm": "0.5",
+        "legs": 12,
+        "newly_resolved": 0,
+        "original": {
+          "dnp": 1,
+          "hit": 6,
+          "miss": 5
+        },
+        "original_first_six": {
+          "dnp": 1,
+          "hit": 3,
+          "miss": 2
+        },
+        "reviewed": {
+          "dnp": 1,
+          "hit": 6,
+          "miss": 5
+        },
+        "reviewed_first_six": {
+          "dnp": 1,
+          "hit": 3,
+          "miss": 2
+        },
+        "side": "over",
+        "week": 12
+      },
+      {
+        "arm": "0.5",
+        "legs": 12,
+        "newly_resolved": 0,
+        "original": {
+          "hit": 12
+        },
+        "original_first_six": {
+          "hit": 6
+        },
+        "reviewed": {
+          "hit": 12
+        },
+        "reviewed_first_six": {
+          "hit": 6
+        },
+        "side": "under",
+        "week": 12
+      },
+      {
+        "arm": "1",
+        "legs": 12,
+        "newly_resolved": 0,
+        "original": {
+          "dnp": 1,
+          "hit": 5,
+          "miss": 5,
+          "unresolved": 1
+        },
+        "original_first_six": {
+          "hit": 3,
+          "miss": 3
+        },
+        "reviewed": {
+          "dnp": 1,
+          "hit": 5,
+          "miss": 5,
+          "unresolved": 1
+        },
+        "reviewed_first_six": {
+          "hit": 3,
+          "miss": 3
+        },
+        "side": "over",
+        "week": 12
+      },
+      {
+        "arm": "1",
+        "legs": 12,
+        "newly_resolved": 0,
+        "original": {
+          "hit": 11,
+          "unresolved": 1
+        },
+        "original_first_six": {
+          "hit": 6
+        },
+        "reviewed": {
+          "hit": 11,
+          "unresolved": 1
+        },
+        "reviewed_first_six": {
+          "hit": 6
+        },
+        "side": "under",
+        "week": 12
+      }
+    ],
+    "unresolved_reasons": [
+      {
+        "reason": "Missing stable player/event map",
+        "source_scope": "archive-only target",
+        "unresolved": 5
+      },
+      {
+        "reason": "Missing unambiguous event/roster binding",
+        "source_scope": "archive-only target",
+        "unresolved": 54
+      },
+      {
+        "reason": "No exact external player-game box",
+        "source_scope": "archive-only target",
+        "unresolved": 716
+      },
+      {
+        "reason": "Missing stable player/event map",
+        "source_scope": "retained player game",
+        "unresolved": 7
+      },
+      {
+        "reason": "No exact external player-game box",
+        "source_scope": "retained player game",
+        "unresolved": 718
+      },
+      {
+        "reason": "Positive offensive participation unresolved",
+        "source_scope": "retained player game",
+        "unresolved": 344
+      }
+    ],
+    "w13_support": {
+      "components": {
+        "OAR-DIAG-v1": 1046,
+        "opportunity-rate-exploratory-v0": 1046
+      },
+      "original": {
+        "OAR-DIAG-v1": 919,
+        "opportunity-rate-exploratory-v0": 656
+      },
+      "six": {
+        "OAR-DIAG-v1": 921,
+        "opportunity-rate-exploratory-v0": 657
+      },
+      "target_sensitivity": {
+        "OAR-DIAG-v1": 1046,
+        "opportunity-rate-exploratory-v0": 1046
+      }
+    }
+  },
+  "participation": {
+    "compatible_later_outcome_keys": 13634,
+    "component_additions": {
+      "off_snp": {
+        "nonzero": 20,
+        "zero": 0
+      },
+      "pass_att": {
+        "nonzero": 0,
+        "zero": 19
+      },
+      "pass_cmp": {
+        "nonzero": 0,
+        "zero": 30
+      },
+      "pass_int": {
+        "nonzero": 0,
+        "zero": 221
+      },
+      "pass_td": {
+        "nonzero": 0,
+        "zero": 136
+      },
+      "pass_yd": {
+        "nonzero": 0,
+        "zero": 32
+      },
+      "rec": {
+        "nonzero": 0,
+        "zero": 872
+      },
+      "rec_td": {
+        "nonzero": 0,
+        "zero": 3333
+      },
+      "rec_tgt": {
+        "nonzero": 0,
+        "zero": 559
+      },
+      "rec_yd": {
+        "nonzero": 0,
+        "zero": 891
+      },
+      "rush_att": {
+        "nonzero": 0,
+        "zero": 1531
+      },
+      "rush_td": {
+        "nonzero": 0,
+        "zero": 3512
+      },
+      "rush_yd": {
+        "nonzero": 0,
+        "zero": 1565
+      }
+    },
+    "corroborated_conflict_cells": 12,
+    "different_values_corroborated_by_final_box": 0,
+    "existing_differing_values_corroborated_by_final_box": 14,
+    "existing_nonmissing_value_disagreements_preserved": {
+      "rec_tgt": 14
+    },
+    "six_player_game_witnesses": 6,
+    "source_conflicts": 12,
+    "unresolved_conflict_cells": 0
+  },
+  "participation_evidence": {
+    "authority": "Grading-only final source",
+    "documented_early_exit": 1,
+    "early_exit_gamebook_bytes_match_original": true,
+    "exact_venue_action_and_void_state": "Unknown",
+    "later_recap_capture_utc": "2026-12-03T00:16:01.720434+00:00",
+    "original_actual_retained": true,
+    "original_grading_source_observed_utc": "2026-12-01T18:56:28.833889+00:00",
+    "recap_publication_utc": "2026-11-29T21:17:38Z",
+    "recap_revision_utc": "2026-11-29T22:55:47Z",
+    "recap_verified_dnp_player_games": 1
+  },
+  "peer_identities": {
+    "explicit_event": {
+      "confirmed_numeric_value": 6254,
+      "id_recovered": 8,
+      "old_missing_or_conflicting_id": 8,
+      "peer_stat_cells": 6254,
+      "role_conflicts_retained": 7,
+      "unresolved_id": 0
+    },
+    "missing_event": {
+      "confirmed_numeric_value": 1131,
+      "id_recovered": 6,
+      "old_missing_or_conflicting_id": 6,
+      "peer_stat_cells": 1131,
+      "role_conflicts_retained": 2,
+      "unresolved_id": 0
+    }
+  },
+  "private_artifact_sha256": {
+    "anonymous-groups.json": "1056a55f13966560e9887232077bbe7aa78f4bf2498cf891f22fa4e71855114e",
+    "later-participation-grading.json": "5831aacd63752769cceed164096fc4a7b49779e639752a71ec36393a21deb7ea",
+    "peer-bindings.json": "f79443ad4be6f1a69a788c4126f03f0c5e6ebc2f9b7865cc511f56e70e787969",
+    "player-game-impacts.json": "0d98286c39f35ead3dbe8d4b9b0756ed05c6de13cf44a53cf633a4130ecc2f2b",
+    "repairs.sqlite3": "ef6bdd4d505f7f9f01da62b84e47bcdac4fafe63ed14dac6c5688cb85e21a639",
+    "stat-overlay.json": "6e0b322539078ff71feeb3d9fcd7e1f6326512e45b5303336c5c0ee2dcc47f5d"
+  },
+  "product_contracts": {
+    "anytime_td": "Observed rush/receiving TD components only. Action and exact eligible TD types require venue rules.",
+    "chart_component_weights": {
+      "fum_lost": -2,
+      "fum_rec_td": 6,
+      "idp_blk_kick": 2,
+      "pass_2pt": 2,
+      "pass_int": -1,
+      "pass_td": 4,
+      "pass_yd": 0.04,
+      "rec": 1,
+      "rec_2pt": 2,
+      "rec_td": 6,
+      "rec_yd": 0.1,
+      "rush_2pt": 2,
+      "rush_td": 6,
+      "rush_yd": 0.1,
+      "st_ff": 1,
+      "st_fum_rec": 1,
+      "st_td": 6
+    },
+    "chart_settlement": "Unqualified",
+    "components": {
+      "all_chart_weights_have_literal_components": 0,
+      "both_offensive_td_components_known": 3797,
+      "player_games": 4646,
+      "positive_rushing_or_receiving_td_evidence": 729
+    },
+    "original": {
+      "all_chart_weights_have_literal_components": 0,
+      "both_offensive_td_components_known": 22,
+      "player_games": 4646,
+      "positive_rushing_or_receiving_td_evidence": 729
+    }
+  },
+  "status": "Retrospective development research; no frozen forecasts rewritten",
+  "study": "retrospective-source-adjudication-v1"
+}

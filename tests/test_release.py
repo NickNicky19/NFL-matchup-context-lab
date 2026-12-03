@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from lab.release import encoded, frozen_origin, lab_execution, put, refresh, rejection, single_writer, validate_pack
-from lab.publication import inspect
+from lab.publication import inspect, inspect_selection
 
 
 class ReleaseTests(unittest.TestCase):
@@ -67,6 +67,12 @@ class ReleaseTests(unittest.TestCase):
                 with self.assertRaises(RuntimeError):
                     with single_writer(path):self.fail('both writers admitted')
             with single_writer(path):pass
+
+    def test_public_membership_excludes_exact_private_terms(self):
+        allowed=[{'event':'1','player_id':'2','side':'over','rank':1}]
+        inspect_selection(allowed)
+        with self.assertRaisesRegex(ValueError,'Private offer'):
+            inspect_selection(allowed+[{'members':[{'book':'fixture','line':5.5}]}])
 
     def test_publication_rejects_disguised_source(self):
         with tempfile.TemporaryDirectory() as tmp:

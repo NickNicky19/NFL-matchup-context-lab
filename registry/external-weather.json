@@ -1,0 +1,62 @@
+{
+  "failures": {
+    "ghcnh-teb-2026": {
+      "error": "HTTP Error 404: Not Found",
+      "observed_at": "2026-12-03T00:07:54.983126+00:00",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/GHCNh_USW00094741_2026.psv.gz"
+    },
+    "meteo-single-exact": {
+      "error": "The read operation timed out",
+      "observed_at": "2026-12-03T00:09:33.203988+00:00",
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=40.8135&longitude=-74.0744&models=gfs_global&run=2026-09-12T00%3A00&hourly=temperature_2m"
+    }
+  },
+  "files": {
+    "ghcnh-teb-2026.doc": {
+      "bytes": 39142864,
+      "http": 200,
+      "observed_at": "2026-12-03T00:10:34.934423+00:00",
+      "sha256": "e8aefc8b19a25cdfc70cfd107dde31071c5a0f2066081cb8036a75b1fa6bd501",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/psv/GHCNh_USW00094741_2026.psv"
+    },
+    "isd-first-query.doc": {
+      "bytes": 4,
+      "http": 200,
+      "observed_at": "2026-12-03T00:04:52.794242+00:00",
+      "sha256": "3fbbd4c6d76130399b0c79cdf41758669224a91e05b7b216953f0c9728750865",
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=global-hourly&stations=72502594741&startDate=2026-09-13&endDate=2026-09-13&format=json"
+    },
+    "isd-historical-query.doc": {
+      "bytes": 16905,
+      "http": 200,
+      "observed_at": "2026-12-03T00:04:53.196710+00:00",
+      "sha256": "f226bbac20a793ae779b6f85a62e850cf777f819256c8511509c159d9d76afc3",
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=global-hourly&stations=72502594741&startDate=2024-09-08&endDate=2024-09-08&format=json"
+    },
+    "meteo-previous-query.doc": {
+      "bytes": 1736,
+      "http": 200,
+      "observed_at": "2026-12-03T00:04:52.105524+00:00",
+      "sha256": "79f533d255da0541667a41185682de207fea9ea713e0e62aa1701052309290b3",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=40.8135&longitude=-74.0744&timezone=GMT&models=gfs_global&hourly=temperature_2m_previous_day1%2Cwind_speed_10m_previous_day1&start_date=2026-09-13&end_date=2026-09-14"
+    },
+    "meteo-single-ecmwf_ifs.doc": {
+      "bytes": 4185,
+      "http": 200,
+      "observed_at": "2026-12-03T00:11:28.250714+00:00",
+      "sha256": "8bd19ae83030aa877c27dea77bd63cf44063f399134b84dcd698bd199974c3b5",
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=40.8135&longitude=-74.0744&hourly=temperature_2m&models=ecmwf_ifs&run=2026-11-21T00%3A00"
+    },
+    "meteo-single-ncep_hrrr_conus.doc": {
+      "bytes": 4282,
+      "http": 200,
+      "observed_at": "2026-12-03T00:11:28.251349+00:00",
+      "sha256": "2c6cf1840448b5e231bb404fed6c8da1ab2d88a0bc2516fb4faeb633c107e58d",
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=40.8135&longitude=-74.0744&hourly=temperature_2m&models=ncep_hrrr_conus&run=2026-11-21T00%3A00"
+    }
+  },
+  "history_sha256": "3ec0229bf6edfd21ed3e8f7465671fd05f16b8d8f3197da8b6929d5074e82139",
+  "station_observations_sha256": "21ffe7c9939b42342a1e42006dd7cc586f1b42437987f840e7afc8f4e857a433",
+  "version": "external-weather-20261203-v1",
+  "weather_packet_sha256": "26ca04ad9a7f3b7b731de9a99b301f6dd7b9662c24ff2dc58c023a1c0ab5ae4e"
+}

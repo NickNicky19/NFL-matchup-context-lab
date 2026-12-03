@@ -48,6 +48,7 @@ def weekly_source(cache, season, week, source_revision, checked_at):
 
 
 def grade_origins(origins, cache, revision, checked_at, previous_rows=()):
+    """Fixed-input v1 historical replay. The release writer uses grade_verified on anchored origins."""
     earlier = {}
     for row in previous_rows:
         key = row['season'], row['week'], row['source_revision'], row['category']
@@ -61,7 +62,14 @@ def grade_origins(origins, cache, revision, checked_at, previous_rows=()):
             weekly[season, week] = weekly_source(cache, season, week, revision, instant(checked_at))
         final, stats, evidence = weekly[season, week]
         pairs, late = defaultdict(list), defaultdict(int)
+        seen = set()
         for event, player, category, point, kickoff, scope in origin['points']:
+            key = event,player,category
+            if key in seen:
+                raise ValueError('Repeated forecast identity')
+            seen.add(key)
+            if scope=='OBSERVED_PREGAME' and max(instant(origin['issued_at']),instant(origin['first_captured_at']))>=instant(kickoff):
+                raise ValueError('Claimed pregame origin follows kickoff')
             if scope != 'OBSERVED_PREGAME':
                 late[category] += 1
                 continue
@@ -95,4 +103,58 @@ def grade_origins(origins, cache, revision, checked_at, previous_rows=()):
                 'outcome_source_sha256': evidence.get('outcome_source_sha256'),
                 'status': 'Observed outcomes' if scores['n'] else 'Awaiting known outcomes',
             })
+    return rows
+
+
+def grade_verified(origins, book):
+    """Grade only the source- and Git-replayed points, with per-case outcome revision retention."""
+    from collections import Counter
+    from .origin_audit import HELD, OBSERVED
+    rows = []
+    for origin in sorted(origins,key=lambda o:(o['season'],o['week'],o['issued_at'],o['revision'])):
+        pairs = defaultdict(list)
+        counts, evidence = defaultdict(Counter), defaultdict(set)
+        chain = book.receipts(origin['season'],origin['week'])
+        latest = chain[-1] if chain else {}
+        file = next((r for r in reversed(chain) if r['state']=='FILE_PRESENT'),{})
+        known_keys = set()
+        for event,player,cat,point,kickoff,scope in origin['points']:
+            key = (event,player,cat)
+            if key in known_keys:
+                raise ValueError('Repeated identity in verified grading origin')
+            known_keys.add(key)
+            if scope not in (OBSERVED,HELD,'LATE'):
+                raise ValueError('Invalid point scope')
+            if scope==OBSERVED and max(instant(origin['issued_at']),instant(origin['first_captured_at']))>=instant(kickoff):
+                raise ValueError('Pregame scope disagrees with original clocks')
+            if scope!=OBSERVED:
+                counts[cat]['held' if scope==HELD else 'late']+=1
+                continue
+            value = book.lookup(origin['season'],origin['week'],event,player,cat,kickoff)
+            if value['final']:
+                counts[cat]['final']+=1
+            counts[cat][value['state']]+=1
+            counts[cat]['appearance_'+value['appearance']]+=1
+            actual = value['actual'] if value['state']=='KNOWN' else None
+            if actual is not None:
+                counts[cat]['retained']+=int(value['retained'])
+                evidence[cat].add(value['source_revision'])
+            pairs[cat].append((point,actual))
+        for cat,tally in sorted(counts.items()):
+            scores = numerical_scores(pairs[cat])
+            n = len(pairs[cat])
+            state = 'Never observed' if not file else ('Previous verified file retained' if latest['state']=='FILE_ABSENT' else 'Weekly file verified')
+            rows.append(dict(season=origin['season'],week=origin['week'],category=cat,model=origin['model'],
+                source_revision=origin['revision'],first_capture=origin['first_captured_at'],issued_at=origin['issued_at'],
+                eligible=n,forecast_available=n,known=scores['n'],unknown=n-scores['n'],final_game_points=tally['final'],
+                positive_appearance=tally['appearance_PLAYED'],statistical_dnp=tally['DNP'],late=tally['late'],
+                pending_first_git_persistence=tally['held'],retained_prior_values=tally['retained'],
+                kickoff_conflicts=tally['KICKOFF_CONFLICT'],source_identity_conflicts=tally['SOURCE_IDENTITY_CONFLICT'],
+                cancelled_games_points=tally['GAME_CANCELLED'],interrupted_game_points=tally['GAME_INTERRUPTED'],
+                mae=scores['mae'],rmse=scores['rmse'],signed_bias=scores['signed_bias'],outcome_source_state=state,
+                outcome_source_revision=file.get('file_revision'),outcome_source_blob=file.get('git_blob'),
+                outcome_source_sha256=file.get('sha256'),value_source_revisions=','.join(sorted(evidence[cat])) or None,
+                outcome_source_url=(f"https://github.com/{REPO}/blob/{file['file_revision']}/{file['path']}" if file else None),
+                outcome_first_observed_at=latest.get('first_observed_at'),outcome_source_committed_at=file.get('source_committed_at'),
+                status='Observed statistical outcomes' if scores['n'] else 'Awaiting qualified outcomes'))
     return rows

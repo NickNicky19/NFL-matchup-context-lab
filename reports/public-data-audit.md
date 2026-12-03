@@ -22,3 +22,7 @@ The four-week stability supplement adds ten aggregate category summaries and its
 The updated scan visited 563 distinct Git blobs and compared 74 unique intake digests, including archive containers. Both byte matches were public NWS JSON responses. The scan found zero flagged inputs. [Scan receipt](public-boundary-readback.json)
 
 The eight-pack publication check independently recomputed every partition digest and row count. The linked deployment receipt records a separate full HTTPS comparison of every served asset against the selected Git tree. [Complete byte readback](deployment-readback.json) · [Source and schedule evidence](operations.json)
+
+## Corrective audit publication rules
+
+The current pack publishes derived ordered ranks, player and event identities and statistical dispositions. The publisher rejects per-leg lines, individual prices, raw quotes, book, scaled gap or private locators inside the selection tables. Public grade snapshots commit to privately retained case bytes. Source registries publish permitted metadata, coverage and checksums. The original workbooks, study CSVs, market rows, archive files, model source artifacts, private replay databases and the owner ZIP are stored outside the public checkout.

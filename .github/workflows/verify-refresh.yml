@@ -22,21 +22,22 @@ jobs:
       github.event.workflow_run.conclusion == 'success' &&
       (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch'))
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: main
+          fetch-depth: 0
           persist-credentials: false
       - name: Compare the exact completed run, frozen origin and published tree
         env:
           GITHUB_TOKEN: ${{ github.token }}
           LAB_RUN_ID: ${{ github.event.workflow_run.id || inputs.run_id }}
-        run: python3 -m lab.verify_refresh "$LAB_RUN_ID" --out "$RUNNER_TEMP/refresh-receipt.json" --summary "$GITHUB_STEP_SUMMARY"
+        run: python3 -m lab.verify_refresh "$LAB_RUN_ID" --cache "$RUNNER_TEMP/independent-source-inputs" --out "$RUNNER_TEMP/refresh-receipt.json" --summary "$GITHUB_STEP_SUMMARY"
       - name: Retain the verified run receipt
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: verified-refresh-${{ github.event.workflow_run.id || inputs.run_id }}
+          name: verified-refresh-${{ github.event.workflow_run.id || inputs.run_id }}-audit-attempt-${{ github.run_attempt }}
           path: ${{ runner.temp }}/refresh-receipt.json
           retention-days: 90
           if-no-files-found: error

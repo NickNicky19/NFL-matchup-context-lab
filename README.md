@@ -25,3 +25,11 @@ Open the served URL to use the static research application. Hash routes and rela
 - [Reproduced studies](reports/reproduction.md) and [existing probability assets](reports/probability-asset-inventory.md)
 - [Deployment and recurring workflow](docs/deployment.md) and [verified cutover status](reports/cutover.md)
 - [Independent audit and reproduction](docs/independent-review.md)
+
+## December 2 corrective audit
+
+The original Week 13 selection packet and later numerical issuances have separate, immutable origins. The live site now includes source-ordered first-six membership, correction history, probability-calibration replay, outcome repairs and registered multiseason workload studies.
+
+- [Selection and point evidence](releases) and [historical calibration and Top Picks results](reports/probability-first-replay.md)
+- [Multiseason workload registration](docs/registrations/workload-defense-threshold-v1.json) and [prior-snap supplement](docs/registrations/workload-snap-supplement-v1.json)
+- [Chronology and context cutoff checks](reports/context-cutoffs.md) and [source qualification](registry/external-inputs.json)

@@ -1,0 +1,30 @@
+{
+  "id": "retrospective-source-adjudication-v1",
+  "status": "registered_development_exposed",
+  "cohort": "2026 W1\u201312 retained skill rows, covered W6\u201312 reviewed provider opportunities, W13 inherited player-category targets",
+  "hypothesis": "Corroborated participation and component-level evidence can improve source coverage. Incremental forecast error may increase or decrease.",
+  "eligibility": "Independent stable player ID paths and matched season, week, schedule event, team, opposing team. Distinguish corrections after the forecast origin from authenticated original snapshots. Never merge conflicting player IDs by display name.",
+  "arms": [
+    "Frozen native statistics and participation",
+    "Six contested games with corroborated workload and exact outcomes",
+    "Retrospective two-source category components on explicitly reconciled positive opportunities"
+  ],
+  "outcomes": [
+    "Qualified versus unresolved player/event keys and role conflicts",
+    "Eligible training observations and supported numerical factors per category",
+    "Error and matching statistical Over/Under side, preserving unknowns, abstentions and unavailable original lines",
+    "Paired game-cluster bootstrap intervals where distinct games and comparable point outcomes permit"
+  ],
+  "admission": "Descriptive research only. No original or prospective forecast, calibrated probability or venue settlement changes from this study.",
+  "additional_participation_followup": {
+    "registered_after_inspecting_unresolved_selections": true,
+    "scope": "Reopen all remaining distinct statistical nonappearance candidates among the fixed W9–12 selections and classify the full literal panel with exact named player and game evidence where available. Separately grade matched nonoffensive-only appearances or documented positive offensive plays without an offensive snap count. Keep these outcomes out of the fitted or factor-calculation arms.",
+    "selection_effect": "Hold original ticket membership, rank, line, side and revision fixed. Retain DNP separately from a numeric result and book-specific settlement."
+  },
+  "additional_exploratory_sensitivity": {
+    "id": "target_sensitivity",
+    "registered_after_inspecting_component_disagreements": true,
+    "cohort": "Same literal case panel and predeclared chronological learning order as the other arms",
+    "definition": "Starting with the missing-component overlay, substitute the GSIS receiving-target total only where it differs from an existing literal and the final ID-bound ESPN receiving target count explicitly agrees. Retain the original native target definition as a competing assertion. Report this arm separately."
+  }
+}

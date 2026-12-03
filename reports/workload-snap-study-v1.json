@@ -1,0 +1,1021 @@
+{
+  "ambiguous_player_weeks": 0,
+  "case_sha256": "07533e88b359743ee90f7e0efacf2749902100ba135391dc88b6d8a583262e96",
+  "combined_index_sha256": "9abd58ae999fd23470a731b4256a3eef3516882a5224848c05bcd9e827c03797",
+  "outcome_masks": {
+    "2017/QB/attempts": {
+      "current role conflict": 1,
+      "known": 500,
+      "missing role-count component": 3,
+      "missing source row": 205,
+      "zero offensive snaps": 9
+    },
+    "2017/QB/offensive_snaps": {
+      "current role conflict": 1,
+      "known": 503,
+      "missing source row": 205,
+      "zero offensive snaps": 9
+    },
+    "2017/RB/carries": {
+      "current role conflict": 2,
+      "known": 1200,
+      "missing qualified snap": 15,
+      "missing role-count component": 300,
+      "missing source row": 266,
+      "zero offensive snaps": 100
+    },
+    "2017/RB/offensive_snaps": {
+      "current role conflict": 2,
+      "known": 1500,
+      "missing qualified snap": 15,
+      "missing source row": 266,
+      "zero offensive snaps": 100
+    },
+    "2017/TE/offensive_snaps": {
+      "current role conflict": 4,
+      "known": 1327,
+      "missing qualified snap": 14,
+      "missing source row": 202,
+      "zero offensive snaps": 18
+    },
+    "2017/TE/receptions": {
+      "current role conflict": 4,
+      "known": 1024,
+      "missing qualified snap": 14,
+      "missing role-count component": 303,
+      "missing source row": 202,
+      "zero offensive snaps": 18
+    },
+    "2017/TE/targets": {
+      "current role conflict": 4,
+      "known": 1024,
+      "missing qualified snap": 14,
+      "missing role-count component": 303,
+      "missing source row": 202,
+      "zero offensive snaps": 18
+    },
+    "2017/WR/offensive_snaps": {
+      "current role conflict": 6,
+      "known": 2101,
+      "missing qualified snap": 13,
+      "missing source row": 420,
+      "zero offensive snaps": 79
+    },
+    "2017/WR/receptions": {
+      "current role conflict": 6,
+      "known": 1927,
+      "missing qualified snap": 13,
+      "missing role-count component": 174,
+      "missing source row": 420,
+      "zero offensive snaps": 79
+    },
+    "2017/WR/targets": {
+      "current role conflict": 6,
+      "known": 1926,
+      "missing qualified snap": 13,
+      "missing role-count component": 174,
+      "missing source row": 420,
+      "role count exceeds snaps": 1,
+      "zero offensive snaps": 79
+    },
+    "2018/QB/attempts": {
+      "current role conflict": 2,
+      "known": 515,
+      "missing role-count component": 6,
+      "missing source row": 200,
+      "zero offensive snaps": 6
+    },
+    "2018/QB/offensive_snaps": {
+      "current role conflict": 2,
+      "known": 521,
+      "missing source row": 200,
+      "zero offensive snaps": 6
+    },
+    "2018/RB/carries": {
+      "current role conflict": 1,
+      "known": 1152,
+      "missing qualified snap": 14,
+      "missing role-count component": 273,
+      "missing source row": 287,
+      "zero offensive snaps": 72
+    },
+    "2018/RB/offensive_snaps": {
+      "current role conflict": 1,
+      "known": 1425,
+      "missing qualified snap": 14,
+      "missing source row": 287,
+      "zero offensive snaps": 72
+    },
+    "2018/TE/offensive_snaps": {
+      "current role conflict": 5,
+      "known": 1336,
+      "missing qualified snap": 23,
+      "missing source row": 226,
+      "zero offensive snaps": 20
+    },
+    "2018/TE/receptions": {
+      "current role conflict": 5,
+      "known": 998,
+      "missing qualified snap": 23,
+      "missing role-count component": 338,
+      "missing source row": 226,
+      "zero offensive snaps": 20
+    },
+    "2018/TE/targets": {
+      "current role conflict": 5,
+      "known": 998,
+      "missing qualified snap": 23,
+      "missing role-count component": 338,
+      "missing source row": 226,
+      "zero offensive snaps": 20
+    },
+    "2018/WR/offensive_snaps": {
+      "current role conflict": 2,
+      "known": 2074,
+      "missing qualified snap": 11,
+      "missing source row": 457,
+      "zero offensive snaps": 82
+    },
+    "2018/WR/receptions": {
+      "current role conflict": 2,
+      "known": 1892,
+      "missing qualified snap": 11,
+      "missing role-count component": 182,
+      "missing source row": 457,
+      "zero offensive snaps": 82
+    },
+    "2018/WR/targets": {
+      "current role conflict": 2,
+      "known": 1892,
+      "missing qualified snap": 11,
+      "missing role-count component": 182,
+      "missing source row": 457,
+      "zero offensive snaps": 82
+    },
+    "2019/QB/attempts": {
+      "known": 499,
+      "missing role-count component": 4,
+      "missing source row": 227,
+      "zero offensive snaps": 2
+    },
+    "2019/QB/offensive_snaps": {
+      "known": 503,
+      "missing source row": 227,
+      "zero offensive snaps": 2
+    },
+    "2019/RB/carries": {
+      "current role conflict": 3,
+      "known": 1189,
+      "missing qualified snap": 15,
+      "missing role-count component": 225,
+      "missing source row": 257,
+      "zero offensive snaps": 120
+    },
+    "2019/RB/offensive_snaps": {
+      "current role conflict": 3,
+      "known": 1414,
+      "missing qualified snap": 15,
+      "missing source row": 257,
+      "zero offensive snaps": 120
+    },
+    "2019/TE/offensive_snaps": {
+      "current role conflict": 2,
+      "known": 1254,
+      "missing qualified snap": 22,
+      "missing source row": 244,
+      "zero offensive snaps": 22
+    },
+    "2019/TE/receptions": {
+      "current role conflict": 2,
+      "known": 990,
+      "missing qualified snap": 22,
+      "missing role-count component": 264,
+      "missing source row": 244,
+      "zero offensive snaps": 22
+    },
+    "2019/TE/targets": {
+      "current role conflict": 2,
+      "known": 990,
+      "missing qualified snap": 22,
+      "missing role-count component": 264,
+      "missing source row": 244,
+      "zero offensive snaps": 22
+    },
+    "2019/WR/offensive_snaps": {
+      "current role conflict": 1,
+      "known": 2099,
+      "missing qualified snap": 16,
+      "missing source row": 481,
+      "zero offensive snaps": 84
+    },
+    "2019/WR/receptions": {
+      "current role conflict": 1,
+      "known": 1916,
+      "missing qualified snap": 16,
+      "missing role-count component": 183,
+      "missing source row": 481,
+      "zero offensive snaps": 84
+    },
+    "2019/WR/targets": {
+      "current role conflict": 1,
+      "known": 1916,
+      "missing qualified snap": 16,
+      "missing role-count component": 183,
+      "missing source row": 481,
+      "zero offensive snaps": 84
+    },
+    "2020/QB/attempts": {
+      "known": 521,
+      "missing role-count component": 5,
+      "missing source row": 234,
+      "zero offensive snaps": 2
+    },
+    "2020/QB/offensive_snaps": {
+      "known": 526,
+      "missing source row": 234,
+      "zero offensive snaps": 2
+    },
+    "2020/RB/carries": {
+      "current role conflict": 2,
+      "known": 1203,
+      "missing qualified snap": 16,
+      "missing role-count component": 254,
+      "missing source row": 397,
+      "zero offensive snaps": 100
+    },
+    "2020/RB/offensive_snaps": {
+      "current role conflict": 2,
+      "known": 1457,
+      "missing qualified snap": 16,
+      "missing source row": 397,
+      "zero offensive snaps": 100
+    },
+    "2020/TE/offensive_snaps": {
+      "current role conflict": 3,
+      "known": 1328,
+      "missing qualified snap": 31,
+      "missing source row": 280,
+      "zero offensive snaps": 35
+    },
+    "2020/TE/receptions": {
+      "current role conflict": 3,
+      "known": 1000,
+      "missing qualified snap": 31,
+      "missing role-count component": 328,
+      "missing source row": 280,
+      "zero offensive snaps": 35
+    },
+    "2020/TE/targets": {
+      "current role conflict": 3,
+      "known": 1000,
+      "missing qualified snap": 31,
+      "missing role-count component": 328,
+      "missing source row": 280,
+      "zero offensive snaps": 35
+    },
+    "2020/WR/offensive_snaps": {
+      "current role conflict": 4,
+      "known": 2166,
+      "missing qualified snap": 6,
+      "missing source row": 547,
+      "zero offensive snaps": 83
+    },
+    "2020/WR/receptions": {
+      "current role conflict": 4,
+      "known": 1968,
+      "missing qualified snap": 6,
+      "missing role-count component": 198,
+      "missing source row": 547,
+      "zero offensive snaps": 83
+    },
+    "2020/WR/targets": {
+      "current role conflict": 4,
+      "known": 1968,
+      "missing qualified snap": 6,
+      "missing role-count component": 198,
+      "missing source row": 547,
+      "zero offensive snaps": 83
+    },
+    "2021/QB/attempts": {
+      "current role conflict": 2,
+      "known": 548,
+      "missing role-count component": 11,
+      "missing source row": 308,
+      "zero offensive snaps": 1
+    },
+    "2021/QB/offensive_snaps": {
+      "current role conflict": 2,
+      "known": 559,
+      "missing source row": 308,
+      "zero offensive snaps": 1
+    },
+    "2021/RB/carries": {
+      "current role conflict": 6,
+      "known": 1236,
+      "missing role-count component": 233,
+      "missing source row": 425,
+      "zero offensive snaps": 136
+    },
+    "2021/RB/offensive_snaps": {
+      "current role conflict": 6,
+      "known": 1469,
+      "missing source row": 425,
+      "zero offensive snaps": 136
+    },
+    "2021/TE/offensive_snaps": {
+      "current role conflict": 9,
+      "known": 1425,
+      "missing qualified snap": 22,
+      "missing source row": 340,
+      "zero offensive snaps": 26
+    },
+    "2021/TE/receptions": {
+      "current role conflict": 9,
+      "known": 1063,
+      "missing qualified snap": 22,
+      "missing role-count component": 362,
+      "missing source row": 340,
+      "zero offensive snaps": 26
+    },
+    "2021/TE/targets": {
+      "current role conflict": 9,
+      "known": 1063,
+      "missing qualified snap": 22,
+      "missing role-count component": 362,
+      "missing source row": 340,
+      "zero offensive snaps": 26
+    },
+    "2021/WR/offensive_snaps": {
+      "current role conflict": 4,
+      "known": 2357,
+      "missing qualified snap": 3,
+      "missing source row": 662,
+      "zero offensive snaps": 89
+    },
+    "2021/WR/receptions": {
+      "current role conflict": 4,
+      "known": 2129,
+      "missing qualified snap": 3,
+      "missing role-count component": 228,
+      "missing source row": 662,
+      "zero offensive snaps": 89
+    },
+    "2021/WR/targets": {
+      "current role conflict": 4,
+      "known": 2129,
+      "missing qualified snap": 3,
+      "missing role-count component": 228,
+      "missing source row": 662,
+      "zero offensive snaps": 89
+    },
+    "2022/QB/attempts": {
+      "current role conflict": 1,
+      "known": 530,
+      "missing role-count component": 8,
+      "missing source row": 272,
+      "zero offensive snaps": 1
+    },
+    "2022/QB/offensive_snaps": {
+      "current role conflict": 1,
+      "known": 538,
+      "missing source row": 272,
+      "zero offensive snaps": 1
+    },
+    "2022/RB/carries": {
+      "current role conflict": 1,
+      "known": 1304,
+      "missing qualified snap": 8,
+      "missing role-count component": 195,
+      "missing source row": 340,
+      "zero offensive snaps": 114
+    },
+    "2022/RB/offensive_snaps": {
+      "current role conflict": 1,
+      "known": 1499,
+      "missing qualified snap": 8,
+      "missing source row": 340,
+      "zero offensive snaps": 114
+    },
+    "2022/TE/offensive_snaps": {
+      "current role conflict": 2,
+      "known": 1481,
+      "missing qualified snap": 8,
+      "missing source row": 292,
+      "zero offensive snaps": 20
+    },
+    "2022/TE/receptions": {
+      "current role conflict": 2,
+      "known": 1083,
+      "missing qualified snap": 8,
+      "missing role-count component": 398,
+      "missing source row": 292,
+      "zero offensive snaps": 20
+    },
+    "2022/TE/targets": {
+      "current role conflict": 2,
+      "known": 1083,
+      "missing qualified snap": 8,
+      "missing role-count component": 398,
+      "missing source row": 292,
+      "zero offensive snaps": 20
+    },
+    "2022/WR/offensive_snaps": {
+      "current role conflict": 3,
+      "known": 2284,
+      "missing source row": 603,
+      "zero offensive snaps": 76
+    },
+    "2022/WR/receptions": {
+      "current role conflict": 3,
+      "known": 2050,
+      "missing role-count component": 234,
+      "missing source row": 603,
+      "zero offensive snaps": 76
+    },
+    "2022/WR/targets": {
+      "current role conflict": 3,
+      "known": 2050,
+      "missing role-count component": 234,
+      "missing source row": 603,
+      "zero offensive snaps": 76
+    },
+    "2023/QB/attempts": {
+      "known": 568,
+      "missing role-count component": 8,
+      "missing source row": 267,
+      "zero offensive snaps": 1
+    },
+    "2023/QB/offensive_snaps": {
+      "known": 576,
+      "missing source row": 267,
+      "zero offensive snaps": 1
+    },
+    "2023/RB/carries": {
+      "current role conflict": 1,
+      "known": 1238,
+      "missing qualified snap": 10,
+      "missing role-count component": 208,
+      "missing source row": 351,
+      "zero offensive snaps": 88
+    },
+    "2023/RB/offensive_snaps": {
+      "current role conflict": 1,
+      "known": 1446,
+      "missing qualified snap": 10,
+      "missing source row": 351,
+      "zero offensive snaps": 88
+    },
+    "2023/TE/offensive_snaps": {
+      "current role conflict": 6,
+      "known": 1450,
+      "missing qualified snap": 15,
+      "missing source row": 262,
+      "zero offensive snaps": 26
+    },
+    "2023/TE/receptions": {
+      "current role conflict": 6,
+      "known": 1073,
+      "missing qualified snap": 15,
+      "missing role-count component": 377,
+      "missing source row": 262,
+      "zero offensive snaps": 26
+    },
+    "2023/TE/targets": {
+      "current role conflict": 6,
+      "known": 1073,
+      "missing qualified snap": 15,
+      "missing role-count component": 377,
+      "missing source row": 262,
+      "zero offensive snaps": 26
+    },
+    "2023/WR/offensive_snaps": {
+      "current role conflict": 1,
+      "known": 2430,
+      "missing source row": 516,
+      "zero offensive snaps": 62
+    },
+    "2023/WR/receptions": {
+      "current role conflict": 1,
+      "known": 2164,
+      "missing role-count component": 266,
+      "missing source row": 516,
+      "zero offensive snaps": 62
+    },
+    "2023/WR/targets": {
+      "current role conflict": 1,
+      "known": 2164,
+      "missing role-count component": 266,
+      "missing source row": 516,
+      "zero offensive snaps": 62
+    },
+    "2024/QB/attempts": {
+      "known": 562,
+      "missing role-count component": 12,
+      "missing source row": 298
+    },
+    "2024/QB/offensive_snaps": {
+      "known": 574,
+      "missing source row": 298
+    },
+    "2024/RB/carries": {
+      "known": 1272,
+      "missing role-count component": 148,
+      "missing source row": 308,
+      "zero offensive snaps": 115
+    },
+    "2024/RB/offensive_snaps": {
+      "known": 1420,
+      "missing source row": 308,
+      "zero offensive snaps": 115
+    },
+    "2024/TE/offensive_snaps": {
+      "current role conflict": 5,
+      "known": 1494,
+      "missing qualified snap": 2,
+      "missing source row": 264,
+      "zero offensive snaps": 36
+    },
+    "2024/TE/receptions": {
+      "current role conflict": 5,
+      "known": 1110,
+      "missing qualified snap": 2,
+      "missing role-count component": 384,
+      "missing source row": 264,
+      "zero offensive snaps": 36
+    },
+    "2024/TE/targets": {
+      "current role conflict": 5,
+      "known": 1110,
+      "missing qualified snap": 2,
+      "missing role-count component": 384,
+      "missing source row": 264,
+      "zero offensive snaps": 36
+    },
+    "2024/WR/offensive_snaps": {
+      "current role conflict": 2,
+      "known": 2349,
+      "missing qualified snap": 1,
+      "missing source row": 562,
+      "zero offensive snaps": 67
+    },
+    "2024/WR/receptions": {
+      "current role conflict": 2,
+      "known": 2115,
+      "missing qualified snap": 1,
+      "missing role-count component": 234,
+      "missing source row": 562,
+      "zero offensive snaps": 67
+    },
+    "2024/WR/targets": {
+      "current role conflict": 2,
+      "known": 2115,
+      "missing qualified snap": 1,
+      "missing role-count component": 234,
+      "missing source row": 562,
+      "zero offensive snaps": 67
+    },
+    "2025/QB/attempts": {
+      "known": 554,
+      "missing role-count component": 6,
+      "missing source row": 313
+    },
+    "2025/QB/offensive_snaps": {
+      "known": 560,
+      "missing source row": 313
+    },
+    "2025/RB/carries": {
+      "current role conflict": 4,
+      "known": 1292,
+      "missing role-count component": 143,
+      "missing source row": 286,
+      "zero offensive snaps": 99
+    },
+    "2025/RB/offensive_snaps": {
+      "current role conflict": 4,
+      "known": 1435,
+      "missing source row": 286,
+      "zero offensive snaps": 99
+    },
+    "2025/TE/offensive_snaps": {
+      "current role conflict": 1,
+      "known": 1475,
+      "missing qualified snap": 13,
+      "missing source row": 290,
+      "zero offensive snaps": 39
+    },
+    "2025/TE/receptions": {
+      "current role conflict": 1,
+      "known": 1148,
+      "missing qualified snap": 13,
+      "missing role-count component": 327,
+      "missing source row": 290,
+      "zero offensive snaps": 39
+    },
+    "2025/TE/targets": {
+      "current role conflict": 1,
+      "known": 1148,
+      "missing qualified snap": 13,
+      "missing role-count component": 327,
+      "missing source row": 290,
+      "zero offensive snaps": 39
+    },
+    "2025/WR/offensive_snaps": {
+      "current role conflict": 2,
+      "known": 2328,
+      "missing qualified snap": 16,
+      "missing source row": 577,
+      "zero offensive snaps": 84
+    },
+    "2025/WR/receptions": {
+      "current role conflict": 2,
+      "known": 2111,
+      "missing qualified snap": 16,
+      "missing role-count component": 217,
+      "missing source row": 577,
+      "zero offensive snaps": 84
+    },
+    "2025/WR/targets": {
+      "current role conflict": 2,
+      "known": 2111,
+      "missing qualified snap": 16,
+      "missing role-count component": 217,
+      "missing source row": 577,
+      "zero offensive snaps": 84
+    },
+    "2026/QB/attempts": {
+      "known": 337,
+      "missing role-count component": 4,
+      "missing source row": 180
+    },
+    "2026/QB/offensive_snaps": {
+      "known": 341,
+      "missing source row": 180
+    },
+    "2026/RB/carries": {
+      "known": 774,
+      "missing qualified snap": 2,
+      "missing role-count component": 110,
+      "missing source row": 223,
+      "zero offensive snaps": 81
+    },
+    "2026/RB/offensive_snaps": {
+      "known": 884,
+      "missing qualified snap": 2,
+      "missing source row": 223,
+      "zero offensive snaps": 81
+    },
+    "2026/TE/offensive_snaps": {
+      "current role conflict": 1,
+      "known": 1030,
+      "missing source row": 141,
+      "zero offensive snaps": 31
+    },
+    "2026/TE/receptions": {
+      "current role conflict": 1,
+      "known": 788,
+      "missing role-count component": 242,
+      "missing source row": 141,
+      "zero offensive snaps": 31
+    },
+    "2026/TE/targets": {
+      "current role conflict": 1,
+      "known": 788,
+      "missing role-count component": 242,
+      "missing source row": 141,
+      "zero offensive snaps": 31
+    },
+    "2026/WR/offensive_snaps": {
+      "known": 1442,
+      "missing qualified snap": 8,
+      "missing source row": 391,
+      "zero offensive snaps": 39
+    },
+    "2026/WR/receptions": {
+      "known": 1325,
+      "missing qualified snap": 8,
+      "missing role-count component": 117,
+      "missing source row": 391,
+      "zero offensive snaps": 39
+    },
+    "2026/WR/targets": {
+      "known": 1325,
+      "missing qualified snap": 8,
+      "missing role-count component": 117,
+      "missing source row": 391,
+      "zero offensive snaps": 39
+    }
+  },
+  "public_rows": {
+    "workload_snap_provider": 96,
+    "workload_snap_study": 40,
+    "workload_snap_weekly": 1600
+  },
+  "registration_commit": "5fd8ab5ca1f001caf0595fee2b11957788d8c516",
+  "registration_sha256": "25e36cfd2ba51b726b726724edb3e6c13bb639fc4cb5c3a08913551ac7fb7415",
+  "source_counts": {
+    "2017": {
+      "Later ID crosswalk plus team-week GSIS": 9768,
+      "Team-week PFR/GSIS": 13102,
+      "bound_skill_role": 6541,
+      "exact_snap_row_without_skill_stat_record": 1120,
+      "linked_extension_rows": 22870,
+      "role_conflict": 57,
+      "usable_positive_snap": 6104,
+      "usable_zero_snap": 380,
+      "volume_exceeds_snaps": 3
+    },
+    "2018": {
+      "Later ID crosswalk plus team-week GSIS": 8795,
+      "Team-week PFR/GSIS": 14096,
+      "bound_skill_role": 6485,
+      "exact_snap_row_without_skill_stat_record": 1146,
+      "linked_extension_rows": 22891,
+      "role_conflict": 59,
+      "usable_positive_snap": 6051,
+      "usable_zero_snap": 375,
+      "volume_exceeds_snaps": 1
+    },
+    "2019": {
+      "Later ID crosswalk plus team-week GSIS": 8467,
+      "Team-week PFR/GSIS": 14396,
+      "bound_skill_role": 6486,
+      "exact_snap_row_without_skill_stat_record": 1090,
+      "linked_extension_rows": 22863,
+      "role_conflict": 58,
+      "usable_positive_snap": 5986,
+      "usable_zero_snap": 442,
+      "volume_exceeds_snaps": 5
+    },
+    "2020": {
+      "Later ID crosswalk plus team-week GSIS": 8557,
+      "Team-week PFR/GSIS": 15214,
+      "bound_skill_role": 6761,
+      "exact_snap_row_without_skill_stat_record": 1218,
+      "linked_extension_rows": 23771,
+      "role_conflict": 68,
+      "usable_positive_snap": 6239,
+      "usable_zero_snap": 454,
+      "volume_exceeds_snaps": 4
+    },
+    "2021": {
+      "Later ID crosswalk plus team-week GSIS": 9055,
+      "Team-week PFR/GSIS": 16185,
+      "bound_skill_role": 7139,
+      "exact_snap_row_without_skill_stat_record": 1294,
+      "linked_extension_rows": 25240,
+      "role_conflict": 39,
+      "usable_positive_snap": 6643,
+      "usable_zero_snap": 457,
+      "volume_exceeds_snaps": 1
+    },
+    "2022": {
+      "Later ID crosswalk plus team-week GSIS": 11685,
+      "Team-week PFR/GSIS": 13476,
+      "bound_skill_role": 7032,
+      "exact_snap_row_without_skill_stat_record": 1225,
+      "linked_extension_rows": 25161,
+      "role_conflict": 25,
+      "usable_positive_snap": 6584,
+      "usable_zero_snap": 423,
+      "volume_exceeds_snaps": 3
+    },
+    "2023": {
+      "Later ID crosswalk plus team-week GSIS": 7268,
+      "Team-week PFR/GSIS": 18061,
+      "bound_skill_role": 7044,
+      "exact_snap_row_without_skill_stat_record": 1248,
+      "linked_extension_rows": 25329,
+      "role_conflict": 36,
+      "usable_positive_snap": 6646,
+      "usable_zero_snap": 362,
+      "volume_exceeds_snaps": 2
+    },
+    "2024": {
+      "Later ID crosswalk plus team-week GSIS": 7836,
+      "Team-week PFR/GSIS": 17548,
+      "bound_skill_role": 7016,
+      "exact_snap_row_without_skill_stat_record": 1148,
+      "linked_extension_rows": 25384,
+      "role_conflict": 19,
+      "usable_positive_snap": 6600,
+      "usable_zero_snap": 397
+    },
+    "2025": {
+      "Later ID crosswalk plus team-week GSIS": 4776,
+      "Team-week PFR/GSIS": 20591,
+      "bound_skill_role": 7013,
+      "exact_snap_row_without_skill_stat_record": 997,
+      "linked_extension_rows": 25367,
+      "role_conflict": 22,
+      "usable_positive_snap": 6572,
+      "usable_zero_snap": 419
+    },
+    "2026": {
+      "Later ID crosswalk plus team-week GSIS": 3090,
+      "Team-week PFR/GSIS": 13593,
+      "bound_skill_role": 4699,
+      "exact_snap_row_without_skill_stat_record": 706,
+      "linked_extension_rows": 16683,
+      "usable_positive_snap": 4375,
+      "usable_zero_snap": 324,
+      "volume_exceeds_snaps": 1
+    }
+  },
+  "source_database_sha256": "b1d1a60d9786c3837f760e6a3ea243ba60f35d83c4d58f8bd55c0ba76b8bc333",
+  "source_hashes": {
+    "snap_counts_2017.csv.gz": "022556075a6d4791296063abebc009b92d32a551cf7528e1f9f7f0d2bb9737c2",
+    "snap_counts_2018.csv.gz": "ff767563dd551a7383eec258ff53b602d1f4133e165a84a38d3b1c4a4e4af78b",
+    "snap_counts_2019.csv.gz": "292b1c1dc816039ed9cf01f972fb3f9f9fc3e5e2c7cce491c5a9c09bb780fdf1",
+    "snap_counts_2020.csv.gz": "f8d960647b3c1ee9082a25fffd9e7df423f02673b672ba5b4bdf27eb483b2fa2",
+    "snap_counts_2021.csv.gz": "dcf6b6fb032c83ed11b8a4cf2d06f4c9745161df99b425b3974d502b6a8b6a08",
+    "snap_counts_2022.csv.gz": "1fd9fdc2362bc362bfc56acec6410a1a680987065d8c7068b0bdd7e0289d3cab",
+    "snap_counts_2023.csv.gz": "11fbfcfaaf3e0eeef4cbf159821a0e48d9824e84fccbab26b8e50c6f67ad8830",
+    "snap_counts_2024.csv.gz": "fe1d819db55d6e333057a8efcec52e8506ef111c7961b0e0411310393bb912bb",
+    "snap_counts_2025.csv.gz": "66e3e0ff4c61856101718c770a6378112ad0788b10587d25cb574a6bfa17d6a8",
+    "snap_counts_2026.csv.gz": "0430d1ab75ff536bb6b793a4ef932a2dcd5eaf16f02f6ff0aa88718724410b57"
+  },
+  "weekly_features": {
+    "Website/2026/1": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Website/2026/10": "ed316febb71c22f104af97f98d49048d63c8cb031804d2657641ef6b38d03c84",
+    "Website/2026/11": "78802a877bca4d5a748cd37b41917ad59b1e1432fd52763d02ceb2f9552c1f53",
+    "Website/2026/12": "fff9722dde7c7c8754fd4763c558205b601a5fb9c1ecd5ba7c380939805334b8",
+    "Website/2026/2": "efe67b4b25748708617992b5eb6d1a8e9f693f3aa84b2c51b018dc62b49b0cc6",
+    "Website/2026/3": "cf864621e2ac416b463139f875b60c16b19bcd32bc611d710f605c8b7e1d2692",
+    "Website/2026/4": "3911602ba32afb59d342491e87f23ac8d7f470286e519bf5aa3e4c048de8cc80",
+    "Website/2026/5": "8865af734042f2715fb8b811e3e3fb96fd97924e60beda75f524313d1b86f860",
+    "Website/2026/6": "aa21d4d4d5b5d10d8ecd5b665fbc496bc40cbad17c3f556d292fd68703753ab2",
+    "Website/2026/7": "b3bc5c8b2a2141c24d2f4177dec68f9192ad67ad0aee20e30a04df849e63aa2e",
+    "Website/2026/8": "3c49a3347051889036892007762919511c09168521f93b6df6224fab4303f550",
+    "Website/2026/9": "11699517977f3dd90facfffb3abd7eac1fd1ea572abd1cceedb7d693889f4e4a",
+    "nflverse/2017/1": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "nflverse/2017/10": "696d061906eeceaa64f13592acc2417f496815553a2180788a21d245d16277db",
+    "nflverse/2017/11": "b4f66d49405b865202cd3b895f7e734cf4f0ef22d859ec6497783acb1ad360b1",
+    "nflverse/2017/12": "5a2d789891c72c7a0e671d8784f3d2f07881dc781ad861bf3b7dcfa2204e7f72",
+    "nflverse/2017/13": "c3a1cb24f8562aee52b8d0c59b294474b8a11b7bf2424f18555435a33c381343",
+    "nflverse/2017/14": "847a73dc5a260c40b22cf5dd72ef31eff343a806e56c881310f93378da772ead",
+    "nflverse/2017/15": "6f70e31ca6b06ad489ea6a3dde185aa14961d0e6e9f9c11461472a307861afe3",
+    "nflverse/2017/16": "159ca3c31983b9dd30284e45b9a4a8e7794abddd5c81bc4d3bb9b76ffd8c6481",
+    "nflverse/2017/17": "5f13ee44cea53daa692bbeb6de848bb72d91d09f24ed068c6108efddc5583ac5",
+    "nflverse/2017/2": "be6b9dfd04472f8a81ac831d835083aeaffc09c4ed7be26d173003595268e3dd",
+    "nflverse/2017/3": "bfa142ae6f1efae9918e588fa4ae03fed45244bb24aa64b454774e73ce7814ee",
+    "nflverse/2017/4": "ea8c3c571ddfe6ed9365ed6c3e1ce9360225281632970f856fc9931f01c9b0f5",
+    "nflverse/2017/5": "6a5101eabfff412148bc2d540821bc65cdbad2b1956a843d6e2dca0ac40cf825",
+    "nflverse/2017/6": "9359591c07224432b323dcd0744800987d79445f47456e69fc044b09e6063ace",
+    "nflverse/2017/7": "39c3320bbdae1c7e9ade055c778d7cca704647bf7784c5d8170f657561f16386",
+    "nflverse/2017/8": "c7ed3211b80ba4b5dbe106e640444299c6d9cdb27c1d3abd8d1525cbee7be916",
+    "nflverse/2017/9": "c276b134c95999510adbf36c71d6b6ba4ada4c479c05d205cfb3087dcf0a720a",
+    "nflverse/2018/1": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "nflverse/2018/10": "221f7657f76563c4adff348e1a39523698a198ff012ac8b59556cbe752c621a1",
+    "nflverse/2018/11": "322097b27b58b7e0bd52a480062ec92f128e5f207c0cd4794d282ba23a95e392",
+    "nflverse/2018/12": "579f2eb51a9cd00f48feeceaa723f00aacba6a1b54954f8561b0faf67e3b3f52",
+    "nflverse/2018/13": "7dd84846f3f1cb05d81841085ffabb05250a81258890ae6c30dd2812e52dd582",
+    "nflverse/2018/14": "c39053087e48dcde4020681f35760a34d2757c4ef80683bd482432b388d08fa1",
+    "nflverse/2018/15": "3fc7487d8870edfcfa765fc8cda7c6746bd9c519b3efee526debcf1c2609a8b7",
+    "nflverse/2018/16": "a1db6869d5ca51d5cc55bd4dea69dfc1ecb8db3a7877c036950b7ff7160370aa",
+    "nflverse/2018/17": "0d104ec30f6a197d0bb4cddf5762f72120fe1710f9a14c78795bac3c094064fa",
+    "nflverse/2018/2": "d96a528dde3df98e74d81465d836bbcc3edcbadca746d7fa162a70f6e23be9ed",
+    "nflverse/2018/3": "218fd8b43180a9f12d13f25a87b7c7568244ea61a484d3d7c4ff174678b6d5ad",
+    "nflverse/2018/4": "2b41e2e20d81aca9adb6c48b32e861268ce1d726a3e6b7ee830ee6811101b809",
+    "nflverse/2018/5": "3c1b3131b084096c942934dd34b642492ccdae4f68562c22085ff3728b2c0d4b",
+    "nflverse/2018/6": "0cec05c56ffbb060f2dc4f50d365c85cd513daacbe7aeb15117e0b2fbafea352",
+    "nflverse/2018/7": "2b46293fea5d5f309527b2c7f0342946d0d9398b387931d8854abfa714a91cb8",
+    "nflverse/2018/8": "67c25a1e60f1f5071c71e963eb8e6c343a5eecac4b62aaf6dc9b0ed90a22fed5",
+    "nflverse/2018/9": "c0320aa0a0d6b76b44916159e7bea2c55ff78602731c6a7f0cadc4e44b6981ea",
+    "nflverse/2019/1": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "nflverse/2019/10": "b0d0bdbf3045f723b0d90a92f7d3bd2658d5da715ea3ecd47f5cd80b9da0057c",
+    "nflverse/2019/11": "262c7e6d23727b38ef0ecea74462b4201871beda85c4681efd2ec628643e9dbe",
+    "nflverse/2019/12": "bd0f697dd72aec4ae9f96317f72773483814f886a604d46956343128a2449e87",
+    "nflverse/2019/13": "ca0df3e8ac2c453909c1183d91f4eef04456f8ae8b7b65944c9189779a32119e",
+    "nflverse/2019/14": "3c0faf384437440190030b743d0a58c3e2bc3a3fb9289a3d490afec37073febb",
+    "nflverse/2019/15": "b29d6ae74c3f9ebdc58b899fe4ed59ae84e6ad7e7f7bc371933b88bd2158279d",
+    "nflverse/2019/16": "e3e616c8f1aef918f493fc0646f3c75bcc0c56ece265ab92a1b3ccb5b0dcd708",
+    "nflverse/2019/17": "965411e5d2139aec17b436aad8a0f10d005a7bf5f7883e87369acb4d1002db40",
+    "nflverse/2019/2": "29c9ab65612aeab168a8d5d1d478ce01e722b1a70071dc9c0c50d0923d6c38ac",
+    "nflverse/2019/3": "b9fbeee204045f51b9993ff5297771aeae095897b1e2e7e63abfea76a40f52f2",
+    "nflverse/2019/4": "4299730f479b290fb3822e6b05cdeb923a14fb959ff2e8ad94de05152f33c09c",
+    "nflverse/2019/5": "851cc350440106d028f3aa66982df6d869458ac3773d13aa2430ea1e339e9fb9",
+    "nflverse/2019/6": "059e735f432439adfb7d8dfd5ee710082613b60e8d771b9526fecc4af6472bf5",
+    "nflverse/2019/7": "7b83e3aa0c0b2e2f159b8ea74e96addc683bc6139937b6d659769746e5b4c359",
+    "nflverse/2019/8": "5764af8702ba5e564d0593ea845d3565656ff5b0848c0089f49b9d24cccdd1ca",
+    "nflverse/2019/9": "a0acd2579548019e6913b92450d7d70c37e47b48850c7b47fb62ce6d3b93a6ea",
+    "nflverse/2020/1": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "nflverse/2020/10": "bea6d7d4a1833f8be7a4d3ec35d888e917cfafbe8bfcb927abdda7c65c483df9",
+    "nflverse/2020/11": "741e9575bd77a0031bdbe01b40d59e7d5faea44d67ce2a11a5572157821995bc",
+    "nflverse/2020/12": "ea06172f5b1607964a013d76deba29554623c0168ae0bbc987bd929603d566cf",
+    "nflverse/2020/13": "f4baa02a6cf4c40527b334ae812df59cd00c396d8b2be39be3ff566e26c186bc",
+    "nflverse/2020/14": "e71e68d938d88e9138275c79d42137d2d6b1191cca78c5563331782ffcf14250",
+    "nflverse/2020/15": "124f48f5715077ed34998cadc19bff457b1747adba65ed094b63f7daf1c40998",
+    "nflverse/2020/16": "99c9b64004075b63daeb0acff571e1bd49069f874d27230acc109473bca5d3cd",
+    "nflverse/2020/17": "00e9436459bc5e39adb9efcaafc85310015afa7b002993260d068215b6038e21",
+    "nflverse/2020/2": "c461ec2c13e20bef2ca9ab84aeee5fd5df9ddfeb6818d696064672f97dfb0f68",
+    "nflverse/2020/3": "d62a522e8da2f39d02335bdf0722680919526247106e1fac211280e0f833b121",
+    "nflverse/2020/4": "4e9cf5618900b61ce7c1b91506ff58e1823c70280ff87bcbe1789326238b06b0",
+    "nflverse/2020/5": "6546ca7613b35907362a50ace1e8a0abeef78698ccf952cd6b0e7f84846fe74e",
+    "nflverse/2020/6": "2dc13e223ab3cb7228bc8255c054603d0e0cdfc2c8f4b62a8ba92fa6f397d5d1",
+    "nflverse/2020/7": "e8bae7ee4265c7cc33c426f263666d9c5530bab445d14aef06c27f87e02a67ad",
+    "nflverse/2020/8": "cc2eee70361b0952d99a309784d2cdf668032f4fe010b9cc7c8fc19fa2d978f6",
+    "nflverse/2020/9": "b296351fee6f8815db8947742bdac4ada592733aed836f060deec30375dba47b",
+    "nflverse/2021/1": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "nflverse/2021/10": "3a4912f4675de017634de8cc9300b2262edf6ad6b0ce09656dea4cdcc46ab708",
+    "nflverse/2021/11": "8ef745386706ba214031135b29228b4a17f8a11b975dcfc270dfe1edd09b876b",
+    "nflverse/2021/12": "a73a4aa5334fbcba52fa1d9881fa144a5ff5f31c2c97f000d890ff654a757f92",
+    "nflverse/2021/13": "0ea8dbb694be61cfb902ca934a0e1b8bdf06bd11f668edc154cdd0011fc016e7",
+    "nflverse/2021/14": "e0e5e0e409564875fe4e3490300c71986ad53b695d10b2aba1acf3e6309864f1",
+    "nflverse/2021/15": "3d9634f44658d8b7817e61c7d220028889efec43c5c84cbf6eec1fe763cfbf69",
+    "nflverse/2021/16": "16ffaeb12826f5a25740290fcb6f491b6843e191091706be46faefafc4fbbe54",
+    "nflverse/2021/17": "4dc02115defef03b278516cfe2b61cd25b0a1dfc1b84faf7acdb8a358751fa57",
+    "nflverse/2021/18": "28cdc7fc2aba1f8e14f84bd6b0ba23370db441abfebb31bd02411b8eceedadac",
+    "nflverse/2021/2": "b2b9777de8ee6a056bb381fb4d452f234a718215f3e7a037ea909413a519ebc8",
+    "nflverse/2021/3": "758fa6e8da1dab4f774505232972693f70aebcbcf116785f95ff443b43f76817",
+    "nflverse/2021/4": "ce78099cf334eb647ecfec103a68ba58361981be6c4fa9ba46fd554f8b8ef208",
+    "nflverse/2021/5": "4eb7a6cd19b3c917ed62741706f021c9418dfe32122b66165889900d7834de9e",
+    "nflverse/2021/6": "b00eb6ee0283cb58a5bdf6ac9f30c288529071a18509eee102207069505a4595",
+    "nflverse/2021/7": "0b23234f8b66f3c8879ea1df87d6ca2585c2c9d7dc90bf650bee679c3e650625",
+    "nflverse/2021/8": "f08d8d3049b6356e04fea62835054a6a04fa6685b1c6ffd4a58624823d46ff01",
+    "nflverse/2021/9": "647098c4eb378a1bd238a0c4458cf898f7eb9d290e63891cc407607712b27c71",
+    "nflverse/2022/1": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "nflverse/2022/10": "011e7e0d282aaa18a952ffc43cd453d39d338bde217b3ccd5a574f74a4ce4a77",
+    "nflverse/2022/11": "fd8877f801de5e7d0fad7470a5628819f1b12b3eddc8a149e2afba31b5e13caf",
+    "nflverse/2022/12": "235c77eda1eb809e32609e7eb0b3bd3c76f0bb226fcbccddbc9de05cdaf10a27",
+    "nflverse/2022/13": "29e7517e9bad57960297e8128df90eb52b9c29970961b6012559bffeac9a87fd",
+    "nflverse/2022/14": "1bccbbee1c485c3a6ffe30a9bd1f6fb193358913f0bddf3b0be8cde7564e69c3",
+    "nflverse/2022/15": "6a931416c604f9e0c9f78ca71a922c6c7545821ee9cffb5a3cbb535019fd217e",
+    "nflverse/2022/16": "e257367687d1df8da1a46254e3dcfec260d8c069a4828b0d0cd24ed29e23187b",
+    "nflverse/2022/17": "fb4f6549f276707a815f65b3053f9046b7b86bc0a61d679614f3c18bc4e0f74f",
+    "nflverse/2022/18": "d1a23e0d360428853118bceeac67dce2ea9ebf8178d60ec582a6028b3de27484",
+    "nflverse/2022/2": "de8db87c96e42c6d8e2b79560a023de3e44701d8023d32d09affba3da635cea3",
+    "nflverse/2022/3": "030f88dd5da2381a8de15c3fdcc58411de697257f726508f5b918813bf27dd9b",
+    "nflverse/2022/4": "b8871ea4de0a66ce5189cf7df7c4111e9eb6ff45523d41d804b9e065dfef7e48",
+    "nflverse/2022/5": "12bb8d9ec714f6120398e51076ce6da762d616ec433772e57bc89aa02f90399f",
+    "nflverse/2022/6": "cabf6540f028390413a5cc91bc2a87d2a048f89edf5630a446c830ff4eed8689",
+    "nflverse/2022/7": "b83cba877c40610acd7c4485e7af5691cb4af0748dbbefd003fe72f2ef1f68b8",
+    "nflverse/2022/8": "15666c3d68767ef58e3c6c6c950202dde09b66ad7bca4d40d2143b7b49877b32",
+    "nflverse/2022/9": "dda3edc3d1e6940619b9b046977ec29fc5aab4cdecf3595e85316a32055d66fe",
+    "nflverse/2023/1": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "nflverse/2023/10": "a93db312f897a98e799562b3d7c8d8b46253991d3215d5c857e44215a9e79794",
+    "nflverse/2023/11": "af5ec5a2cf9110d85bb1071404600681ea68e414329d96f8cb1c9c8798a921ba",
+    "nflverse/2023/12": "c8e77b90de38eb0f12d88cb478d679c2685dbe68e63d5b8369ec04e9af9f6b1b",
+    "nflverse/2023/13": "4976f6971e643285081a1b4332894adeea8a2a9b08541268f9ae95d15268195b",
+    "nflverse/2023/14": "4b67c5e10b8dd22d509390a78f36ebcb59d8a5acb91eeca0bb1a2ccd677e072f",
+    "nflverse/2023/15": "83cdf274927c8e9403d9c0acbc7eddf46dc870c6f43106c561e97385a7f33e9d",
+    "nflverse/2023/16": "ca31618ab4ac4eb1fc00dc0ca0d96e16e70dad2d208b9581d5f24405694b8b89",
+    "nflverse/2023/17": "ac98fd536395f2fad47bf0f5cdb5297e71077f92507875cba6f3eac25a88c873",
+    "nflverse/2023/18": "722c862e235151cd89d1f9227b02b3bd4650696568a1fdf5a4a050223281ee9f",
+    "nflverse/2023/2": "4d99855dc3a7df854e70c6da8005d5989ccb9ff77d876566cdd8c45d7218a1f3",
+    "nflverse/2023/3": "5c0f18524c5d5052693c6421e96a0468a3eaa7908f07b2863ed85cdf7e4ed798",
+    "nflverse/2023/4": "037b0f6ff221f4dfc0704647ed321ac0a1a2ee8b6f59def5d480969e9a946956",
+    "nflverse/2023/5": "d0ee4d2509adcf9cb1261036e689dbc2f579a7b99fb2616f27800798d731ba33",
+    "nflverse/2023/6": "68c4ba0aafca4ff750f1f0eb0cf8a37290eeaa31d359e09d2c903f0882f3b788",
+    "nflverse/2023/7": "b625865bed89eea3f3309b0dab35ba88ca72643520822e81d76c431bc91ca213",
+    "nflverse/2023/8": "3b2dd6ae0d8ae4cb94a7ff0f076c22e1e410c221cff563ab9b392c08444a4892",
+    "nflverse/2023/9": "e3102e1dc68a400e4f01bc4b1f60121c483d9c07a59df8a98e6c77505ddb0647",
+    "nflverse/2024/1": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "nflverse/2024/10": "5eaecd7260ce1649ea9f1438a80ccf9a84e9a3a052161fb95a1000ad444aa4f2",
+    "nflverse/2024/11": "e0d0b5b2e785968dddf21cd3a1f418e70a0a957db6607e8180ad142f646a3c4d",
+    "nflverse/2024/12": "2b22f2d9f55b59c50872d3a84e18f92cd7706e6738330ccbb4166598aa48ab9c",
+    "nflverse/2024/13": "377656cd82366de3837cd67a14319e8dda71c5c63294c2ad64c2ed9f20fd03e4",
+    "nflverse/2024/14": "a95e47d1ff2cafbfaf7ae6e8513c12aeb8ca8c188521b27537ffb4d0c23d8d9a",
+    "nflverse/2024/15": "29d0692e09240fafa30d2e1a00a86b885181ae3bdc71c0267c05dc88af766a1d",
+    "nflverse/2024/16": "0414685267f8024bf1c969bb286591c2ab876417f717f249ad39b597e3526ba8",
+    "nflverse/2024/17": "c7aab3098c3aa5074580a0533b3674396e2d159c8d9b94976c2775da03640e90",
+    "nflverse/2024/18": "590f6b512d2efe0e60912b185164ab5a37a9a73ada8a0088db4f63b28878ef07",
+    "nflverse/2024/2": "80cb87c78d44ec042742dd3d46ea6159291e5467216935e11c4880421fb1abbd",
+    "nflverse/2024/3": "7ee3147310ae438ce4dff2d3a3ff083426e358035f8e7ed92340c6f28b4d52d5",
+    "nflverse/2024/4": "cae02ecb93c6e4f3180054b95d2bf8938563ec9d21d8fff1e841cc0c088d88ca",
+    "nflverse/2024/5": "2475b257617ffabf47c194f8f63e4f36b7bcd393ddc37edb4aa2dea5e6c1c0c2",
+    "nflverse/2024/6": "1c9e92c5e4cb9965cb7d108703f31431d5e7c04a14e47a52ae4a67d8ce43e366",
+    "nflverse/2024/7": "75acac8e4cb44193707ca90d25aec0c767c7b561b5a357bff8b6b44c30dc9ea9",
+    "nflverse/2024/8": "14ec2d1c5ce068b67cc97b6ea203ea001f67dadfc820c4d60439c402a40b3b55",
+    "nflverse/2024/9": "e3adaf76d0171d61a840a2ec0cc60ce06b0bbd5435033d3f36e62e63993c9afd",
+    "nflverse/2025/1": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "nflverse/2025/10": "662327d7f2d2abf09ac962ee1c31a54a47f748f404b94559dd08b0d932bc2448",
+    "nflverse/2025/11": "71dcaf52e806e83605e6c56d9bc533bcb30fb3a0f2071403d4c637919dc251b2",
+    "nflverse/2025/12": "32ac3355eba36316e6d81c18aad4a70abf93c29951e541e3415272594b1f6337",
+    "nflverse/2025/13": "b71a346142ebc3f40fc0bdf3d663caba43bc9c871a0342fe504487a84909fc4c",
+    "nflverse/2025/14": "ea06f03ae0915c8c7d1c4641fd6b32b18467919875eff294ffd71a72456015a4",
+    "nflverse/2025/15": "74c5dee64779a30e75903771c3647b2ffb0bea801b72030fac3a3f54f7618ffe",
+    "nflverse/2025/16": "03697ecabae1725258e5532786d50192cd597ca8ed248b45f81494cfffc28798",
+    "nflverse/2025/17": "12a0b9803e1669973759928831dd84c8b6b4b361adbdcd2e96b7848c17033f3b",
+    "nflverse/2025/18": "a257aca3950adbfae5c0e22a64a6d09b465707691a6419531426a0c051c32b91",
+    "nflverse/2025/2": "c56b9ce907a9a80fe53baef2424bf9f06e55d50006e4cb2fa62a7c996d8d5c0e",
+    "nflverse/2025/3": "632a97e30d7cf29cbcf3dc7178fd827cce479be1088a81d28de2a75b1c15c600",
+    "nflverse/2025/4": "4594c77f45842a39a8ae3d08091d06e671d00d2edcd3ab59d610236ccc36193a",
+    "nflverse/2025/5": "7246d84ad15c2ab195cafa06673860dce1b80a36658cec8697f8c2d7037a665f",
+    "nflverse/2025/6": "e7a13c12e581a74bef6911b9c1bf5b12ce6c5accee8fe7142607ea70a3d3cfbe",
+    "nflverse/2025/7": "a890e5defc1c1d586798b4b766176741ef28f7569332132875007e3587b161c3",
+    "nflverse/2025/8": "fff370f5b777315912cf97a2388c911ab6b9ea1069af07e02f446352cbb69371",
+    "nflverse/2025/9": "3e8ceb31bd08c19d69826d91c9888325277dfe1bab81b224a1697a24edef01be",
+    "nflverse/2026/1": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "nflverse/2026/10": "1889bd60e7675bdb0b96c2caeb1512bc3f087118d0715bb7e386c4b5bc9a4cf2",
+    "nflverse/2026/11": "6abedbdb9129d0c796a3f125c06028e11437bf47c6f519cad6a4c0706e547913",
+    "nflverse/2026/12": "30829de38ff5bd776171e7ecb213aa3266efe87f47e49c4f517416513d648d86",
+    "nflverse/2026/2": "c46412761c008df8d1475ab7c6f7e6686af56dae668256a04f272e75c12aa2b3",
+    "nflverse/2026/3": "2d0cf3c14cadfc3e02cd09552d18a61e36ef1d6d014f7c77033d3d7c07373b25",
+    "nflverse/2026/4": "78f554255bab951d4948afbd869d9ba736dc67418823e47b3fb9feff339225fe",
+    "nflverse/2026/5": "45e53d96925955c80d2396dc02eac8d539a56cf3e4c32985f717565832c3dfec",
+    "nflverse/2026/6": "0e7e1f8fcb63ae10fe846c1850583960062c5cc7174fc1ad1875f5f60f991ff0",
+    "nflverse/2026/7": "a46c70c2c3133c45586d2f8e35b49d36254be30b9d56330681a38727a9ab5d7a",
+    "nflverse/2026/8": "78877dabd508f1d2128abfc3a2808af5725ba5ff7861f27c42c42c6de1988b29",
+    "nflverse/2026/9": "1160ca9077e8cbde098d1d559223136aadb6338f5a0660966a819eb2d4913a7f"
+  }
+}

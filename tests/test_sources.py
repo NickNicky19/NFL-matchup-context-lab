@@ -2,6 +2,7 @@ import concurrent.futures
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 
@@ -141,10 +142,18 @@ class PublishedContract(unittest.TestCase):
                     self.assertEqual(len(rows), part["rows"])
                     self.assertTrue(all(set(r) == keys for r in rows))
 
-    def test_pinned_checkpoint_when_served(self):
+    def test_first_published_checkpoint_after_rollover(self):
         manifest = json.loads((PUBLIC / "manifest.json").read_bytes())
         if manifest["revision"] != PIN:
-            self.skipTest("Public release is a different board vintage")
+            receipt = json.loads((ROOT / "reports/initial-board-checkpoint.json").read_bytes())
+            self.assertEqual(receipt["revision"],PIN)
+            if (ROOT / ".git").exists():
+                raw = subprocess.check_output(["git","-C",str(ROOT),"show",receipt["lab_commit"]+":site/data/research/manifest.json"])
+                self.assertEqual(hashlib.sha256(raw).hexdigest(),receipt["manifest_sha256"])
+                manifest = json.loads(raw)
+                self.assertEqual(manifest["summary"],receipt["summary"])
+            else:
+                manifest = receipt
         summary = manifest["summary"]
         self.assertEqual((summary["numerical_forecasts"], summary["current_offers"], summary["retained_player_games"],
                           summary["retained_archived_factors"], summary["qualified_probabilities"]),

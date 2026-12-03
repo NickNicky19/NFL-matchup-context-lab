@@ -1,0 +1,285 @@
+{
+  "inputs": {
+    "ADJUDICATIONS_V1.json": {
+      "bytes": 4238,
+      "collected_at": "2026-12-03T00:15:38.053806+00:00",
+      "git_blob": "65d1284c35efc832868a91bcd93aa768a8030c8a",
+      "sha256": "e60191815989f1cf892d43add6b69780c41d066977447d17d3c7b96543aea7bc",
+      "url": "https://raw.githubusercontent.com/NickNicky19/nicks-expert-nfl-picks/6894e30222fd6523c31a4bcc726deadd91375fb3/output/data/displayed-selection-attribution-v1/ADJUDICATIONS_V1.json"
+    },
+    "calculate_stats.R": {
+      "bytes": 33330,
+      "git_blob": "fa70a9906e80cf8a00ab12fa4e86f5e4367b5761",
+      "sha256": "e330116b1887be93df0702dd6d43de3cf901a3ed5e1d263fed881a4b5e45afac",
+      "url": "https://raw.githubusercontent.com/nflverse/nflfastR/60b484b27a0cd956737fb933593e4e898b7ae352/R/calculate_stats.R"
+    },
+    "espn-box-401872658.json": {
+      "bytes": 601653,
+      "collected_at": "2026-12-03T00:18:29.748428+00:00",
+      "sha256": "7764dd9eddf22393ec7fbfc291e2ca0b3438d3ebeeb0643963b6abbe4946ae17",
+      "source_updated_at": null,
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872658"
+    },
+    "espn-box-401872660.json": {
+      "bytes": 596608,
+      "collected_at": "2026-12-03T00:07:10.591858+00:00",
+      "sha256": "729f96936f97469902fcfd856fb863ea3e378b923af8064bdcfda5e8ad5695d2",
+      "source_updated_at": null,
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872660"
+    },
+    "espn-box-401872934.json": {
+      "bytes": 624635,
+      "collected_at": "2026-12-03T00:07:11.199502+00:00",
+      "sha256": "e97233978837c176148b68b7068eb48d6f1205af6c3d9059196ca9ac55e53b85",
+      "source_updated_at": null,
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872934"
+    },
+    "espn-box-401872937.json": {
+      "bytes": 545761,
+      "collected_at": "2026-12-03T00:18:30.107546+00:00",
+      "sha256": "167f5df0ef4e02c9cf09a0464d668bfceb2e7db61b07e4b758e8c924f39fe121",
+      "source_updated_at": null,
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872937"
+    },
+    "espn-box-401872939.json": {
+      "bytes": 546335,
+      "collected_at": "2026-12-03T00:18:30.526020+00:00",
+      "sha256": "36aa538e7e5b3f57e977efa4725243978cae20fd27cb95215e44119878f5feeb",
+      "source_updated_at": null,
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872939"
+    },
+    "espn-box-401872940.json": {
+      "bytes": 541223,
+      "collected_at": "2026-12-03T00:18:30.904718+00:00",
+      "sha256": "17d548080c66aab79f9b5fd7c475642018d31774a589c5287a1ca37a0686a78d",
+      "source_updated_at": null,
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872940"
+    },
+    "espn-box-401872947.json": {
+      "bytes": 535544,
+      "collected_at": "2026-12-03T00:07:13.827788+00:00",
+      "sha256": "7b9905302bb06fba14ec42bf8010fb91f4cb8be33fe28d41ad0b33174f98a7d4",
+      "source_updated_at": null,
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872947"
+    },
+    "espn-box-401872951.json": {
+      "bytes": 547688,
+      "collected_at": "2026-12-03T00:07:11.554158+00:00",
+      "sha256": "402c81fba6dccf67c8ce9294b01bbe3e1cdceefb97573fede22111ecc4197e41",
+      "source_updated_at": null,
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872951"
+    },
+    "espn-box-401872952.json": {
+      "bytes": 528673,
+      "collected_at": "2026-12-03T00:18:31.295357+00:00",
+      "sha256": "9790661b5207aa54c003c9174f20d28133ab6ff13552991d6f97f253054fcef6",
+      "source_updated_at": null,
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872952"
+    },
+    "espn-box-401872961.json": {
+      "bytes": 612394,
+      "collected_at": "2026-12-03T00:18:32.354995+00:00",
+      "sha256": "d91650937f59d7f2de09e6923cfc743e34ae8dcbebfa6b6fd5cd4e12ad165f9a",
+      "source_updated_at": null,
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872961"
+    },
+    "espn-box-401872997.json": {
+      "bytes": 552370,
+      "collected_at": "2026-12-03T00:07:11.938215+00:00",
+      "sha256": "3e03ca72614b8fd4e5370b7b97765091e542a4d6e3118b1830f1274f6287b622",
+      "source_updated_at": null,
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872997"
+    },
+    "espn-box-401872998.json": {
+      "bytes": 605575,
+      "collected_at": "2026-12-03T00:07:12.539213+00:00",
+      "sha256": "160ffb71e18ac8e96c80a55f79724b5238a8c10f558bb6ff82158db65b9ac689",
+      "source_updated_at": null,
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872998"
+    },
+    "espn-box-401873000.json": {
+      "bytes": 671148,
+      "collected_at": "2026-12-03T00:07:12.990618+00:00",
+      "sha256": "4559d095dcce2717b2a39a2eb81b854d40ce51d5658fc0f1d0433c27a6c9f57d",
+      "source_updated_at": null,
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873000"
+    },
+    "espn-box-401873013.json": {
+      "bytes": 578651,
+      "collected_at": "2026-12-03T00:18:32.542359+00:00",
+      "sha256": "58a3ff338e7757001c8c6a4177b639fccd25c80c0878622353f02c7ad4b28a2a",
+      "source_updated_at": null,
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873013"
+    },
+    "espn-box-401873027.json": {
+      "bytes": 580283,
+      "collected_at": "2026-12-03T00:18:32.891009+00:00",
+      "sha256": "12c11a9154e2dec57b8f0a3e7d3ed2788553cf54c91e938cc331dc190f984475",
+      "source_updated_at": null,
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873027"
+    },
+    "espn-box-401873034.json": {
+      "bytes": 556025,
+      "collected_at": "2026-12-03T00:18:33.455402+00:00",
+      "sha256": "55a20517cc1b44ec9165d66ea1b893ebd103633e6025446021df803b6a45166e",
+      "source_updated_at": null,
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873034"
+    },
+    "espn-box-401873044.json": {
+      "bytes": 614538,
+      "collected_at": "2026-12-03T00:18:33.769586+00:00",
+      "sha256": "d56130f9b719330ce461a10dc68d975d079e176c0da92f8b80693a3eb247dde8",
+      "source_updated_at": null,
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873044"
+    },
+    "espn-box-401873069.json": {
+      "bytes": 625849,
+      "collected_at": "2026-12-03T00:18:34.423014+00:00",
+      "sha256": "4b418c4b8b8b65f51004198dad5c860c805b78b7b86d57d287ca04cdfe646f68",
+      "source_updated_at": null,
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873069"
+    },
+    "espn-dnp.json": {
+      "bytes": 551818,
+      "collected_at": "2026-12-03T00:16:01.720434+00:00",
+      "historical_capture_sha256": null,
+      "sha256": "e8eaa829a870df526206cf808016ad7f721b59191c95938a64ce646d2ae0e90d",
+      "source_updated_at": null,
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873087"
+    },
+    "giants_dart_2026_week2.html": {
+      "bytes": 568827,
+      "collected_at": "2026-12-03T00:16:00.913430+00:00",
+      "historical_capture_sha256": "084555e8c955e3a28e6fd5a11d23da725faa6cd8db6249f786ce05cc5afce3e3",
+      "sha256": "d7ffd1b7e7792dde2998e2fd4d492753b2451aa6d72a67c5f89e2a998c812177",
+      "source_updated_at": null,
+      "url": "https://www.giants.com/news/qb-jaxson-dart-knee-questionable-to-return-vs-rams-injury-update"
+    },
+    "nfl_2026_week2_nyg_lar_gamebook.pdf": {
+      "bytes": 332060,
+      "collected_at": "2026-12-03T00:16:01.240743+00:00",
+      "historical_capture_sha256": "5362d44465015d7baaccfd8edebe3ee7ce6616bb1840212fca80f881190ae934",
+      "sha256": "5362d44465015d7baaccfd8edebe3ee7ce6616bb1840212fca80f881190ae934",
+      "source_updated_at": "Tue, 22 Sep 2026 11:15:30 GMT",
+      "url": "https://static.www.nfl.com/image/upload/v1790075729/gamecenter/aa04989c-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    "play_by_play_2026.csv.gz": {
+      "asset_id": 821645287,
+      "bytes": 12545296,
+      "collected_at": "2026-12-03T00:02:06.433755+00:00",
+      "sha256": "25c39b2855bc4f8e7af500bbca424bbb5284941f94456c9ec81c56e0d478ffeb",
+      "source_updated_at": "2026-12-02T10:02:15Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
+    },
+    "play_stats_2017.rds": {
+      "asset_id": 805678396,
+      "bytes": 915268,
+      "collected_at": "2026-12-03T00:05:45.255910+00:00",
+      "sha256": "96e25f2c697ea8d58cf01299a3ffaff7f26f4b6b9813778c42602e74c20d2c42",
+      "source_updated_at": "2026-11-28T19:10:13Z",
+      "url": "https://github.com/nflverse/nflverse-pbp/releases/download/playstats/play_stats_2017.rds"
+    },
+    "play_stats_2018.rds": {
+      "asset_id": 805678913,
+      "bytes": 912271,
+      "collected_at": "2026-12-03T00:05:52.934147+00:00",
+      "sha256": "bf1a7c1a0028af9a60685ed7bba5a1574b48c15ac54879ca8c3f632a7fa9bfe8",
+      "source_updated_at": "2026-11-28T19:10:24Z",
+      "url": "https://github.com/nflverse/nflverse-pbp/releases/download/playstats/play_stats_2018.rds"
+    },
+    "play_stats_2019.rds": {
+      "asset_id": 805680664,
+      "bytes": 912458,
+      "collected_at": "2026-12-03T00:05:53.677721+00:00",
+      "sha256": "b3833aef46b1859772857038b0d10489ab2c17f51bbb57efb300767ad6b041fa",
+      "source_updated_at": "2026-11-28T19:11:00Z",
+      "url": "https://github.com/nflverse/nflverse-pbp/releases/download/playstats/play_stats_2019.rds"
+    },
+    "play_stats_2020.rds": {
+      "asset_id": 805681996,
+      "bytes": 920938,
+      "collected_at": "2026-12-03T00:05:54.337575+00:00",
+      "sha256": "da33be46d7950ff616917140c294bc35a3bb1466e4a662f33e647140d655561f",
+      "source_updated_at": "2026-11-28T19:11:32Z",
+      "url": "https://github.com/nflverse/nflverse-pbp/releases/download/playstats/play_stats_2020.rds"
+    },
+    "play_stats_2021.rds": {
+      "asset_id": 805681472,
+      "bytes": 983215,
+      "collected_at": "2026-12-03T00:05:55.142132+00:00",
+      "sha256": "411a75ed44a71646accbb16e96b00f3e27fc188064bf400c62c9afe98ed6b0f1",
+      "source_updated_at": "2026-11-28T19:11:19Z",
+      "url": "https://github.com/nflverse/nflverse-pbp/releases/download/playstats/play_stats_2021.rds"
+    },
+    "play_stats_2022.rds": {
+      "asset_id": 805682381,
+      "bytes": 971281,
+      "collected_at": "2026-12-03T00:05:55.821669+00:00",
+      "sha256": "94cf7ce8fa2ca17e4057a42e99703230848bd31b1edf62aca8ec024c4b1c69b3",
+      "source_updated_at": "2026-11-28T19:11:40Z",
+      "url": "https://github.com/nflverse/nflverse-pbp/releases/download/playstats/play_stats_2022.rds"
+    },
+    "play_stats_2023.rds": {
+      "asset_id": 805682029,
+      "bytes": 974844,
+      "collected_at": "2026-12-03T00:05:56.371541+00:00",
+      "sha256": "f9e72707bd0265bd0508d01f508ad523c2da443db4787e8f78f7909a787da92f",
+      "source_updated_at": "2026-11-28T19:11:33Z",
+      "url": "https://github.com/nflverse/nflverse-pbp/releases/download/playstats/play_stats_2023.rds"
+    },
+    "play_stats_2024.rds": {
+      "asset_id": 805682615,
+      "bytes": 975745,
+      "collected_at": "2026-12-03T00:05:56.970769+00:00",
+      "sha256": "c8657308bb41e3930a91cd83d11ec6c970ab99c312826fd8a8eb709c37081f37",
+      "source_updated_at": "2026-11-28T19:11:45Z",
+      "url": "https://github.com/nflverse/nflverse-pbp/releases/download/playstats/play_stats_2024.rds"
+    },
+    "play_stats_2025.rds": {
+      "asset_id": 805684237,
+      "bytes": 977137,
+      "collected_at": "2026-12-03T00:05:57.458175+00:00",
+      "sha256": "102324d19880f43230b1c3fb10b10eb25b63e8675b0b9517e26d68e54d52b210",
+      "source_updated_at": "2026-11-28T19:12:20Z",
+      "url": "https://github.com/nflverse/nflverse-pbp/releases/download/playstats/play_stats_2025.rds"
+    },
+    "play_stats_2026.rds": {
+      "asset_id": 821645735,
+      "bytes": 631315,
+      "collected_at": "2026-12-03T00:05:57.844109+00:00",
+      "sha256": "a305579490b09087d79bf5682877288225f08909e999103f2238e5b38c8a14db",
+      "source_updated_at": "2026-12-02T10:02:21Z",
+      "url": "https://github.com/nflverse/nflverse-pbp/releases/download/playstats/play_stats_2026.rds"
+    },
+    "roster_2026.csv.gz": {
+      "asset_id": 821052936,
+      "bytes": 382025,
+      "collected_at": "2026-12-03T00:02:05.442515+00:00",
+      "sha256": "52b0557de9816afda6c6091b57a6eaf23902a8e05213d058af4b0087cb5beb6c",
+      "source_updated_at": "2026-12-02T07:04:16Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/rosters/roster_2026.csv.gz"
+    },
+    "sleeper-players.json": {
+      "bytes": 14664167,
+      "collected_at": "2026-12-03T00:02:51.244731+00:00",
+      "sha256": "278fc44894ca534bd62a1ac5ec04be75e74539c4a05ed0c75cc44af7965b308c",
+      "source_updated_at": null,
+      "url": "https://api.sleeper.app/v1/players/nfl"
+    },
+    "snap_counts_2026.csv.gz": {
+      "asset_id": 817234225,
+      "bytes": 316233,
+      "collected_at": "2026-12-03T00:02:04.821274+00:00",
+      "sha256": "0430d1ab75ff536bb6b793a4ef932a2dcd5eaf16f02f6ff0aa88718724410b57",
+      "source_updated_at": "2026-12-01T12:01:31Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.csv.gz"
+    },
+    "update_stats.R": {
+      "bytes": 6529,
+      "git_blob": "458e9051fe43cd3d67fb6802f4889661b3904a1f",
+      "sha256": "8a0bd1fb6a62462a1105a1356eb362c9e019796408ed83bf3782a94022762fb5",
+      "url": "https://raw.githubusercontent.com/nflverse/nflverse-pbp/4d45b55394f73f0b21ae486d8ab18670556f3ea8/R/update_stats.R"
+    }
+  },
+  "schema_version": 1
+}

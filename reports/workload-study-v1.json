@@ -1,0 +1,133 @@
+{
+  "calibrators_fitted": 0,
+  "canonical_case_sha256": "dfb97c3341849dafe6826f6d2577352c9e2d577e3bae2b9ba87b74d46ff326b5",
+  "database_sha256": "3ec0229bf6edfd21ed3e8f7465671fd05f16b8d8f3197da8b6929d5074e82139",
+  "expected_checkpoint_database_sha256": "3ec0229bf6edfd21ed3e8f7465671fd05f16b8d8f3197da8b6929d5074e82139",
+  "index_sha256": "e5e104c5fc2ac8ee01763319510a37a42168f1dae8909456e6d81dda832f14bb",
+  "models_fitted": 0,
+  "provider_scope": {
+    "identity_and_registered_objective_matched": 4388,
+    "literal": 8664,
+    "nonliteral": 1853,
+    "opportunities": 10517,
+    "outside_prior_roster_or_registered_role_objective": 4276
+  },
+  "public_rows": {
+    "workload_coverage": 2560,
+    "workload_experiments": 400,
+    "workload_provider_comparison": 528,
+    "workload_reliability": 800,
+    "workload_role_sensitivity": 888,
+    "workload_thresholds": 40,
+    "workload_weekly": 11840
+  },
+  "registration_commit": "89f593087592f93b7d79c4a935042b68b5b71900",
+  "registration_sha256": "545af9956e8eac7a46c4730200fc7a87323be32b172ad34c85e988a88ae09ee7",
+  "scoring_masks": {
+    "known": 178916,
+    "missing player-game": 64792,
+    "offensive participation unresolved": 12184,
+    "required component or denominator unavailable": 1351
+  },
+  "season_coverage": [
+    {
+      "generated_player_games": 5950,
+      "offensive_use": 4924,
+      "positive_player_games_outside_prior_roster": 648,
+      "season": 2017,
+      "source_player_games": 16769,
+      "within_role": 5448
+    },
+    {
+      "generated_player_games": 5907,
+      "offensive_use": 4889,
+      "positive_player_games_outside_prior_roster": 681,
+      "season": 2018,
+      "source_player_games": 16711,
+      "within_role": 5363
+    },
+    {
+      "generated_player_games": 5873,
+      "offensive_use": 4893,
+      "positive_player_games_outside_prior_roster": 676,
+      "season": 2019,
+      "source_player_games": 16646,
+      "within_role": 5411
+    },
+    {
+      "generated_player_games": 6197,
+      "offensive_use": 5048,
+      "positive_player_games_outside_prior_roster": 717,
+      "season": 2020,
+      "source_player_games": 16757,
+      "within_role": 5543
+    },
+    {
+      "generated_player_games": 6739,
+      "offensive_use": 5300,
+      "positive_player_games_outside_prior_roster": 778,
+      "season": 2021,
+      "source_player_games": 18110,
+      "within_role": 5866
+    },
+    {
+      "generated_player_games": 6552,
+      "offensive_use": 5270,
+      "positive_player_games_outside_prior_roster": 746,
+      "season": 2022,
+      "source_player_games": 17963,
+      "within_role": 5808
+    },
+    {
+      "generated_player_games": 6418,
+      "offensive_use": 5292,
+      "positive_player_games_outside_prior_roster": 695,
+      "season": 2023,
+      "source_player_games": 17788,
+      "within_role": 5810
+    },
+    {
+      "generated_player_games": 6418,
+      "offensive_use": 5239,
+      "positive_player_games_outside_prior_roster": 712,
+      "season": 2024,
+      "source_player_games": 18112,
+      "within_role": 5876
+    },
+    {
+      "generated_player_games": 6490,
+      "offensive_use": 5282,
+      "positive_player_games_outside_prior_roster": 720,
+      "season": 2025,
+      "source_player_games": 18522,
+      "within_role": 6041
+    },
+    {
+      "generated_player_games": 4127,
+      "offensive_use": 3451,
+      "positive_player_games_outside_prior_roster": 636,
+      "season": 2026,
+      "source_player_games": 12433,
+      "within_role": 4005
+    }
+  ],
+  "source_counts": {
+    "generated_player_games": 60671,
+    "offensive_use": 49588,
+    "positive_player_games_outside_prior_roster": 7009,
+    "source_player_games": 169811,
+    "within_role": 55171
+  },
+  "source_player_stats_sha256": [
+    "0bb3d1b8e7ad6c7f43823e616de1dd487a05c1cd752be7d645fcc9cea4eb3282",
+    "12b8966faaa29a4a353d5ec3cd8d014f6ed8431a14c6eb5bc8fd491f630452c5",
+    "5bf1f77871155a56ff829c762531eb3ffef419810fc298f2dc8fe144d64a61bd",
+    "7b80342d3670f599399bc9ab9a03b56ea321008a2e2580ee65ee4bd07b430907",
+    "88d19db72f496f554c4b6c0229441b83aee88661053efd961be54da52f1a0fd1",
+    "992bd198a5f85df4b347b037dd80f9aed412cdd635c46e54347a17230e1e556d",
+    "9965441e498f196037fba1493bd58739d9f8df87364f2db717a2ccfe21d3914e",
+    "ad847cdaa9bccb89b70116ab0174bf57c6f75abc1268885009e106ca98955b76",
+    "e9e59b3bceedccb294ec81ca60ca9c95acd07dfdfd1aaf8b5a77df387fae410d",
+    "ed7482041afbde3bd9cdda625db8def301b340e360aa88788101332649a10905"
+  ]
+}

@@ -29,6 +29,24 @@ def inspect(path, public_site):
     return data
 
 
+
+# The event, side, ordered rank and research disposition may be published.
+# An exact quote, individual price or per-leg gap would expose private market terms.
+PRIVATE_SELECTION_FIELDS = {'line','offered_line','threshold','price','odds','over_price','under_price',
+                            'book','quote_time','gap','scaled_gap','ranking_score','score','raw_quote',
+                            'source_locator','private_terms','exact_offers'}
+
+
+def inspect_selection(value):
+    if isinstance(value,list):
+        for item in value:
+            inspect_selection(item)
+    elif isinstance(value,dict):
+        if PRIVATE_SELECTION_FIELDS.intersection(value):
+            raise ValueError('Private offer field in public selection export')
+        for child in value.values():
+            inspect_selection(child)
+
 def check_site(site):
     if not (site/'index.html').is_file():
         raise ValueError('Missing website entry point')
@@ -42,7 +60,10 @@ def check_site(site):
         allowed.add(p)
         for dataset in m['datasets']:
             for part in dataset['partitions']:
-                allowed.add(p.parent/part['path'])
+                partfile=p.parent/part['path']
+                allowed.add(partfile)
+                if dataset['id'] in ('frozen_selection_members','selection_grades','selection_coverage','selection_members'):
+                    inspect_selection(json.loads(partfile.read_bytes()))
     paths = sorted(p for p in site.rglob('*') if p.is_file())
     for p in paths:
         inspect(p,True)

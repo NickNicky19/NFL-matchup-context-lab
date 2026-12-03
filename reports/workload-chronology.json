@@ -1,0 +1,48 @@
+{
+  "prior_rate_factors": {
+    "OAR-DIAG-v1": {
+      "defense": "aea7433715d220961a31f7706a2cf21858d32e030febfaca627b0d78949b3960",
+      "players": "f2d441fe2c080fad3c2a22f5853ae1a99f0d07907527a81358215975f45b6c40",
+      "targets": 1316,
+      "team_rows": 512
+    },
+    "opportunity-rate-exploratory-v0": {
+      "defense": "f549c782ec26f170154585e4cee50a9c981c89aa166b7ba8d54ccbdf9a85d8a7",
+      "players": "3a91d10f4e2efb5d4313cfa16cd0cd6c090f045429424d3e567dbc5e837f3bbf",
+      "targets": 1316,
+      "team_rows": 512
+    }
+  },
+  "prior_snaps": {
+    "current_week_mutation_sha256": "5eaecd7260ce1649ea9f1438a80ccf9a84e9a3a052161fb95a1000ad444aa4f2",
+    "feature_sha256": "5eaecd7260ce1649ea9f1438a80ccf9a84e9a3a052161fb95a1000ad444aa4f2",
+    "following_week_after_prior_change_sha256": "0d6d8e1b0c0495e68c8172b5f205a3f9a94c03c5a65105449958cb9711c1f126",
+    "following_week_sha256": "e0d0b5b2e785968dddf21cd3a1f418e70a0a957db6607e8180ad142f646a3c4d",
+    "permuted_sha256": "5eaecd7260ce1649ea9f1438a80ccf9a84e9a3a052161fb95a1000ad444aa4f2",
+    "season": 2024,
+    "week": 10
+  },
+  "scope": "Fixed weekly source membership for inherited rate methods; new study generates its roster only from earlier weeks. Held-out state mutations change zero preceding feature hashes.",
+  "workload": {
+    "added_new_target_to_outcomes_sha256": "b99d9483df50667fb9c95b1eb38bdd34303949f8a0808dd0f5d019ef705e6df5",
+    "baseline_sha256": "b99d9483df50667fb9c95b1eb38bdd34303949f8a0808dd0f5d019ef705e6df5",
+    "eligible_point_values": 6240,
+    "eligible_probability_values": 1592,
+    "model_coverage": {
+      "defense-per-opportunity-v1": 493,
+      "defense-raw-v1": 796,
+      "defense-recent-peer-v1": 619,
+      "defense-residual-v1": 796,
+      "player-mean-v1": 1282,
+      "recent-three-v1": 1282,
+      "volume-times-rate-v1": 972
+    },
+    "next_week_after_prior_mutation_sha256": "2fc1bbb165325cce287e1077ef9c940cd12474d13bd0681841d43864dfcf2e63",
+    "next_week_unmodified_sha256": "b0a84e09d70ad0774f3befeb22fbe6dec2168dc5d345a2792289a24b5a746914",
+    "permutation_sha256": "b99d9483df50667fb9c95b1eb38bdd34303949f8a0808dd0f5d019ef705e6df5",
+    "same_week_and_future_labels_mutated_sha256": "b99d9483df50667fb9c95b1eb38bdd34303949f8a0808dd0f5d019ef705e6df5",
+    "target_rows": 1578,
+    "week": 10,
+    "year": 2024
+  }
+}

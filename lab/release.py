@@ -12,9 +12,9 @@ import shutil
 import tempfile
 from urllib.parse import urlencode
 
-from . import export, sources
+from . import export, sources, origin_audit, outcome_feed, selections, point_witness
 from .evaluate import instant
-from .forward import grade_origins
+from .forward import grade_verified
 from .reproduce_rates import current_factors
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -149,7 +149,7 @@ def latest_factors(board, cache, revision):
     return current_factors(board,weeks,raw),provenance
 
 
-def staged_monitoring(out, manifest, cache, origins, factors, checked_at, previous_grades=()):
+def staged_monitoring(out, manifest, factors, grades, origin_receipts, outcome_book):
     out.mkdir(parents=True,exist_ok=True)
     datasets = []
     def add(key, title, desc, rows):
@@ -160,8 +160,21 @@ def staged_monitoring(out, manifest, cache, origins, factors, checked_at, previo
                          'source_url':manifest['source_url'],'columns':[{'key':k,'label':k.replace('_',' ').capitalize()} for k in columns],
                          'partitions':[{'path':key+'.json','rows':len(rows),'sha256':hashlib.sha256(raw).hexdigest()}]})
     add('live_factors','Current opportunity diagnostics','Recomputed for the source issuance from strictly earlier weeks. V0 can use the board-bound verified history manifest. OAR numerical pilot is restricted to passing yards. Inputs have later-retained research provenance.', factors['rows'])
-    grades = grade_origins(origins, cache, manifest['revision'], checked_at, previous_grades)
     add('forward_grading','Observed pregame boards','Each source issuance is a separate cohort. Only points captured by the Lab before kickoff can be graded. The Wednesday study has a different origin.',grades)
+    add('origin_verification','Original point evidence',
+        'Each point is replayed from its source and checked against first Git persistence. Points lacking an independent pregame persistence clock are held out of evaluation.', [
+        {**{key:row[key] for key in ('season','week','revision','issued_at','first_captured_at','forecast_cutoff',
+              'board_blob','board_sha256','canonical_origin_sha256','point_count','event_count','grading_scopes')},
+         'first_git_commit':(row['first_lab_persistence'] or {}).get('commit'),
+         'first_git_clock':(row['first_lab_persistence'] or {}).get('git_committed_at'),
+         'github_persistence_at':row['github_persistence_at'],'github_evidence_url':row['github_evidence_url'],
+         'status':'Source and GitHub persistence verified' if row['github_persistence_at'] else 'Awaiting independent GitHub persistence'}
+        for row in origin_receipts])
+    add('outcome_revisions','Weekly outcome revisions',
+        'Independent weekly-file observations, including verified absence. Each correction has its own file, upstream revision, first observation and predecessor.',[
+            dict(record,source_url=(f"{BROWSE}/blob/{record['file_revision']}/{record['path']}" if record['file_revision'] else
+                                     f"{BROWSE}/tree/{record['observed_head']}/output/data/weeks"))
+            for s,w in sorted(outcome_book.weeks) for record in outcome_book.receipts(s,w)])
     summary = manifest['summary']
     p = [{'season':manifest['season'],'week':manifest['week'],'model':'exact-offer-probability-01',
           'source_reported_offers':summary['current_offers'],'calibrated':summary['qualified_probabilities'],
@@ -180,7 +193,11 @@ def lab_execution(environ):
             and run.isascii() and run.isdecimal() and event in ('workflow_dispatch', 'schedule')):
         expression = environ.get('LAB_SCHEDULE_EXPRESSION', '')
         cron = expression if event == 'schedule' and re.fullmatch(r'(?:[0-9*,/\-]+ ){4}[0-9*,/\-]+', expression) else None
-        return {'lab_trigger': event, 'lab_schedule': cron, 'lab_run_url': f'https://github.com/{repo}/actions/runs/{run}'}
+        attempt=environ.get('GITHUB_RUN_ATTEMPT','')
+        checkout=environ.get('LAB_CHECKOUT_SHA','')
+        return {'lab_trigger': event, 'lab_schedule': cron, 'lab_run_url': f'https://github.com/{repo}/actions/runs/{run}',
+                'lab_run_attempt':int(attempt) if attempt.isascii() and attempt.isdecimal() else None,
+                'lab_checkout_sha':checkout if re.fullmatch(r'[0-9a-f]{40}',checkout) else None}
     return {'lab_trigger': None, 'lab_schedule': None, 'lab_run_url': None}
 
 
@@ -218,20 +235,48 @@ def refresh(root, cache_root, checked_at=None):
                 now = checked_at or datetime.now(timezone.utc).isoformat()
                 season,week = manifest['season'],manifest['week']
                 archive = root/'releases'/str(season)/f'w{week:02}'/revision
-                origin = frozen_origin(archive,manifest,board,src,now)
-                others = [json.loads(p.read_bytes()) for p in (root/'releases').glob('*/*/*/origin.json') if p.parent!=archive]
+                origins, receipts = [], []
+                persisted = origin_audit.persisted_archives(root)
+                files_on_disk = {p.parent for p in (root/'releases').glob('[0-9]*/*/*/origin.json')}
+                if files_on_disk!=set(persisted):
+                    raise ValueError('Forecast archive lacks first Git evidence')
+                for path in persisted:
+                    verified, receipt = origin_audit.validate_archive(path,root=root,cache_root=cache_root,checked_at=now)
+                    origins.append(verified)
+                    receipts.append(receipt)
+                if archive in persisted:
+                    origin = json.loads((archive/'origin.json').read_bytes())
+                else:
+                    origin = frozen_origin(archive,manifest,board,src,now)
+                    verified, receipt = origin_audit.validate_new_origin(origin,archive=archive,cache_root=cache_root,
+                        board_bytes=(cache/sources.BOARD_PATH).read_bytes(),proof=proof,producer=src,checked_at=now)
+                    origins.append(verified)
+                    receipts.append(receipt)
                 factors, factor_source = latest_factors(board,cache,revision)
-                previous_grades = []
-                if (data/'monitoring/index.json').is_file():
-                    validate_pack(data/'monitoring/index.json')
-                    previous_grades = json.loads((data/'monitoring/forward_grading.json').read_bytes())
-                staged_monitoring(stage/'monitoring',manifest,cache,others+[origin],factors,now,previous_grades)
+                book, ledger = outcome_feed.collect(root/'releases',cache_root,src['upstream_head'],
+                    [(o['season'],o['week']) for o in origins])
+                for i,(o,r) in enumerate(zip(origins,receipts)):
+                    witness = point_witness.obtain(root,r,now)
+                    origins[i],receipts[i] = point_witness.apply(o,r,witness)
+                    if witness:
+                        ledger[point_witness.path_for(r)] = encoded(witness)
+                grades = grade_verified(origins,book)
+                for o in origins:
+                    subset = [r for r in grades if r['source_revision']==o['revision']]
+                    path,raw = outcome_feed.grade_snapshot(o,book,subset,private_cache=cache_root)
+                    ledger[path] = raw
+                staged_monitoring(stage/'monitoring',manifest,factors,grades,receipts,book)
                 validate_pack(stage/'monitoring/index.json')
+                selections.update(root,cache_root,revision,origin,private_root=cache_root/'selection-private',
+                                  output=stage/'selections',outcomes=book,ledger_stage=stage/'ledger')
+                validate_pack(stage/'selections/index.json')
+                for path,raw in ledger.items():
+                    sources.immutable_write(stage/'ledger'/path,raw)
                 if archive.exists() and (archive/'sources.json').read_bytes()!=encoded(proof):
                     raise ValueError('Conflicting immutable source manifest')
-                replacements = []
+                replacements, installed = [], []
                 try:
-                    for name in ('research', 'monitoring'):
+                    for name in ('research', 'monitoring', 'selections'):
                         target, backup = data/name, stage/('previous-'+name)
                         if target.exists():
                             target.rename(backup)
@@ -244,7 +289,19 @@ def refresh(root, cache_root, checked_at=None):
                             put(dest/(name+'.json'),value)
                         archive.parent.mkdir(parents=True,exist_ok=True)
                         dest.rename(archive)
+                        installed.append(archive)
+                    for evidence in sorted((stage/'ledger').rglob('*.json')):
+                        target = root/'releases'/evidence.relative_to(stage/'ledger')
+                        exists = target.exists()
+                        sources.immutable_write(target,evidence.read_bytes())
+                        if not exists:
+                            installed.append(target)
                 except Exception:
+                    for path in reversed(installed):
+                        if path.is_dir():
+                            shutil.rmtree(path)
+                        else:
+                            path.unlink()
                     for target, backup in reversed(replacements):
                         if target.exists():
                             shutil.rmtree(target)
@@ -252,7 +309,12 @@ def refresh(root, cache_root, checked_at=None):
                             backup.rename(target)
                     raise
                 state = 'Stale' if instant(now) - instant(manifest['as_of']) > timedelta(hours=36) else 'Current'
-                status = {**src,**lab_execution(os.environ),'state':state,'checked_at':now,'issued_at':manifest['as_of'],'season':season,'week':week,
+                weekly_receipts = {f'{s}-w{w:02}': outcome_feed.digest(outcome_feed.encode(book.receipts(s,w)[-1]))
+                                   for s,w in sorted(book.weeks)}
+                status = {**src,'origin_admission_version':'public-github-witness-v1','outcome_checked_head':src['upstream_head'],'outcome_receipts':weekly_receipts,
+                          'point_origin_receipts':{r['revision']:r['canonical_origin_sha256'] for r in receipts},
+                          'selection_manifest_sha256':hashlib.sha256((data/'selections/index.json').read_bytes()).hexdigest(),
+                          **lab_execution(os.environ),'state':state,'checked_at':now,'issued_at':manifest['as_of'],'season':season,'week':week,
                           'source_url':manifest['source_url'],'detail':'Verified Website source commit, producer run and all public research partitions.'}
         except Exception as exc:
             # Workflow publishes status only after re-verifying a sound last-good data release.

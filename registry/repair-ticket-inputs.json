@@ -1,0 +1,78 @@
+{
+  "inputs": {
+    "49ers-week12.html": {
+      "bytes": 453808,
+      "collected_at": "2026-12-03T00:23:03.868815+00:00",
+      "sha256": "5ad502e5c096c841d7122e80df985c2e3b81c8fe7716a670eaaa2798f254fdca",
+      "source_article_published": "2026-11-29T19:54:38.947Z",
+      "source_updated_at": null,
+      "url": "https://www.49ers.com/news/greenlaw-returns-evans-active-vs-seahawks-inactives-week-12-seavssf"
+    },
+    "chargers-week9.html": {
+      "bytes": 995992,
+      "collected_at": "2026-12-03T00:23:05.343574+00:00",
+      "sha256": "7da745106feea4e1ce072f3d7ed179ae75ea11b8e4ceb67d8f7a60a3d547619f",
+      "source_article_published": "2026-11-10T00:30:00Z",
+      "source_updated_at": null,
+      "url": "https://www.chargers.com/news/justin-herbert-ladd-mcconkey-update-jim-harbaugh-trade-deadline"
+    },
+    "chiefs-week10.html": {
+      "bytes": 438817,
+      "collected_at": "2026-12-03T00:23:04.691156+00:00",
+      "sha256": "600a17847a23d74e94941229a80f1ebb88ccf61d7fe028a5f5ecd29bfc69afdd",
+      "source_article_published": "2026-11-15T16:50:00Z",
+      "source_updated_at": null,
+      "url": "https://www.chiefs.com/news/week-10-inactive-players-chiefs-vs-falcons"
+    },
+    "espn-box-401873005.json": {
+      "bytes": 590474,
+      "collected_at": "2026-12-03T00:22:13.645271+00:00",
+      "sha256": "1c6a689f2e2c90a8da44b417dd60a8db73cf5f473e9c044ac08c605334e90a5b",
+      "source_updated_at": null,
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873005"
+    },
+    "espn-box-401873021.json": {
+      "bytes": 596043,
+      "collected_at": "2026-12-03T00:22:14.108692+00:00",
+      "sha256": "a346dfabdde04536cf6f4dcc9373323a9a19b1f273e8556104ec19edb7d7e509",
+      "source_updated_at": null,
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873021"
+    },
+    "espn-box-401873046.json": {
+      "bytes": 646653,
+      "collected_at": "2026-12-03T00:22:11.865495+00:00",
+      "sha256": "c1988ad40f7cf8a7bac7dd9f17ba8adfff51fbf7fdd74feb9219b8c6e53dd2f0",
+      "source_updated_at": null,
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873046"
+    },
+    "espn-box-401873058.json": {
+      "bytes": 630784,
+      "collected_at": "2026-12-03T00:22:12.301430+00:00",
+      "sha256": "de2123ee0396d7b4f2d03282703d0c21eb84ddcb6f6f77d4aded2edcc47ae5de",
+      "source_updated_at": null,
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873058"
+    },
+    "espn-box-401873090.json": {
+      "bytes": 566063,
+      "collected_at": "2026-12-03T00:22:12.606572+00:00",
+      "sha256": "2484beb903c1bc84bec0402e52ff294b2d6bce52ffe6765572597db94320dc9f",
+      "source_updated_at": null,
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873090"
+    },
+    "espn-box-401873091.json": {
+      "bytes": 590875,
+      "collected_at": "2026-12-03T00:22:13.001719+00:00",
+      "sha256": "33c4acd0cbfa0749b4538913c7ef682b68cd3cff950c5106fc460b5f9509c6d9",
+      "source_updated_at": null,
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873091"
+    },
+    "jaguars-week12.html": {
+      "bytes": 871790,
+      "collected_at": "2026-12-03T00:23:04.333290+00:00",
+      "sha256": "bdae69a70e15b68f38b1dd6b0a1afe70b87fc078e648c482c5ec6c3d462cfa98",
+      "source_article_published": "2026-11-29T21:15:22.252Z",
+      "source_updated_at": null,
+      "url": "https://www.jaguars.com/news/game-report-2026-week-12-jaguars-37-titans-20"
+    }
+  }
+}

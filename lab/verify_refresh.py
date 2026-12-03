@@ -1,15 +1,19 @@
-"""Attest a completed Lab refresh from its run, immutable commits and Pages build."""
+"""Attest a completed Lab refresh, its exact Git publication and independently reopened ledgers."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from datetime import datetime, timezone
-import hashlib
 import json
 from pathlib import Path
-from urllib.parse import urlencode
+import subprocess
+import tempfile
+from urllib.parse import quote, urlencode
 
-from .check_operations import get
+from . import origin_audit as origin, sources
 from .evaluate import instant
 from .pages import API, PUBLIC, REPO
-from .sources import immutable_revision, read_url
+from .release import validate_pack
+from .verify_audit1 import audit, github_get as get
 
 RAW = f'https://raw.githubusercontent.com/{REPO}/'
 STEPS = (
@@ -18,6 +22,8 @@ STEPS = (
     'Verify publication and persist only research outputs',
     'Publish the site-only branch and verify GitHub Pages',
 )
+ROOT = Path(__file__).resolve().parents[1]
+require = origin.require
 
 
 def require_run(run):
@@ -28,78 +34,198 @@ def require_run(run):
         raise ValueError('The selected run is not a successful main-branch Lab refresh')
 
 
-def verify(run_id):
-    run = get(f'{API}/actions/runs/{run_id}')
+def git(root, *args):
+    return origin.git(root,*args).decode().strip()
+
+
+@contextmanager
+def checkout(revision, base):
+    """Verify the persisted revision on a clean detached copy, including first Git records."""
+    revision = sources.immutable_revision(revision)
+    base = Path(base)
+    local = (subprocess.run(['git','-C',str(base),'cat-file','-e',revision+'^{commit}'],
+                            capture_output=True).returncode == 0 and git(base,'rev-parse','--is-shallow-repository') == 'false')
+    with tempfile.TemporaryDirectory(prefix='lab-run-evidence-') as temp:
+        root = Path(temp)/'checkout'
+        remote = ['--shared',str(base)] if local else ['--single-branch','--branch','main',f'https://github.com/{REPO}.git']
+        subprocess.run(['git','clone','--quiet','--no-checkout',*remote,str(root)],check=True)
+        git(root,'checkout','--quiet','--detach',revision)
+        require(git(root,'rev-parse','HEAD') == revision and git(root,'rev-parse','--is-shallow-repository') == 'false',
+                'Incomplete run-bound Git checkout')
+        yield root
+
+
+def page_list(url, field=None):
+    for page in range(1,10001):
+        suffix = '&' if '?' in url else '?'
+        body = get(url+suffix+urlencode(dict(per_page=100,page=page)))
+        batch = body if field is None else body[field]
+        yield from batch
+        if len(batch) < 100:
+            return
+    raise ValueError('GitHub pagination did not finish')
+
+
+def run_window(run, branch, path=None):
+    query = {'sha':branch,'since':run['run_started_at'],'until':run['updated_at']}
+    if path:
+        query['path'] = path
+    return page_list(API+'/commits?'+urlencode(query))
+
+
+def git_binding(root, revision, run, status):
+    parents = git(root,'show','-s','--format=%P',revision).split()
+    require(len(parents)==1, 'Refresh persistence must be a single-parent commit')
+    parent = parents[0]
+    git(root,'merge-base','--is-ancestor',sources.immutable_revision(run['head_sha']),parent)
+    delta = git(root,'diff','--name-only',parent,revision).splitlines()
+    require('site/data/status.json' in delta and all(p.startswith(('site/data/','releases/','evidence-public/weather/live/'))
+            for p in delta), 'Persistence commit includes unexpected files')
+    require(git(root,'show','-s','--format=%an',revision) == 'github-actions[bot]' and
+            git(root,'show','-s','--format=%cn',revision) == 'github-actions[bot]', 'Commit lacks workflow writer identity')
+    require(instant(run['run_started_at']) <= instant(git(root,'show','-s','--format=%cI',revision)) <= instant(run['updated_at']),
+            'Persistence commit falls outside the successful run')
+    require(origin.parse((root/'site/data/status.json').read_bytes()) == status and status['state'] in ('Current','Stale'),
+            'Checked-out release status conflicts with this successful run')
+    if 'lab_checkout_sha' in status or 'lab_run_attempt' in status or (root/'lab/point_witness.py').is_file():
+        require(status.get('lab_checkout_sha') == parent and status.get('lab_run_attempt') == run['run_attempt'],
+                'Recorded runner checkout or Actions attempt differs from Git and GitHub')
+    previous = origin.parse(origin.git(root,'show',parent+':site/data/status.json'))
+    require(previous.get('lab_run_url') != run['html_url'] or previous.get('checked_at') != status['checked_at'],
+            'Run reused an earlier status without a new observation')
+    if status.get('lab_schedule'):
+        trigger_workflow = git(root,'show',run['head_sha']+':.github/workflows/research.yml')
+        require(run['event']=='schedule' and any(line.strip().removeprefix('- cron:').strip().strip("'\"") ==
+                status['lab_schedule'] for line in trigger_workflow.splitlines() if line.strip().startswith('- cron:')),
+                'Recorded cron is absent from the actual workflow')
+    return parent
+
+
+def site_evidence(site):
+    import hashlib
+    root_files = ['index.html','app.js','style.css','data/status.json']
+    targets = list(root_files)
+    packs = []
+    for folder in sorted(p for p in (site/'data').iterdir() if p.is_dir()):
+        manifest, = (p for p in (folder/'index.json',folder/'manifest.json') if p.is_file())
+        pack = validate_pack(manifest)
+        rel = manifest.relative_to(site).as_posix()
+        targets.append(rel)
+        partitions = [p for d in pack['datasets'] for p in d['partitions']]
+        if partitions:
+            targets.append((folder/partitions[0]['path']).relative_to(site).as_posix())
+        packs.append({'path':rel,'sha256':origin.sha(manifest.read_bytes()),'datasets':len(pack['datasets']),
+                      'partitions':len(partitions),'rows':sum(p['rows'] for p in partitions)})
+    return {p:hashlib.sha256((site/p).read_bytes()).hexdigest() for p in targets},packs
+
+
+def live_evidence(deployment, native, digests, *, fetch=sources.read_url, require_live=False):
+    latest = get(API+'/pages/builds/latest')
+    if latest['commit'] != deployment:
+        successor = sources.immutable_revision(latest['commit'])
+        comparison = get(f'{API}/compare/{deployment}...{successor}?per_page=1')
+        require(comparison.get('merge_base_commit',{}).get('sha') == deployment and comparison['status']=='ahead',
+                'Latest Pages build is unrelated to the selected historical deployment')
+        require(not require_live, 'Selected native Pages build has been superseded')
+        return {'state':'SUPERSEDED','latest_commit':successor,'latest_status':latest['status'],
+                'verified_live_paths':{},'historical_build_url':native['url']}
+    require(latest['status']=='built', 'Current native Pages build is incomplete')
+    def checked(item):
+        path,expected = item
+        raw = fetch(PUBLIC+quote(path,safe='/')+'?audit='+deployment)
+        require(origin.sha(raw)==expected, 'Live Pages readback differs from selected Git tree: '+path)
+        return path,expected
+    with ThreadPoolExecutor(max_workers=4) as workers:
+        matched = dict(workers.map(checked,digests.items()))
+    require(get(API+'/pages/builds/latest')['commit']==deployment, 'Pages publication changed during verification')
+    return {'state':'LIVE_HTTP_VERIFIED','latest_commit':deployment,'latest_status':latest['status'],
+            'verified_live_paths':matched,'historical_build_url':native['url']}
+
+
+def verify(run_id, *, root=ROOT, cache=None, require_live=False, require_audit1=False):
+    run = get(f'{API}/actions/runs/{int(run_id)}')
     require_run(run)
-    jobs = get(f"{API}/actions/runs/{run_id}/attempts/{run['run_attempt']}/jobs")['jobs']
-    job, = (j for j in jobs if j['name'] == 'build' and j['conclusion'] == 'success')
-    completed = {s['name'] for s in job['steps'] if s['conclusion'] == 'success'}
-    if not set(STEPS) <= completed:
-        raise ValueError('Source, test, persistence or deployment evidence is missing')
-
-    def commits(branch, path=None):
-        query = {'sha': branch, 'since': run['run_started_at'], 'until': run['updated_at'], 'per_page': 100}
-        if path:
-            query['path'] = path
-        result = get(API+'/commits?'+urlencode(query))
-        if len(result) == 100:
-            raise ValueError('Commit window requires pagination')
-        return result
-
+    require(run['id']==int(run_id) and run['html_url']==f'https://github.com/{REPO}/actions/runs/{int(run_id)}'
+            and run['head_repository']['full_name']==REPO, 'Actions run identity differs')
+    jobs = page_list(f"{API}/actions/runs/{run_id}/attempts/{run['run_attempt']}/jobs",field='jobs')
+    job, = (j for j in jobs if j['name']=='build' and j['conclusion']=='success')
+    require(job['head_sha']==run['head_sha'] and job['run_id']==int(run_id),'Build job belongs to another run or Git revision')
+    completed = {s['name'] for s in job['steps'] if s['conclusion']=='success'}
+    require(set(STEPS) <= completed,'Source, test, persistence or deployment evidence is missing')
     bindings = []
-    for candidate in commits('main', 'site/data/status.json'):
-        revision = immutable_revision(candidate['sha'])
+    for entry in run_window(run,'main','site/data/status.json'):
+        revision = sources.immutable_revision(entry['sha'])
         status = get(RAW+revision+'/site/data/status.json')
-        if status.get('lab_run_url') == run['html_url'] and status.get('lab_trigger') == run['event']:
-            if not instant(run['run_started_at']) <= instant(status['checked_at']) <= instant(run['updated_at']):
-                raise ValueError('Recorded collection falls outside the successful run')
-            bindings.append((revision, status))
-    if len(bindings) != 1:
-        raise ValueError('No unique status commit bound to this run')
-    published, status = bindings[0]
-    source_tree = get(API+'/git/trees/'+published)['tree']
-    site, = (entry['sha'] for entry in source_tree if entry['path'] == 'site' and entry['type'] == 'tree')
-    deployment, = (c['sha'] for c in commits('gh-pages') if c['commit']['tree']['sha'] == site)
-    native = get(API+'/pages/builds?per_page=100')
-    build = next((b for b in native if b['commit'] == deployment and b['status'] == 'built'), None)
-    if not build:
-        raise ValueError('Matching successful native Pages build unavailable')
+        if status.get('lab_run_url')==run['html_url'] and status.get('lab_trigger')==run['event']:
+            if instant(job['started_at']) <= instant(status['checked_at']) <= instant(job['completed_at']):
+                bindings.append((revision,status))
+    require(len(bindings)==1,'No unique status commit bound to this run attempt')
+    published,status = bindings[0]
+    with checkout(published,root) as target, tempfile.TemporaryDirectory(prefix='lab-inputs-') as temporary:
+        parent = git_binding(target,published,run,status)
+        site = git(target,'rev-parse','HEAD:site')
+        pages = get(API+'/pages')
+        require(pages['html_url']==PUBLIC and pages['source']=={'branch':'gh-pages','path':'/'}, 'Changed Pages source')
+        deployments = [c for c in run_window(run,'gh-pages') if c['commit']['tree']['sha']==site]
+        require(len(deployments)==1,'No unique gh-pages tree published within the run')
+        deployment = sources.immutable_revision(deployments[0]['sha'])
+        deployed = get(API+'/git/commits/'+deployment)
+        require(deployed['sha']==deployment and deployed['tree']['sha']==site, 'Native site tree does not match Lab checkout')
+        indexed = page_list(API+'/pages/builds')
+        native = next((b for b in indexed if b['commit']==deployment and b['status']=='built'
+                       and instant(job['started_at']) <= instant(b['created_at']) <= instant(b['updated_at']) <= instant(job['completed_at'])),None)
+        require(native,'No matching completed native Pages build during the run')
+        digests,packs = site_evidence(target/'site')
+        http = live_evidence(deployment,native,digests,require_live=require_live)
 
-    producer = immutable_revision(status['source_revision'])
-    origin_path = f"releases/{status['season']}/w{status['week']:02}/{producer}/origin.json"
-    raw_origin = read_url(RAW+published+'/'+origin_path)
-    origin = json.loads(raw_origin)
-    if (origin['revision'], origin['issued_at']) != (producer, status['issued_at']):
-        raise ValueError('Frozen origin disagrees with the run-bound release')
-    return {
-        'verified_at': datetime.now(timezone.utc).isoformat(), 'repository': REPO,
-        'event': run['event'], 'schedule': status.get('lab_schedule'), 'run': run['html_url'],
-        'attempt': run['run_attempt'], 'started_at': run['run_started_at'], 'finished_at': run['updated_at'],
-        'trigger_commit': run['head_sha'], 'persisted_commit': published,
-        'pages_commit': deployment, 'site_tree': site, 'native_build_url': build['url'],
-        'website': PUBLIC, 'source_checked_at': status['checked_at'], 'source_state': status['state'],
-        'producer_revision': producer, 'producer_run': status['upstream_run_url'],
-        'producer_artifacts': status['upstream_artifacts'],
-        'season': origin['season'], 'week': origin['week'], 'original_points': len(origin['points']),
-        'origin_first_captured_at': origin['first_captured_at'],
-        'origin_sha256': hashlib.sha256(raw_origin).hexdigest(),
-    }
+        producer = sources.immutable_revision(status['source_revision'])
+        producer_run = get(f"{sources.API_ROOT}/actions/runs/{int(status['upstream_run_id'])}")
+        require((producer_run['repository']['full_name'],producer_run['html_url'],producer_run['head_sha'],
+                 producer_run['status'],producer_run['conclusion']) ==
+                (sources.REPO,status['upstream_run_url'],status['upstream_head_at_run'],'completed','success') and
+                instant(producer_run['updated_at']) == instant(status['upstream_run_at']), 'Producer run evidence conflicts')
+        artifacts = list(page_list(f"{sources.API_ROOT}/actions/runs/{producer_run['id']}/artifacts",field='artifacts'))
+        for claim in status['upstream_artifacts']:
+            actual, = (a for a in artifacts if a['id'] == claim['id'])
+            require(all(actual.get(k)==claim.get(k) for k in ('name','digest','created_at')), 'Producer artifact identity mismatch')
+        origin_path = f"releases/{status['season']}/w{status['week']:02}/{producer}/origin.json"
+        raw = (target/origin_path).read_bytes()
+        primary = origin.parse(raw)
+        require((primary['revision'],primary['issued_at'])==(producer,status['issued_at']), 'Frozen origin disagrees with release')
+        modern = bool({'outcome_receipts','point_origin_receipts','selection_manifest_sha256'} & set(status))
+        require(modern or not ((target/'lab/outcome_feed.py').exists() or require_audit1), 'Run lacks audit1 outcome and selection evidence')
+        ledger = audit(target,cache or temporary,fetch=True) if modern else None
+        return {'schema':'lab-run-attestation-v2','verified_at':datetime.now(timezone.utc).isoformat(),'repository':REPO,
+                'event':run['event'],'schedule':status.get('lab_schedule'),'run':run['html_url'],'attempt':run['run_attempt'],
+                'started_at':run['run_started_at'],'finished_at':run['updated_at'],'trigger_commit':run['head_sha'],
+                'checkout_parent':parent,'persisted_commit':published,'pages_commit':deployment,'site_tree':site,
+                'native_build_url':native['url'],'website':PUBLIC,'source_checked_at':status['checked_at'],'source_state':status['state'],
+                'producer_revision':producer,'producer_run':status['upstream_run_url'],'producer_artifacts':status['upstream_artifacts'],
+                'season':primary['season'],'week':primary['week'],'original_points':len(primary['points']),
+                'origin_first_captured_at':primary['first_captured_at'],'origin_sha256':origin.sha(raw),
+                'release_ledgers':ledger,'release_evidence_scope':'FULL_ORIGIN_OUTCOME_SELECTION' if modern else 'LEGACY_SINGLE_ORIGIN',
+                'public_packs':packs,'pages_readback':http}
 
 
-if __name__ == '__main__':
+if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('run_id', type=int)
-    parser.add_argument('--out', type=Path)
-    parser.add_argument('--summary', type=Path)
+    parser.add_argument('run_id',type=int)
+    parser.add_argument('--out',type=Path)
+    parser.add_argument('--summary',type=Path)
+    parser.add_argument('--root',type=Path,default=ROOT)
+    parser.add_argument('--cache',type=Path)
+    parser.add_argument('--require-audit1',action='store_true')
+    parser.add_argument('--require-live',action='store_true')
     args = parser.parse_args()
-    evidence = verify(args.run_id)
-    raw = json.dumps(evidence, indent=2)+'\n'
+    evidence = verify(args.run_id,root=args.root,cache=args.cache,require_audit1=args.require_audit1,require_live=args.require_live)
+    raw = json.dumps(evidence,indent=2)+'\n'
     if args.out:
-        args.out.write_text(raw)
+        sources.immutable_write(args.out,raw.encode())
     if args.summary:
         args.summary.write_text(f"### Verified {evidence['event']} refresh\n\n"
                                 f"GitHub completed [this run]({evidence['run']}) at {evidence['finished_at']}. "
-                                f"The source and deployed Pages trees match. The frozen origin contains "
-                                f"{evidence['original_points']:,} forecasts.\n\n"
-                                f"~~~json\n{raw}~~~\n")
-    print(raw, end='')
+                                f"The exact Pages tree matches {evidence['persisted_commit']}. "
+                                f"The selected board contains {evidence['original_points']:,} numerical points. "
+                                f"HTTP readback state is {evidence['pages_readback']['state']}. "
+                                f"The artifact contains all verified source and grade receipts.\n")
+    print(raw,end='')

@@ -1,0 +1,28 @@
+{
+  "as_of": "2026-12-02T12:24:12.954391+00:00",
+  "board_blob": "58414b695b8937d78ff6dcf582da21b23889bb3f",
+  "lab_commit": "ae7d2e612cb86c285ac9a686fa86f7d780a61582",
+  "manifest_sha256": "b67fb5ac2ffffbd12f6ba1ffd92b687d0662e75b01f9ed42f565a50ec0b7195c",
+  "revision": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+  "source_tree": "6f6c9a49d399914446b1753aff59e76fbbfceb43",
+  "summary": {
+    "archived_ppr_contract_unresolved": 2193,
+    "board_player_entries": 740,
+    "current_offers": 837,
+    "depth_entries": 2323,
+    "depth_entries_with_report": 562,
+    "depth_slots": 941,
+    "forecast_cutoff_utc": "2026-12-02T12:24:07.051918+00:00",
+    "injury_observation_transitions": 691,
+    "missing_archive_weeks": [
+      1,
+      2,
+      3
+    ],
+    "num_teams": 32,
+    "numerical_forecasts": 1499,
+    "qualified_probabilities": 0,
+    "retained_archived_factors": 13649,
+    "retained_player_games": 4646
+  }
+}

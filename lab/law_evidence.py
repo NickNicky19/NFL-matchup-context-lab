@@ -26,11 +26,11 @@ PROCEDURES = {
 
 
 class Evidence:
-    def __init__(self, cache, fetch=False):
+    def __init__(self, cache, fetch=False, registry=ROOT / "registry/law-inputs.json"):
         self.cache = Path(cache)
         if self.cache.resolve().is_relative_to(ROOT):
             raise ValueError("Place the evidence cache outside the public repository")
-        self.records = json.loads((ROOT / "registry/law-inputs.json").read_bytes())
+        self.records = json.loads(registry.read_bytes())
         self.fetch = fetch
 
     def url(self, key):

@@ -38,10 +38,12 @@ jobs:
         if: github.event_name != 'push'
         id: refresh
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           LAB_SCHEDULE_EXPRESSION: ${{ github.event.schedule }}
         shell: bash
         run: |
           rc=0
+          export LAB_CHECKOUT_SHA="$(git rev-parse HEAD)"
           python -m lab.release --cache "$RUNNER_TEMP/qualified-inputs" || rc=$?
           if [ "$rc" = 2 ]; then
             echo "degraded=true" >> "$GITHUB_OUTPUT"
@@ -60,6 +62,23 @@ jobs:
           else
             exit "$rc"
           fi
+      - name: Check registered current-season roster, snap and participation sources
+        id: external
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        if: github.event_name != 'push'
+        shell: bash
+        run: |
+          rc=0
+          python -m lab.external_monitor --cache "$RUNNER_TEMP/qualified-inputs/external" || rc=$?
+          if [ "$rc" = 2 ]; then
+            echo "degraded=true" >> "$GITHUB_OUTPUT"
+          else
+            exit "$rc"
+          fi
+      - name: Update source-specific operational clocks
+        if: github.event_name != 'push'
+        run: python -m lab.freshness
       - name: Check each dataset, Pages subpath, mobile widths and browser interactions
         run: |
           python -m pip install playwright==1.62.0
@@ -84,5 +103,5 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: python -m lab.pages
       - name: Surface degraded upstream health after publishing retained research
-        if: steps.refresh.outputs.degraded == 'true' || steps.weather.outputs.degraded == 'true'
+        if: steps.refresh.outputs.degraded == 'true' || steps.weather.outputs.degraded == 'true' || steps.external.outputs.degraded == 'true'
         run: exit 1

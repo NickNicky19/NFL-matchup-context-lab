@@ -32,24 +32,110 @@ export function ticketSummary(rows,selectedSide) {
   return '<figure class="evidence-chart"><figcaption><h3>Top 12 '+(side==='under'?'Under':'Over')+' controls</h3><p>Statistical grades by strength on the selected weeks. Each setting uses its own saved ordered list.</p></figcaption><div class="ticket-cards">'+
     [...sums].sort(([a],[b])=>Number(a)-Number(b)).map(([strength,s])=>'<div><h4>'+esc(({'0':'No adjustment','0.5':'Half Classic','1':'Full Classic'})[strength]||strength)+'</h4><strong>'+s.hit+'–'+s.miss+'</strong><span>hits–misses · '+s.unknown+' unresolved</span><span>'+s.push+' pushes · '+s.dnp+' DNPs</span><p>First six all hit in <b>'+s.allHit+' of '+s.weeks.size+'</b> weeks'+(s.pending?' · '+s.pending+' unresolved tickets':'')+'</p></div>').join('')+'</div></figure>';
 }
-export function reliabilityChart(rows, selected='') {
-  const series=new Map();
-  for (const row of rows) {
-    const key=JSON.stringify([row.category,row.model,row.side,row.period]);
-    if (!series.has(key)) series.set(key,[]);
-    series.get(key).push(row);
+const probabilityPercent = new Intl.NumberFormat('en-US', {style:'percent', maximumFractionDigits:1});
+const bounded = n => Number.isFinite(n) && n >= 0 && n <= 1;
+const formattedProbability = n => bounded(n) ? probabilityPercent.format(n) : '—';
+const binLabel = b => `${Math.round(100*b.lower)}–${Math.round(100*b.upper)}%`;
+
+const reliabilitySources = {
+  reliability: {
+    description:'Session B’s frozen Leaf estimates group played outcomes by category and side. Over, Under and push have separate series.',
+    preferred:r=>r.category==='pass_td' && r.side==='Over',
+  },
+  h1_confidence: {
+    description:'The 2026 Weeks 9–12 historical replay groups saved exact-offer probabilities by selection cohort. Whiskers show the available 95% game-cluster interval for the observed hit rate.',
+    preferred:r=>r.cohort==='All available external offers' && r.category==='rec' && r.model==='1_cal' && r.side==='over',
+  },
+  workload_reliability: {
+    description:'These empirical estimates measure how often players exceeded a fixed statistical threshold in observed offensive appearances. Each series has its own role, threshold and evaluation window.',
+    preferred:r=>r.period==='2023–2025' && r.position==='QB' && r.category==='attempts' && r.model==='threshold-player-empirical-v1',
+  },
+};
+
+function seriesFields(id, row) {
+  if (id==='workload_reliability') return [row.period,row.position,row.category,`Over ${row.threshold}`,row.model];
+  if (id==='h1_confidence') return [row.period ?? '2026 W9–12',row.cohort,row.category,row.side,row.model];
+  return [row.period,row.category,row.side,row.model];
+}
+
+function seriesLabel(id, row, fields, categoryLabel) {
+  const terms=fields.slice();
+  const categoryIndex=id==='reliability' ? 1 : 2;
+  terms[categoryIndex]=row.category==='All' ? 'All categories' : categoryLabel(row.category);
+  if (id!=='workload_reliability') {
+    const sideIndex=id==='reliability' ? 2 : 3;
+    terms[sideIndex]=row.side.charAt(0).toUpperCase()+row.side.slice(1);
   }
-  if (!series.size) return '';
-  if (!series.has(selected)) selected=[...series.keys()].find(k=>series.get(k)[0].side==='Over' && series.get(k)[0].category==='pass_td') || series.keys().next().value;
-  const bins=series.get(selected).slice().sort((a,b)=>a.lower-b.lower);
-  const valid=bins.filter(r=>r.n>0 && Number.isFinite(r.mean_probability) && Number.isFinite(r.observed_rate) && r.mean_probability>=0 && r.mean_probability<=1 && r.observed_rate>=0 && r.observed_rate<=1);
-  const x=v=>50+v*320, y=v=>183-v*154;
+  if (id==='h1_confidence') {
+    const [arm,method]=row.model.split('_');
+    const strength={'0':'No adjustment','0.5':'Half Classic','1':'Full Classic'}[arm];
+    const procedure=method==='raw' ? 'raw probabilities' : method==='cal' ? 'W8 intercept or raw fallback'
+      : method==='rank' ? 'fixed Website sides' : 'probability selector';
+    if (strength) terms[terms.length-1]=strength+' · '+procedure+' ('+row.model+')';
+  }
+  return terms.join(' · ');
+}
+
+function probabilityBin(id, row) {
+  if (id!=='workload_reliability') return row;
+  const range = /^(\d+)–(\d+)%$/.exec(row.probability_bin);
+  if (!range) return null;
+  return {lower:Number(range[1])/100, upper:Number(range[2])/100, n:row.cases,
+    mean_probability:row.mean_probability, observed_rate:row.observed_fraction};
+}
+
+function reliabilityBinsTable(bins, clusterIntervals) {
+  const columns=['Forecast bin','Known cases','Mean forecast','Observed frequency'];
+  if (clusterIntervals) columns.push('95% game-cluster interval','Outcome unknown','DNP');
+  const body=bins.map(b=>{
+    const cells=[binLabel(b),nf.format(b.n),formattedProbability(b.mean_probability),formattedProbability(b.observed_rate)];
+    if (clusterIntervals) cells.push(bounded(b.ci_low) && bounded(b.ci_high) ? `${formattedProbability(b.ci_low)}–${formattedProbability(b.ci_high)}` : 'Unavailable',nf.format(b.unknown),nf.format(b.dnp));
+    return '<tr>'+cells.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>';
+  }).join('');
+  return '<details class="chart-bins"><summary>Inspect '+bins.length+' probability bins</summary><div class="scroll-table" tabindex="0" role="region" aria-label="Bins for the selected comparison"><table><thead><tr>'+
+    columns.map(c=>'<th scope="col">'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div></details>';
+}
+
+export function reliabilityChart(rows, selected, dataset, categoryLabel) {
+  const id=dataset.id;
+  const source=reliabilitySources[id];
+  if (!rows.length || !source) return '';
+  const series=new Map();
+  let preferred;
+  for (const row of rows) {
+    const fields=seriesFields(id,row);
+    const key=JSON.stringify(fields);
+    if (!series.has(key)) series.set(key,{label:seriesLabel(id,row,fields,categoryLabel),bins:[]});
+    series.get(key).bins.push(probabilityBin(id,row));
+    if (source.preferred(row)) preferred=key;
+  }
+  const selection=series.has(selected) ? selected : preferred ?? series.keys().next().value;
+  const {label,bins}=series.get(selection);
+  if (bins.some(b=>!b || !bounded(b.lower) || !bounded(b.upper) || b.lower>=b.upper || !Number.isInteger(b.n) || b.n<0 ||
+    (b.n>0 && (!bounded(b.mean_probability) || !bounded(b.observed_rate))))) return '';
+  bins.sort((a,b)=>a.lower-b.lower);
+  if (bins.some((b,i)=>i>0 && b.lower<bins[i-1].upper)) return '';
+  const populated=bins.filter(b=>b.n>0);
+  const x=n=>50+n*320, y=n=>183-n*154;
   const ticks=[0,.25,.5,.75,1];
   const lines=ticks.map(n=>'<path d="M50 '+y(n)+'H370 M'+x(n)+' 29V183" stroke="#e3e8e8"/><text x="44" y="'+(y(n)+4)+'" text-anchor="end">'+n*100+'%</text><text x="'+x(n)+'" y="200" text-anchor="middle">'+n*100+'%</text>').join('');
-  const points=valid.map(r=>'<circle cx="'+x(r.mean_probability)+'" cy="'+y(r.observed_rate)+'" r="4.5" stroke="#fff" fill="#246448"><title>'+esc(r.lower*100+'–'+r.upper*100+'% · n = '+r.n+' · mean '+(r.mean_probability*100).toFixed(1)+'% · observed '+(r.observed_rate*100).toFixed(1)+'%')+'</title></circle>').join('');
+  const clusterIntervals=id==='h1_confidence';
+  const points=populated.map(b=>{
+    const px=x(b.mean_probability);
+    const tip=binLabel(b)+' · '+nf.format(b.n)+' known · mean '+formattedProbability(b.mean_probability)+' · observed '+formattedProbability(b.observed_rate);
+    let interval='';
+    if (clusterIntervals && bounded(b.ci_low) && bounded(b.ci_high) && b.ci_low<=b.ci_high) {
+      const top=y(b.ci_high), bottom=y(b.ci_low);
+      interval='<path class="bin-interval" stroke="#668779" fill="none" d="M'+px+' '+top+'V'+bottom+' M'+(px-3)+' '+top+'h6 M'+(px-3)+' '+bottom+'h6"/>';
+    }
+    return '<g>'+interval+'<circle cx="'+px+'" cy="'+y(b.observed_rate)+'" r="4.5" stroke="#fff" fill="#246448"><title>'+esc(tip)+'</title></circle></g>';
+  }).join('');
   const title='Observed frequency versus mean predicted probability';
-  return '<figure class="evidence-chart reliability-chart"><figcaption><h3>Reliability diagram</h3><p>Each point represents a populated forecast bin. The diagonal marks equal predicted and observed frequencies. Empty bins remain in the results table.</p></figcaption>'+
-    '<label class="plot-choice">Comparison<select id="plot-series">'+[...series.entries()].map(([k,rs])=>'<option value="'+esc(k)+'"'+(selected===k?' selected':'')+'>'+esc([rs[0].category,rs[0].model,rs[0].side,rs[0].period].filter(Boolean).join(' · '))+'</option>').join('')+'</select></label>'+
-    '<svg viewBox="0 0 399 225" role="img" aria-label="'+title+'"><title>'+title+'</title><text x="50" y="16">Observed frequency</text>'+lines+'<path d="M50 183 370 29" stroke="#85958e" stroke-dasharray="4 4"/>'+points+'<text x="210" y="221" text-anchor="middle">Mean predicted probability</text></svg>'+
-    '<small>'+nf.format(valid.reduce((n,r)=>n+r.n,0))+' observations across '+valid.length+' populated bins · '+esc(bins[0].status||'Retrospective')+'</small></figure>';
+  const options=[...series].map(([k,s])=>'<option value="'+esc(k)+'"'+(selection===k?' selected':'')+'>'+esc(s.label)+'</option>').join('');
+  const size=populated.reduce((n,b)=>n+b.n,0);
+  const qualification=id==='reliability' ? bins[0].status : dataset.status;
+  return '<figure class="evidence-chart reliability-chart" data-study="'+esc(id)+'"><figcaption><h3>Reliability diagram</h3><p>'+esc(source.description)+' The diagonal marks equal predicted and observed frequencies.</p></figcaption>'+
+    '<label class="plot-choice">Comparison<select id="plot-series">'+options+'</select></label>'+
+    '<svg viewBox="0 0 399 225" role="img" aria-label="'+esc(title+' · '+label)+'"><title>'+esc(title+' · '+label)+'</title><text x="50" y="16">Observed frequency</text>'+lines+'<path d="M50 183 370 29" stroke="#85958e" stroke-dasharray="4 4"/>'+points+'<text x="210" y="221" text-anchor="middle">Mean predicted probability</text></svg>'+
+    '<small><b>'+esc(label)+'</b><br>'+nf.format(size)+' known '+(size===1?'observation':'observations')+' across '+populated.length+' populated '+(populated.length===1?'bin':'bins')+' · '+esc(qualification||'Retrospective')+'</small>'+reliabilityBinsTable(bins,clusterIntervals)+'</figure>';
 }

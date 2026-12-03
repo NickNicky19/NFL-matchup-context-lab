@@ -13,6 +13,7 @@ import tempfile
 import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+from urllib.parse import urlsplit
 
 REPO = "NickNicky19/nicks-expert-nfl-picks"
 PIN = "6894e30222fd6523c31a4bcc726deadd91375fb3"
@@ -36,6 +37,8 @@ def selected(path):
 
 def read_url(url, maximum=64 * 1024 * 1024):
     request = Request(url, headers={"User-Agent": "NFL-Matchup-Context-Lab/1"})
+    if urlsplit(url).netloc == 'api.github.com' and urlsplit(url).scheme == 'https' and os.environ.get('GITHUB_TOKEN'):
+        request.add_unredirected_header('Authorization','Bearer '+os.environ['GITHUB_TOKEN'])
     for attempt in range(4):
         try:
             with urlopen(request, timeout=90) as response:
