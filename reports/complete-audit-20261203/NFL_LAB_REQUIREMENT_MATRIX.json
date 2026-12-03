@@ -1,0 +1,2150 @@
+{
+  "audited_commit": "ba50b5c300c75de45b657cf6a9f92eec7b24bbbc",
+  "scope": "Sections 1–39 inclusive, preserving both numbering histories for 35. Each row assesses its specified testable claim. Reports at pinned source paths, or owner: paths inside the private package.",
+  "definitions": {
+    "PASS": "Evidence satisfies this bounded requirement.",
+    "PARTIAL": "Part of the required scientific or operating outcome is supported.",
+    "FAIL": "An observed requirement was missed or contradicted.",
+    "BLOCKED": "Missing evidence, authority, timing or coverage prevents the outcome.",
+    "NOT STARTED": "No executed implementation or study found for this specific work."
+  },
+  "counts": {
+    "PASS": 150,
+    "PARTIAL": 32,
+    "BLOCKED": 12,
+    "NOT STARTED": 1,
+    "FAIL": 1
+  },
+  "requirements": [
+    {
+      "id": "01.01",
+      "section": 1,
+      "requirement": "Recheck and establish the dedicated repository",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/independent-audit-1.json"
+      ],
+      "finding": "Public main, scientific tag, native Pages build and release tree are independently addressable."
+    },
+    {
+      "id": "01.02",
+      "section": 1,
+      "requirement": "Deploy the standalone research website",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/independent-audit-1.json"
+      ],
+      "finding": "954 live objects matched the intended tree. See the attached latest deployment receipt."
+    },
+    {
+      "id": "01.03",
+      "section": 1,
+      "requirement": "Limit writers to the Lab",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/independent-audit-1.json"
+      ],
+      "finding": "Public workflow permissions and scope belong to this repository. Other forecasting owners were read-only in this assignment."
+    },
+    {
+      "id": "02.01",
+      "section": 2,
+      "requirement": "Achieve measurable out-of-sample accuracy improvements across the inherited categories",
+      "status": "PARTIAL",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/docs/research-program.md"
+      ],
+      "finding": "Retrospective incremental effects differ by product. The witnessed W13 cohorts had zero graded cases at this cutoff."
+    },
+    {
+      "id": "02.02",
+      "section": 2,
+      "requirement": "Establish very high reliable accuracy and coverage",
+      "status": "BLOCKED",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/docs/research-program.md"
+      ],
+      "finding": "Four exposed selection weeks and unresolved outcomes cannot independently establish a high-confidence success rate."
+    },
+    {
+      "id": "02.03",
+      "section": 2,
+      "requirement": "Retain uncertainty, failures, abstentions and provenance",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/h1-coverage-readback.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/outcome-repairs.json"
+      ],
+      "finding": "Named cohorts retain unavailable estimates, ties, missing/DNP cases, corrections, paired masks and source clocks."
+    },
+    {
+      "id": "03.01",
+      "section": 3,
+      "requirement": "Inventory every tab, source hash, destination and row/cell count",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/migration.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/migration-cell-audit.json"
+      ],
+      "finding": "20 primary, 22 secondary, four separate audit tabs. 112,413 rows, 1,754,379 values/formulas and 59 formulas."
+    },
+    {
+      "id": "03.02",
+      "section": 3,
+      "requirement": "Preserve rows, formulas, identities, conflicts, unique and missing assertions",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/migration.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/migration-cell-audit.json"
+      ],
+      "finding": "Raw source rows coexist with 126,513 derived assertions and 61,460 reconciliation entries. Keys and field differences are inspectable."
+    },
+    {
+      "id": "03.03",
+      "section": 3,
+      "requirement": "Explain 656 versus 919",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/reproduction.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/reproduction.md"
+      ],
+      "finding": "Distinct peer, denominator and support rules, with 542 jointly supported targets. Original algorithms and evaluations are retained."
+    },
+    {
+      "id": "03.04",
+      "section": 3,
+      "requirement": "Operate independently of Google Sheets and preserve privacy",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/public-data-audit.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/docs/verify_complete_owner.py"
+      ],
+      "finding": "Owner-only XLSX and SQLite inputs rebuild offline. Sheets are an optional review surface."
+    },
+    {
+      "id": "04.01",
+      "section": 4,
+      "requirement": "Review related Website, A, B and C sources without changing their systems",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/probability-asset-inventory.md"
+      ],
+      "finding": "Source registry and handoff links retain lineage and ownership."
+    },
+    {
+      "id": "04.02",
+      "section": 4,
+      "requirement": "Export versioned features and qualified components to all four consumers",
+      "status": "PARTIAL",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/lab/exchange.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/schemas"
+      ],
+      "finding": "An exchange schema and research-only exports exist. Consumer adoption and predictive admission each require independent evidence."
+    },
+    {
+      "id": "05.01",
+      "section": 5,
+      "requirement": "Reopen original board, historical weeks, archived factors, strength panel, Website successor and B review at their exact revisions",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/reviewed-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/handoff-replay.json"
+      ],
+      "finding": "Original board commit 6894e302, blob 58414b69 and literal study locks anchor the initial replay."
+    },
+    {
+      "id": "05.02",
+      "section": 5,
+      "requirement": "Preserve later revisions and supplied nested packages independently",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/w13-board-revisions.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/handoff-integrity.json"
+      ],
+      "finding": "Two board vintages and reviewed archives have separate digests and receipts."
+    },
+    {
+      "id": "06.01",
+      "section": 6,
+      "requirement": "Represent all twelve inherited contracts and explicit participation",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/reproduction.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/data/research/manifest.json"
+      ],
+      "finding": "Ten ordinary numeric categories, separate anytime TD and separately scoped chart-PPR."
+    },
+    {
+      "id": "06.02",
+      "section": 6,
+      "requirement": "Keep anytime TD out of ordinary multiplication",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/reproduction.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/data/research/manifest.json"
+      ],
+      "finding": "Separate binary event schema and original source display."
+    },
+    {
+      "id": "06.03",
+      "section": 6,
+      "requirement": "Establish exact chart-PPR in cohorts missing scoring/settlement components",
+      "status": "BLOCKED",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/reproduction.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/data/research/manifest.json"
+      ],
+      "finding": "Component or venue provenance remains insufficient for a qualified exact product."
+    },
+    {
+      "id": "06.04",
+      "section": 6,
+      "requirement": "Passing yards contract and research coverage",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/reproduction.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/data/research/manifest.json"
+      ],
+      "finding": "Covered in preserved numerical cohorts with its own category/denominator."
+    },
+    {
+      "id": "06.05",
+      "section": 6,
+      "requirement": "Passing touchdowns contract and research coverage",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/reproduction.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/data/research/manifest.json"
+      ],
+      "finding": "Covered in preserved numerical cohorts with its own category/denominator."
+    },
+    {
+      "id": "06.06",
+      "section": 6,
+      "requirement": "Completions contract and research coverage",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/reproduction.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/data/research/manifest.json"
+      ],
+      "finding": "Covered in preserved numerical cohorts with its own category/denominator."
+    },
+    {
+      "id": "06.07",
+      "section": 6,
+      "requirement": "Passing attempts contract and research coverage",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/reproduction.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/data/research/manifest.json"
+      ],
+      "finding": "Covered in preserved numerical cohorts with its own category/denominator."
+    },
+    {
+      "id": "06.08",
+      "section": 6,
+      "requirement": "Interceptions contract and research coverage",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/reproduction.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/data/research/manifest.json"
+      ],
+      "finding": "Covered in preserved numerical cohorts with its own category/denominator."
+    },
+    {
+      "id": "06.09",
+      "section": 6,
+      "requirement": "Rushing yards contract and research coverage",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/reproduction.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/data/research/manifest.json"
+      ],
+      "finding": "Covered in preserved numerical cohorts with its own category/denominator."
+    },
+    {
+      "id": "06.10",
+      "section": 6,
+      "requirement": "Rushing attempts contract and research coverage",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/reproduction.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/data/research/manifest.json"
+      ],
+      "finding": "Covered in preserved numerical cohorts with its own category/denominator."
+    },
+    {
+      "id": "06.11",
+      "section": 6,
+      "requirement": "Receptions contract and research coverage",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/reproduction.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/data/research/manifest.json"
+      ],
+      "finding": "Covered in preserved numerical cohorts with its own category/denominator."
+    },
+    {
+      "id": "06.12",
+      "section": 6,
+      "requirement": "Receiving yards contract and research coverage",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/reproduction.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/data/research/manifest.json"
+      ],
+      "finding": "Covered in preserved numerical cohorts with its own category/denominator."
+    },
+    {
+      "id": "06.13",
+      "section": 6,
+      "requirement": "Rushing + receiving yards contract and research coverage",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/reproduction.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/data/research/manifest.json"
+      ],
+      "finding": "Covered in preserved numerical cohorts with its own category/denominator."
+    },
+    {
+      "id": "06.14",
+      "section": 6,
+      "requirement": "Anytime touchdown contract and research coverage",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/reproduction.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/data/research/manifest.json"
+      ],
+      "finding": "Separate event probability. No ordinary numerical Classic product."
+    },
+    {
+      "id": "06.15",
+      "section": 6,
+      "requirement": "Exact inherited chart-PPR contract and research coverage",
+      "status": "BLOCKED",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/reproduction.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/data/research/manifest.json"
+      ],
+      "finding": "No portable exact-scoring and venue contract for missing input components."
+    },
+    {
+      "id": "07.01",
+      "section": 7,
+      "requirement": "Build versioned multiseason event, team, identity, actual, injury, participation and forecast stores",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/docs/architecture.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/warehouse.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/environment-results.json"
+      ],
+      "finding": "Normalized private SQLite databases and linked catalog support the checkpoint and ten seasons through 2026 W12."
+    },
+    {
+      "id": "07.02",
+      "section": 7,
+      "requirement": "Store personnel, conditions, offers, calibrations, outcomes and settlement histories",
+      "status": "PARTIAL",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/docs/architecture.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/warehouse.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/environment-results.json"
+      ],
+      "finding": "Some tables contain only retained research assertions. Verified venue settlement, actual roof state and opponent personnel are incomplete."
+    },
+    {
+      "id": "07.03",
+      "section": 7,
+      "requirement": "Keep original forecasts immutable and distinguish later reconstructions",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/origin-audit.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/reproduction.md"
+      ],
+      "finding": "Git-bound ledger, external persistence witness and case-level outcome revisions. Missing original W1–3 saved factors remain missing."
+    },
+    {
+      "id": "07.04",
+      "section": 7,
+      "requirement": "Preserve all clocks for all domains",
+      "status": "PARTIAL",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/docs/architecture.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/warehouse.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/environment-results.json"
+      ],
+      "finding": "Known clocks and explicit unknowns are recorded. Recent injury row-update times and several original source publication clocks were unavailable."
+    },
+    {
+      "id": "08.01",
+      "section": 8,
+      "requirement": "Retain individual prior games, position-aware peer identities, opportunity denominators and sample size",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/workload-study.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/peer-event-crosswalk.json"
+      ],
+      "finding": "The comparable graph links player, event and source. Distinct rate contracts and prospective controls are identifiable."
+    },
+    {
+      "id": "08.02",
+      "section": 8,
+      "requirement": "Estimate player-specific strengths, comparable roles, scheme, opportunity and efficiency with uncertainty",
+      "status": "PARTIAL",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/workload-study.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/peer-event-crosswalk.json"
+      ],
+      "finding": "Historical rate, workload and peer contrasts executed. Snap and target availability vary. Uncertainty is often available at cohort/contrast level."
+    },
+    {
+      "id": "08.03",
+      "section": 8,
+      "requirement": "Validate X/Z/slot/outside roles, routes and interactions for every player",
+      "status": "BLOCKED",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/workload-study.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/peer-event-crosswalk.json"
+      ],
+      "finding": "Consistently timed alignment and route data plus matched prospective outcomes are missing."
+    },
+    {
+      "id": "09.01",
+      "section": 9,
+      "requirement": "Sortable thirty-two-team raw, per-opportunity rankings and interpretation",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/context-cutoffs.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/workload-study.md"
+      ],
+      "finding": "Prior-week partitions include position, category and denominator, documented orientation, interception pressure and ties."
+    },
+    {
+      "id": "09.02",
+      "section": 9,
+      "requirement": "Separate schedule-adjusted, personnel-adjusted and player-specific estimates",
+      "status": "PARTIAL",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/context-cutoffs.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/workload-study.md"
+      ],
+      "finding": "Residual and shrunk peer arms tested. Complete personnel-conditioned rankings with validated effects are unavailable."
+    },
+    {
+      "id": "09.03",
+      "section": 9,
+      "requirement": "Evaluate pace, scheme, game script, pressure and offensive opportunity",
+      "status": "PARTIAL",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/context-cutoffs.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/workload-study.md"
+      ],
+      "finding": "Population and pace/opportunity diagnostics exist. A full predictive comparison of every proposed tendency is open."
+    },
+    {
+      "id": "10.01",
+      "section": 10,
+      "requirement": "Preserve shortened appearances and qualified zeros",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/outcome-repairs.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/workload-study-v1.json"
+      ],
+      "finding": "Dart W2 retained seven snaps, five attempts, three completions and 20 yards. His original outcome remains intact."
+    },
+    {
+      "id": "10.02",
+      "section": 10,
+      "requirement": "Compute prior-only workload and opportunity-conditioned efficiency",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/workload-chronology.json"
+      ],
+      "finding": "Study frame constructed before target outcomes with whole-week withholding, target mutation and order tests."
+    },
+    {
+      "id": "10.03",
+      "section": 10,
+      "requirement": "Estimate appearance, limited role, early exit and opportunity uncertainty",
+      "status": "PARTIAL",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/outcome-repairs.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/workload-study-v1.json"
+      ],
+      "finding": "Reduced-volume proxy and fixed threshold forecasts tested. No validated injury-attributable exit or action model."
+    },
+    {
+      "id": "11.01",
+      "section": 11,
+      "requirement": "Archive original injury reports, practice, inactives, revisions and role implications",
+      "status": "PARTIAL",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/context-cutoffs.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "52,369 retained historical reports and later context captures. 2025–26 row modification and game-time accountability incomplete."
+    },
+    {
+      "id": "11.02",
+      "section": 11,
+      "requirement": "Measure teammate, starting-QB, line and defense availability effects",
+      "status": "PARTIAL",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/context-cutoffs.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Position restrictions and QB relationship facts are descriptive. No admitted offensive-line, defensive-personnel or injury multiplier."
+    },
+    {
+      "id": "11.03",
+      "section": 11,
+      "requirement": "Separate source fact, availability time and estimated impact",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/context-cutoffs.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Late-origin personnel excluded from the Wednesday cutoff. No assumed injury percentage."
+    },
+    {
+      "id": "12.01",
+      "section": 12,
+      "requirement": "Retain stadium coordinates, field descriptions, home/away and recorded weather sources",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/environment.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-weather-origin.json"
+      ],
+      "finding": "FAA crosswalk, station and schedule views retain correction and vintage. Actual roof state stays event-specific."
+    },
+    {
+      "id": "12.02",
+      "section": 12,
+      "requirement": "Recover forecast-time wind, gusts, precipitation, heat, humidity and field exposure",
+      "status": "PARTIAL",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/environment.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-weather-origin.json"
+      ],
+      "finding": "Separate prior NWS windows, NOAA HRRR temperature extraction and archived-source probes. Precise field conditions and publication evidence uneven."
+    },
+    {
+      "id": "12.03",
+      "section": 12,
+      "requirement": "Evaluate rest, travel, surface and player/team environmental effects",
+      "status": "PARTIAL",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/environment.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-weather-origin.json"
+      ],
+      "finding": "Surface, rest and schedule information have research coverage. No validated player-specific weather, travel or field-exposure adjustment."
+    },
+    {
+      "id": "13.01",
+      "section": 13,
+      "requirement": "Replay actual Classic full, half, neutral with source rounding, fallback and historical model attribution",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/reproduction.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/weekly-stability.json"
+      ],
+      "finding": "Literal pairs separated from nonliteral fallback. Source identity changes by historical window."
+    },
+    {
+      "id": "13.02",
+      "section": 13,
+      "requirement": "Replay exploratory v0 and OAR-DIAG-v1 separately",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/reproduction.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/weekly-stability.json"
+      ],
+      "finding": "v0 clip/shrink/round and peer thresholds differ from OAR. 165 passing-yard matched known pilot cases."
+    },
+    {
+      "id": "13.03",
+      "section": 13,
+      "requirement": "Preserve development exposure, negative evidence and unchanged production policy",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/reproduction.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/weekly-stability.json"
+      ],
+      "finding": "Raw provider pilot MAE 54.870 versus 57.293 OAR and 58.913 full. W9–12 native sensitivities are exposed."
+    },
+    {
+      "id": "14.01",
+      "section": 14,
+      "requirement": "Register bounded hypotheses, chronology, controls, tuning authority and decision rules",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/experiments.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/docs/registrations"
+      ],
+      "finding": "Source-frozen procedures and Lab registrations precede the relevant comparisons or prospective freezes. Earlier exposures are identified."
+    },
+    {
+      "id": "14.02",
+      "section": 14,
+      "requirement": "Compare recency, shrinkage, workload/efficiency, comparable and defensive residual controls",
+      "status": "PARTIAL",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/workload-study.md"
+      ],
+      "finding": "Executed common-mask and separate native comparisons. No universal method dominates."
+    },
+    {
+      "id": "14.03",
+      "section": 14,
+      "requirement": "Compare regularized, count, distributional, direct classification and calibrated challengers",
+      "status": "PARTIAL",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/probability-first-replay.md"
+      ],
+      "finding": "Saved C/B/Website laws and fallback controls replayed. Model horizons and fit authority constrain comparisons."
+    },
+    {
+      "id": "14.04",
+      "section": 14,
+      "requirement": "Fit and admit new Lab GAM, boosted/quantile, independent ensemble or stacked contextual interaction models",
+      "status": "NOT STARTED",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/experiments.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/docs/registrations"
+      ],
+      "finding": "No new fitting authority or evidence of these Lab fits. Additional estimators require separate registration and C coordination."
+    },
+    {
+      "id": "15.01",
+      "section": 15,
+      "requirement": "Explicit exact-offer and action-conditional probability schema",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/lab/evaluate.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/probability-first-replay.md"
+      ],
+      "finding": "Identities, book/period/threshold, over/under/push, action, void and missing states are distinguishable."
+    },
+    {
+      "id": "15.02",
+      "section": 15,
+      "requirement": "Issue calibrated, venue-qualified live exact-offer probabilities",
+      "status": "BLOCKED",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/lab/evaluate.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/probability-first-replay.md"
+      ],
+      "finding": "901 source offers on the later board. Zero qualified exact-offer probabilities in the Lab."
+    },
+    {
+      "id": "15.03",
+      "section": 15,
+      "requirement": "Deliver whole-ticket probability interface and joint model",
+      "status": "PARTIAL",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/first-six-dependence.md"
+      ],
+      "finding": "Frozen ticket grades and marginal-product/dependence bounds exist. Joint law and sufficient validation remain open."
+    },
+    {
+      "id": "15.04",
+      "section": 15,
+      "requirement": "Restrict this project to research and preserve source prices privately",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/lab/evaluate.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/probability-first-replay.md"
+      ],
+      "finding": "Owner-only exact evidence, public group coverage, no wagering writer."
+    },
+    {
+      "id": "16.01",
+      "section": 16,
+      "requirement": "Measure numerical MAE, RMSE, signed bias, ordinary sides, selected capacity and coverage",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/probability-first-replay.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/workload-study.md"
+      ],
+      "finding": "Named controls and selectors retain role/category/week-specific denominators."
+    },
+    {
+      "id": "16.02",
+      "section": 16,
+      "requirement": "Measure matched proper scores, uncertainty, game/week dependence and confidence bins",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/probability-first-replay.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/workload-study.md"
+      ],
+      "finding": "Paired scores, natural logs, block intervals and full bin tables are published for qualifying cohorts."
+    },
+    {
+      "id": "16.03",
+      "section": 16,
+      "requirement": "Use corrected multiple comparisons and distinct training/selection/calibration/final evaluation",
+      "status": "PARTIAL",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/weekly-stability.md"
+      ],
+      "finding": "Prespecified controls, leave-one-week-out and Holm stability analysis exist. Broad exploratory panels and four exposed weeks do not qualify for confirmatory winner selection."
+    },
+    {
+      "id": "16.04",
+      "section": 16,
+      "requirement": "Compare Website/A/B/C at identical cutoffs on identical settled offers",
+      "status": "PARTIAL",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/probability-first-replay.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/workload-study.md"
+      ],
+      "finding": "Separate Website, C and B horizons retained. B completion overlap had zero matching Website horizon. A and venue outcomes unqualified."
+    },
+    {
+      "id": "16.05",
+      "section": 16,
+      "requirement": "Recover a genuinely issued Wednesday-primary Week 13 packet where missed",
+      "status": "FAIL",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/context-cutoffs.json"
+      ],
+      "finding": "Later W13 captures cannot repair the missed original deadline."
+    },
+    {
+      "id": "16.06",
+      "section": 16,
+      "requirement": "Freeze the actual original cutoff, issuance and kickoff across DST",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/origin-audit.json"
+      ],
+      "finding": "First captures and GitHub witnesses retain real clocks. Thursday has its own registered cutoff."
+    },
+    {
+      "id": "17.01",
+      "section": 17,
+      "requirement": "Build responsive research website with 19 sections and 102 functional tables",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/browser_ui.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/catalog.js"
+      ],
+      "finding": "Verified at desktop and widths 320/390/768 against actual served bytes. Dataset manifests and runtime refresh-history table cover all sections."
+    },
+    {
+      "id": "17.02",
+      "section": 17,
+      "requirement": "Search, ascending/descending sort, filter, paginate, drill into profiles and download",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/browser_ui.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/catalog.js"
+      ],
+      "finding": "Chromium exercised supported controls, IDs and ordered memberships. Relevant fields depend on each dataset."
+    },
+    {
+      "id": "17.03",
+      "section": 17,
+      "requirement": "Provide every requested field, filter, sample, source and underlying evidence on each relevant table",
+      "status": "PARTIAL",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/browser_ui.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/catalog.js"
+      ],
+      "finding": "Some inherited research sources lack original event clocks, positions or denominators. Exact quotes and protected rows are available only in owner evidence."
+    },
+    {
+      "id": "17.04",
+      "section": 17,
+      "requirement": "Verify hash/subpath routing and integrity under source failure",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/browser_ui.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/catalog.js"
+      ],
+      "finding": "Hash routes, deep links, corrupted-partition handling and overdue views have explicit tests."
+    },
+    {
+      "id": "17.05",
+      "section": 17,
+      "requirement": "Functional website section — Overview",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/browser_ui.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/catalog.js"
+      ],
+      "finding": "Registered navigation, matching real datasets and subpath route exercised by Chromium. Scientific coverage is reported separately."
+    },
+    {
+      "id": "17.06",
+      "section": 17,
+      "requirement": "Functional website section — Player matchup rankings",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/browser_ui.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/catalog.js"
+      ],
+      "finding": "Registered navigation, matching real datasets and subpath route exercised by Chromium. Scientific coverage is reported separately."
+    },
+    {
+      "id": "17.07",
+      "section": 17,
+      "requirement": "Functional website section — Defensive rankings",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/browser_ui.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/catalog.js"
+      ],
+      "finding": "Registered navigation, matching real datasets and subpath route exercised by Chromium. Scientific coverage is reported separately."
+    },
+    {
+      "id": "17.08",
+      "section": 17,
+      "requirement": "Functional website section — Offensive rankings",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/browser_ui.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/catalog.js"
+      ],
+      "finding": "Registered navigation, matching real datasets and subpath route exercised by Chromium. Scientific coverage is reported separately."
+    },
+    {
+      "id": "17.09",
+      "section": 17,
+      "requirement": "Functional website section — Player profiles/game histories",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/browser_ui.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/catalog.js"
+      ],
+      "finding": "Registered navigation, matching real datasets and subpath route exercised by Chromium. Scientific coverage is reported separately."
+    },
+    {
+      "id": "17.10",
+      "section": 17,
+      "requirement": "Functional website section — Historical factors",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/browser_ui.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/catalog.js"
+      ],
+      "finding": "Registered navigation, matching real datasets and subpath route exercised by Chromium. Scientific coverage is reported separately."
+    },
+    {
+      "id": "17.11",
+      "section": 17,
+      "requirement": "Functional website section — Full/half/no comparison",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/browser_ui.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/catalog.js"
+      ],
+      "finding": "Registered navigation, matching real datasets and subpath route exercised by Chromium. Scientific coverage is reported separately."
+    },
+    {
+      "id": "17.12",
+      "section": 17,
+      "requirement": "Functional website section — Comparable players",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/browser_ui.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/catalog.js"
+      ],
+      "finding": "Registered navigation, matching real datasets and subpath route exercised by Chromium. Scientific coverage is reported separately."
+    },
+    {
+      "id": "17.13",
+      "section": 17,
+      "requirement": "Functional website section — Workload/opportunity",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/browser_ui.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/catalog.js"
+      ],
+      "finding": "Registered navigation, matching real datasets and subpath route exercised by Chromium. Scientific coverage is reported separately."
+    },
+    {
+      "id": "17.14",
+      "section": 17,
+      "requirement": "Functional website section — Injuries/personnel",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/browser_ui.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/catalog.js"
+      ],
+      "finding": "Registered navigation, matching real datasets and subpath route exercised by Chromium. Scientific coverage is reported separately."
+    },
+    {
+      "id": "17.15",
+      "section": 17,
+      "requirement": "Functional website section — Weather/stadium",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/browser_ui.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/catalog.js"
+      ],
+      "finding": "Registered navigation, matching real datasets and subpath route exercised by Chromium. Scientific coverage is reported separately."
+    },
+    {
+      "id": "17.16",
+      "section": 17,
+      "requirement": "Functional website section — Environmental splits",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/browser_ui.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/catalog.js"
+      ],
+      "finding": "Registered navigation, matching real datasets and subpath route exercised by Chromium. Scientific coverage is reported separately."
+    },
+    {
+      "id": "17.17",
+      "section": 17,
+      "requirement": "Functional website section — Offer/probability",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/browser_ui.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/catalog.js"
+      ],
+      "finding": "Registered navigation, matching real datasets and subpath route exercised by Chromium. Scientific coverage is reported separately."
+    },
+    {
+      "id": "17.18",
+      "section": 17,
+      "requirement": "Functional website section — Historical accuracy",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/browser_ui.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/catalog.js"
+      ],
+      "finding": "Registered navigation, matching real datasets and subpath route exercised by Chromium. Scientific coverage is reported separately."
+    },
+    {
+      "id": "17.19",
+      "section": 17,
+      "requirement": "Functional website section — Top Picks",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/browser_ui.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/catalog.js"
+      ],
+      "finding": "Registered navigation, matching real datasets and subpath route exercised by Chromium. Scientific coverage is reported separately."
+    },
+    {
+      "id": "17.20",
+      "section": 17,
+      "requirement": "Functional website section — Model comparisons",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/browser_ui.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/catalog.js"
+      ],
+      "finding": "Registered navigation, matching real datasets and subpath route exercised by Chromium. Scientific coverage is reported separately."
+    },
+    {
+      "id": "17.21",
+      "section": 17,
+      "requirement": "Functional website section — Sources/methodology",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/browser_ui.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/catalog.js"
+      ],
+      "finding": "Registered navigation, matching real datasets and subpath route exercised by Chromium. Scientific coverage is reported separately."
+    },
+    {
+      "id": "17.22",
+      "section": 17,
+      "requirement": "Functional website section — Data quality",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/browser_ui.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/catalog.js"
+      ],
+      "finding": "Registered navigation, matching real datasets and subpath route exercised by Chromium. Scientific coverage is reported separately."
+    },
+    {
+      "id": "17.23",
+      "section": 17,
+      "requirement": "Functional website section — Refresh history",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/browser_ui.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/site/catalog.js"
+      ],
+      "finding": "Registered navigation, matching real datasets and subpath route exercised by Chromium. Scientific coverage is reported separately."
+    },
+    {
+      "id": "18.01",
+      "section": 18,
+      "requirement": "Define DST-safe schedule, manual intake, concurrency, single writer and deployment",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/.github/workflows/research.yml",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/.github/workflows/verify-refresh.yml"
+      ],
+      "finding": "Chicago cron, full checkout, pinned actions, idempotent source receipts and immutable history."
+    },
+    {
+      "id": "18.02",
+      "section": 18,
+      "requirement": "Collect daily/pregame, roster/injury, postgame, upcoming-week and research updates",
+      "status": "PARTIAL",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/.github/workflows/research.yml",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/.github/workflows/verify-refresh.yml"
+      ],
+      "finding": "Verified manual intake and hosted publishing. Freshness depends on upstream deliveries. No completed scheduled writer in audited history."
+    },
+    {
+      "id": "18.03",
+      "section": 18,
+      "requirement": "Demonstrate one successful schedule-triggered refresh with independent verification",
+      "status": "BLOCKED",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/.github/workflows/research.yml",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/.github/workflows/verify-refresh.yml"
+      ],
+      "finding": "The Actions schedule-event query returned zero on main. Manual and push runs have separate receipts."
+    },
+    {
+      "id": "18.04",
+      "section": 18,
+      "requirement": "Retain a qualified release during source failure and monitor staleness",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/lab/freshness.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/test_release.py"
+      ],
+      "finding": "Failure tests retain prior data. Producer, injury, weather and observer clocks reported separately."
+    },
+    {
+      "id": "19.01",
+      "section": 19,
+      "requirement": "Document actual pipeline, migration and Sheets dependency and audit-task status",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/cutover.md"
+      ],
+      "finding": "Original dashboard observed enabled. No computational dependency on Sheets after export."
+    },
+    {
+      "id": "19.02",
+      "section": 19,
+      "requirement": "Complete scheduler cutover and change ChatGPT to independent auditor",
+      "status": "BLOCKED",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/cutover.md"
+      ],
+      "finding": "Genuine scheduled receipt and separate owner authorization remain outstanding."
+    },
+    {
+      "id": "20.01",
+      "section": 20,
+      "requirement": "Versioned research-only integration contracts and public allowlist",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/schemas",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/lab/exchange.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/public-data-audit.md"
+      ],
+      "finding": "Permissible derivatives and schemas are public. Exact offers, source files and workbook bytes are privately retained."
+    },
+    {
+      "id": "20.02",
+      "section": 20,
+      "requirement": "Admit qualified model components into production",
+      "status": "BLOCKED",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/schemas",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/lab/exchange.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/public-data-audit.md"
+      ],
+      "finding": "No independent evidence and explicit authorization for admission."
+    },
+    {
+      "id": "21.01",
+      "section": 21,
+      "requirement": "Execute parser, identity, chronology, settlement, factors, rankings, immutability, weather, normalization, retry and frontend tests",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/h1-coverage-readback.json"
+      ],
+      "finding": "212 passing software tests plus live Chromium and received-byte replay. Attack-to-test map in this handoff."
+    },
+    {
+      "id": "21.02",
+      "section": 21,
+      "requirement": "Prove real predictive accuracy independently",
+      "status": "PARTIAL",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/h1-coverage-readback.json"
+      ],
+      "finding": "Engineering coverage and historical replay establish behavior. Prospective performance remains unobserved."
+    },
+    {
+      "id": "21.03",
+      "section": 21,
+      "requirement": "Execute coverage for Parser/source identities",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/test_sources.py"
+      ],
+      "finding": "Actual named tests and run output in the owner audit package."
+    },
+    {
+      "id": "21.04",
+      "section": 21,
+      "requirement": "Execute coverage for Duplicate/conflicting records",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/test_migrate.py"
+      ],
+      "finding": "Actual named tests and run output in the owner audit package."
+    },
+    {
+      "id": "21.05",
+      "section": 21,
+      "requirement": "Execute coverage for Chronology/row order",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/test_context_asof.py"
+      ],
+      "finding": "Actual named tests and run output in the owner audit package."
+    },
+    {
+      "id": "21.06",
+      "section": 21,
+      "requirement": "Execute coverage for Verified zero and unknown",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/test_outcome_feed.py"
+      ],
+      "finding": "Actual named tests and run output in the owner audit package."
+    },
+    {
+      "id": "21.07",
+      "section": 21,
+      "requirement": "Execute coverage for Early exit / DNP / venue void",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/test_outcome_repairs.py"
+      ],
+      "finding": "Actual named tests and run output in the owner audit package."
+    },
+    {
+      "id": "21.08",
+      "section": 21,
+      "requirement": "Execute coverage for Stat and probability contracts",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/test_probability_audit.py"
+      ],
+      "finding": "Actual named tests and run output in the owner audit package."
+    },
+    {
+      "id": "21.09",
+      "section": 21,
+      "requirement": "Execute coverage for Factors/clipping, rank orientation, ties",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/test_reproduce.py"
+      ],
+      "finding": "Actual named tests and run output in the owner audit package."
+    },
+    {
+      "id": "21.10",
+      "section": 21,
+      "requirement": "Execute coverage for Point and selection immutability",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/test_origin_audit.py"
+      ],
+      "finding": "Actual named tests and run output in the owner audit package."
+    },
+    {
+      "id": "21.11",
+      "section": 21,
+      "requirement": "Execute coverage for Weather and roof qualification",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/test_environment.py"
+      ],
+      "finding": "Actual named tests and run output in the owner audit package."
+    },
+    {
+      "id": "21.12",
+      "section": 21,
+      "requirement": "Execute coverage for Independent model attribution",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/test_review35.py"
+      ],
+      "finding": "Actual named tests and run output in the owner audit package."
+    },
+    {
+      "id": "21.13",
+      "section": 21,
+      "requirement": "Execute coverage for Migration parity and content hashing",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/test_migrate.py"
+      ],
+      "finding": "Actual named tests and run output in the owner audit package."
+    },
+    {
+      "id": "21.14",
+      "section": 21,
+      "requirement": "Execute coverage for Concurrent release / stale source",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/test_release.py"
+      ],
+      "finding": "Actual named tests and run output in the owner audit package."
+    },
+    {
+      "id": "21.15",
+      "section": 21,
+      "requirement": "Execute coverage for Mobile/search/sort/filter/Pages route",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/browser_ui.py"
+      ],
+      "finding": "Actual named tests and run output in the owner audit package."
+    },
+    {
+      "id": "22.01",
+      "section": 22,
+      "requirement": "Deliver charter, research roadmap, databases, code, builders, registry, schemas, workflows, tests and operating documentation",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/AGENTS.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/README.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/docs/architecture.md"
+      ],
+      "finding": "Source archive and owner bundle contain the exact committed tree and reproducible evidence."
+    },
+    {
+      "id": "22.02",
+      "section": 22,
+      "requirement": "Provide migration, deployment, scientific, public audit and independent handoff reports",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/AGENTS.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/README.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/docs/architecture.md"
+      ],
+      "finding": "Section-level evidence and machine-readable matrices accompany original reports."
+    },
+    {
+      "id": "23.01",
+      "section": 23,
+      "requirement": "Phases 0–3 inspect, migrate, reproduce, publish a working site",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/docs/charter.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/independent-audit-1.md"
+      ],
+      "finding": "Independently checkable source locks, migrator, forensic reproductions and live service are in place."
+    },
+    {
+      "id": "23.02",
+      "section": 23,
+      "requirement": "Phases 4–6 automate, repair, execute bounded scientific comparisons",
+      "status": "PARTIAL",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/docs/charter.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/independent-audit-1.md"
+      ],
+      "finding": "Manual writer, durable grades, historical repairs and registered comparisons verified. Scheduled acceptance and prospective grades outstanding."
+    },
+    {
+      "id": "23.03",
+      "section": 23,
+      "requirement": "Phases 7–8 admit exact-offer/joint probability products and qualified integrations",
+      "status": "BLOCKED",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/docs/charter.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/independent-audit-1.md"
+      ],
+      "finding": "Missing qualified settlements, comparable horizons and independent prospective evidence."
+    },
+    {
+      "id": "24.01",
+      "section": 24,
+      "requirement": "Report checkpoint commits, actual counts, provenance, scientific results, tests, deployment and limitations",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/independent-audit-1.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/h1-coverage-readback.json"
+      ],
+      "finding": "Every intermediate commit and its file changes is inventoried. This handoff supplies hashes, readbacks and baseline reproducers."
+    },
+    {
+      "id": "24.02",
+      "section": 24,
+      "requirement": "Obtain independent signoff by ChatGPT and Session B on the latest entire release",
+      "status": "PARTIAL",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/independent-audit-1.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/h1-coverage-readback.json"
+      ],
+      "finding": "Initial checks, B historical review and C receipt have narrower scopes. Latest whole-release signoff remains with the auditor."
+    },
+    {
+      "id": "25.01",
+      "section": 25,
+      "requirement": "Verify attachment checksums, nested duplicates, exact v0 code and 42 workbook tabs",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/handoff-integrity.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/handoff-replay.json"
+      ],
+      "finding": "Authenticated workbook inputs, rate reference and earlier four context-admission probes replay offline."
+    },
+    {
+      "id": "25.02",
+      "section": 25,
+      "requirement": "Preserve earlier instructions as historical scope and assess repaired gaps without changing other owners",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/handoff-review.md"
+      ],
+      "finding": "Subsequent Website capture and B review are pinned and source-separated."
+    },
+    {
+      "id": "26.01",
+      "section": 26,
+      "requirement": "Pursue probability work in parallel and reuse independently saved models",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/probability-asset-inventory.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/first-six-dependence.md"
+      ],
+      "finding": "Reviewed residual laws, count and Leaf comparisons, direct scores, calibration and first-six sensitivity used saved evidence."
+    },
+    {
+      "id": "26.02",
+      "section": 26,
+      "requirement": "Compare every named probability family, no-vig, isotonic, boosting and ensembles",
+      "status": "PARTIAL",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/probability-asset-inventory.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/first-six-dependence.md"
+      ],
+      "finding": "Neutral, empirical priors, residual, direct, native Leaf/count and intercept methods scored on eligible populations. Matched no-vig and additional fits remain open."
+    },
+    {
+      "id": "26.03",
+      "section": 26,
+      "requirement": "Freeze capacity, distinguish selectors and keep alpha-only Top Under controls",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/probability-first-replay.md"
+      ],
+      "finding": "Separate 31/34/36-win scaled-gap controls from the probability-ranked controls and incumbent 36–9–3."
+    },
+    {
+      "id": "27.01",
+      "section": 27,
+      "requirement": "Version source families, timestamps, rights, underlying provider, cross-owner use and information added",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "31 family-level entries and 48 pinned external inputs. Access details and sourcing tips are in the owner source register."
+    },
+    {
+      "id": "27.02",
+      "section": 27,
+      "requirement": "Identify actual in-season and delayed datasets",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Player/roster/snap observers and dated release inventory distinguish absent 2026 participation from prior seasons."
+    },
+    {
+      "id": "27.03",
+      "section": 27,
+      "requirement": "Demonstrate the incremental predictive contribution of every useful external family",
+      "status": "PARTIAL",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Limited prior snap, workload and rate controls measured. Many advanced, climate and personnel families have only descriptive/qualification evidence."
+    },
+    {
+      "id": "27.04",
+      "section": 27,
+      "requirement": "Inventory and qualify nflverse/nflverse-data",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Source inventory. Asset manifests include regular-season 2026. Individual families and verified clocks follow. Limit: Forecasting gain requires a matched chronological comparison. Repository inspection does not qualify unspecified downstream products."
+    },
+    {
+      "id": "27.05",
+      "section": 27,
+      "requirement": "Inventory and qualify nflverse/nfldata",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Source inventory. Regular and postseason scheduling across seasons, with 2026 W1–13 bound in the Lab. Limit: Forecasting gain requires a matched chronological comparison. Repository inspection does not qualify unspecified downstream products."
+    },
+    {
+      "id": "27.06",
+      "section": 27,
+      "requirement": "Inventory and qualify nflverse/nflfastR",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Source inventory. Cleaned play-by-play back to 1999. The actual 2026 release was read. Limit: Forecasting gain requires a matched chronological comparison. Repository inspection does not qualify unspecified downstream products."
+    },
+    {
+      "id": "27.07",
+      "section": 27,
+      "requirement": "Inventory and qualify nflverse/nflreadpy",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Source inventory. Python client exposes nflverse releases including current 2026 families. Limit: Forecasting gain requires a matched chronological comparison. Repository inspection does not qualify unspecified downstream products."
+    },
+    {
+      "id": "27.08",
+      "section": 27,
+      "requirement": "Inventory and qualify nflverse/nflreadr",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Source inventory. R loader, dictionaries and per-family availability schedule. Limit: Forecasting gain requires a matched chronological comparison. Repository inspection does not qualify unspecified downstream products."
+    },
+    {
+      "id": "27.09",
+      "section": 27,
+      "requirement": "Inventory and qualify dynastyprocess/data",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Source inventory. Actual 2026-12-02 player ID database pinned. Combines GSIS, PFR, ESPN and Sleeper. Limit: Forecasting gain requires a matched chronological comparison. Repository inspection does not qualify unspecified downstream products."
+    },
+    {
+      "id": "27.10",
+      "section": 27,
+      "requirement": "Inventory and qualify ffverse/ffopportunity",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Source inventory. Weekly model-based expected opportunity exports verified for 2024–26. The 2026 file contains W1–12. Limit: Forecasting gain requires a matched chronological comparison. Repository inspection does not qualify unspecified downstream products."
+    },
+    {
+      "id": "27.11",
+      "section": 27,
+      "requirement": "Inventory and qualify nfl-football-ops/Big-Data-Bowl",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Source inventory. Public repository documents a single 2017 Chiefs at Patriots tracking game. The competition portal advertises editions separately. Limit: Forecasting gain requires a matched chronological comparison. Repository inspection does not qualify unspecified downstream products."
+    },
+    {
+      "id": "27.12",
+      "section": 27,
+      "requirement": "Inventory and qualify open-meteo/open-meteo",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Source inventory. Software for multiple numerical weather models. Two APIs below were queried at an NFL venue. Limit: Forecasting gain requires a matched chronological comparison. Repository inspection does not qualify unspecified downstream products."
+    },
+    {
+      "id": "27.13",
+      "section": 27,
+      "requirement": "Inventory and qualify nflverse",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Catalog. Organization metadata and named repositories verified. Limit: Organization membership supplies no data coverage."
+    },
+    {
+      "id": "27.14",
+      "section": 27,
+      "requirement": "Inventory and qualify schedules",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Source integrated. Multi-season or combined release. 1 locked files. See actual per-season, week and row coverage. Limit: A home designation alone cannot identify a neutral venue."
+    },
+    {
+      "id": "27.15",
+      "section": 27,
+      "requirement": "Inventory and qualify weekly_rosters",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Source integrated. Named season assets 2002–2026. 10 locked files. See actual per-season, week and row coverage. Limit: Roster status does not prove appearance, restriction or inactive-announcement time."
+    },
+    {
+      "id": "27.16",
+      "section": 27,
+      "requirement": "Inventory and qualify rosters",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Current release checked. Named season assets 1990–2026. 1 locked files. See actual per-season, week and row coverage. Limit: Season rows lack exact weekly event membership."
+    },
+    {
+      "id": "27.17",
+      "section": 27,
+      "requirement": "Inventory and qualify players",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Source integrated. Multi-season or combined release. 1 locked files. See actual per-season, week and row coverage. Limit: Static IDs establish identity, not historical team or role."
+    },
+    {
+      "id": "27.18",
+      "section": 27,
+      "requirement": "Inventory and qualify snap_counts",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Source integrated. Named season assets 2012–2026. 10 locked files. See actual per-season, week and row coverage. Limit: Zero snaps in a listed phase differ from missing player. Recorded snaps do not establish when or why a player left."
+    },
+    {
+      "id": "27.19",
+      "section": 27,
+      "requirement": "Inventory and qualify pbp",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Source integrated. Named season assets 1999–2026. 1 locked files. See actual per-season, week and row coverage. Limit: Administrative and no-play records are retained. A later file does not prove historical cutoff availability."
+    },
+    {
+      "id": "27.20",
+      "section": 27,
+      "requirement": "Inventory and qualify stats_player",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Current release checked. Named season assets 1999–2026. 1 locked files. See actual per-season, week and row coverage. Limit: An absent row is not a verified zero or DNP. Aggregated fantasy points may differ from inherited chart-PPR."
+    },
+    {
+      "id": "27.21",
+      "section": 27,
+      "requirement": "Inventory and qualify stats_team",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Current release checked. Named season assets 1999–2026. 1 locked files. See actual per-season, week and row coverage. Limit: Derived from shared scoring source. No independent performance gain."
+    },
+    {
+      "id": "27.22",
+      "section": 27,
+      "requirement": "Inventory and qualify injuries",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Current release checked. Named season assets 2009–2026. 1 locked files. See actual per-season, week and row coverage. Limit: 2025–26 retained files lack row update time; legacy revised date_modified does not authenticate historical first availability."
+    },
+    {
+      "id": "27.23",
+      "section": 27,
+      "requirement": "Inventory and qualify depth_charts",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Source integrated. Named season assets 2001–2026. 3 locked files. See actual per-season, week and row coverage. Limit: dt is a source load time. Do not assign fictitious weeks or carry a deleted slot through a newer team snapshot."
+    },
+    {
+      "id": "27.24",
+      "section": 27,
+      "requirement": "Inventory and qualify nextgen_stats",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Source integrated. Named season assets 2016–2024. 3 locked files. See actual per-season, week and row coverage. Limit: Provider filters eligible players and some fields are missing. No untargeted route, alignment or player GPS traces."
+    },
+    {
+      "id": "27.25",
+      "section": 27,
+      "requirement": "Inventory and qualify pfr_advstats",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Source integrated. Named season assets 2018–2026. 8 locked files. See actual per-season, week and row coverage. Limit: 2026 W12 CAR at TB missing in the captured PFR advanced sources. Missing rows remain unknown."
+    },
+    {
+      "id": "27.26",
+      "section": 27,
+      "requirement": "Inventory and qualify ftn_charting",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Source integrated. Named season assets 2022–2026. 2 locked files. See actual per-season, week and row coverage. Limit: A motion flag does not identify a particular receiver or his position. Retrospective game observations only."
+    },
+    {
+      "id": "27.27",
+      "section": 27,
+      "requirement": "Inventory and qualify pbp_participation",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Source integrated. Named season assets 2016–2025. 1 locked files. See actual per-season, week and row coverage. Limit: No released 2026 full participation asset. A targeted route field cannot establish all-route player alignment."
+    },
+    {
+      "id": "27.28",
+      "section": 27,
+      "requirement": "Inventory and qualify v1.0.0-data",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Source integrated. Multi-season or combined release. 3 locked files. See actual per-season, week and row coverage. Limit: Observed play inputs make same-game pregame use leakage. Expected fantasy points do not settle chart-PPR."
+    },
+    {
+      "id": "27.29",
+      "section": 27,
+      "requirement": "Inventory and qualify nws",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Source integrated. 14 W13 FAA-matched area forecasts including full hourly game windows. No field exposure or actual roof verified. Limit: Station measurements and atmospheric grid forecasts do not establish field-level exposure or roof state. Forecast gain untested."
+    },
+    {
+      "id": "27.30",
+      "section": 27,
+      "requirement": "Inventory and qualify ghcnh",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Source integrated. Teterboro USW00094741 station-year for 2026 restored, including raw element flags. Limit: Station measurements and atmospheric grid forecasts do not establish field-level exposure or roof state. Forecast gain untested."
+    },
+    {
+      "id": "27.31",
+      "section": 27,
+      "requirement": "Inventory and qualify isd",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Historical coverage checked. 2024-09-08 Teterboro data returned. 2026-09-13 same station ID returned zero. Limit: Station measurements and atmospheric grid forecasts do not establish field-level exposure or roof state. Forecast gain untested."
+    },
+    {
+      "id": "27.32",
+      "section": 27,
+      "requirement": "Inventory and qualify previous",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Source integrated. 48 hourly slots at MetLife, 2026-09-13/14, GFS global. Documentation describes model-dependent coverage, most from early 2024. Limit: Station measurements and atmospheric grid forecasts do not establish field-level exposure or roof state. Forecast gain untested."
+    },
+    {
+      "id": "27.33",
+      "section": 27,
+      "requirement": "Inventory and qualify single",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Source integrated. ECMWF IFS and NCEP HRRR, Nov 21 00Z initialization for the 2026 W11 MetLife kickoff. Most listed runs from April 2026; availability varies. Limit: Station measurements and atmospheric grid forecasts do not establish field-level exposure or roof state. Forecast gain untested."
+    },
+    {
+      "id": "27.34",
+      "section": 27,
+      "requirement": "Inventory and qualify iem",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/registry/external-sources.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-results.json"
+      ],
+      "finding": "Source integrated. Existing Lab 11 elapsed 2026 MetLife games with a qualified nearest preceding Teterboro observation. Iowa archive also indexes time-stamped NWS products. Limit: Station measurements and atmospheric grid forecasts do not establish field-level exposure or roof state. Forecast gain untested."
+    },
+    {
+      "id": "28.01",
+      "section": 28,
+      "requirement": "Expose same-week leakage, retain forensic source and use strict chronology",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/reproduction.json"
+      ],
+      "finding": "1,675 factor/support, 2,830 peer counts and 2,615 ranks changed. Week 5 supported targets fell from 174 to zero."
+    },
+    {
+      "id": "28.02",
+      "section": 28,
+      "requirement": "Mutation/order-test every applicable feature, fit, selection and calibration pathway",
+      "status": "PARTIAL",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/workload-chronology.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/test_context_asof.py"
+      ],
+      "finding": "Real ranking/workload/peer mutations and admission/frozen case tests pass. Untested future fit families and historical publication clocks cannot qualify."
+    },
+    {
+      "id": "28.03",
+      "section": 28,
+      "requirement": "Independently validate all captured and historical forecast origins",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/origin-audit.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/context-cutoffs.json"
+      ],
+      "finding": "Source tree/blob, expected points/identities/clocks, first persistence and pregame witness checked. Missing original cutoff remains explicit."
+    },
+    {
+      "id": "28.04",
+      "section": 28,
+      "requirement": "Separate immutable forecasts from corrected case-level outcomes",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/lab/outcome_feed.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/test_outcome_feed.py"
+      ],
+      "finding": "Independent weekly-file lineage retains prior known cases, corrections, DNP and rescheduling tests."
+    },
+    {
+      "id": "28.05",
+      "section": 28,
+      "requirement": "Name binary, multinomial, unconditional and natural-log metrics and denominators",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/test_probability_audit.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/test_review35.py"
+      ],
+      "finding": "H1/H2, endpoint, push, unavailable forecast and coverage tests pass. Two DNP category views of one player-game separated."
+    },
+    {
+      "id": "29.01",
+      "section": 29,
+      "requirement": "Freeze both Website point vintages, original ordinary decisions, Top 12s, ordered six, and registered strength controls",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/selections.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/w13-statistical-shadow.md"
+      ],
+      "finding": "First and second point origins stay distinct. Original source case commitments, time, policy, score and ordering reopen privately."
+    },
+    {
+      "id": "29.02",
+      "section": 29,
+      "requirement": "Freeze and grade qualified probability-ranked, exact-settled and all prospectively known cases",
+      "status": "PARTIAL",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/selections.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/w13-statistical-shadow.md"
+      ],
+      "finding": "W13 statistical-threshold controls were issued pregame and are separate from offers. No qualified live market-law lists or finals at this checkpoint."
+    },
+    {
+      "id": "29.03",
+      "section": 29,
+      "requirement": "Distinguish actual Lab observation from missed Wednesday and separate Thursday obligations",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/selections.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/w13-statistical-shadow.md"
+      ],
+      "finding": "Original observed point origin was 22:21:59 UTC. Thursday cutoff, study and team ownership preserved."
+    },
+    {
+      "id": "30.01",
+      "section": 30,
+      "requirement": "Replay scored C cases, native horizons, B completion-law review and Website selection evidence",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/reviewed-deliveries-35.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/probability-first-replay.md"
+      ],
+      "finding": "505 H1 panels, 28 H2 panels, seven fallback categories and reception/rushing controls reconciled."
+    },
+    {
+      "id": "30.02",
+      "section": 30,
+      "requirement": "Decompose the Under selection discrepancy without changing policy",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/reviewed-deliveries-35.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/probability-first-replay.md"
+      ],
+      "finding": "19 selections differed. Seventeen added rushing-yard Unders went 6–11; four exposed weeks limit attribution."
+    },
+    {
+      "id": "30.03",
+      "section": 30,
+      "requirement": "Preserve Session A execution gate",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/reviewed-deliveries-35.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/probability-first-replay.md"
+      ],
+      "finding": "Only read-only review evidence. No protected model fit or execution requested."
+    },
+    {
+      "id": "31.01",
+      "section": 31,
+      "requirement": "Quantify actual usable multiseason outcomes and historical repairs",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/outcome-repairs.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/workload-study-v1.json"
+      ],
+      "finding": "Six conflicting games, 170 anonymous pooled rows, actual zeros/shortened appearances and 257,243 eligible research targets accounted for."
+    },
+    {
+      "id": "31.02",
+      "section": 31,
+      "requirement": "Run paired expected workload, efficiency, defense, threshold and confidence studies",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/workload-study.md"
+      ],
+      "finding": "400 numerical workload and 40 statistical threshold rows plus peer, snap, weekly and capacity analyses on matched masks."
+    },
+    {
+      "id": "31.03",
+      "section": 31,
+      "requirement": "Establish which category-specific features improve future data, high-confidence decisions and joint tickets",
+      "status": "PARTIAL",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/outcome-repairs.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/workload-study-v1.json"
+      ],
+      "finding": "Some retrospective estimates improved on specific controls. Few high-probability games, exposure and unresolved venue action limit conclusions."
+    },
+    {
+      "id": "31.04",
+      "section": 31,
+      "requirement": "Score exact-offer, no-vig and qualified joint-settlement products",
+      "status": "BLOCKED",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/outcome-repairs.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/workload-study-v1.json"
+      ],
+      "finding": "Original line clocks, matched model horizon, action and independent venue settlements have gaps."
+    },
+    {
+      "id": "32.01",
+      "section": 32,
+      "requirement": "Preserve corrected venue coordinates, venue aliases and preliminary Superdome exclusion",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/environment.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-weather-origin.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/context-cutoffs.json"
+      ],
+      "finding": "70.312 km location mismatch excluded. Prior windows for independent vintages remain 8/14, 14/14 and 10/14."
+    },
+    {
+      "id": "32.02",
+      "section": 32,
+      "requirement": "Qualify archived pregame weather, actual roof, field exposure and player effects",
+      "status": "PARTIAL",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/environment.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-weather-origin.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/context-cutoffs.json"
+      ],
+      "finding": "At least one native HRRR field replayed. Some publication time evidence exists. Current stadium condition and individual effects still incomplete."
+    },
+    {
+      "id": "32.03",
+      "section": 32,
+      "requirement": "Quantify individual, line and defensive personnel effects with original source clocks",
+      "status": "PARTIAL",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/environment.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/external-weather-origin.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/context-cutoffs.json"
+      ],
+      "finding": "No validated causal adjustments or timed complete 2025–26 rows."
+    },
+    {
+      "id": "33.01",
+      "section": 33,
+      "requirement": "Distinguish forecast, context, grade, freshness and unsupported products on the site",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/lab/freshness.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/cutover.md"
+      ],
+      "finding": "Seven distinct evidence views; live browser interactions checked."
+    },
+    {
+      "id": "33.02",
+      "section": 33,
+      "requirement": "Check real producer, timestamps and stale-release behavior",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/lab/freshness.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/cutover.md"
+      ],
+      "finding": "Served status and producer receipt read back. Component ages have different research meanings."
+    },
+    {
+      "id": "33.03",
+      "section": 33,
+      "requirement": "Verify first scheduled writer, independent artifact and live publication",
+      "status": "BLOCKED",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/lab/freshness.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/cutover.md"
+      ],
+      "finding": "No schedule run at observation; see current Actions query and separate manual receipt."
+    },
+    {
+      "id": "34.01",
+      "section": 34,
+      "requirement": "Publish a replayable independent audit release, record real tests and site changes",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/independent-audit-1.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/h1-coverage-readback.json"
+      ],
+      "finding": "Scientific tag, operating follow-up and this package bind separate Git commits."
+    },
+    {
+      "id": "34.02",
+      "section": 34,
+      "requirement": "Complete all next scientific acceptance gates",
+      "status": "PARTIAL",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/independent-audit-1.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/h1-coverage-readback.json"
+      ],
+      "finding": "Prospective freeze and retrospective scores are available; graded W13, exact offers, admission and schedule remain open."
+    },
+    {
+      "id": "35.01",
+      "section": 35,
+      "requirement": "Preserve initial independent package, 195 checksums, 79 tests, 116/35 exports, 46 tabs, private DB integrity and 290-file site",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/handoff-integrity.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/migration-cell-audit.json"
+      ],
+      "finding": "Independent auditor's findings are scoped to the original package. New package supplies reference inputs, receipts and current records."
+    },
+    {
+      "id": "35.02",
+      "section": 35,
+      "requirement": "Separate exact-runtime bytes from portable logical verification of the original three-database audit",
+      "status": "PASS",
+      "evidence": [
+        "owner:verify/portable.json",
+        "owner:tools/portable.py"
+      ],
+      "finding": "New owner verifier has exact and portable modes. CPython 3.13.5/SQLite 3.46.1 cold rebuild independently reproduced exactly three listed one-ULP differences and all 151 projections."
+    },
+    {
+      "id": "35.03",
+      "section": 35,
+      "requirement": "Guarantee all subsequent databases/models across arbitrary future runtimes",
+      "status": "PARTIAL",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/handoff-integrity.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/migration-cell-audit.json"
+      ],
+      "finding": "Current operator runtime fully replays. Portable audit covers original workbook/environment and the retained Website ledger/catalog. Other runtimes and later extension DBs have no blanket logical guarantee."
+    },
+    {
+      "id": "35.04",
+      "section": 35,
+      "requirement": "Reconcile supplemental 35A Website and 35B C handoffs and return C receipt",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/reviewed-deliveries-35.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/reviewed-deliveries-35-coordination.json"
+      ],
+      "finding": "The earlier separately numbered §35 remains preserved. See §§37–38."
+    },
+    {
+      "id": "36.01",
+      "section": 36,
+      "requirement": "Reproduce six unsafe reopen attacks, grading duplication, late grading, lost-known regression and strict JSON failure on old source",
+      "status": "PASS",
+      "evidence": [
+        "owner:verify/legacy-probes.json",
+        "owner:logs/adversarial-tests.log"
+      ],
+      "finding": "Executable baseline probes reproduce each failure on d48b41c. Current release entry points reject, preserve prior case or encode infinity explicitly."
+    },
+    {
+      "id": "36.02",
+      "section": 36,
+      "requirement": "Require source-bound admission and durable per-case status",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/lab/origin_audit.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/lab/point_witness.py",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/lab/outcome_feed.py"
+      ],
+      "finding": "Full history + platform persistence for pregame status, duplicate rejection and separate revisions. Older unsafe intermediate remains forensic only."
+    },
+    {
+      "id": "37.01",
+      "section": 37,
+      "requirement": "Verify PR29 ZIP, 35 entries, NWS bodies, personnel/counts, clocks and preserve prior windows",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/reviewed-deliveries-35.json"
+      ],
+      "finding": "Frozen late capture and venue-owner recommendation retained. Zero O1, zero overlay in this artifact."
+    },
+    {
+      "id": "37.02",
+      "section": 37,
+      "requirement": "Verify the original ESPN scoreboard body in that capture",
+      "status": "BLOCKED",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/reviewed-deliveries-35.md"
+      ],
+      "finding": "Manifest named a digest but did not include the body. Later retrieved response had different bytes."
+    },
+    {
+      "id": "37.03",
+      "section": 37,
+      "requirement": "Publish permitted source, venue, personnel and quality evidence independently of expiring artifact",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/reviewed-deliveries-35-readback.json"
+      ],
+      "finding": "Full original ZIP retained in private replay. Public derivatives and durable digests are on the site."
+    },
+    {
+      "id": "38.01",
+      "section": 38,
+      "requirement": "Reconcile 505 C panels, native case IDs, reliability, masks, selection and named classes",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/reviewed-deliveries-35-readback.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/test_review35.py"
+      ],
+      "finding": "505/505 agreement. 5,050 reliability bins, 120 selected bins, 28 H2 panels. Asymmetric vector and push fixtures pass."
+    },
+    {
+      "id": "38.02",
+      "section": 38,
+      "requirement": "Preserve H1 binary, H2 half sum, H2 conditional-decisive and Lab full-sum multiclass scales",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/reviewed-deliveries-35-readback.json",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/tests/test_review35.py"
+      ],
+      "finding": "Conversion only on matching class contract and population."
+    },
+    {
+      "id": "38.03",
+      "section": 38,
+      "requirement": "Count unavailable, intentional ties, unsettled DNP separately and bind B completion horizons",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/h1-coverage-readback.json"
+      ],
+      "finding": "2,303 eligible vs 2,301 laws, no/half/full 8/3/0 ties, 1,960 matched known; no verified market voids."
+    },
+    {
+      "id": "38.04",
+      "section": 38,
+      "requirement": "Return actual reconciliation and live-source readback to C",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/reviewed-deliveries-35-coordination.json"
+      ],
+      "finding": "Existing PR65 receipt and public confirmation preserved. Zero current probabilities populated from history."
+    },
+    {
+      "id": "39.01",
+      "section": 39,
+      "requirement": "Run bounded incremental comparisons beyond infrastructure with C coordination",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/workload-study.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/w13-statistical-shadow.md"
+      ],
+      "finding": "Saved probability laws, repaired outcomes, separate volume/efficiency/defense and fixed threshold controls were evaluated. No additional fit at handoff."
+    },
+    {
+      "id": "39.02",
+      "section": 39,
+      "requirement": "Measure incremental value for every proposed contextual feature group and establish best method per category",
+      "status": "PARTIAL",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/workload-study.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/w13-statistical-shadow.md"
+      ],
+      "finding": "Results available for selected groups. No prospectively established numerical, probability, Top Picks or joint-ticket winner across the twelve categories."
+    },
+    {
+      "id": "39.03",
+      "section": 39,
+      "requirement": "Keep separate accuracy objectives, incumbent policy and W14–18 research",
+      "status": "PASS",
+      "evidence": [
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/workload-study.md",
+        "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/ba50b5c300c75de45b657cf6a9f92eec7b24bbbc/reports/w13-statistical-shadow.md"
+      ],
+      "finding": "Distinct point, threshold, selection and joint panels. Research and governance states preserved."
+    }
+  ]
+}
