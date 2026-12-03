@@ -14,6 +14,7 @@
     {"id":"outcome-repairs-v1","state":"EXPOSED_RESEARCH_OVERLAY","owner":"Lab","registration":"registry/repair-study-v1.json","result":"reports/outcome-repairs.json"},
     {"id":"first-six-dependence-sensitivity-v1","state":"REGISTERED_EXPOSED_EXECUTED","owner":"Lab","registration":"docs/registrations/first-six-dependence-v1.json","inputs":"registry/probability-audit-inputs.json","result":"site/data/ticket_sensitivity/index.json","scope":"Four exposed weeks, no new fit. Conditional product benchmarks and bounds; no identified whole-ticket or venue probability."},
     {"id":"session-c-reviewed-h1-h2-replay","state":"REVIEWED_EXPOSED_REPLAY","owner":"Session C, independently replayed by Lab","inputs":"registry/reviewed-deliveries-35.json","result":"reports/reviewed-deliveries-35.json","scope":"W9–12 historical panels and original product horizons. No new fitting or admission."},
+    {"id":"w13-statistical-threshold-shadow-v1","state":"PREGAME_SHADOW","owner":"Lab","registration":"docs/registrations/w13-statistical-threshold-shadow-v1.json","result":"releases/statistical-thresholds/2026/w13/freeze.json","scope":"Original Lab W13 statistical threshold controls, conditional on verified positive offensive use. Fixed methods, zero calibrated offer products."},
     {"id":"external-source-qualification-v1","state":"RETROSPECTIVE_SOURCE_DIAGNOSTIC","owner":"Lab","registration":"registry/external-study.json","inputs":"registry/external-inputs.json"}
   ]
 }
