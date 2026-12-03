@@ -1,0 +1,18 @@
+{
+  "bytes": 1809603,
+  "cutoff_utc": "2026-12-03T19:59:25.403099+00:00",
+  "expected_first_kickoff": "2026-12-04T01:15Z",
+  "issued_utc": "2026-12-03T19:59:25.403099+00:00",
+  "path": "evidence-public/play-distribution/2026-w13-v1.json",
+  "player_support": 410,
+  "player_targets": 681,
+  "registration": "53122cf",
+  "season": 2026,
+  "sha256": "cb8be32169c693a20fcca24a4c75c076525c6bf271e684e6c975248489c03e91",
+  "source_board": "c218236cc3a5ddeeb449828f11ea382caa35db1e",
+  "source_week_end": 12,
+  "team_sides": 28,
+  "team_targets": 4060,
+  "version": "play-distribution-period-v1",
+  "week": 13
+}
