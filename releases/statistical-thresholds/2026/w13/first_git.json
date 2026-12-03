@@ -1,0 +1,19 @@
+{
+  "case_sha256": "ca07f8961a15d82a70dbf99fbbd13cb23728456e140a6005b5ace9e87502759b",
+  "first_kickoff": "2026-12-04T01:15:00+00:00",
+  "freeze_commit": "312aadefe2424d431c41781d354784652d60acc3",
+  "freeze_git_blob": "d9f1cf01b62687b5b4f13460c55f1234a8c4db52",
+  "freeze_sha256": "4ec7b2a9cd71244b8b8704e041d410f13bce684ff26d79370b8290edb8a5888f",
+  "registration": "91b9d3d88f853038d82ec18892fb56d5dd4922f5",
+  "run": {
+    "created_at": "2026-12-03T01:16:11Z",
+    "event": "push",
+    "head_branch": "main",
+    "head_sha": "312aadefe2424d431c41781d354784652d60acc3",
+    "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47010140618",
+    "id": 47010140618
+  },
+  "schema": "lab-statistical-freeze-github-v1",
+  "verified_reachable_at": "2026-12-03T01:17:02.100617+00:00",
+  "website": "https://nicknicky19.github.io/NFL-matchup-context-lab/"
+}
