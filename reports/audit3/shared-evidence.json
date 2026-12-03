@@ -1,0 +1,271 @@
+{
+  "contract": "nfl-lab-shared-evidence-v1",
+  "data_revision": "715454e841cdf7e54428893c3fede7e2a4a396ba",
+  "products": {
+    "corrected-grade-bindings": {
+      "access": "AUTHORIZED_OWNER_DERIVED",
+      "bytes_encoding": "canonical UTF-8 NDJSON, LF",
+      "coverage": {
+        "gsis_from_weekly_roster": 771,
+        "numeric_zeros": 1614,
+        "source_conflicts": 6,
+        "unbound_gsis": 48,
+        "unbound_role": 0,
+        "verified_statistical_zeros": 1614,
+        "weekly_roster_identity_conflicts": 0
+      },
+      "grade_states": {
+        "dnp": 20,
+        "native": 4860,
+        "repaired": 2234,
+        "unknown": 1485,
+        "verified": 65
+      },
+      "rows": 8664,
+      "scope": "RESEARCH_LABEL",
+      "sha256": "94af11c26cf77a761a5c7f7f6b707f2a2df83529d186b04c185b60c686682712"
+    },
+    "corrected-outcome-coverage": {
+      "access": "PUBLIC_DERIVED",
+      "bytes_encoding": "canonical UTF-8 NDJSON, LF",
+      "coverage": {},
+      "dataset": "outcome_repairs",
+      "grade_states": {},
+      "pack": "repairs",
+      "partitions": 1,
+      "revision": "715454e841cdf7e54428893c3fede7e2a4a396ba",
+      "rows": 44,
+      "scope": "RESEARCH_LABEL_SUMMARY",
+      "sha256": "e81adb155da442e2979dfe05f03bfdd3417f8773e63521f9912c2c3e8b100581"
+    },
+    "defensive-production-and-efficiency": {
+      "access": "PUBLIC_DERIVED",
+      "bytes_encoding": "canonical UTF-8 NDJSON, LF",
+      "coverage": {},
+      "dataset": "defense_rank_comparison",
+      "grade_states": {},
+      "pack": "tactical",
+      "partitions": 26,
+      "revision": "715454e841cdf7e54428893c3fede7e2a4a396ba",
+      "rows": 6656,
+      "scope": "DESCRIPTIVE",
+      "sha256": "46f6f9265248ecedde5eb73bee4b19e879ba4808a9ac7d8f64874f9454979c61"
+    },
+    "defensive-rank-support": {
+      "access": "PUBLIC_DERIVED",
+      "bytes_encoding": "canonical UTF-8 NDJSON, LF",
+      "coverage": {},
+      "dataset": "defensive_rank_support",
+      "grade_states": {},
+      "pack": "rank_support",
+      "partitions": 2,
+      "revision": "4b234d38c8d581fabe32e6e4682721ba31ebfc80",
+      "rows": 512,
+      "scope": "DESCRIPTIVE",
+      "sha256": "c601945a8bece7d49f29862c6eef9ade7298a77fa630a287dedbc25eb82a0261"
+    },
+    "expanded-targets": {
+      "access": "PUBLIC_DERIVED",
+      "bytes_encoding": "canonical UTF-8 NDJSON, LF",
+      "coverage": {},
+      "dataset": "expanded_player_stats",
+      "grade_states": {},
+      "pack": "periods",
+      "partitions": 12,
+      "revision": "715454e841cdf7e54428893c3fede7e2a4a396ba",
+      "rows": 4209,
+      "scope": "RESEARCH_LABEL",
+      "sha256": "ce81d61e88a6a9981dcbe6a62b7b4c1103df10f770bce36a61747e8095680c37"
+    },
+    "expected-coherent-player-opportunities": {
+      "access": "PUBLIC_DERIVED",
+      "bytes_encoding": "canonical UTF-8 NDJSON, LF",
+      "coverage": {},
+      "dataset": "coherent_player_opportunities",
+      "grade_states": {},
+      "pack": "periods_supplement",
+      "partitions": 3,
+      "revision": "4b234d38c8d581fabe32e6e4682721ba31ebfc80",
+      "rows": 1314,
+      "scope": "REGISTERED_PREGAME",
+      "sha256": "21939a3f4736c4bea5fa3abad61f6e9b5d98dac02f58ed1f9b8a8882823fda62"
+    },
+    "expected-player-period-products": {
+      "access": "PUBLIC_DERIVED",
+      "bytes_encoding": "canonical UTF-8 NDJSON, LF",
+      "coverage": {},
+      "dataset": "prospective_player_periods",
+      "grade_states": {},
+      "pack": "periods",
+      "partitions": 34,
+      "revision": "715454e841cdf7e54428893c3fede7e2a4a396ba",
+      "rows": 17085,
+      "scope": "REGISTERED_PREGAME",
+      "sha256": "19c872f2cfa39cde7842b786d282d561b9946345429a10019eaacf2949a92135"
+    },
+    "expected-team-play-distributions": {
+      "access": "PUBLIC_DERIVED",
+      "bytes_encoding": "canonical UTF-8 NDJSON, LF",
+      "coverage": {},
+      "dataset": "prospective_play_distributions",
+      "grade_states": {},
+      "pack": "periods",
+      "partitions": 9,
+      "revision": "715454e841cdf7e54428893c3fede7e2a4a396ba",
+      "rows": 4172,
+      "scope": "REGISTERED_PREGAME",
+      "sha256": "0c175bce18e4a4595245389d3d4f153115e871f055163085f61ff654c0e88d59"
+    },
+    "field-provenance": {
+      "access": "PUBLIC_DERIVED",
+      "bytes_encoding": "canonical UTF-8 NDJSON, LF",
+      "coverage": {},
+      "dataset": "field_matrix",
+      "grade_states": {},
+      "pack": "periods",
+      "partitions": 3,
+      "revision": "715454e841cdf7e54428893c3fede7e2a4a396ba",
+      "rows": 1532,
+      "scope": "QUALITY",
+      "sha256": "b8dcb4f378c778f83b7f5fcb1cbe78246ba772a41283056ca27277c34b0763d0"
+    },
+    "identity-bridge": {
+      "access": "AUTHORIZED_OWNER_DERIVED",
+      "bytes_encoding": "canonical UTF-8 NDJSON, LF",
+      "coverage": {
+        "gsis_from_weekly_roster": 232,
+        "unbound_gsis": 31
+      },
+      "grade_states": {},
+      "rows": 4880,
+      "scope": "DESCRIPTIVE",
+      "sha256": "5035530d4ce482f2addf5ed5c889f478e000798386bf001ee5c05221797e2df2"
+    },
+    "player-game-identity": {
+      "access": "PUBLIC_DERIVED",
+      "bytes_encoding": "canonical UTF-8 NDJSON, LF",
+      "coverage": {},
+      "dataset": "expanded_player_stats",
+      "grade_states": {},
+      "pack": "periods",
+      "partitions": 12,
+      "revision": "715454e841cdf7e54428893c3fede7e2a4a396ba",
+      "rows": 4209,
+      "scope": "DESCRIPTIVE",
+      "sha256": "2a2e396e718e5cceb868717646ad07aae32aaf2b1e809b7614bb7d01f28286ca"
+    },
+    "player-pass-tendencies": {
+      "access": "PUBLIC_DERIVED",
+      "bytes_encoding": "canonical UTF-8 NDJSON, LF",
+      "coverage": {},
+      "dataset": "individual_passing",
+      "grade_states": {},
+      "pack": "tactical",
+      "partitions": 10,
+      "revision": "715454e841cdf7e54428893c3fede7e2a4a396ba",
+      "rows": 3771,
+      "scope": "DESCRIPTIVE",
+      "sha256": "b49e649c23337f73ec90d8b17e50a2c7bbcdf4b8a0159e2944b0ed21fe67aa85"
+    },
+    "player-period-targets": {
+      "access": "PUBLIC_DERIVED",
+      "bytes_encoding": "canonical UTF-8 NDJSON, LF",
+      "coverage": {},
+      "dataset": "period_players",
+      "grade_states": {},
+      "pack": "periods",
+      "partitions": 72,
+      "revision": "715454e841cdf7e54428893c3fede7e2a4a396ba",
+      "rows": 33969,
+      "scope": "RESEARCH_LABEL",
+      "sha256": "2f32466bd41e72a10c5b0308b48213dc5cabeb4fdaf950d58dd98e781545da84"
+    },
+    "player-rush-tendencies": {
+      "access": "PUBLIC_DERIVED",
+      "bytes_encoding": "canonical UTF-8 NDJSON, LF",
+      "coverage": {},
+      "dataset": "individual_rushing",
+      "grade_states": {},
+      "pack": "tactical",
+      "partitions": 6,
+      "revision": "715454e841cdf7e54428893c3fede7e2a4a396ba",
+      "rows": 2289,
+      "scope": "DESCRIPTIVE",
+      "sha256": "724f5b6223d3ca9fead503c05f16e3b54d5c25715c0c8d5a925ef05b178d074d"
+    },
+    "position-group-credits": {
+      "access": "AUTHORIZED_OWNER_DERIVED",
+      "bytes_encoding": "canonical UTF-8 NDJSON, LF",
+      "coverage": {
+        "withheld": 329
+      },
+      "grade_states": {},
+      "rows": 5728,
+      "scope": "RESEARCH_LABEL",
+      "sha256": "1ad19dc7009e434f38b4703f6f1a8c104d61355159c0c57699d1cbccfecf7a19"
+    },
+    "prior-workload": {
+      "access": "AUTHORIZED_OWNER_DERIVED",
+      "bytes_encoding": "canonical UTF-8 NDJSON, LF",
+      "coverage": {},
+      "grade_states": {},
+      "rows": 3331,
+      "scope": "EARLIER_ONLY_RECONSTRUCTION",
+      "sha256": "fad0f568bd00cd341a400565409ada3ad64c3451b2d516f8ae7e4c0db8f0b637"
+    },
+    "team-efficiency": {
+      "access": "PUBLIC_DERIVED",
+      "bytes_encoding": "canonical UTF-8 NDJSON, LF",
+      "coverage": {},
+      "dataset": "team_play_efficiency",
+      "grade_states": {},
+      "pack": "tactical",
+      "partitions": 1,
+      "revision": "715454e841cdf7e54428893c3fede7e2a4a396ba",
+      "rows": 64,
+      "scope": "DESCRIPTIVE",
+      "sha256": "aa5202d3fe7c35a975de6d9b464184296fde5dbf36b23e266220268708ee4494"
+    },
+    "team-pass-direction": {
+      "access": "PUBLIC_DERIVED",
+      "bytes_encoding": "canonical UTF-8 NDJSON, LF",
+      "coverage": {},
+      "dataset": "pass_directions",
+      "grade_states": {},
+      "pack": "tactical",
+      "partitions": 9,
+      "revision": "715454e841cdf7e54428893c3fede7e2a4a396ba",
+      "rows": 3119,
+      "scope": "DESCRIPTIVE",
+      "sha256": "a6858c0964e3cf505a2536a7f716f5d8200d8144f7143f546554d8eb80e031cf"
+    },
+    "team-rush-direction": {
+      "access": "PUBLIC_DERIVED",
+      "bytes_encoding": "canonical UTF-8 NDJSON, LF",
+      "coverage": {},
+      "dataset": "run_directions",
+      "grade_states": {},
+      "pack": "tactical",
+      "partitions": 3,
+      "revision": "715454e841cdf7e54428893c3fede7e2a4a396ba",
+      "rows": 1100,
+      "scope": "DESCRIPTIVE",
+      "sha256": "aef6298762e93e48ca478852008b0b827f0e82e320e22a1b1215e7179dac8707"
+    },
+    "website-issued-points": {
+      "access": "PUBLIC_DERIVED",
+      "bytes_encoding": "canonical UTF-8 NDJSON, LF",
+      "coverage": {},
+      "dataset": "players",
+      "grade_states": {},
+      "pack": "research",
+      "partitions": 1,
+      "revision": "715454e841cdf7e54428893c3fede7e2a4a396ba",
+      "rows": 1498,
+      "scope": "ORIGINAL_FORECAST",
+      "sha256": "25e22e9eef8f4c092acec3c1907a298d62529f1ed4e0c5902fcaf00e153576be"
+    }
+  },
+  "public_partitions": 192,
+  "supplement_revision": "4b234d38c8d581fabe32e6e4682721ba31ebfc80"
+}

@@ -1,0 +1,69 @@
+{
+  "channel": "Existing owner-only C Drive evidence folder",
+  "observed_utc": "2026-12-03T20:39:04.902876+00:00",
+  "bytes": 124881,
+  "sha256": "57eccbd7a4c8bf1b55e5cc1c9ceb900a537b7ca791300c5bb74e110174d139cd",
+  "decoded_sha256": "b37f79ae7d7587d9b1e0e3568226ce1ae4da4ae0d696c866ffc29f884e3653a7",
+  "owner_scoped_membership": 2303,
+  "delivery_state": "Uploaded; authenticated sender downloaded the stored file and hash matched. Recipient readback pending.",
+  "owner_exchange": [
+    {
+      "name": "corrected-grade-bindings-v1.zip",
+      "sha256": "3b4aee9ab068c3ece96a05f3803f10eaf4a495710ee0e06419a470ce6c37907e",
+      "bytes": 222141,
+      "metadata_permissions": [
+        "user:owner"
+      ],
+      "authenticated_download_equal": true
+    },
+    {
+      "name": "identity-bridge-v1.zip",
+      "sha256": "f601730bbbb46902317cd2244aa20c05ba0b8e63ba2cf969bada09bdb3143703",
+      "bytes": 60511,
+      "metadata_permissions": [
+        "user:owner"
+      ],
+      "authenticated_download_equal": true
+    },
+    {
+      "name": "position-group-credits-v1.zip",
+      "sha256": "0374b01529b891b54958c4537f8fa18881c4758e4c69f69b3ca07943b92e01db",
+      "bytes": 48156,
+      "metadata_permissions": [
+        "user:owner"
+      ],
+      "authenticated_download_equal": true
+    },
+    {
+      "name": "prior-workload-v1.zip",
+      "sha256": "8d0f7ead77f2eb00d17f3f00e3083c7b18d1aa4389244e4ed4237f460960522a",
+      "bytes": 41629,
+      "metadata_permissions": [
+        "user:owner"
+      ],
+      "authenticated_download_equal": true
+    }
+  ],
+  "other_owner_relay": {
+    "clock": "2026-12-03T20:44:06.537419+00:00",
+    "channel": "Existing owner-private research relay used by B",
+    "permissions": [
+      "owner"
+    ],
+    "received_bytes": 1542,
+    "sha256": "0ccb601e8d344bd32b3eb357ac34e8a5057bc5c0723032c2fe73519b835b11ad",
+    "content": "Private pointers to four minimized products and a C-specific crosswalk. No public link or permission grant."
+  },
+  "recipient_state_at_preparation": {
+    "C": "Readback of December 3 Lab source and original team/chart freezes at 4117bbf already independently documented at C 9af2ed0. New minimal grade exchange is separately pending recipient confirmation.",
+    "Website": "Earlier Lab source readback; requested private original-key mapping. Current submission independently downloaded by the sender.",
+    "B": "Earlier four-game witness and private source relay confirmed; new Lab exchange awaits a recipient-owned disposition.",
+    "A": "Prior 17-source inventory and four catalogs reopened. Zero replay fingerprints matched; new consumer packet awaits recipient review."
+  },
+  "prior_public_references": [
+    "https://github.com/NickNicky19/NFL-forecasting-NGS-C/commit/9af2ed0aa32435368f3965680228f7d4278b7da1",
+    "https://github.com/NickNicky19/nicks-expert-nfl-picks/pull/1#issuecomment-7391004994",
+    "https://github.com/NickNicky19/NFL-forecasting-NGS-C/pull/65#issuecomment-7391381311",
+    "https://github.com/NickNicky19/NFL-forecasting/commit/844e70d6c955a7d1ebb98d02bb02758b7ff7f96e"
+  ]
+}

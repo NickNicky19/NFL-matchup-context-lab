@@ -8,10 +8,10 @@ import {
 const $ = selector => document.querySelector(selector);
 const page = $('#page');
 const size = 30;
-const fields = ['season','week','position','category','team','opponent','player','event','model','context_type','status','side','arm','strength','cohort','period','book','group','capacity','source_dataset'];
+const fields = ['season','week','position','category','team','opponent','player','event','model','context_type','status','side','arm','strength','cohort','period','book','group','capacity','source_dataset','view'];
 const commonFields = ['position','category','team'];
 const labels = {player_id:'Player ID', status:'Qualification', event:'Event', model:'Model version', context_type:'Context type',group:'Tendency group',capacity:'Selection capacity',source_dataset:'Source dataset'};
-const plural = {position:'positions', category:'categories', team:'teams', opponent:'opponents', player:'players', event:'events', model:'models', context_type:'context types', status:'statuses', season:'seasons', week:'weeks', side:'sides',arm:'arms',strength:'strengths',cohort:'cohorts',period:'periods',book:'books',group:'groups',capacity:'capacities',source_dataset:'source datasets'};
+const plural = {position:'positions', category:'categories', team:'teams', opponent:'opponents', player:'players', event:'events', model:'models', context_type:'context types', status:'statuses', season:'seasons', week:'weeks', side:'sides',arm:'arms',strength:'strengths',cohort:'cohorts',period:'periods',book:'books',group:'groups',capacity:'capacities',source_dataset:'source datasets',view:'grade editions'};
 const repo = 'https://github.com/NickNicky19/NFL-matchup-context-lab';
 let seq = 0;
 let view;
@@ -285,6 +285,8 @@ async function explorer(name,params,token) {
     const defaults = {
       period_defense:{side:name==='offense'?'offense':'defense',position:'QB',category:'pass_yd',period:'H1',sort:'production_rank'},
       prospective_play_distributions:{category:'plays'},
+      defensive_rank_support:{position:'QB',category:'pass_yd',sort:'reconciled_rank'},
+      coherent_player_opportunities:{category:'pass_att',sort:'point',dir:'desc'},
       defense_rank_comparison:{position:'QB',category:'pass_yd',sort:'native_mean_rank'},
       defense:{position:'QB',category:'pass_yd',sort:'rank'},
       current_peer_reference:{position:'QB',category:'pass_yd',model:'OAR-DIAG-v1',sort:'rank'},
@@ -376,6 +378,11 @@ function drawResults() {
   const visible=rowsMatched.slice(start,start+size);
   const defaults={
     players:['rank','player','position','team','opponent','category','factor','point'],
+    defensive_rank_support:['team','position','category','native_rank','native_known','appearances','reconciled_known','reconciled_rank','reconciled_rate_rank','group_v2_rank','reconciled_game_min_rank','reconciled_game_max_rank'],
+    coherent_player_opportunities:['team','opponent','category','player','point','team_budget','share','p10','p90'],
+    corrected_probability_scores:['view','category','arm','eligible','available','scored','brier','log_loss','dnp','unknown'],
+    corrected_statistical_selections:['view','model','side','capacity','selected','wins','losses','dnp','unknown','tickets_won','tickets_unresolved'],
+    classic_bounds:['category','targets','upper','lower','unsupported_neutral','median_player_game_n','median_distinct_games'],
     rate_factors:['player','team','opponent','category','model','factor','peer_games','status'],
     forward_grading:['week','category','eligible','known','unknown','late','mae','status'],
   };

@@ -1,0 +1,252 @@
+{
+  "adversarial_outcomes": {
+    "counterfactual_duplicate_player": {
+      "corrected": {
+        "accepted_duplicate_player_row": false,
+        "rejection": "Duplicate player or invalid team/opponent in forecast event"
+      },
+      "original": {
+        "accepted_duplicate_player_row": true,
+        "rejection": null
+      }
+    },
+    "counterfactual_kickoff_revision": {
+      "corrected": {
+        "accepted_mismatched_board_kickoff": false,
+        "rejection": "Repeated game or independent schedule identity/kickoff mismatch"
+      },
+      "original": {
+        "accepted_mismatched_board_kickoff": true,
+        "rejection": null
+      }
+    },
+    "counterfactual_unauthenticated_pre_kickoff_grade": {
+      "corrected": {
+        "accepted": false,
+        "rejected": "Invalid play grade content address, payload or clock"
+      },
+      "original": {
+        "accepted": true,
+        "returned": "Pregame"
+      }
+    },
+    "future_player_row": {
+      "corrected": {
+        "after": 240.18311149691363,
+        "injected_yards": 9999,
+        "original": 240.18311149691363,
+        "week": 13
+      },
+      "original": {
+        "after": 1524.9386574074076,
+        "injected_yards": 9999,
+        "original": 240.18311149691363,
+        "week": 13
+      }
+    }
+  },
+  "historical_grade_collection_probe": {
+    "agreements": 22,
+    "disagreements": 0,
+    "game": "2026_12_SEA_SF",
+    "player_grades": 10,
+    "qualified_frozen_credit_sha256": "6985d265e6e67d546c24d4f5ce8c135a07aceae5795080a1f149e911ee10c5b0",
+    "qualified_pbp_sha256": "c0693dbdc1d1fa0b3a0f723361918afaf778b295594fa377517cf7f94bcdffa2",
+    "scope": "One completed historical game through the production collection and grade transformation with the Week 13 final-eligibility gate explicitly replaced for this test. Contains no W13 outcomes or accuracy score.",
+    "team_grades": 12,
+    "unique_qbs": 2
+  },
+  "limitations": [
+    "Earlier season asset revisions have later observation clocks. Historical comparisons are development-exposed.",
+    "Player rescaling scenarios represent conditional expected shares. Their percentiles have not been calibrated as integer-count predictive intervals.",
+    "The historical grader probe exercised real earlier football data with a test-specific final gate. The prospective Week 13 final receipts and scores have not yet arrived.",
+    "Coverage percentages and leave-one-game-out estimates do not establish population-wide rank reliability."
+  ],
+  "matched_game_benchmarks": {
+    "pass_att": {
+      "game_block_98_33pct_matchup_minus_league": [
+        -0.17480838733384713,
+        0.6221099689213254
+      ],
+      "games": 100,
+      "mae": {
+        "league": 6.3282635067817505,
+        "matchup": 6.554190476190477,
+        "offense_history": 7.065012987012987,
+        "offense_recent4": 7.24625
+      },
+      "paired_matchup_minus_league_mae": 0.22592696940872528,
+      "team_sides": 200
+    },
+    "plays": {
+      "game_block_98_33pct_matchup_minus_league": [
+        -0.40762738396566617,
+        0.5528777669453029
+      ],
+      "games": 100,
+      "mae": {
+        "league": 6.10864671098794,
+        "matchup": 6.172000000000001,
+        "offense_history": 6.495274531024531,
+        "offense_recent4": 6.85875
+      },
+      "paired_matchup_minus_league_mae": 0.06335328901206051,
+      "team_sides": 200
+    },
+    "rush_att": {
+      "game_block_98_33pct_matchup_minus_league": [
+        -0.495571228922538,
+        0.256998397911071
+      ],
+      "games": 100,
+      "mae": {
+        "league": 5.858011184984871,
+        "matchup": 5.733741071428572,
+        "offense_history": 6.17804310966811,
+        "offense_recent4": 6.4525
+      },
+      "paired_matchup_minus_league_mae": -0.1242701135562997,
+      "team_sides": 200
+    }
+  },
+  "original_checkpoint_review": {
+    "all_cutoffs_and_kickoffs_match_independent_schedule": true,
+    "all_scenarios_and_player_game_samples_before_W13": true,
+    "all_team_play_partitions_and_regulation_sums_agree": true,
+    "conditional_player_marginals": {
+      "pass_att": {
+        "largest_excess": {
+          "budget": 32.0,
+          "excess": 64.6430046948357,
+          "sum_appearance_conditioned": 96.6430046948357,
+          "team": "PHI"
+        },
+        "teams_over_budget": 18,
+        "total_teams": 28
+      },
+      "rec_tgt": {
+        "largest_excess": {
+          "budget": 33.8125,
+          "excess": 12.742881072026798,
+          "sum_appearance_conditioned": 46.5553810720268,
+          "team": "LAR"
+        },
+        "teams_over_budget": 26,
+        "total_teams": 28
+      },
+      "rush_att": {
+        "largest_excess": {
+          "budget": 28.3125,
+          "excess": 18.452093160377352,
+          "sum_appearance_conditioned": 46.76459316037735,
+          "team": "SEA"
+        },
+        "teams_over_budget": 26,
+        "total_teams": 28
+      }
+    },
+    "corrected_site_support_rows_independently_checked": 4060,
+    "games": 14,
+    "nonchart_overstatements": 512,
+    "original_chart_mask_superseded_rows": 112,
+    "original_overstated_support_rows": 624,
+    "sides": 28,
+    "source_bound_forecasts": 4060
+  },
+  "original_code_revision": "715454e841cdf7e54428893c3fede7e2a4a396ba",
+  "outcome_revisions": "New team budgets with incomplete player credits retain named historical values with their original revisions. Those members are excluded from current coherent-group scoring until attribution is complete.",
+  "primary_and_amended_forecast_sha256": {
+    "frozen_ftn_correction": "3939d8bcab2cf888daa594c5fa499f5c827166b7407d24047abd33af26fe4c6a",
+    "frozen_v1": "cb8be32169c693a20fcca24a4c75c076525c6bf271e684e6c975248489c03e91"
+  },
+  "prospective_allocations": {
+    "abstentions": 271,
+    "all_member_means_and_both_quantiles": 1314,
+    "bound_games": 14,
+    "budget_means_and_both_quantiles": 84,
+    "distinct_prior_games_in_forecast": 130,
+    "first_kickoff_utc": "2026-12-04T01:15Z",
+    "freeze_sha256": "1b9c0bf46825d390d5862677a85a1423900109e6d78f14cdaff8f401079278d4",
+    "historical_remap_grader_checks": 1398,
+    "independently_recalculated_scenarios": 6048,
+    "integer_budget_scenarios_with_some_fractional_player_expected_allocation": 3640,
+    "issued_utc": "2026-12-03T20:26:35.525321+00:00",
+    "max_abs_sum_means_minus_budget": 7.105427357601002e-15,
+    "named_zero_mean_forecasts": 637,
+    "nonzero_other_bucket_means": 62,
+    "parent_sha256": "cb8be32169c693a20fcca24a4c75c076525c6bf271e684e6c975248489c03e91",
+    "prospective_final_grades_observed": 0,
+    "scope": "Independent replay of conserved statistical opportunity. Historical remappings exercise the grader and remain separate from prospective outcomes.",
+    "source_hashes": {
+      "period_credit_plays": "bd9b2a6fc3cabad908d0b99a95558f21aa631626e29ff69decfb49d68a117c6a",
+      "period_team_games": "fd7c6054845c11ced4a41e5eaf66ea3bb3d1193e4dd112e4377f46d142ce4238"
+    },
+    "statistical_opportunity_groups": 84,
+    "supported_people": 410,
+    "team_sides": 28,
+    "teamside_categories_withheld_member_identity": 0,
+    "verified_zeros_in_historical_remap": 894
+  },
+  "reviewer_scope": "Independent Codex subagent implementation and reference replay. External recipient acceptance remains open.",
+  "saved_law": {
+    "eligible": 2303,
+    "results": {
+      "neutral": {
+        "binary_brier_over": 0.25,
+        "log_loss": 0.6931471805599453
+      },
+      "raw": {
+        "binary_brier_over": 0.2648673369713883,
+        "log_loss": 0.7303912017983079
+      },
+      "tactical": {
+        "binary_brier_over": 0.26542963734058206,
+        "log_loss": 0.7327079341849874
+      }
+    },
+    "scored": 1960
+  },
+  "schema": "audit3-independent-qa-v1",
+  "suite": {
+    "command": "python -m unittest discover -s tests -p 'test_play_grade_integrity.py' -v",
+    "existing_period_and_tactical_suite_successful": 18,
+    "failed": 0,
+    "path": "tests/test_play_grade_integrity.py",
+    "successful": 11
+  },
+  "yardage_provider_comparison": {
+    "pass_yd": {
+      "games": 98,
+      "known": 165,
+      "mae": {
+        "full": 59.44563636363636,
+        "half": 56.843575757575756,
+        "none": 55.00860606060606,
+        "tactical": 56.729151515151514
+      },
+      "weeks": 7
+    },
+    "rec_yd": {
+      "games": 100,
+      "known": 1127,
+      "mae": {
+        "full": 20.939769299023958,
+        "half": 20.711180124223603,
+        "none": 20.57751552795031,
+        "tactical": 20.68024844720497
+      },
+      "weeks": 7
+    },
+    "rush_yd": {
+      "games": 100,
+      "known": 493,
+      "mae": {
+        "full": 21.62257606490872,
+        "half": 21.349817444219067,
+        "none": 21.177079107505072,
+        "tactical": 21.241237322515214
+      },
+      "weeks": 7
+    }
+  }
+}

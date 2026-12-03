@@ -219,6 +219,19 @@ def check_tactical_periods(page,url):
     expect(page.locator('[data-filter="period"]')).to_have_value('H1')
     page.goto(url+'#/offense?dataset=prospective_play_distributions')
     selected_records(page,28)
+    page.goto(url+'#/defense?dataset=defensive_rank_support&team=CLE&position=RB&category=rec')
+    selected_records(page,1)
+    keys=page.locator('#table-wrap th button[data-sort]').evaluate_all('(buttons)=>buttons.map(b=>b.dataset.sort)')
+    cells=page.locator('#table-wrap tbody tr').first.locator('td')
+    for key,value in [('native_known','21'),('appearances','35'),('reconciled_known','34'),('reconciled_rank','3')]:
+        assert cells.nth(keys.index(key)).inner_text()==value
+    page.goto(url+'#/offense?dataset=coherent_player_opportunities&team=PHI&category=pass_att')
+    expect(page.locator('#table-wrap tbody tr').first).to_contain_text('PHI')
+    expect(page.locator('[data-sort="team_budget"]')).to_be_visible()
+    page.goto(url+'#/offers?dataset=corrected_probability_scores&category=rec&arm=1_cal&q=Lab+repaired')
+    selected_records(page,1)
+    keys=page.locator('#table-wrap th button[data-sort]').evaluate_all('(buttons)=>buttons.map(b=>b.dataset.sort)')
+    assert page.locator('#table-wrap tbody tr').first.locator('td').nth(keys.index('scored')).inner_text()=='543'
     page.goto(url+'#/sources?dataset=field_matrix&q=run_gap')
     expect(page.locator('#table-wrap tbody tr').first).to_contain_text('run_gap')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')

@@ -1,0 +1,2817 @@
+{
+  "contract": "nfl-lab-shared-evidence-v1",
+  "version": "1.0.0",
+  "edition": "2026-w13-audit3",
+  "data_revision": "715454e841cdf7e54428893c3fede7e2a4a396ba",
+  "data_repository": "https://github.com/NickNicky19/NFL-matchup-context-lab",
+  "consumers": [
+    "Website",
+    "A",
+    "B",
+    "C"
+  ],
+  "source_manifests": {
+    "tactical": {
+      "path": "site/data/tactical/index.json",
+      "sha256": "d489a18679eafeb97345a88a2580e2ec1089e22854ddb5fc562a1293080b7d3a",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/715454e841cdf7e54428893c3fede7e2a4a396ba/site/data/tactical/index.json"
+    },
+    "periods": {
+      "path": "site/data/periods/index.json",
+      "sha256": "4008fdeb54aa97a6fc4963c4e12f8aa9b9379e1f52d314c5c1e2ba071ba852e1",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/715454e841cdf7e54428893c3fede7e2a4a396ba/site/data/periods/index.json"
+    },
+    "research": {
+      "path": "site/data/research/manifest.json",
+      "sha256": "f2ca9af7dbee5879c417f71de972479c983fd0c3d947975530c7958d0e9ecd5c",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/715454e841cdf7e54428893c3fede7e2a4a396ba/site/data/research/manifest.json"
+    },
+    "repairs": {
+      "path": "site/data/repairs/index.json",
+      "sha256": "ff0964fe209b05d5a70b0d3f18a83015bd228c131553484a4f7bdeeb7869974c",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/715454e841cdf7e54428893c3fede7e2a4a396ba/site/data/repairs/index.json"
+    },
+    "periods_supplement": {
+      "path": "site/data/periods/index.json",
+      "revision": "4b234d38c8d581fabe32e6e4682721ba31ebfc80",
+      "sha256": "63b95e39386b9dc38df69e4e6734c9b813dd0aa5903ff9fe8979a59c8aacd86d",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/4b234d38c8d581fabe32e6e4682721ba31ebfc80/site/data/periods/index.json"
+    },
+    "rank_support": {
+      "path": "site/data/rank-support/manifest.json",
+      "revision": "4b234d38c8d581fabe32e6e4682721ba31ebfc80",
+      "sha256": "4173b7165ea5195317b267de45fa7d5d43956857faeadbfb8b554699a7fc39c5",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/4b234d38c8d581fabe32e6e4682721ba31ebfc80/site/data/rank-support/manifest.json"
+    }
+  },
+  "products": [
+    {
+      "id": "corrected-outcome-coverage",
+      "pack": "repairs",
+      "dataset": "outcome_repairs",
+      "scope": "RESEARCH_LABEL_SUMMARY",
+      "access": "PUBLIC_DERIVED",
+      "identity": [
+        "context_type",
+        "measure",
+        "qualification"
+      ],
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "context_type": {
+            "type": "string"
+          },
+          "count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "measure": {
+            "type": "string"
+          },
+          "qualification": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "context_type",
+          "count",
+          "measure",
+          "qualification"
+        ]
+      },
+      "source_optional": [],
+      "definition": "Historical repair coverage across the named study population. A private keyed binding carries each grade. Subpopulations overlap."
+    },
+    {
+      "id": "player-game-identity",
+      "pack": "periods",
+      "dataset": "expanded_player_stats",
+      "scope": "DESCRIPTIVE",
+      "access": "PUBLIC_DERIVED",
+      "identity": [
+        "season",
+        "event",
+        "team",
+        "gsis_id"
+      ],
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "season": {
+            "type": "integer"
+          },
+          "week": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "event": {
+            "type": "string"
+          },
+          "team": {
+            "type": "string"
+          },
+          "opponent": {
+            "type": "string"
+          },
+          "gsis_id": {
+            "type": "string"
+          },
+          "player_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "position": {
+            "type": "string"
+          },
+          "appearance": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "season",
+          "week",
+          "event",
+          "team",
+          "opponent",
+          "gsis_id",
+          "player_id",
+          "position",
+          "appearance"
+        ]
+      },
+      "source_optional": [],
+      "definition": "Positive offensive appearances. GSIS and NFLverse event are primary. Sleeper IDs require an unambiguous frozen join. Position is historical game role; starting alignment is unknown."
+    },
+    {
+      "id": "defensive-production-and-efficiency",
+      "pack": "tactical",
+      "dataset": "defense_rank_comparison",
+      "scope": "DESCRIPTIVE",
+      "access": "PUBLIC_DERIVED",
+      "identity": [
+        "season",
+        "week",
+        "team",
+        "position",
+        "category",
+        "model"
+      ],
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "season": {
+            "type": "integer"
+          },
+          "week": {
+            "type": "integer"
+          },
+          "team": {
+            "type": "string"
+          },
+          "position": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "source_revision": {
+            "type": "string"
+          },
+          "source_cutoff": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "corrected_source_as_of": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "native_known": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "appearances": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "native_coverage": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "overlay_known": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "overlay_coverage": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "complete_games": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "scheduled_games": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "group_mean": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "group_status": {
+            "type": "string"
+          },
+          "opportunities": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "paired": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "denominator": {
+            "type": "string"
+          },
+          "efficiency": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "opponent_rate_residual": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "opponent_rate_support": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "season",
+          "week",
+          "team",
+          "position",
+          "category",
+          "model",
+          "source_revision",
+          "source_cutoff",
+          "corrected_source_as_of",
+          "native_known",
+          "appearances",
+          "native_coverage",
+          "overlay_known",
+          "overlay_coverage",
+          "complete_games",
+          "scheduled_games",
+          "group_mean",
+          "group_status",
+          "opportunities",
+          "paired",
+          "denominator",
+          "efficiency",
+          "opponent_rate_residual",
+          "opponent_rate_support"
+        ]
+      },
+      "source_optional": [],
+      "definition": "Compare native player-appearance and credit-complete game denominators. Opponent residuals require prior qualifying offense games. A public weekly group mean summarizes complete totals; private position-group-credits supplies each game."
+    },
+    {
+      "id": "team-efficiency",
+      "pack": "tactical",
+      "dataset": "team_play_efficiency",
+      "scope": "DESCRIPTIVE",
+      "access": "PUBLIC_DERIVED",
+      "identity": [
+        "season",
+        "week",
+        "team",
+        "side"
+      ],
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "season": {
+            "type": "integer"
+          },
+          "week": {
+            "type": "integer"
+          },
+          "team": {
+            "type": "string"
+          },
+          "side": {
+            "type": "string"
+          },
+          "games": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "plays": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "drives": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "official_attempts": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "official_carries": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "epa": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "epa_known": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "pass_epa": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "rush_epa": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "pass_opponent_adjusted_epa": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "pass_adjustment_games": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "run_opponent_adjusted_epa": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "run_adjustment_games": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "neutral_plays": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "neutral_pass": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "success": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "season",
+          "week",
+          "team",
+          "side",
+          "games",
+          "plays",
+          "drives",
+          "official_attempts",
+          "official_carries",
+          "epa",
+          "epa_known",
+          "pass_epa",
+          "rush_epa",
+          "pass_opponent_adjusted_epa",
+          "pass_adjustment_games",
+          "run_opponent_adjusted_epa",
+          "run_adjustment_games",
+          "neutral_plays",
+          "neutral_pass",
+          "success"
+        ]
+      },
+      "source_optional": [],
+      "definition": "Team offense or defense through the as-of week. Opponent-adjusted EPA uses earlier opposing performance. Validate pace, denominators and common origin at the recipient."
+    },
+    {
+      "id": "team-rush-direction",
+      "pack": "tactical",
+      "dataset": "run_directions",
+      "scope": "DESCRIPTIVE",
+      "access": "PUBLIC_DERIVED",
+      "identity": [
+        "season",
+        "week",
+        "team",
+        "side",
+        "context_type",
+        "group"
+      ],
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "season": {
+            "type": "integer"
+          },
+          "week": {
+            "type": "integer"
+          },
+          "team": {
+            "type": "string"
+          },
+          "side": {
+            "type": "string"
+          },
+          "context_type": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "attempts": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "games": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "yards": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "per_carry": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "share": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "epa": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "epa_known": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "touchdowns": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "season",
+          "week",
+          "team",
+          "side",
+          "context_type",
+          "group",
+          "attempts",
+          "games",
+          "yards",
+          "per_carry",
+          "share",
+          "epa",
+          "epa_known",
+          "touchdowns"
+        ]
+      },
+      "source_optional": [],
+      "definition": "Recorded rushing location, gap and role are separate overlapping views. The carry denominator excludes kneels."
+    },
+    {
+      "id": "team-pass-direction",
+      "pack": "tactical",
+      "dataset": "pass_directions",
+      "scope": "DESCRIPTIVE",
+      "access": "PUBLIC_DERIVED",
+      "identity": [
+        "season",
+        "week",
+        "team",
+        "side",
+        "context_type",
+        "group"
+      ],
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "season": {
+            "type": "integer"
+          },
+          "week": {
+            "type": "integer"
+          },
+          "team": {
+            "type": "string"
+          },
+          "side": {
+            "type": "string"
+          },
+          "context_type": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "targets": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "games": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "receptions": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "yards": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "per_target": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "share": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "air_known": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "air_yards": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "epa": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "epa_known": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "credit_only_yards": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "season",
+          "week",
+          "team",
+          "side",
+          "context_type",
+          "group",
+          "targets",
+          "games",
+          "receptions",
+          "yards",
+          "per_target",
+          "share",
+          "air_known",
+          "air_yards",
+          "epa",
+          "epa_known",
+          "credit_only_yards"
+        ]
+      },
+      "source_optional": [],
+      "definition": "Official targeted player, receiver position, throw depth or location. Each contextual grouping uses its own target denominator. Lateraled yardage receives separate credit."
+    },
+    {
+      "id": "player-rush-tendencies",
+      "pack": "tactical",
+      "dataset": "individual_rushing",
+      "scope": "DESCRIPTIVE",
+      "access": "PUBLIC_DERIVED",
+      "identity": [
+        "season",
+        "week",
+        "team",
+        "gsis_id",
+        "side",
+        "context_type",
+        "group"
+      ],
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "season": {
+            "type": "integer"
+          },
+          "week": {
+            "type": "integer"
+          },
+          "team": {
+            "type": "string"
+          },
+          "gsis_id": {
+            "type": "string"
+          },
+          "player_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "side": {
+            "type": "string"
+          },
+          "context_type": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "attempts": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "games": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "yards": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "per_carry": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "share": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "epa": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "epa_known": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "season",
+          "week",
+          "team",
+          "gsis_id",
+          "player_id",
+          "side",
+          "context_type",
+          "group",
+          "attempts",
+          "games",
+          "yards",
+          "per_carry",
+          "share",
+          "epa",
+          "epa_known"
+        ]
+      },
+      "source_optional": [],
+      "definition": "Unique GSIS plus team, side, context group. Tactical carries include unknown recorded direction."
+    },
+    {
+      "id": "player-pass-tendencies",
+      "pack": "tactical",
+      "dataset": "individual_passing",
+      "scope": "DESCRIPTIVE",
+      "access": "PUBLIC_DERIVED",
+      "identity": [
+        "season",
+        "week",
+        "team",
+        "gsis_id",
+        "side",
+        "context_type",
+        "group"
+      ],
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "season": {
+            "type": "integer"
+          },
+          "week": {
+            "type": "integer"
+          },
+          "team": {
+            "type": "string"
+          },
+          "gsis_id": {
+            "type": "string"
+          },
+          "player_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "side": {
+            "type": "string"
+          },
+          "context_type": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "targets": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "games": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "receptions": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "yards": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "per_target": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "share": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "air_yards": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "air_known": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "credit_only_yards": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "season",
+          "week",
+          "team",
+          "gsis_id",
+          "player_id",
+          "side",
+          "context_type",
+          "group",
+          "targets",
+          "games",
+          "receptions",
+          "yards",
+          "per_target",
+          "share",
+          "air_yards",
+          "air_known",
+          "credit_only_yards"
+        ]
+      },
+      "source_optional": [],
+      "definition": "QB and receiver views retain separately credited targets, completions and receiving yards. Route and presnap alignment lack a denominator."
+    },
+    {
+      "id": "expected-team-play-distributions",
+      "pack": "periods",
+      "dataset": "prospective_play_distributions",
+      "scope": "REGISTERED_PREGAME",
+      "access": "PUBLIC_DERIVED",
+      "identity": [
+        "season",
+        "event",
+        "team",
+        "model",
+        "category"
+      ],
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "season": {
+            "type": "integer"
+          },
+          "week": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "event": {
+            "type": "string"
+          },
+          "nflverse_game": {
+            "type": "string"
+          },
+          "team": {
+            "type": "string"
+          },
+          "opponent": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "cutoff": {
+            "type": "string"
+          },
+          "issuance": {
+            "type": "string"
+          },
+          "kickoff": {
+            "type": "string"
+          },
+          "point": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "share": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "p10": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "p90": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "support_games": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "source_mass": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "share_denominator": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "season",
+          "week",
+          "event",
+          "nflverse_game",
+          "team",
+          "opponent",
+          "category",
+          "model",
+          "status",
+          "cutoff",
+          "issuance",
+          "kickoff",
+          "point",
+          "share",
+          "p10",
+          "p90",
+          "support_games",
+          "source_mass",
+          "share_denominator"
+        ]
+      },
+      "source_optional": [],
+      "definition": "Team-side means and shares from joint earlier-game samples at the issue’s own cutoff. Four FTN flag groups were superseded in a separately timed issue. Use model/status and exact cutoff when selecting."
+    },
+    {
+      "id": "expected-player-period-products",
+      "pack": "periods",
+      "dataset": "prospective_player_periods",
+      "scope": "REGISTERED_PREGAME",
+      "access": "PUBLIC_DERIVED",
+      "identity": [
+        "season",
+        "event",
+        "team",
+        "player_id",
+        "category",
+        "period"
+      ],
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "season": {
+            "type": "integer"
+          },
+          "week": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "event": {
+            "type": "string"
+          },
+          "team": {
+            "type": "string"
+          },
+          "opponent": {
+            "type": "string"
+          },
+          "player_id": {
+            "type": "string"
+          },
+          "position": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string"
+          },
+          "point": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "p0": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "p1": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "p2": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "prior_games": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "cutoff": {
+            "type": "string"
+          },
+          "issuance": {
+            "type": "string"
+          },
+          "kickoff": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "season",
+          "week",
+          "event",
+          "team",
+          "opponent",
+          "player_id",
+          "position",
+          "category",
+          "period",
+          "point",
+          "p0",
+          "p1",
+          "p2",
+          "prior_games",
+          "status",
+          "cutoff",
+          "issuance",
+          "kickoff"
+        ]
+      },
+      "source_optional": [
+        "point",
+        "p0",
+        "p1",
+        "p2"
+      ],
+      "definition": "Pregame player controls conditional on offensive appearance and the individual target contract. Missing estimates are abstentions. Halves share joint historical outcomes."
+    },
+    {
+      "id": "player-period-targets",
+      "pack": "periods",
+      "dataset": "period_players",
+      "scope": "RESEARCH_LABEL",
+      "access": "PUBLIC_DERIVED",
+      "identity": [
+        "season",
+        "event",
+        "team",
+        "gsis_id",
+        "period"
+      ],
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "season": {
+            "type": "integer"
+          },
+          "week": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "event": {
+            "type": "string"
+          },
+          "team": {
+            "type": "string"
+          },
+          "opponent": {
+            "type": "string"
+          },
+          "gsis_id": {
+            "type": "string"
+          },
+          "player_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "position": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string"
+          },
+          "pass_att": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "pass_cmp": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "pass_td": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "pass_yd": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "rush_att": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "rush_yd": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "rec": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "rec_yd": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "sacks_taken": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "sack_yards": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "rec_tgt": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "target_share": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "season",
+          "week",
+          "event",
+          "team",
+          "opponent",
+          "gsis_id",
+          "player_id",
+          "position",
+          "period",
+          "pass_att",
+          "pass_cmp",
+          "pass_td",
+          "pass_yd",
+          "rush_att",
+          "rush_yd",
+          "rec",
+          "rec_yd",
+          "sacks_taken",
+          "sack_yards",
+          "rec_tgt",
+          "target_share"
+        ]
+      },
+      "source_optional": [],
+      "definition": "Completed observed periods on positive game-level offensive appearances. OT exists only for played overtime. Zeros concern allocated official credits, not verified bookmaker action or on-field presence in every period."
+    },
+    {
+      "id": "expanded-targets",
+      "pack": "periods",
+      "dataset": "expanded_player_stats",
+      "scope": "RESEARCH_LABEL",
+      "access": "PUBLIC_DERIVED",
+      "identity": [
+        "season",
+        "event",
+        "team",
+        "gsis_id"
+      ],
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "season": {
+            "type": "integer"
+          },
+          "week": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "event": {
+            "type": "string"
+          },
+          "team": {
+            "type": "string"
+          },
+          "opponent": {
+            "type": "string"
+          },
+          "gsis_id": {
+            "type": "string"
+          },
+          "player_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "position": {
+            "type": "string"
+          },
+          "appearance": {
+            "type": "string"
+          },
+          "offense_snaps": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "first_five_count": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "first_five_partial": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "first_five_qualified": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "longest_completion": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "longest_reception": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "longest_rush": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "pass_ypa": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "pass_ypc": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "passer_rating": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "completion_pct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "halves_100": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "h1_pass_yards": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "h2_pass_yards": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "season",
+          "week",
+          "event",
+          "team",
+          "opponent",
+          "gsis_id",
+          "player_id",
+          "position",
+          "appearance",
+          "offense_snaps",
+          "first_five_count",
+          "first_five_partial",
+          "first_five_qualified",
+          "longest_completion",
+          "longest_reception",
+          "longest_rush",
+          "pass_ypa",
+          "pass_ypc",
+          "passer_rating",
+          "completion_pct",
+          "halves_100",
+          "h1_pass_yards",
+          "h2_pass_yards"
+        ]
+      },
+      "source_optional": [],
+      "definition": "Credited longest, first five and efficiency under the registry rule. Short samples have a partial first-five sum and an undefined qualified total."
+    },
+    {
+      "id": "field-provenance",
+      "pack": "periods",
+      "dataset": "field_matrix",
+      "scope": "QUALITY",
+      "access": "PUBLIC_DERIVED",
+      "identity": [
+        "source_dataset",
+        "field"
+      ],
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "source_dataset": {
+            "type": "string"
+          },
+          "field": {
+            "type": "string"
+          },
+          "source_sha256": {
+            "type": "string"
+          },
+          "available_seasons": {
+            "type": "string"
+          },
+          "eligible": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "known": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "missing": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "reported_zero_or_false": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "coverage": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "source_update": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "observed_release_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "timing": {
+            "type": "string"
+          },
+          "rights": {
+            "type": "string"
+          },
+          "feature_test": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_dataset",
+          "field",
+          "source_sha256",
+          "available_seasons",
+          "eligible",
+          "known",
+          "missing",
+          "reported_zero_or_false",
+          "coverage",
+          "source_update",
+          "observed_release_at",
+          "timing",
+          "rights",
+          "feature_test",
+          "status"
+        ]
+      },
+      "source_optional": [],
+      "definition": "Source-reported field coverage. Zero-or-false is a field-level observation and may encode a flag or default. Refer to field meaning and row qualification before using any value."
+    },
+    {
+      "id": "website-issued-points",
+      "pack": "research",
+      "dataset": "players",
+      "scope": "ORIGINAL_FORECAST",
+      "access": "PUBLIC_DERIVED",
+      "identity": [
+        "season",
+        "week",
+        "event",
+        "player_id",
+        "category",
+        "model"
+      ],
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "season": {
+            "type": "integer"
+          },
+          "week": {
+            "type": "integer"
+          },
+          "event": {
+            "type": "string"
+          },
+          "player_id": {
+            "type": "string"
+          },
+          "position": {
+            "type": "string"
+          },
+          "team": {
+            "type": "string"
+          },
+          "opponent": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "point": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "factor": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "peer_games": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "base_source": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "season",
+          "week",
+          "event",
+          "player_id",
+          "position",
+          "team",
+          "opponent",
+          "category",
+          "model",
+          "point",
+          "factor",
+          "peer_games",
+          "base_source",
+          "status"
+        ]
+      },
+      "source_optional": [],
+      "definition": "Existing Website published numerical points and factor companions. Board cutoff, issue, revision and source tree are in the exact research manifest and frozen original. The Lab does not reissue these values."
+    },
+    {
+      "scope": "REGISTERED_PREGAME",
+      "access": "PUBLIC_DERIVED",
+      "pack": "periods_supplement",
+      "id": "expected-coherent-player-opportunities",
+      "dataset": "coherent_player_opportunities",
+      "identity": [
+        "season",
+        "event",
+        "team",
+        "model",
+        "category",
+        "player_id"
+      ],
+      "source_optional": [],
+      "definition": "Each offense-category budget covers identified players plus one explicit residual for unallocated opportunities. Preserve the parent marginal and its separate issuance and cutoff. Scenario sums in the frozen source packet bind all 84 budgets. Scenario and mean conservation apply within one category; attempts, chart flags and targets have different or overlapping denominators.",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "season",
+          "week",
+          "event",
+          "team",
+          "opponent",
+          "player_id",
+          "position",
+          "category",
+          "point",
+          "share",
+          "team_budget",
+          "p10",
+          "p90",
+          "status",
+          "model",
+          "cutoff",
+          "issuance",
+          "kickoff"
+        ],
+        "properties": {
+          "season": {
+            "type": "integer"
+          },
+          "week": {
+            "type": "integer"
+          },
+          "event": {
+            "type": "string"
+          },
+          "team": {
+            "type": "string"
+          },
+          "opponent": {
+            "type": "string"
+          },
+          "player_id": {
+            "type": "string"
+          },
+          "position": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "category": {
+            "type": "string"
+          },
+          "point": {
+            "type": "number"
+          },
+          "share": {
+            "type": "number"
+          },
+          "team_budget": {
+            "type": "number"
+          },
+          "p10": {
+            "type": "number"
+          },
+          "p90": {
+            "type": "number"
+          },
+          "status": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "cutoff": {
+            "type": "string"
+          },
+          "issuance": {
+            "type": "string"
+          },
+          "kickoff": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "scope": "DESCRIPTIVE",
+      "access": "PUBLIC_DERIVED",
+      "pack": "rank_support",
+      "id": "defensive-rank-support",
+      "dataset": "defensive_rank_support",
+      "identity": [
+        "season",
+        "week",
+        "team",
+        "position",
+        "category",
+        "model"
+      ],
+      "source_optional": [],
+      "definition": "Native versus independently reconciled and stricter position-game evidence, with original ranks, recovered missing outcomes, unresolved counts and ranks when omitting one game or week. Diagnostic coverage does not establish reliability or a predictive benefit.",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "season",
+          "week",
+          "team",
+          "position",
+          "category",
+          "model",
+          "denominator",
+          "source_revision",
+          "status",
+          "appearances",
+          "native_known",
+          "native_coverage",
+          "native_rank",
+          "native_rate_rank",
+          "overlay_known",
+          "overlay_coverage",
+          "overlay_rank",
+          "overlay_rate_rank",
+          "reconciled_known",
+          "reconciled_coverage",
+          "reconciled_rank",
+          "reconciled_rate_rank",
+          "unknown_after",
+          "native_missing_confirmed_zero",
+          "native_missing_confirmed_nonzero",
+          "scheduled_games",
+          "original_complete_games",
+          "strict_complete_games",
+          "group_v1",
+          "group_v1_rank",
+          "group_v2",
+          "group_v2_rank",
+          "group_efficiency",
+          "group_efficiency_rank",
+          "role_best_rank",
+          "role_worst_rank",
+          "role_bounds_games",
+          "reconciled_game_min_rank",
+          "reconciled_game_max_rank",
+          "reconciled_week_min_rank",
+          "reconciled_week_max_rank"
+        ],
+        "properties": {
+          "season": {
+            "type": "integer"
+          },
+          "week": {
+            "type": "integer"
+          },
+          "team": {
+            "type": "string"
+          },
+          "position": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "denominator": {
+            "type": "string"
+          },
+          "source_revision": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "appearances": {
+            "type": "integer"
+          },
+          "native_known": {
+            "type": "integer"
+          },
+          "native_coverage": {
+            "type": "number"
+          },
+          "native_rank": {
+            "type": "integer"
+          },
+          "native_rate_rank": {
+            "type": "integer"
+          },
+          "overlay_known": {
+            "type": "integer"
+          },
+          "overlay_coverage": {
+            "type": "number"
+          },
+          "overlay_rank": {
+            "type": "integer"
+          },
+          "overlay_rate_rank": {
+            "type": "integer"
+          },
+          "reconciled_known": {
+            "type": "integer"
+          },
+          "reconciled_coverage": {
+            "type": "number"
+          },
+          "reconciled_rank": {
+            "type": "integer"
+          },
+          "reconciled_rate_rank": {
+            "type": "integer"
+          },
+          "unknown_after": {
+            "type": "integer"
+          },
+          "native_missing_confirmed_zero": {
+            "type": "integer"
+          },
+          "native_missing_confirmed_nonzero": {
+            "type": "integer"
+          },
+          "scheduled_games": {
+            "type": "integer"
+          },
+          "original_complete_games": {
+            "type": "integer"
+          },
+          "strict_complete_games": {
+            "type": "integer"
+          },
+          "group_v1": {
+            "type": "number"
+          },
+          "group_v1_rank": {
+            "type": "integer"
+          },
+          "group_v2": {
+            "type": "number"
+          },
+          "group_v2_rank": {
+            "type": "integer"
+          },
+          "group_efficiency": {
+            "type": "number"
+          },
+          "group_efficiency_rank": {
+            "type": "integer"
+          },
+          "role_best_rank": {
+            "type": "integer"
+          },
+          "role_worst_rank": {
+            "type": "integer"
+          },
+          "role_bounds_games": {
+            "type": "integer"
+          },
+          "reconciled_game_min_rank": {
+            "type": "integer"
+          },
+          "reconciled_game_max_rank": {
+            "type": "integer"
+          },
+          "reconciled_week_min_rank": {
+            "type": "integer"
+          },
+          "reconciled_week_max_rank": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  ],
+  "bindings": {
+    "registry/tactical-revisions-v1.json": {
+      "path": "registry/tactical-revisions-v1.json",
+      "sha256": "ff3860d54582756c239fd61958a9d7d0bc30baa221ad2860308cb95836dfaced",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/715454e841cdf7e54428893c3fede7e2a4a396ba/registry/tactical-revisions-v1.json"
+    },
+    "registry/repair-inputs.json": {
+      "path": "registry/repair-inputs.json",
+      "sha256": "0d9ede905c4e705fb8fc42d540b0650d6932a3b3a5b6a60a8cb81f3c6893fa59",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/715454e841cdf7e54428893c3fede7e2a4a396ba/registry/repair-inputs.json"
+    },
+    "registry/factors-inputs.json": {
+      "path": "registry/factors-inputs.json",
+      "sha256": "306cf22ec4bca27322286607e1f2db8fb74d57fca076140dad5e07eedd09dd39",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/715454e841cdf7e54428893c3fede7e2a4a396ba/registry/factors-inputs.json"
+    },
+    "registry/statistical-targets-v1.json": {
+      "path": "registry/statistical-targets-v1.json",
+      "sha256": "0875a3706506bba48ca8861708cecb1c454c056e94d0a44d3b88998ff528c610",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/715454e841cdf7e54428893c3fede7e2a4a396ba/registry/statistical-targets-v1.json"
+    },
+    "docs/registrations/tactical-matchups-v1.json": {
+      "path": "docs/registrations/tactical-matchups-v1.json",
+      "sha256": "157191d0471a207888459236da56a26cab4e18dcc56fd89af11318fc0bd18843",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/715454e841cdf7e54428893c3fede7e2a4a396ba/docs/registrations/tactical-matchups-v1.json"
+    },
+    "docs/registrations/play-distribution-period-v1.json": {
+      "path": "docs/registrations/play-distribution-period-v1.json",
+      "sha256": "d6491bb79865d500c84b078f07b68636d5a9e9fd8b6c5f63219121265d318c44",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/715454e841cdf7e54428893c3fede7e2a4a396ba/docs/registrations/play-distribution-period-v1.json"
+    },
+    "evidence-public/play-distribution/2026-w13-v1.json": {
+      "path": "evidence-public/play-distribution/2026-w13-v1.json",
+      "sha256": "cb8be32169c693a20fcca24a4c75c076525c6bf271e684e6c975248489c03e91",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/715454e841cdf7e54428893c3fede7e2a4a396ba/evidence-public/play-distribution/2026-w13-v1.json"
+    },
+    "evidence-public/play-distribution/2026-w13-ftn-ordinary-v2.json": {
+      "path": "evidence-public/play-distribution/2026-w13-ftn-ordinary-v2.json",
+      "sha256": "3939d8bcab2cf888daa594c5fa499f5c827166b7407d24047abd33af26fe4c6a",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/715454e841cdf7e54428893c3fede7e2a4a396ba/evidence-public/play-distribution/2026-w13-ftn-ordinary-v2.json"
+    },
+    "reports/outcome-repairs-receipt.json": {
+      "path": "reports/outcome-repairs-receipt.json",
+      "sha256": "a12aae6f7380461770a7581c319ae6fb7d40452e63c4c7a776a7cb902442e58a",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/715454e841cdf7e54428893c3fede7e2a4a396ba/reports/outcome-repairs-receipt.json"
+    },
+    "evidence-public/play-distribution/2026-w13-allocations-v1.json": {
+      "path": "evidence-public/play-distribution/2026-w13-allocations-v1.json",
+      "revision": "4b234d38c8d581fabe32e6e4682721ba31ebfc80",
+      "sha256": "1b9c0bf46825d390d5862677a85a1423900109e6d78f14cdaff8f401079278d4",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/4b234d38c8d581fabe32e6e4682721ba31ebfc80/evidence-public/play-distribution/2026-w13-allocations-v1.json"
+    },
+    "docs/receipts/play-distribution-2026-w13-allocations.json": {
+      "path": "docs/receipts/play-distribution-2026-w13-allocations.json",
+      "revision": "4b234d38c8d581fabe32e6e4682721ba31ebfc80",
+      "sha256": "888e118853b5fa2c3970cbcf42e5924a4cfbdb1aa361c5301668bef2211f154b",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/4b234d38c8d581fabe32e6e4682721ba31ebfc80/docs/receipts/play-distribution-2026-w13-allocations.json"
+    },
+    "reports/audit3/rank-support.json": {
+      "path": "reports/audit3/rank-support.json",
+      "revision": "4b234d38c8d581fabe32e6e4682721ba31ebfc80",
+      "sha256": "0ddca7eed2177a984c8c836fab1c1fd50a7ab969841b92aae2b4b9b84e9ed87b",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/4b234d38c8d581fabe32e6e4682721ba31ebfc80/reports/audit3/rank-support.json"
+    }
+  },
+  "literal_provider_origin": {
+    "protocol": "Website reviewed literal-provider pre-slate common board. Generation, commit, protocol cutoff and each event kickoff are separate UTC clocks. Original save-time model ID may be unknown.",
+    "registry_url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/84e165b1ee2ccb422a53f3a0354c12850376ccaa/reports/matchup-strength-2026-w1-w12-v1/INPUT_MANIFEST.json",
+    "registry_sha256": "d685c61f611395f3920dd08073fada5b58c66115a60410d97cc1fc0eddc507da",
+    "slots_url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/blob/84e165b1ee2ccb422a53f3a0354c12850376ccaa/reports/matchup-strength-2026-w1-w12-v1/provider-check/MANIFEST.json",
+    "slots_sha256": "56a2b614800c85329bf64cf6b511c908356f46dbfa654152acf8645c5d5185d3",
+    "cohort": "2026 regular W6–12, exact literal provider only",
+    "weeks": {
+      "6": {
+        "revision": "5a0d664e40dfce8626a581b3371ccd8d43e92cb4",
+        "board_git_blob": "bfe31bab0f2a5689143624893c11f6b9bbd5b8ba",
+        "published_model": null,
+        "generated_utc": "2026-10-15T23:44:07Z",
+        "git_commit_utc": "2026-10-15T23:44:16Z",
+        "study_cutoff_utc": "2026-10-15T23:45:00.000Z",
+        "game_kickoffs": {
+          "401872995": "2026-10-16T00:15Z",
+          "401872996": "2026-10-18T13:30Z",
+          "401872997": "2026-10-18T17:00Z",
+          "401872998": "2026-10-18T17:00Z",
+          "401872999": "2026-10-18T17:00Z",
+          "401873000": "2026-10-18T17:00Z",
+          "401873001": "2026-10-18T17:00Z",
+          "401873002": "2026-10-18T17:00Z",
+          "401873003": "2026-10-18T17:00Z",
+          "401873004": "2026-10-18T20:05Z",
+          "401873005": "2026-10-18T20:25Z",
+          "401873006": "2026-10-18T20:25Z",
+          "401873007": "2026-10-19T00:20Z",
+          "401873008": "2026-10-20T00:15Z"
+        },
+        "native_grade_sha256": "be3eec487299aa52b1bb1e07f13d92bc8c232946b6ed62a2928ae286dad96b57",
+        "original_point_keys_sha256": "84450f23db6ef135a139741abc65a2a7036d7c96b1d43f6d7ee47522f0a65950"
+      },
+      "7": {
+        "revision": "a57b529862a6ea84b57eae77758cf3a95714a3b9",
+        "board_git_blob": "4fca69746a485cbc6ad6001c58bac462fde9cc3c",
+        "published_model": null,
+        "generated_utc": "2026-10-22T17:55:26Z",
+        "git_commit_utc": "2026-10-22T17:55:34Z",
+        "study_cutoff_utc": "2026-10-22T23:45:00.000Z",
+        "game_kickoffs": {
+          "401873010": "2026-10-23T00:15Z",
+          "401873011": "2026-10-25T13:30Z",
+          "401873012": "2026-10-25T17:00Z",
+          "401873013": "2026-10-25T17:00Z",
+          "401873014": "2026-10-25T17:00Z",
+          "401873015": "2026-10-25T17:00Z",
+          "401873016": "2026-10-25T17:00Z",
+          "401873017": "2026-10-25T17:00Z",
+          "401873018": "2026-10-25T17:00Z",
+          "401873019": "2026-10-25T20:05Z",
+          "401873020": "2026-10-25T20:25Z",
+          "401873021": "2026-10-25T20:25Z",
+          "401873022": "2026-10-26T00:20Z",
+          "401873009": "2026-10-27T00:15Z"
+        },
+        "native_grade_sha256": "7a223d1e73dd5b415090e8c175aae32c6d2632b6a4a58178c4f04be1c5f91666",
+        "original_point_keys_sha256": "c6bd12348ae75627428cc0bd8f4de35ad1bf11cd4d250e47930590c07699eeb2"
+      },
+      "8": {
+        "revision": "911a81a31f822de58e0f9c04ded070f8c9752670",
+        "board_git_blob": "262e25024ae91d0586c3a2787c26397685e55172",
+        "published_model": "sleeper-matchup-classic-fg-identity-v1",
+        "generated_utc": "2026-10-29T18:55:33Z",
+        "git_commit_utc": "2026-10-29T18:55:43Z",
+        "study_cutoff_utc": "2026-10-29T23:45:00.000Z",
+        "game_kickoffs": {
+          "401873023": "2026-10-30T00:15Z",
+          "401873024": "2026-11-01T18:00Z",
+          "401873025": "2026-11-01T18:00Z",
+          "401873026": "2026-11-01T18:00Z",
+          "401873027": "2026-11-01T18:00Z",
+          "401873028": "2026-11-01T18:00Z",
+          "401873029": "2026-11-01T18:00Z",
+          "401873030": "2026-11-01T18:00Z",
+          "401873031": "2026-11-01T18:00Z",
+          "401873032": "2026-11-01T21:05Z",
+          "401873033": "2026-11-01T21:25Z",
+          "401873034": "2026-11-01T21:25Z",
+          "401873035": "2026-11-02T01:20Z",
+          "401873036": "2026-11-03T01:15Z"
+        },
+        "native_grade_sha256": "7e36683279625b25649fa0f465e3c25a200935c38899645cecbfd698f251d96f",
+        "original_point_keys_sha256": "48b94801cec00f35f8dd0909eec949b2607c6aeebd98f9fbea41b440dd621032"
+      },
+      "9": {
+        "revision": "a478db86e2702d9fa632a23bfaf9c575a67ea902",
+        "board_git_blob": "4832dd1b999041759a085115532204c65e245715",
+        "published_model": "sleeper-matchup-classic-presence-strict-v2",
+        "generated_utc": "2026-11-06T00:38:07Z",
+        "git_commit_utc": "2026-11-06T00:38:13Z",
+        "study_cutoff_utc": "2026-11-06T00:45:00.000Z",
+        "game_kickoffs": {
+          "401873037": "2026-11-06T01:15Z",
+          "401873038": "2026-11-08T14:30Z",
+          "401873039": "2026-11-08T18:00Z",
+          "401873040": "2026-11-08T18:00Z",
+          "401873041": "2026-11-08T18:00Z",
+          "401873042": "2026-11-08T18:00Z",
+          "401873043": "2026-11-08T18:00Z",
+          "401873044": "2026-11-08T18:00Z",
+          "401873045": "2026-11-08T18:00Z",
+          "401873046": "2026-11-08T21:05Z",
+          "401873047": "2026-11-08T21:25Z",
+          "401873048": "2026-11-08T21:25Z",
+          "401873049": "2026-11-08T21:25Z",
+          "401873050": "2026-11-09T01:20Z",
+          "401873051": "2026-11-10T01:15Z"
+        },
+        "native_grade_sha256": "74eff9ec910783dfce4c57a0aeac204411fca5fb449f52dd12a13d4606cf1846",
+        "original_point_keys_sha256": "21ddc628ff46b1b22376cd9a66f473d3bcd1c2061ebed5a799de11b755733c7f"
+      },
+      "10": {
+        "revision": "b2dcc88604ccf925a2f0a144ffb8f3d57018fb3f",
+        "board_git_blob": "3107a59631d932ba4bb55b77969948cf394717b2",
+        "published_model": "sleeper-matchup-classic-presence-strict-v2",
+        "generated_utc": "2026-11-13T00:22:16Z",
+        "git_commit_utc": "2026-11-13T00:22:25Z",
+        "study_cutoff_utc": "2026-11-13T00:45:00.000Z",
+        "game_kickoffs": {
+          "401873052": "2026-11-13T01:15Z",
+          "401873053": "2026-11-15T14:30Z",
+          "401873054": "2026-11-15T18:00Z",
+          "401873055": "2026-11-15T18:00Z",
+          "401873056": "2026-11-15T18:00Z",
+          "401873057": "2026-11-15T18:00Z",
+          "401873058": "2026-11-15T18:00Z",
+          "401873059": "2026-11-15T18:00Z",
+          "401873060": "2026-11-15T18:00Z",
+          "401873061": "2026-11-15T21:05Z",
+          "401873062": "2026-11-15T21:05Z",
+          "401873063": "2026-11-15T21:25Z",
+          "401873064": "2026-11-16T01:20Z",
+          "401873065": "2026-11-17T01:15Z"
+        },
+        "native_grade_sha256": "2cb2c41acc9676da84c5f66070fa5af31c57c981f0b57532f75a38dd0e06b4b2",
+        "original_point_keys_sha256": "1d9c4b353462d761c170056b9f1cf1eb78ea5dae0593572c6e9885941766bcc1"
+      },
+      "11": {
+        "revision": "04257ea7c21f59db6bb47d39b59f6ce72d60d77c",
+        "board_git_blob": "0597b90918f503c3807f4384c333c688dc9ff722",
+        "published_model": "sleeper-matchup-classic-presence-strict-v2",
+        "generated_utc": "2026-11-19T22:05:09Z",
+        "git_commit_utc": "2026-11-19T22:05:20Z",
+        "study_cutoff_utc": "2026-11-20T00:45:00.000Z",
+        "game_kickoffs": {
+          "401873066": "2026-11-20T01:15Z",
+          "401873067": "2026-11-22T18:00Z",
+          "401873068": "2026-11-22T18:00Z",
+          "401873070": "2026-11-22T18:00Z",
+          "401873071": "2026-11-22T18:00Z",
+          "401873072": "2026-11-22T18:00Z",
+          "401873073": "2026-11-22T18:00Z",
+          "401873076": "2026-11-22T18:00Z",
+          "401873074": "2026-11-22T21:05Z",
+          "401873069": "2026-11-22T21:25Z",
+          "401873075": "2026-11-22T21:25Z",
+          "401873077": "2026-11-23T01:20Z",
+          "401873078": "2026-11-24T01:15Z"
+        },
+        "native_grade_sha256": "ad6adf003673da323e43bf26685c0e6436154abf8768d1a462d3cb8070075ca8",
+        "original_point_keys_sha256": "2acb186ffa3d258166434690b4869d2f34f8cce50d230e57249416fec5980dc6"
+      },
+      "12": {
+        "revision": "6815eaa3e3b57eacc4833f43a5710c7bc09d49a5",
+        "board_git_blob": "1620a68e8c8827eec33d3e237874fe672ec25529",
+        "published_model": "sleeper-matchup-classic-presence-strict-v2",
+        "generated_utc": "2026-11-25T23:02:15Z",
+        "git_commit_utc": "2026-11-25T23:02:24Z",
+        "study_cutoff_utc": "2026-11-26T00:30:00.000Z",
+        "game_kickoffs": {
+          "401873079": "2026-11-26T01:00Z",
+          "401873081": "2026-11-26T18:00Z",
+          "401873080": "2026-11-26T21:30Z",
+          "401873082": "2026-11-27T01:20Z",
+          "401873083": "2026-11-27T20:00Z",
+          "401873084": "2026-11-29T18:00Z",
+          "401873085": "2026-11-29T18:00Z",
+          "401873087": "2026-11-29T18:00Z",
+          "401873088": "2026-11-29T18:00Z",
+          "401873089": "2026-11-29T18:00Z",
+          "401873090": "2026-11-29T18:00Z",
+          "401873093": "2026-11-29T21:05Z",
+          "401873091": "2026-11-29T21:25Z",
+          "401873092": "2026-11-29T21:25Z",
+          "401873086": "2026-11-30T01:20Z",
+          "401873094": "2026-12-01T01:15Z"
+        },
+        "native_grade_sha256": "2d29a4d795bf1776274877dee011fddbe660974e5c266e43e6d82d2253381251",
+        "original_point_keys_sha256": "4eb1f739ad2183b51d1e8a5476987bc54ca2b1da81477ba1e1c5377d519d3693"
+      }
+    },
+    "adjudicated_bindings": {
+      "repo": "nicks-expert-nfl-picks",
+      "commit": "84e165b1ee2ccb422a53f3a0354c12850376ccaa",
+      "path": "reports/matchup-strength-2026-w1-w12-v1/provider-check/OUTCOME_BINDINGS.json",
+      "sha256": "08202b72d954d66603126fc4cdcb54ffa49ce27ae682df2dc714dda24c1a83be"
+    }
+  },
+  "owner_inputs": {
+    "result/native_cases.json": "f3d7a893fafc9ee0c31ab0c0acdf1eaf3eb723004bf189c9f54ada309f3d402b",
+    "result/provider_cases.json": "31836c39ea2973c4fdd58bfe8efdea77692684c88540cced986e6ca29c9b3e4b",
+    "result/position_games.json": "6338878ff487640d82aa063e42a04627f6a02cdb0d744858792ae74bc707f697",
+    "science/matched-panel.json": "36f985ff6b4457d54d44f31e5198c25d3f508c10176a975e2f426b2ece7fe606",
+    "science/later-participation-grading.json": "5831aacd63752769cceed164096fc4a7b49779e639752a71ec36393a21deb7ea",
+    "science/stat-overlay.json": "9c9dd61173bd6e7bb66713e7409634268cd176ef1c1f5d7eb67388d1b6df1431",
+    "website/output/data/archive/2026_w06.json": "5cdc487f196801b7f087d8e4dc3a9def18f95d0bec2140dfe37db96c76f5bda1",
+    "website/output/data/archive/2026_w07.json": "a4c409ebaeca593ad2d63093129109fded281a3c9323358f0e9c87f328be8a2f",
+    "website/output/data/archive/2026_w08.json": "41a46ce4262e5193d534ac155c16d847bf6d7ff017e07be7ea2ee72c2c5623b4",
+    "website/output/data/archive/2026_w09.json": "e6c2c7a9a7fb215eb7f7c5fbc8213f5bd4e83f1581ee61bae398b0bca6e06a60",
+    "website/output/data/archive/2026_w10.json": "97499eea3aff621c3a2b635952ae0287714868bb48c99ef2a4bf51b9bc6c15f2",
+    "website/output/data/archive/2026_w11.json": "bc098be22713866595e0855104c60c20a323525fbeb151a5b92a6badc837e944",
+    "website/output/data/archive/2026_w12.json": "a56658a6c61cb68898465ce015e02e055adb3f3a42b4802afff0f8ff313c0a78",
+    "science/player-game-impacts.json": "0d98286c39f35ead3dbe8d4b9b0756ed05c6de13cf44a53cf633a4130ecc2f2b"
+  },
+  "receipt_checklist": [
+    "consumer, contract version, data revision and exact artifact SHA-256",
+    "rows opened, distinct and matched keys, unknown, conflicting and exclusion counts",
+    "source access, provider namespace, event/role, unit, support and cutoff disposition",
+    "recipient native horizon, review-only or admitted class and independent receipt URL or owner-controlled private receipt hash"
+  ],
+  "products_private": {
+    "corrected-grade-bindings": {
+      "scope": "RESEARCH_LABEL",
+      "access": "AUTHORIZED_OWNER_DERIVED",
+      "identity": [
+        "season",
+        "week",
+        "espn_event",
+        "sleeper_player",
+        "category",
+        "forecast_revision"
+      ],
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "season": {
+            "type": "integer"
+          },
+          "week": {
+            "type": "integer"
+          },
+          "espn_event": {
+            "type": "string"
+          },
+          "sleeper_player": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "forecast_revision": {
+            "type": "string"
+          },
+          "board_git_blob": {
+            "type": "string"
+          },
+          "origin_generated_utc": {
+            "type": "string"
+          },
+          "study_cutoff_utc": {
+            "type": "string"
+          },
+          "kickoff_utc": {
+            "type": "string"
+          },
+          "original_point_keys_sha256": {
+            "type": "string"
+          },
+          "original_native_grade_sha256": {
+            "type": "string"
+          },
+          "original_grade_state": {
+            "type": "string"
+          },
+          "grade_state": {
+            "type": "string"
+          },
+          "participation_state": {
+            "type": "string"
+          },
+          "source_panel_sha256": {
+            "type": "string"
+          },
+          "grade_revision_sha256": {
+            "type": "string"
+          },
+          "verdict_source_sha256": {
+            "type": "string"
+          },
+          "venue_action": {
+            "type": "string"
+          },
+          "venue_settlement": {
+            "type": "string"
+          },
+          "nflverse_game": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "gsis_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "position": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "team": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "opponent": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "registered_model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "verdict_source_time_utc": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "collected_utc": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "original_literal": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "registered_grade": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "revised_grade": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "is_verified_statistical_zero": {
+            "type": "boolean"
+          },
+          "source_conflict": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "role_source": {
+            "type": "string"
+          },
+          "participation_evidence": {
+            "type": "string"
+          },
+          "positive_offensive_snaps": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "original_native_state": {
+            "type": "string"
+          },
+          "verdict_qualification": {
+            "type": "string"
+          },
+          "numeric_zero": {
+            "type": "boolean"
+          },
+          "adjudication_source_sha256": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "roster_disposition": {
+            "type": "string"
+          },
+          "roster_position": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "season",
+          "week",
+          "espn_event",
+          "sleeper_player",
+          "category",
+          "forecast_revision",
+          "board_git_blob",
+          "origin_generated_utc",
+          "study_cutoff_utc",
+          "kickoff_utc",
+          "original_point_keys_sha256",
+          "original_native_grade_sha256",
+          "original_grade_state",
+          "grade_state",
+          "participation_state",
+          "source_panel_sha256",
+          "grade_revision_sha256",
+          "verdict_source_sha256",
+          "venue_action",
+          "venue_settlement",
+          "nflverse_game",
+          "gsis_id",
+          "position",
+          "team",
+          "opponent",
+          "registered_model",
+          "verdict_source_time_utc",
+          "collected_utc",
+          "original_literal",
+          "registered_grade",
+          "revised_grade",
+          "is_verified_statistical_zero",
+          "source_conflict",
+          "role_source",
+          "participation_evidence",
+          "positive_offensive_snaps",
+          "original_native_state",
+          "verdict_qualification",
+          "numeric_zero",
+          "adjudication_source_sha256",
+          "roster_disposition",
+          "roster_position"
+        ]
+      },
+      "definition": "Join original native and registered grades to a later graded value or DNP on the immutable literal-provider key. Collection time and source time are independent. No prices, exact lines, forecast values, protected model contents or inferred bookmaker settlement.",
+      "zero_rule": "numeric_zero identifies any eligible literal numeric zero. is_verified_statistical_zero requires explicit registered verification, qualified participation-zero evidence or independent matching zero on the exact field with no recorded source conflict. Absence of corroboration remains a distinct state."
+    },
+    "identity-bridge": {
+      "scope": "DESCRIPTIVE",
+      "access": "AUTHORIZED_OWNER_DERIVED",
+      "identity": [
+        "season",
+        "week",
+        "espn_event",
+        "sleeper_player"
+      ],
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "season": {
+            "type": "integer"
+          },
+          "week": {
+            "type": "integer"
+          },
+          "espn_event": {
+            "type": "string"
+          },
+          "sleeper_player": {
+            "type": "string"
+          },
+          "position": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "team": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "opponent": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "participation_state": {
+            "type": "string"
+          },
+          "gsis_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "nflverse_game": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "role_source": {
+            "type": "string"
+          },
+          "roster_disposition": {
+            "type": "string"
+          },
+          "roster_position": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "season",
+          "week",
+          "espn_event",
+          "sleeper_player",
+          "position",
+          "team",
+          "opponent",
+          "participation_state",
+          "gsis_id",
+          "nflverse_game",
+          "role_source",
+          "roster_disposition",
+          "roster_position"
+        ]
+      },
+      "definition": "Each exact Website player and event is joined where the source binds GSIS and an nflverse game. Position is historical, not presnap alignment. Unknown crosswalks stay null."
+    },
+    "prior-workload": {
+      "scope": "EARLIER_ONLY_RECONSTRUCTION",
+      "access": "AUTHORIZED_OWNER_DERIVED",
+      "identity": [
+        "season",
+        "week",
+        "espn_event",
+        "sleeper_player",
+        "category"
+      ],
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "season": {
+            "type": "integer"
+          },
+          "week": {
+            "type": "integer"
+          },
+          "last_feature_week": {
+            "type": "integer"
+          },
+          "prior_player_games": {
+            "type": "integer"
+          },
+          "prior_player_opportunities": {
+            "type": "integer"
+          },
+          "prior_defense_games": {
+            "type": "integer"
+          },
+          "espn_event": {
+            "type": "string"
+          },
+          "sleeper_player": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "team": {
+            "type": "string"
+          },
+          "opponent": {
+            "type": "string"
+          },
+          "gsis_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "season",
+          "week",
+          "last_feature_week",
+          "prior_player_games",
+          "prior_player_opportunities",
+          "prior_defense_games",
+          "espn_event",
+          "sleeper_player",
+          "category",
+          "team",
+          "opponent",
+          "gsis_id"
+        ]
+      },
+      "definition": "Tactical retained-history W6–12 yardage cohort. Through last_feature_week only: distinct prior games, recorded category-specific opportunities and defense games. Reconstructed later; original row availability unknown. No target-game fields or outcomes in this product."
+    },
+    "position-group-credits": {
+      "scope": "RESEARCH_LABEL",
+      "access": "AUTHORIZED_OWNER_DERIVED",
+      "identity": [
+        "season",
+        "week",
+        "nflverse_game",
+        "offense",
+        "defense",
+        "position",
+        "category"
+      ],
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "season": {
+            "type": "integer"
+          },
+          "week": {
+            "type": "integer"
+          },
+          "recorded_appearances": {
+            "type": "integer"
+          },
+          "paired_appearances": {
+            "type": "integer"
+          },
+          "unmapped_snap_rows": {
+            "type": "integer"
+          },
+          "nflverse_game": {
+            "type": "string"
+          },
+          "offense": {
+            "type": "string"
+          },
+          "defense": {
+            "type": "string"
+          },
+          "position": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "actual_total": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "paired_opportunities": {
+            "type": "number"
+          },
+          "withheld_reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "season",
+          "week",
+          "recorded_appearances",
+          "paired_appearances",
+          "unmapped_snap_rows",
+          "nflverse_game",
+          "offense",
+          "defense",
+          "position",
+          "category",
+          "actual_total",
+          "paired_opportunities",
+          "withheld_reasons"
+        ]
+      },
+      "definition": "Offensive position-group total per completed game with explicit defense. Includes signed official credit and explicit withholding when a credit or position cannot be reconciled. A withheld group cannot be counted as a zero game."
+    }
+  },
+  "transfer": {
+    "public": "Use immutable Git commit URLs and the exact pack, partition and derivative hashes. A reachable URL or publisher readback is not recipient access or scientific admission.",
+    "owner": "The four case contracts require existing owner permissions on both ends. Use a minimum necessary projection through a verified private owner relay. Its hashes are public. Source bodies, quotes, prices and model artifacts are not included in the exchange.",
+    "scope": "Statistical target-game facts and corrections are grading labels. Descriptive snapshots are later-retained. A historical strict-prior-week reconstruction is not an authenticated origin. Forward products have individually frozen issue clocks. The recipient separately qualifies access, original horizon, feature compatibility, model behavior and admission."
+  },
+  "weekly_roster_binding": {
+    "path": "revised/roster_weekly_2026.csv.gz",
+    "sha256": "829906fbb5d4e4ccf0254571258545e2b497f2c445a7f56e12d531acfd5f1ccf",
+    "source_updated_at": "2026-12-03T07:03:41Z",
+    "lab_observed_at": "2026-12-03T19:35:15.954722+00:00",
+    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.csv.gz",
+    "qualification": "Historical, same week, same season, exact Sleeper ID and a unique game-side team match. Source update/collection clocks are later than original forecasts. An alternative must not overwrite an existing GSIS identity."
+  },
+  "supplement_revision": "4b234d38c8d581fabe32e6e4682721ba31ebfc80",
+  "consumer_evidence": {
+    "Website_report": {
+      "source_url": "https://raw.githubusercontent.com/NickNicky19/nicks-expert-nfl-picks/5e19c35616f4e6dd1746ac0998276c4759edf06c/reports/probability-first-website-v1/DEC03_SOURCE_AND_ORIGIN_INTAKE_V1.json",
+      "body_sha256": "6628b0dd5376ad999c6e17720cea9d0d21a854b08c8bd6e4b96f8a1fb1e0c204",
+      "bytes": 12255
+    },
+    "B_qualified_history": {
+      "source_url": "https://raw.githubusercontent.com/NickNicky19/NFL-forecasting-V2/a6b72a2f869e3b900944ba3fb7f4f4fe6c372bbd/reports/history-repair-weekly-20261201/B/weekly/w13-source-handoff-v1/QUALIFIED_HISTORY_V2.json",
+      "body_sha256": "f85e93f7ec5c167878e3f9d1ffd939f5d9a5434c3c8162f26c5e161c50a0fd1f",
+      "bytes": 2232
+    },
+    "C:7363620426": {
+      "url": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/pull/65#issuecomment-7363620426",
+      "created_at": "2026-12-03T00:48:51Z",
+      "updated_at": "2026-12-03T00:48:51Z",
+      "comment_body_sha256": "bd4950401a3bc2b21090e497ddd5732b90ef5b5f3c6a2eea1f760ae1e27d052a"
+    },
+    "Website:7391004994": {
+      "url": "https://github.com/NickNicky19/nicks-expert-nfl-picks/pull/1#issuecomment-7391004994",
+      "created_at": "2026-12-03T20:17:28Z",
+      "updated_at": "2026-12-03T20:17:28Z",
+      "comment_body_sha256": "576b550d3f35b7984288e72d76127bf0fd55ec60f85833f6be76e6e49299442f"
+    },
+    "B:7390984818": {
+      "url": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/pull/65#issuecomment-7390984818",
+      "created_at": "2026-12-03T20:16:40Z",
+      "updated_at": "2026-12-03T20:16:40Z",
+      "comment_body_sha256": "11cadf1b4e698966f79c95c77b177a59af37829a0c6718c3bf613ba44c7f379e"
+    },
+    "A:7363562938": {
+      "url": "https://github.com/NickNicky19/NFL-forecasting/pull/1#issuecomment-7363562938",
+      "created_at": "2026-12-03T00:45:53Z",
+      "updated_at": "2026-12-03T20:18:16Z",
+      "comment_body_sha256": "779610c0dd5a2ef258a88b590b82b22e22c8d434b5e9452fe45e51fda1f2d15f"
+    },
+    "A_reuse": {
+      "source_url": "https://raw.githubusercontent.com/NickNicky19/NFL-forecasting/844e70d6c955a7d1ebb98d02bb02758b7ff7f96e/reports/abc-championship/weekly-qualified-inputs-v3/A/CONTEXT_LAB_REUSE_AND_EVIDENCE_V1.md",
+      "body_sha256": "8122452bd8f6f89ae0e3f64ebf2f4440f6056de7d3dc8947f745c3c19c63385e",
+      "bytes": 15910
+    }
+  },
+  "consumer_dispositions": {
+    "Website": {
+      "observed": "Retrieved earlier Lab outcome reports, registries and owner offline receipt, confirmed 7159/20/1485 at 0994032d and 8b0589ee. Requested exact source-key, participation, clocks and revision binding.",
+      "receipt": "Website_report",
+      "current_exchange": "PENDING_INDEPENDENT_RECIPIENT_READBACK",
+      "compatibility": "Independent case grading and feature admission pending"
+    },
+    "A": {
+      "observed": "A checked 17 prior Lab registry objects and four public catalogs. Zero retained native replay fingerprints matched. A accepts versioned labels or aggregates for research, requires native authority and original inputs for its protected process, and demonstrated no new acquisition, compute or storage savings.",
+      "receipt": "A_reuse",
+      "current_exchange": "PENDING_INDEPENDENT_RECIPIENT_READBACK",
+      "compatibility": "No authority or evidence to import new features into a protected model"
+    },
+    "B": {
+      "observed": "Verified older 166-game history, and asked for the distinct frozen external ID and later-grade join with memberships and historical horizon retained.",
+      "receipt": "B:7390984818",
+      "current_exchange": "PENDING_INDEPENDENT_RECIPIENT_READBACK",
+      "compatibility": "B independently qualifies its permitted subset, case attribution, original horizon and private-retention limits."
+    },
+    "C": {
+      "observed": "Confirmed the historical Lab 505-panel intake and its distinct-source handling. C owns the separate forecast agreement registration.",
+      "receipt": "C:7363620426",
+      "current_exchange": "PENDING_INDEPENDENT_RECIPIENT_READBACK",
+      "compatibility": "Original v1/v2 probability forecasts and clocks must be matched separately before any sensitivity review"
+    }
+  }
+}

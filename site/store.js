@@ -1,5 +1,7 @@
 const indices = [
   ['research', './data/research/manifest.json'],
+  ['supplement','./data/supplement/index.json'],
+  ['rank_support','./data/rank-support/manifest.json'],
   ['periods','./data/periods/index.json'],
   ['play_grades','./data/play_grades/index.json'],
   ['tactical', './data/tactical/index.json'],
@@ -97,7 +99,7 @@ const presentation = {
 };
 const definitions = {
   players:'Compare players within one position and category. A factor of 1.10 increases the numerical base by 10%. A higher interception factor indicates greater interception pressure. Original points and factors are shown at their source issuance.',
-  defense:'Native Website history. Production allowed is a mean per known opposing player-game. Efficiency pools production across matched positive opportunities. More interceptions represent greater pressure. A blank outcome stays unknown.',
+  defense:'Native Website history. Production allowed is a mean per known opposing player-game. Efficiency pools production across matched positive opportunities. More interceptions represent greater pressure. The original Week 13 file has no explicit zero among its 9,370 known outcomes. The rank support table compares original observations with later reconciled credits.',
   adjusted_defense:'Observed production divided by expected production at prior player rates and observed workload, shrunk by distinct peer games. Compare one model, position and category at a time. For interceptions higher pressure ranks first.',
 };
 async function loadManifest(kind, path) {

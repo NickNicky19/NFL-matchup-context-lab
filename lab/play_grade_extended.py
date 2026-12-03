@@ -3,7 +3,7 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
-from . import sources, tactical_inputs as src
+from . import sources, tactical_inputs as src, opportunity_allocation
 from .external_store import records
 from .period_stats import build
 from .play_distribution import game_vectors
@@ -45,10 +45,31 @@ def acquire(name, cache):
     return spec, p
 
 
+def load_amendment(root, original_sha):
+    from .selection_git import verified_history
+
+    witness = Path("docs/receipts/play-distribution-2026-w13-ftn-correction.json")
+    first = verified_history(root, witness)
+    anchor = json.loads((root / witness).read_bytes())
+    raw = (root / REL).read_bytes()
+    packet = json.loads(raw)
+    if (
+        not first
+        or first["commit"] != "8b0589ee442bb1a5448af6788f2134fa4bc4b6a1"
+        or (src.digest(raw), len(raw), packet["issued_utc"], packet["cutoff_utc"], packet["parent_sha256"])
+        != (anchor["sha256"], anchor["bytes"], anchor["issued_utc"], anchor["cutoff_utc"], original_sha)
+        or instant(first["committed_at"]) >= min(instant(r["kickoff"]) for r in packet["team_forecasts"])
+    ):
+        raise ValueError("Amendment differs from its pregame Git witness")
+    return packet
+
+
 def exact_grades(packet, amendment, vectors, players):
     games = {(r["event"], r["team"]): r["v"] for r in vectors}
     actual = {(r["event"], r["team"], r["gsis_id"]): r for r in players}
     index = {(r["event"], r["team"]): r["nflverse_game"] for r in packet["team_forecasts"]}
+    if len(games) != len(vectors) or len(actual) != len(players):
+        raise ValueError("Duplicated detailed team or player actual identity")
     out = []
 
     def record(r, k, p, y, model, **rest):
@@ -77,7 +98,7 @@ def exact_grades(packet, amendment, vectors, players):
             record(r, k, r["point"], vals.get(k), doc["version"])
     for r in packet["player_forecasts"]:
         a = actual.get((index[r["event"], r["team"]], r["team"], r["gsis"]))
-        if not a:
+        if not a or (a.get("position") is not None and a["position"] != r["position"]):
             continue
         for k, p in r["forecasts"].items():
             cat, _, period = k.partition(".")
@@ -133,7 +154,7 @@ def exact_grades(packet, amendment, vectors, players):
     return out
 
 
-def collect(root, packet, batches, cache):
+def collect(root, packet, batches, cache, *, acquired=None, amended=None, allocated=None):
     # Source tables come from independent release assets. A partial publishing cycle cannot certify missing plays.
     names = (
         src.PLAY,
@@ -146,10 +167,11 @@ def collect(root, packet, batches, cache):
         "players.csv.gz",
         "play_stats_2026.rds",
     )
+    cached = dict(acquired or {})
     refs = {}
     paths = {}
     for n in names:
-        refs[n], paths[n] = acquire(n, cache)
+        refs[n], paths[n] = cached[n] if n in cached else acquire(n, cache)
     stat_time = min(
         (
             refs[n]["updated_at"]
@@ -172,38 +194,70 @@ def collect(root, packet, batches, cache):
         with records(paths[name], src.LOCK[name]) as rd:
             yield from rd
 
+    # The latest weekly release can contain only part of a newly finished game.
+    # Wait for all regulation quarters and a terminal marker, then reconcile every
+    # credited source play ID and both official team boxes before admitting details.
+    coverage = {}
+    for r in rows(None, src.PLAY):
+        g = r["game_id"]
+        if g not in finals:
+            continue
+        c = coverage.setdefault(g, dict(plays=set(), quarters=set(), end=False))
+        pid = int(r["play_id"])
+        if pid in c["plays"]:
+            raise ValueError("Duplicate final play identity")
+        c["plays"].add(pid)
+        c["quarters"].add(int(r["qtr"]))
+        c["end"] |= r.get("game_end") == "1" or r.get("desc", "").strip().upper() == "END GAME"
+    ready = {g for g, c in coverage.items() if c["end"] and {1, 2, 3, 4} <= c["quarters"]}
+    if not ready:
+        return [], refs
     with TemporaryDirectory(dir=cache) as name:
         import os
 
         folder = Path(name)
         os.link(paths["play_stats_2026.rds"], folder / "play_stats_2026.rds")
-        ledger = Ledger(
-            folder,
-            folder / "play_stats_2026.rds",
-            read=rows,
-            event_ids=set(finals),
-            credit_spec=refs["play_stats_2026.rds"],
-        )
-        if set(ledger.games) != set(finals) or len(ledger.team_box) != 2 * len(finals):
+
+        def make_ledger(events):
+            return Ledger(
+                folder,
+                folder / "play_stats_2026.rds",
+                read=rows,
+                event_ids=events,
+                credit_spec=refs["play_stats_2026.rds"],
+            )
+
+        ledger = make_ledger(ready)
+        missing = {g for g, pid in ledger.full_credit_keys if pid not in coverage[g]["plays"]}
+        invalid = {g for (g, _t, _cat), ok in ledger.valid.items() if not ok}
+        qualified = {
+            g
+            for g in ledger.games
+            if g not in missing | invalid and sum(event == g for event, _ in ledger.team_box) == 2
+        }
+        if not qualified:
             return [], refs
-        if not all(ledger.valid.values()):
-            return [], refs
+        if qualified != set(ledger.games):
+            ledger = make_ledger(qualified)
         groups, _ = position_games(ledger)
         receipt = build(folder, folder, folder, ledger=ledger, read=rows, group_rows=groups)
         if receipt["exceptions"]:
             return [], refs
-        get = lambda k: json.loads((folder / (k + ".json")).read_bytes())
-        vec = game_vectors(get("period_team_games"), get("period_position_games"), ordinary_chart=True)
-        from .selection_git import verified_history
 
-        witness = Path("docs/receipts/play-distribution-2026-w13-ftn-correction.json")
-        first = verified_history(root, witness)
-        anchor = json.loads((root / witness).read_bytes())
-        raw = (root / REL).read_bytes()
-        if not first or not first["commit"].startswith("8b0589e") or src.digest(raw) != anchor["sha256"]:
-            raise ValueError("Amendment differs from first Git witness")
-        amendment = json.loads(raw)
-        results = exact_grades(packet, amendment, vec, get("period_player_games"))
+        def get(name):
+            return json.loads((folder / (name + ".json")).read_bytes())
+
+        vectors = game_vectors(get("period_team_games"), get("period_position_games"), ordinary_chart=True)
+        if amended is None:
+            from .play_grade import ORIGIN
+
+            amended = load_amendment(root, src.digest((root / ORIGIN).read_bytes()))
+        if allocated is None:
+            allocated = opportunity_allocation.load(root)
+        results = exact_grades(packet, amended, vectors, get("period_player_games"))
+        results.extend(
+            opportunity_allocation.grade(allocated, get("period_team_games"), get("period_credit_plays"))
+        )
         esp = {c["espn"]: c for c in finals.values()}
         return [
             r
