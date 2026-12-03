@@ -1,0 +1,743 @@
+{
+  "schema": "midweek-independent-operations-qualification/1",
+  "observed_most_recent_utc": "2026-12-03T23:28:53.849408+00:00",
+  "preservation_baseline": "634199d63bff19cbb1c42af1994e87ff4d4f6567",
+  "lab_main_at_readback": "9311f315c114b4c06e537bc5a0838c2038c246ec",
+  "capture_manifest_sha256": "121d715c41a91ddd8b196be6d26aafa417b296fd646612451779bc60b2a53263",
+  "source_probe_sha256": "902975e3843226dce59a9e29680d1237ef42032f5f98fda61ef3f21cfa271ccd",
+  "producer": {
+    "repo": "NickNicky19/nicks-expert-nfl-picks",
+    "observed_main": "c218236cc3a5ddeeb449828f11ea382caa35db1e",
+    "forecast_path_changing_revision": "c218236cc3a5ddeeb449828f11ea382caa35db1e",
+    "board_git_blob": "7c3af519575177b4c150de2d3298133f2bb714b8",
+    "board_sha256": "8a7b7ace3ce0c74c244495e95248e7fabeaadecaebe650d0593f91f6afbf5970",
+    "outcome_path": "output/data/weeks/2026_w13.json",
+    "outcome_git_blob": null,
+    "outcome_commit_at_head": null,
+    "outcome_present": false,
+    "outcome_head_tree": "7bcbc4060aca196580ed217256ff39bf6a45f4fe",
+    "independent_outcome_chain": [
+      {
+        "file_revision": null,
+        "first_observed_at": "2026-12-03T00:13:24.523153+00:00",
+        "observed_head": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f",
+        "state": "FILE_ABSENT"
+      }
+    ],
+    "eligibility": "An observed final and qualified official credit are required for an eligible case to be graded."
+  },
+  "qualification": {
+    "checked_utc": "2026-12-03T23:24:08.446570+00:00",
+    "week": 13,
+    "first_kickoff": "2026-12-04T01:15Z",
+    "board_slate_states": [
+      "pre"
+    ],
+    "prior_complete_qualified_games": 179,
+    "prior_official_team_sides": 358,
+    "prior_offensive_player_games": 4209,
+    "prior_credited_plays": 23607,
+    "target_roster_bindings": 1621,
+    "official_target_week_scheduled": 14,
+    "official_following_week_scheduled": 15,
+    "target_week_schedule_finals": 0
+  },
+  "official_source_hashes": {
+    "ftn_charting_2026.csv": "00568131a65a920930b876b4bca2f7b8e801169ac55dd6238138c58971d2ee62",
+    "games.csv.gz": "a5807eb81a4dc8fcf740cf1c23bdee73b8a214f5b1a96fd691b5e3bd992ab548",
+    "play_by_play_2026.csv.gz": "c0693dbdc1d1fa0b3a0f723361918afaf778b295594fa377517cf7f94bcdffa2",
+    "play_stats_2026.rds": "6985d265e6e67d546c24d4f5ce8c135a07aceae5795080a1f149e911ee10c5b0",
+    "players.csv.gz": "79a4d09229d71887a50fd92c450620e39ac6fb306837937afbdc1457d122ddc7",
+    "roster_weekly_2026.csv.gz": "829906fbb5d4e4ccf0254571258545e2b497f2c445a7f56e12d531acfd5f1ccf",
+    "snap_counts_2026.csv.gz": "0430d1ab75ff536bb6b793a4ef932a2dcd5eaf16f02f6ff0aa88718724410b57",
+    "stats_player_week_2026.csv.gz": "82efd6799566f99c0e8e6c85ebe7e594d6cddb9f63e2f5d622e72b1ee969dd3d",
+    "stats_team_week_2026.csv.gz": "770d115e449c7a94020cee6f155cb08988fd219d317b3b0a639e26a4f78f02f0"
+  },
+  "preserved_files": {
+    "docs/receipts/play-distribution-2026-w13-allocations.json": {
+      "git_blob": "3387a062f08d830bab1f37a82fc4d8b6ead4646a",
+      "bytes": 568,
+      "sha256": "888e118853b5fa2c3970cbcf42e5924a4cfbdb1aa361c5301668bef2211f154b"
+    },
+    "docs/receipts/play-distribution-2026-w13-first.json": {
+      "git_blob": "a18fc1375298b9bda30414de5dc16c0dae06ba8b",
+      "bytes": 606,
+      "sha256": "44ea7741341965c4dc5c72a5e16b994b48064e42a787e590a66b0b09e14526ba"
+    },
+    "docs/receipts/play-distribution-2026-w13-ftn-correction.json": {
+      "git_blob": "9fec941f3a308479ebf740415c6e4fe4da859cb4",
+      "bytes": 563,
+      "sha256": "891238f643530cf0c0ff3354766fd67911f72b58598621005217c8ecc01e5814"
+    },
+    "evidence-public/play-distribution/2026-w13-allocations-v1.json": {
+      "git_blob": "04d91b7bd5aa175b28f95f8c6758334866220e58",
+      "bytes": 793566,
+      "sha256": "1b9c0bf46825d390d5862677a85a1423900109e6d78f14cdaff8f401079278d4"
+    },
+    "evidence-public/play-distribution/2026-w13-ftn-ordinary-v2.json": {
+      "git_blob": "02a8f40a36112e31508fdab16d0d933a776305b4",
+      "bytes": 28043,
+      "sha256": "3939d8bcab2cf888daa594c5fa499f5c827166b7407d24047abd33af26fe4c6a"
+    },
+    "evidence-public/play-distribution/2026-w13-v1.json": {
+      "git_blob": "3993f43fcda13db68f99a0aa50df1a883eaefe65",
+      "bytes": 1809603,
+      "sha256": "cb8be32169c693a20fcca24a4c75c076525c6bf271e684e6c975248489c03e91"
+    },
+    "releases/2026/w13/6894e30222fd6523c31a4bcc726deadd91375fb3/factor_input.json": {
+      "git_blob": "fa7dbb4aa676291d51c517e6c1a4d6fe73a7e31e",
+      "bytes": 260,
+      "sha256": "263553fe651d0ed2bb9bdd9fcd6e49b30250e51b5a3e5c016fe5b26cf905c8ab"
+    },
+    "releases/2026/w13/6894e30222fd6523c31a4bcc726deadd91375fb3/origin.json": {
+      "git_blob": "1ebeac844e37fe56d937673ac3c4f3556d421f90",
+      "bytes": 113385,
+      "sha256": "1e0dc2fcc71030579526e84e962d4f892ea7c73ad90d79201a8cecf1c5eca9fb"
+    },
+    "releases/2026/w13/6894e30222fd6523c31a4bcc726deadd91375fb3/producer.json": {
+      "git_blob": "15bb29f7e32f34349587552b154875dad03d8617",
+      "bytes": 628,
+      "sha256": "956d8e292c72f9c0788f432f0777751ab14b4b7d4b4c9413f8a9350840be0ddd"
+    },
+    "releases/2026/w13/6894e30222fd6523c31a4bcc726deadd91375fb3/sources.json": {
+      "git_blob": "7aff4fd8bd8bce15add62e4b40e72a125cd8c1cc",
+      "bytes": 5031,
+      "sha256": "201f5ff1051930618faa74a67cd2365e5d8601fed586894b069a8e9cfae5b5a4"
+    },
+    "releases/2026/w13/c218236cc3a5ddeeb449828f11ea382caa35db1e/factor_input.json": {
+      "git_blob": "ef162f7750f27d42661ea55df3ebafeec6e570ea",
+      "bytes": 260,
+      "sha256": "8007add656a59d8d7cc3143f97fcab69d24bc6c532928e5b1b5e6000260ff988"
+    },
+    "releases/2026/w13/c218236cc3a5ddeeb449828f11ea382caa35db1e/origin.json": {
+      "git_blob": "2b76afadbf0856400ce9238102dd9068e2ba927b",
+      "bytes": 113296,
+      "sha256": "a26d82c78781bdc7ad371a1be61d62c43aa90160b2ec2bd69a7f52b0b016d1ae"
+    },
+    "releases/2026/w13/c218236cc3a5ddeeb449828f11ea382caa35db1e/producer.json": {
+      "git_blob": "0e8664ed6b5c55a74c936d9a04fa22fc37d82349",
+      "bytes": 628,
+      "sha256": "f6cee6c188cc5739dd1dc9854ee76fdb5eab51c80d6dbe9bfd783eb575d61361"
+    },
+    "releases/2026/w13/c218236cc3a5ddeeb449828f11ea382caa35db1e/sources.json": {
+      "git_blob": "483a09ae96c06c12fad759399f6681c06f00a3e4",
+      "bytes": 5031,
+      "sha256": "c8f3765386b1cc45eeb56cb92a4934ea8ea6215260ea140237f646cfd5fa1f3e"
+    },
+    "releases/2026/w13/f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f/factor_input.json": {
+      "git_blob": "d9b4fd6e4c28896c288c89e818b01fdf50247404",
+      "bytes": 260,
+      "sha256": "ba8ca43903cf0ca12d2bebc537a55ee20c035c06dccff4f455d2eb793a4126cd"
+    },
+    "releases/2026/w13/f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f/origin.json": {
+      "git_blob": "2ea643f438d541d828d81d14695319c8a1bb868d",
+      "bytes": 113301,
+      "sha256": "580d4659b4f7f63b5d33255aeedcabcfcad72c8ad910607a7af5a048d25760de"
+    },
+    "releases/2026/w13/f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f/producer.json": {
+      "git_blob": "91ff6727f5e57f15a3e9c889945cdf64eb377361",
+      "bytes": 624,
+      "sha256": "ce56457d03aabab9c62cb999fde085b0f44c1769cbfa48808ca89ae780b7a6c4"
+    },
+    "releases/2026/w13/f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f/sources.json": {
+      "git_blob": "07c842e399af443067e2fb260298fc3f4220379b",
+      "bytes": 5031,
+      "sha256": "238ce69bfcffdd30b350b29d4c09ababd43b3855b938ca84b87c6aa9c80ed220"
+    },
+    "releases/point-witness/2026/w13/6894e30222fd6523c31a4bcc726deadd91375fb3.json": {
+      "git_blob": "61d8e26fce6f53051792bd15c1380b1d99ac1db9",
+      "bytes": 499,
+      "sha256": "735140bfb41ff9d05e267122ef3bcd2d7f6c2c4a28601db0c0772201f56a6fbe"
+    },
+    "releases/point-witness/2026/w13/c218236cc3a5ddeeb449828f11ea382caa35db1e.json": {
+      "git_blob": "e175ddc4bd3ccba1f06d7050caf8ad5d08f7e5e6",
+      "bytes": 593,
+      "sha256": "c1748d7e93482c81f72bb1022dfbab4d441228b7b2fb5d63af856a7bb9c3850b"
+    },
+    "releases/point-witness/2026/w13/f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f.json": {
+      "git_blob": "329cd4b201c6db113167eb3885bf4c7ce16f7646",
+      "bytes": 593,
+      "sha256": "5c42035e5cceb513d6a695a5a7a10211fbe490c92f6e0e995444df26ac21bdc6"
+    },
+    "releases/selections/2026/w13/first_git.json": {
+      "git_blob": "101ec8269468dcb3f0d6785dc3bb43ed31686df5",
+      "bytes": 779,
+      "sha256": "45419617590a46000c00caa1cdf7a6b6557ce020f2de5affa4cdf00444ede33c"
+    },
+    "releases/selections/2026/w13/freeze.json": {
+      "git_blob": "978a369e48bc6a470033d23a4c3af9d7b7df8481",
+      "bytes": 9898,
+      "sha256": "489c30a10fac5709ecc79d245d77c42bd1c8c742bd1b5e8df8835540a3679d07"
+    },
+    "releases/statistical-thresholds/2026/w13/first_git.json": {
+      "git_blob": "61cb2137e662cda6c2f0ce87c395f9d9e38d1adb",
+      "bytes": 882,
+      "sha256": "cef2a9ee03eb2744a427bc0b6040bd43ba9e9dd97508fcca8368a853203400b1"
+    },
+    "releases/statistical-thresholds/2026/w13/freeze.json": {
+      "git_blob": "d9f1cf01b62687b5b4f13460c55f1234a8c4db52",
+      "bytes": 3713,
+      "sha256": "4ec7b2a9cd71244b8b8704e041d410f13bce684ff26d79370b8290edb8a5888f"
+    },
+    "reports/audit4/expanded-w13-github.json": {
+      "git_blob": "72942993dc45080434d277fda0c61fae94a8da29",
+      "bytes": 1210,
+      "sha256": "e3cd35f17c5f2a82bc6b1336139a1a0136152c42b37ea6209fc29e41604a9c77"
+    },
+    "reports/audit4/expanded-w13-issue.json": {
+      "git_blob": "fa31883301e15a74063a1b79455a32860d55ed06",
+      "bytes": 8734,
+      "sha256": "90837597545974a8273f07f9f5275122a3df7e9914156ffb0a67785d81fbcdec"
+    },
+    "reports/audit4/support-w13-git-witness.json": {
+      "git_blob": "4ba61be7dba14991445b55e94dc1fab0e17f78c8",
+      "bytes": 665,
+      "sha256": "cf350c6d241bca4c24b6222daa954d3e33d312ce378a323277a5ed85a03fd9df"
+    },
+    "reports/audit4/support-w13-issue.json": {
+      "git_blob": "0feacab7fa6cea7140ae997f3b640a615c54f4b1",
+      "bytes": 212960,
+      "sha256": "d7549a36e0fa533f36c247c9b2747e97971aeb7b70d5332f9e7b8587744996ac"
+    },
+    "reports/audit4/weekly-w13-laws.json": {
+      "git_blob": "625d3dc650cb415fdeac60051549a0c3e5a8660c",
+      "bytes": 573368,
+      "sha256": "13166665e2d71aae7c4a199440ca48deae3b0ba0f9e4c1c4be7a8807f993503d"
+    }
+  },
+  "preserved_file_count": 30,
+  "points": [
+    {
+      "revision": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+      "count": 1499,
+      "first_observed": "2026-12-02T22:21:59.193637+00:00",
+      "issued": "2026-12-02T12:24:12.954391+00:00",
+      "original_file_sha256": "1e0dc2fcc71030579526e84e962d4f892ea7c73ad90d79201a8cecf1c5eca9fb",
+      "identity_sha256": "c5c08301bbb8e063ef45db3b4f7f47aa2ae57612d737594edeea486e7c92a685",
+      "games": 14
+    },
+    {
+      "revision": "c218236cc3a5ddeeb449828f11ea382caa35db1e",
+      "count": 1498,
+      "first_observed": "2026-12-03T19:07:50.516236+00:00",
+      "issued": "2026-12-03T16:28:47.465148+00:00",
+      "original_file_sha256": "a26d82c78781bdc7ad371a1be61d62c43aa90160b2ec2bd69a7f52b0b016d1ae",
+      "identity_sha256": "92e69d30e3972f9552a01bc5cab30c42a002bb2a1d33cae7fb063a3d09bffa57",
+      "games": 14
+    },
+    {
+      "revision": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f",
+      "count": 1498,
+      "first_observed": "2026-12-03T00:13:23.198364+00:00",
+      "issued": "2026-12-02T23:47:46.350613+00:00",
+      "original_file_sha256": "580d4659b4f7f63b5d33255aeedcabcfcad72c8ad910607a7af5a048d25760de",
+      "identity_sha256": "92e69d30e3972f9552a01bc5cab30c42a002bb2a1d33cae7fb063a3d09bffa57",
+      "games": 14
+    }
+  ],
+  "selection": {
+    "ordered_lists": 34,
+    "masks": "9ef4c8637bff5080fd611803e50a9f4580b60c7a2b8d95824bb5bf5feaa4230a",
+    "private_packet": "3e8b55a7d95f54ab73ddca38a75f9c62784d5c46321d22865e721021f8915a5f",
+    "source": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+    "original_counts": [
+      {
+        "abstentions": 137,
+        "arm": "original",
+        "capacity": null,
+        "eligible": 433,
+        "ordered_membership_sha256": "94b26e6682b33c55006079f2de8c348200a3a3beab9330988963483066a2c36e",
+        "policy": "website-issued",
+        "selected": 181,
+        "selector": "ordinary_margin",
+        "side": "over",
+        "unfilled": null
+      },
+      {
+        "abstentions": 137,
+        "arm": "original",
+        "capacity": null,
+        "eligible": 433,
+        "ordered_membership_sha256": "1e5f460000540a5eea96db5c57bc7b0e4bfeca2a83689654ec4cd8287f9ffd76",
+        "policy": "website-issued",
+        "selected": 115,
+        "selector": "ordinary_margin",
+        "side": "under",
+        "unfilled": null
+      },
+      {
+        "abstentions": 0,
+        "arm": "original",
+        "capacity": 12,
+        "eligible": 64,
+        "ordered_membership_sha256": "e53b03d3be6919860834b353ede7a6b12f60b0994208f247f172df6a68250ea8",
+        "policy": "website-issued",
+        "selected": 12,
+        "selector": "top12",
+        "side": "over",
+        "unfilled": 0
+      },
+      {
+        "abstentions": 0,
+        "arm": "original",
+        "capacity": 6,
+        "eligible": 64,
+        "ordered_membership_sha256": "0af1a97ada21b37c1c7bc2118a632c6e1ad2d55e9db1a3284033973f3baba17d",
+        "policy": "website-issued",
+        "selected": 6,
+        "selector": "first6",
+        "side": "over",
+        "unfilled": 0
+      },
+      {
+        "abstentions": 0,
+        "arm": "original",
+        "capacity": 12,
+        "eligible": 42,
+        "ordered_membership_sha256": "47197afd38efd7cb40abdbba4d36dbb4edc4326f5a773ad340396f6a5af88cec",
+        "policy": "website-issued",
+        "selected": 12,
+        "selector": "top12",
+        "side": "under",
+        "unfilled": 0
+      },
+      {
+        "abstentions": 0,
+        "arm": "original",
+        "capacity": 6,
+        "eligible": 42,
+        "ordered_membership_sha256": "fc5e519d7762b06bc62789d8d9ac7a6d52aac5322228d59a752846ec6142b4c1",
+        "policy": "website-issued",
+        "selected": 6,
+        "selector": "first6",
+        "side": "under",
+        "unfilled": 0
+      },
+      {
+        "abstentions": 2,
+        "arm": "none",
+        "capacity": null,
+        "eligible": 837,
+        "ordered_membership_sha256": "de0e5171983a58fd7a1345205a07852b9e7b775c3544f749e64a129b69a5a6f9",
+        "policy": "lab-shadow",
+        "selected": 528,
+        "selector": "ordinary_strict",
+        "side": "over",
+        "unfilled": null
+      },
+      {
+        "abstentions": 2,
+        "arm": "none",
+        "capacity": null,
+        "eligible": 837,
+        "ordered_membership_sha256": "bc0dfbf11889033a36283c508cc7603817ee11a508d73e2221536ab78dd50a9e",
+        "policy": "lab-shadow",
+        "selected": 307,
+        "selector": "ordinary_strict",
+        "side": "under",
+        "unfilled": null
+      },
+      {
+        "abstentions": 308,
+        "arm": "none",
+        "capacity": null,
+        "eligible": 837,
+        "ordered_membership_sha256": "930a97093cddc14b649441c7f932bd8b4f85334f219c1e08647db8f7cdd94209",
+        "policy": "lab-shadow",
+        "selected": 361,
+        "selector": "ordinary_margin",
+        "side": "over",
+        "unfilled": null
+      },
+      {
+        "abstentions": 308,
+        "arm": "none",
+        "capacity": null,
+        "eligible": 837,
+        "ordered_membership_sha256": "90122b0864be7af33b584780fe6de3e380f25e291b1bb121d6373800e3dd5200",
+        "policy": "lab-shadow",
+        "selected": 168,
+        "selector": "ordinary_margin",
+        "side": "under",
+        "unfilled": null
+      },
+      {
+        "abstentions": 0,
+        "arm": "none",
+        "capacity": 12,
+        "eligible": 70,
+        "ordered_membership_sha256": "227a8e29aa0c0e1d41920cf968d3052e604f9b77e93d751c61067dec8cf7686b",
+        "policy": "lab-shadow",
+        "selected": 12,
+        "selector": "top12",
+        "side": "over",
+        "unfilled": 0
+      },
+      {
+        "abstentions": 0,
+        "arm": "none",
+        "capacity": 6,
+        "eligible": 70,
+        "ordered_membership_sha256": "60c28d14252e62c03172e730374df8fde8fbc90d7c662f3207f83741ee78470b",
+        "policy": "lab-shadow",
+        "selected": 6,
+        "selector": "first6",
+        "side": "over",
+        "unfilled": 0
+      },
+      {
+        "abstentions": 0,
+        "arm": "none",
+        "capacity": 12,
+        "eligible": 31,
+        "ordered_membership_sha256": "31fd50dc6222410ccc7f042ad1489a739a6102b452ed9c3c5e52bbeb70a9c029",
+        "policy": "lab-shadow",
+        "selected": 12,
+        "selector": "top12",
+        "side": "under",
+        "unfilled": 0
+      },
+      {
+        "abstentions": 0,
+        "arm": "none",
+        "capacity": 6,
+        "eligible": 31,
+        "ordered_membership_sha256": "92ccccea914c88906a3ec31badc282fb8971a0fb579fe76c06fbf9c2077fcd17",
+        "policy": "lab-shadow",
+        "selected": 6,
+        "selector": "first6",
+        "side": "under",
+        "unfilled": 0
+      },
+      {
+        "abstentions": 6,
+        "arm": "half",
+        "capacity": null,
+        "eligible": 837,
+        "ordered_membership_sha256": "e6628c195f9df0ab001cdb776821d189f9c5b4067ea0c8092ebd023691e0cc14",
+        "policy": "lab-shadow",
+        "selected": 495,
+        "selector": "ordinary_strict",
+        "side": "over",
+        "unfilled": null
+      },
+      {
+        "abstentions": 6,
+        "arm": "half",
+        "capacity": null,
+        "eligible": 837,
+        "ordered_membership_sha256": "66eff2e69864b4acb860a1eb4e5100b6f7b5ac193428b5bb30ec00dac1580477",
+        "policy": "lab-shadow",
+        "selected": 336,
+        "selector": "ordinary_strict",
+        "side": "under",
+        "unfilled": null
+      },
+      {
+        "abstentions": 284,
+        "arm": "half",
+        "capacity": null,
+        "eligible": 837,
+        "ordered_membership_sha256": "5e7444c06ea7007b6fb87fede36c053f96f4ca4e33cdf521e18b568b9b5714be",
+        "policy": "lab-shadow",
+        "selected": 359,
+        "selector": "ordinary_margin",
+        "side": "over",
+        "unfilled": null
+      },
+      {
+        "abstentions": 284,
+        "arm": "half",
+        "capacity": null,
+        "eligible": 837,
+        "ordered_membership_sha256": "d133a9ba1e4d4560c65df3d82f419550061569b7e6106f1985737af9f9f84bcc",
+        "policy": "lab-shadow",
+        "selected": 194,
+        "selector": "ordinary_margin",
+        "side": "under",
+        "unfilled": null
+      },
+      {
+        "abstentions": 0,
+        "arm": "half",
+        "capacity": 12,
+        "eligible": 68,
+        "ordered_membership_sha256": "32377946307824c6ab536b4d401aa5a4ad50d47b9efe99445fddd870e2a86698",
+        "policy": "lab-shadow",
+        "selected": 12,
+        "selector": "top12",
+        "side": "over",
+        "unfilled": 0
+      },
+      {
+        "abstentions": 0,
+        "arm": "half",
+        "capacity": 6,
+        "eligible": 68,
+        "ordered_membership_sha256": "5698f994bd6128ef6a3dd49018c456137b2b1f4fa93194c89137b958482f11e8",
+        "policy": "lab-shadow",
+        "selected": 6,
+        "selector": "first6",
+        "side": "over",
+        "unfilled": 0
+      },
+      {
+        "abstentions": 0,
+        "arm": "half",
+        "capacity": 12,
+        "eligible": 36,
+        "ordered_membership_sha256": "7e175a0d89d0b65c12c9d8056dc680268808b843036146d69306525cb06c4f0a",
+        "policy": "lab-shadow",
+        "selected": 12,
+        "selector": "top12",
+        "side": "under",
+        "unfilled": 0
+      },
+      {
+        "abstentions": 0,
+        "arm": "half",
+        "capacity": 6,
+        "eligible": 36,
+        "ordered_membership_sha256": "b78715c871dbad52bf6853bef779fe24693f9a6b0a5b959a27bba758ea8c2457",
+        "policy": "lab-shadow",
+        "selected": 6,
+        "selector": "first6",
+        "side": "under",
+        "unfilled": 0
+      },
+      {
+        "abstentions": 4,
+        "arm": "full",
+        "capacity": null,
+        "eligible": 837,
+        "ordered_membership_sha256": "7d9ea15383a1822ca63511ebda7b31eaaf577e1a3dfec58a43c0f0e432832eba",
+        "policy": "lab-shadow",
+        "selected": 480,
+        "selector": "ordinary_strict",
+        "side": "over",
+        "unfilled": null
+      },
+      {
+        "abstentions": 4,
+        "arm": "full",
+        "capacity": null,
+        "eligible": 837,
+        "ordered_membership_sha256": "0c7bc284abfad0fd55e6cae3b805eb166db8b316e0564dbf9fc0f8fcc9eea037",
+        "policy": "lab-shadow",
+        "selected": 353,
+        "selector": "ordinary_strict",
+        "side": "under",
+        "unfilled": null
+      },
+      {
+        "abstentions": 267,
+        "arm": "full",
+        "capacity": null,
+        "eligible": 837,
+        "ordered_membership_sha256": "ce82fa019bcef80761892807d49aeb82ad70705ec93d5c43c29839ced288e614",
+        "policy": "lab-shadow",
+        "selected": 345,
+        "selector": "ordinary_margin",
+        "side": "over",
+        "unfilled": null
+      },
+      {
+        "abstentions": 267,
+        "arm": "full",
+        "capacity": null,
+        "eligible": 837,
+        "ordered_membership_sha256": "2528d9a7f54e296927f6992502cbd131c4d70cc4f2e483c0773806de92d7fd5f",
+        "policy": "lab-shadow",
+        "selected": 225,
+        "selector": "ordinary_margin",
+        "side": "under",
+        "unfilled": null
+      },
+      {
+        "abstentions": 0,
+        "arm": "full",
+        "capacity": 12,
+        "eligible": 64,
+        "ordered_membership_sha256": "e53b03d3be6919860834b353ede7a6b12f60b0994208f247f172df6a68250ea8",
+        "policy": "lab-shadow",
+        "selected": 12,
+        "selector": "top12",
+        "side": "over",
+        "unfilled": 0
+      },
+      {
+        "abstentions": 0,
+        "arm": "full",
+        "capacity": 6,
+        "eligible": 64,
+        "ordered_membership_sha256": "0af1a97ada21b37c1c7bc2118a632c6e1ad2d55e9db1a3284033973f3baba17d",
+        "policy": "lab-shadow",
+        "selected": 6,
+        "selector": "first6",
+        "side": "over",
+        "unfilled": 0
+      },
+      {
+        "abstentions": 0,
+        "arm": "full",
+        "capacity": 12,
+        "eligible": 42,
+        "ordered_membership_sha256": "47197afd38efd7cb40abdbba4d36dbb4edc4326f5a773ad340396f6a5af88cec",
+        "policy": "lab-shadow",
+        "selected": 12,
+        "selector": "top12",
+        "side": "under",
+        "unfilled": 0
+      },
+      {
+        "abstentions": 0,
+        "arm": "full",
+        "capacity": 6,
+        "eligible": 42,
+        "ordered_membership_sha256": "fc5e519d7762b06bc62789d8d9ac7a6d52aac5322228d59a752846ec6142b4c1",
+        "policy": "lab-shadow",
+        "selected": 6,
+        "selector": "first6",
+        "side": "under",
+        "unfilled": 0
+      },
+      {
+        "abstentions": 837,
+        "arm": "probability",
+        "capacity": 12,
+        "eligible": 0,
+        "ordered_membership_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "policy": "exact-probability-withheld",
+        "selected": 0,
+        "selector": "top12",
+        "side": "over",
+        "unfilled": 12
+      },
+      {
+        "abstentions": 837,
+        "arm": "probability",
+        "capacity": 6,
+        "eligible": 0,
+        "ordered_membership_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "policy": "exact-probability-withheld",
+        "selected": 0,
+        "selector": "first6",
+        "side": "over",
+        "unfilled": 6
+      },
+      {
+        "abstentions": 837,
+        "arm": "probability",
+        "capacity": 12,
+        "eligible": 0,
+        "ordered_membership_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "policy": "exact-probability-withheld",
+        "selected": 0,
+        "selector": "top12",
+        "side": "under",
+        "unfilled": 12
+      },
+      {
+        "abstentions": 837,
+        "arm": "probability",
+        "capacity": 6,
+        "eligible": 0,
+        "ordered_membership_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "policy": "exact-probability-withheld",
+        "selected": 0,
+        "selector": "first6",
+        "side": "under",
+        "unfilled": 6
+      }
+    ]
+  },
+  "thresholds": {
+    "eligible": 995,
+    "issued": 851,
+    "abstained": 144,
+    "private_cases": "ca07f8961a15d82a70dbf99fbbd13cb23728456e140a6005b5ace9e87502759b",
+    "grade_state": "Pregame"
+  },
+  "original_play_period_chart_allocation": {
+    "by_model": {
+      "play-distribution-period-v1": {
+        "eligible": 31350,
+        "issued": 20722,
+        "support_abstentions": 10628,
+        "known_outcomes": 0,
+        "known_with_forecast": 0,
+        "unknown_outcomes": 31350
+      },
+      "play-distribution-ftn-ordinary-v2": {
+        "eligible": 112,
+        "issued": 112,
+        "support_abstentions": 0,
+        "known_outcomes": 0,
+        "known_with_forecast": 0,
+        "unknown_outcomes": 112
+      },
+      "coherent-opportunity-allocation-v1": {
+        "eligible": 2211,
+        "issued": 1398,
+        "support_abstentions": 813,
+        "known_outcomes": 0,
+        "known_with_forecast": 0,
+        "unknown_outcomes": 2211
+      }
+    },
+    "grade_state": "Pregame"
+  },
+  "support_aware": {
+    "frozen_cases": 1498,
+    "prospective": 1498,
+    "late": 0,
+    "observed_finals": 0,
+    "known": 0,
+    "private_grade_case_sha256": "257869b9610d00e2c459b1f1abcc032af6038823e996c7e5be9bb7dd589c33f5"
+  },
+  "expanded": {
+    "abstained": 650,
+    "actual_games": 0,
+    "cumulative_case_mask": "original statistical keys across games; venue action unqualified",
+    "graded_statistical_keys": 0,
+    "issued": 8489,
+    "state": "Pregame",
+    "supported": 7839
+  },
+  "site": {
+    "pages_commit": "19fb794af6e3e623bccc45039e2aac5e2305c617",
+    "board_checked_utc": "2026-12-03T21:46:39.232694+00:00",
+    "qualified_live_paths": {
+      "data/status.json": {
+        "sha256": "8e870830db8ba7eee7c1a90f57b8fbb6a0cf41b440074a9e650b9ea8cc2461f6",
+        "git_blob": "58b8794cc33e8784a9614c7ad4001486797db27b",
+        "bytes": 18118
+      },
+      "data/weekly_play_research/index.json": {
+        "sha256": "f282e6f3405d787780e31e7ce5038e3fb6a202b11410a808bea25687895a410e",
+        "git_blob": "3439f5eb71605c9917a8f172bd5bb26bbc582349",
+        "bytes": 5952
+      },
+      "data/weekly_play_research/weekly_play_evaluation-001.json": {
+        "sha256": "fb6855737a216144dade69d8c5299d553e80326426e10a1c408cd16f3bffeb9d",
+        "git_blob": "267c96ace45ba5656436f6c81c2407a33119569f",
+        "bytes": 381441
+      }
+    }
+  },
+  "schedule": {
+    "earliest_previously_accepted": 47210183897,
+    "prior_verifier": 47210581945,
+    "workflow_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/workflows/research.yml?query=event%3Aschedule",
+    "total_actual_schedule_events": 1,
+    "subsequent_writers": [],
+    "verifier_workflow_run_events_returned": 22,
+    "further_full_verification_needed": false,
+    "prior_receipt": "reports/audit4/first-scheduled-refresh.json"
+  },
+  "following_week": {
+    "operational_path": "lab.weekly_issuance.prepare",
+    "actual_check": "Authenticated producer still covers the previously frozen Week 13",
+    "status": "No subsequent-week origin or new receipt can be established from a Week 13 producer."
+  }
+}

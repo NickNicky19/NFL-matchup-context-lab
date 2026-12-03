@@ -1,0 +1,38 @@
+{
+  "schema": "lab-scoped-fit-request/1",
+  "id": "receiving-yardage-residual-ridge-proposal-v1",
+  "status": "Proposal only. No fit executed. Owner authorization and Session C nonduplication disposition are pending.",
+  "owner": "Context Lab, using the existing offline research environment",
+  "scientific_question": "Can two earlier-week opponent signals improve the unchanged receiving-yard provider forecast after their residual effects are shrunk, including the possibility that the useful direction is zero or opposite the fixed adjustment?",
+  "data": {
+    "strong_provider_matrix": "advanced-results.json",
+    "source_point_revision": "84e165b1ee2ccb422a53f3a0354c12850376ccaa",
+    "grade_revision": "statistical-completion-v3",
+    "training_predictors_canonical_sha256": "53b7fdae6a06115b3d63457cfe23a335c357e4b871caeaf3282c7b2f6e8fba43",
+    "separate_outcomes_canonical_sha256": "88005d8399a93a0bd66bd0f4b5e26c838ef8a0a212efed4146be7c895c6a73e0",
+    "frames": "All 8,664 identities remain in each separate file; use rec_yd, its designated week block and both qualified earlier-week features. Use a numeric final statistical outcome for training/scoring. DNP and unknown remain separate; no venue settlement.",
+    "historical_origin": "Retrospectively retained week-minus-one information, no independently verified historical row publication or exact historical provider issuance clocks. This limits all historical conclusions."
+  },
+  "method": {
+    "family": "one ordinary ridge regression through the origin on a strong baseline residual",
+    "outcome": "signed receiving yards minus the unchanged provider point, in yards",
+    "features": ["saved tactical receiving-yards point minus unchanged provider", "saved equal-game role-peer receiving-yards point minus unchanged provider"],
+    "scaling": "Divide each feature by its RMS across the 413 training cases only, with a floor of 1 yard. No centering, intercept, per-role split or feature learning.",
+    "objective": "minimize mean squared residual error plus 1 times the sum of the two squared coefficients. Solve the two-dimensional positive-definite system once. No hyperparameter search, post-fit clipping, feature expansion or recalibration.",
+    "inference": "Add the two scaled residual contributions to the unchanged point. Both features must have matching origin, team, player, event, role and category. Missing either feature retains unchanged provider as an explicitly counted fallback. Preserve the full-precision estimate and its display precision separately."
+  },
+  "periods": {
+    "train_2026_W6_W8": {"joint_known_cases": 413, "players": 194, "NFL_games": 42, "weeks": 3},
+    "W9_diagnostic": {"joint_known_cases": 168, "players": 168, "NFL_games": 15, "weeks": 1, "purpose": "one fixed leakage and numerical-stability diagnostic; no refit, tuning or threshold selection"},
+    "W10_W12_exposed_replication": {"joint_known_cases": 544, "players": 227, "NFL_games": 43, "weeks": 3},
+    "model_selection": "none",
+    "calibration": "none; output is a numerical point",
+    "prospective": "Only after authorization, freeze weekly W14–18 shadow points under separately verified clocks before the first relevant kickoff. Bind exact contemporaneous provider/control/artifact, actual issuance, first persistence and revision. Independent source freshness and supported feature provenance are required. This proposal does not replace the Website opportunity study, any common-origin obligation or an earlier W13 issue."
+  },
+  "comparators": "Identical raw, half, full, tactical, equal-game and fixed median forecasts on the common population. Raw is the primary baseline. Score all literal-provider opportunities with fallbacks and the supported subset separately.",
+  "prospective_acceptance": "At least 200 supported numeric outcomes in at least 30 NFL games, at least 40% forecast coverage of all eligible receiving-yard provider opportunities, gain of at least 0.25 yards in MAE versus raw, both paired game and week block 95% interval upper bounds for delta MAE below zero, and RMSE no worse. Also publish bias, abstention, reachable population and all adverse comparisons. Five prospective weeks can leave considerable uncertainty even when these exploratory gates pass; independent review is necessary before any admission.",
+  "bootstrap": "Use a single prespecified receiving-yard primary; 10,000 resamples of complete game clusters and, separately, whole week clusters, deterministic seed 20261203. Preserve player and schedule dependence limitations.",
+  "resources": {"new_fits": 1, "CPU_threads": 1, "maximum_CPU_seconds": 60, "maximum_RAM_MiB": 256, "maximum_new_output_MiB": 32, "network_during_fit": false, "paid_services": 0, "protected_accounts": 0},
+  "stops": ["Missing owner approval or C method-ownership confirmation", "Prior feature mutation under future-row or ordering test", "Unqualified identity, labels, missing-data handling or source hash", "Rank deficiency or nonfinite values after explicit RMS scaling, or resource cap exceeded", "Unqualified future issue or late persistence for an event excludes it from prospective comparison", "Too few future games, insufficient support or failed statistical acceptance leaves result research-only without further tuning"],
+  "verification": "Independent reference solution to the two-by-two normal equations, training-only centering/scaling check, actual effective cutoff and public hash witness for each future origin, append-only grading revisions, paired game/week uncertainty, fallback and count reconciliation. Save preprocessing constants, coefficients, predictions, held-out identities and hashes only in the owner's qualified retention scope."
+}
