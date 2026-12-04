@@ -1,0 +1,68 @@
+{
+  "schema": "lab-named-independent-auditor-ranking-operations-intake/1",
+  "recorded_at_utc": "2026-12-04T01:26:45.741732+00:00",
+  "recorded_at_america_chicago": "2026-12-03T19:26:45.741732-06:00",
+  "scope": "Operational addendum to the independently accepted ranking supplement; separate from the original scientific release.",
+  "audited_scientific_commit": "5fdf9c84d27bd2da9af22e036c1a1e49f70cfab6",
+  "audited_operational_commit": "8d37d0b351850c2f4a0aa8ee6bbcffd4dc6e2cd0",
+  "pages_commit": "246d0456af70e4d2ce5b97b1ab4ed4e1d3503e55",
+  "prior_scientific_readback": "requirements-auditor-intake-20261204.json",
+  "hosted_readback": "hosted-verifier-attempt3.json",
+  "original_attachments_opened": 5,
+  "attachment_identities": {
+    "NFL_LAB_RANKING_SUPPLEMENT_OPERATIONS.zip": {
+      "size": 2066578,
+      "sha256": "26f019fb70891245aadafe56134f78221c279cf997fed399ef4969e4ab965489"
+    },
+    "NFL_LAB_RANKING_SUPPLEMENT_OPERATIONS_REPLAY.json": {
+      "size": 2763,
+      "sha256": "16fed41d6ce7a8b72f4d5ee8e61ebae9d87285146c655e5b907d22e1c22bb2c1"
+    },
+    "NFL_LAB_RANKING_SUPPLEMENT_HOSTED_REFRESH.json": {
+      "size": 56539,
+      "sha256": "c94ff60902f7ed61be09b7522f8984ead391dea00a01461b54e15ec9b795398f"
+    },
+    "NFL_LAB_RANKING_SUPPLEMENT_GITHUB_VERIFIER.zip": {
+      "size": 11628,
+      "sha256": "b5400e0b0568ef7446cf10c304b7dd37ca65d3a8333cc4a87e173d2fcfad778e"
+    },
+    "NFL_LAB_RANKING_SUPPLEMENT_AUDITOR_RECEIPT.json": {
+      "size": 2640,
+      "sha256": "b93bfa9ab8bd8c1bfea3667ab671d8d6c223933055fc2de80c51c49ee05ba099"
+    }
+  },
+  "reader_reported_operational_replay_sha256": "19fab582094da87aff6834b76b184825c41261bc05cab42c58610611ec10e77e",
+  "recipient_checks": {
+    "manifest": {
+      "matched": 23,
+      "expected": 23
+    },
+    "first_corrective_suite": {
+      "passed": 469,
+      "executed": 469
+    },
+    "final_corrective_suite": {
+      "passed": 477,
+      "executed": 477
+    },
+    "test_log_variation": "Execution durations changed the log digest. All named tests and outcomes matched.",
+    "matrix_contracts_verified": 53,
+    "matrix_stage_dispositions_verified": 530,
+    "matrix_bytes": 173801,
+    "matrix_sha256": "4db2bf7ba8f67031792fc56554a23d5c7f174ffb16c61468cdf637541ccf269a",
+    "github_artifact_id": 15792480022,
+    "github_artifact_zip_matches_server_digest": true,
+    "embedded_json_matches_detached_original_verifier": true,
+    "archived_publication_hashes_compared_to_git": 1834,
+    "manual_writer": 47236474671,
+    "hosted_verifier": 47237075627,
+    "hosted_verifier_attempt": 3,
+    "eight_period_intervals_in_2026_only": true
+  },
+  "recipient_disposition_verbatim": "Final operational addendum: independently accepted for delivery, integrity, operational reproducibility and authenticated hosted verification.",
+  "scope_limits": [
+    "The recipient checked archived HTTP evidence against Git. The recipient did not repeat the full live crawl or browser audit.",
+    "The separate earlier scheduled-refresh acceptance stands. A genuine scheduled execution of the supplemental rankings remained outstanding at this intake.",
+    "Prospective predictive superiority and venue settlement remain unestablished. No production model admission."
+  ]
+}
