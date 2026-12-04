@@ -1,0 +1,19 @@
+{
+  "id": "s78-prior-season-shrink4-w13-v1",
+  "registered_after": "The exposed W5–12 registered carryover study found improved Brier against player-only and generally inferior scores against neutral and provider. This is a newly proposed confirmation, with no target labels viewed.",
+  "methods": ["shrink4_1", "current", "neutral"],
+  "equation": "Exactly s78-multiseason-player-empirical-v1. Same-team same-role earlier 2026 observations each have weight one. The 2025 same-GSIS same-role observations across franchises collectively receive four observations of influence. Both components require four known player games. Current-only requires four current games; neutral always predicts 0.5. Point is the weighted mean, probabilities the weighted relative masses above and below the fixed half-point line. Equality at 0.5 abstains from direction. No extra tuning or conditioning.",
+  "parent_registration": "474fb107e22a2674694b2aac2d4e4be7e26c64f6",
+  "source": {
+    "parent_issue_commit": "9c09a53ebfbedd19939b8893729297edeec1170b",
+    "parent_issued_uncompressed_sha256": "a15cf39d23157705c970607c476d7d755272bf5d96148589b13777f42e71a892",
+    "parent_issued_compressed_sha256": "14e70ab7cf2f594aeed5b325e1344acb0c112979e99e722523a30f20dfb2980f",
+    "ordered_case_identity_sha256": "58de5795b85019f85ea23235eb7a8b06a7d99876881e8d6ace7d2983017210fe",
+    "carryover_donors_sha256": "2ff2704663a70278e640e6a8d3aeee1b960181de7552bbf55e0a21037db69d4f",
+    "status_snapshot_sha256": "4e71b44900d2bbe6af742b50ddd7084090674b5e6c41d08ff7e959c81fb2a4bc"
+  },
+  "cohort": "Exactly 486 earlier witnessed eligible statistical thresholds from 151 players and 13 still-future games. Preserve both source options, GSIS/team/role at original observation and exact kickoff. Current quote availability/venue action at the new origin are unqualified. Check the 2026 W13 ESPN scoreboard event/clock/teams/status and new issuance before earliest included kickoff; expose only the source SHA and derived evidence. KC–LAR remains excluded.",
+  "lists": "Each of three methods: over, under, mixed; capacities 1,3,6,10,12,20. Sort by descending issued-side empirical probability, ties by stable source offer ID; take at most one per athlete. Ties at P=.5 abstain, so neutral lists retain all slots unfilled. No substitutions.",
+  "statistical_comparison": "Evaluate binary Brier of shrink4_1 versus current and versus neutral on cases for which all three forecasts and the original independently authenticated statistical outcome qualify. Two comparisons, Bonferroni-2 paired game-block 4096-replicate percentile intervals; one week cannot support a weekly bootstrap. Report all twelve category denominators, directional and ranked selection results and exploratory point, reliability and log losses including true infinite events. Do not infer superiority from this single slate.",
+  "clock_and_admission": "Separate immutable new creation, actual issuance and independently read-back Git witness before any included kickoff. Preserve parent issue and grade corrections; unauthorized change, late witness, changed identity or conflicting terms invalidates prospective qualification. No fit, venue-settlement prediction, payout or production admission."
+}
