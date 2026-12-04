@@ -1,0 +1,17 @@
+{
+  "id": "s79-signed-margin-mechanisms-v1",
+  "registered_parent": "180f3fee847f7da2aa0b1437a8c108af72e86633",
+  "inputs": {
+    "offer_index": "b453d06dc6f08b8fb0a747aa6c09b52ee3cc6415772a7127f987572975783a8d",
+    "history": "703076bde1a0ba89dd95e99775a26220d0cce198153ea6fc3f0b15731252313a",
+    "ranks": "dc41c82077ac412d793501fc76c8696b8e6479b93f5e55afe513ae7fe2ce7c96",
+    "labels": "368e6f630500bc4877e2f18bd380a58cc91f0aa742755884ddc596217588f20d",
+    "predictions": "e938f34eef4c144c09efa208d3a08ab6db03ec7477be95254c5c3a94570e6f77"
+  },
+  "hypothesis": "A pregame difference between the literal provider and the saved line can select winners even if realized provider signed errors favor the opposite side. Describe the separate contributions on frozen matched selections; no causal attribution to bookmaker pricing.",
+  "masks": "Section 78 exact original W5\u201312 common-all mask (published, literal-provider and P100/D100 forecasts all available). Use exact frozen original selections separately on own scope, report when raw provider is missing. No new membership. All grade states retained.",
+  "design": "For frozen published point (saved-website), literal raw, half, full, P75 and equal rankings compare both sides, capacities 1/3/6/12, against all eligible same-side printed forecasts in same week and category. Estimate expected win count by direct standardization to observed selected decided case counts in each week/category. Pooling includes selected rows, additional leave-selected-out baseline with explicit missing comparison strata. Raw provider signed error = raw minus observed, threshold distance = line minus raw, combined Under margin = line minus actual. Over negates both. Display in native units by category, and divide each term by its original positive category pick scale when pooling. Save exact decimal fractional identities and same realized sign in qualified rows. Also measure whether full strength flipped direction vs raw; split both correct, full-only, raw-only, neither and ties. Report threshold above/below raw as a measurable relation only.",
+  "workload": "Compare original first-six and Top 12 selected cases with a strictly positive archived earlier snap estimate. Classify realized offensive snaps / prior expectation <0.5, 0.5\u2013<0.8, >=0.8, missing, DNP separately. Descriptive outcome stratification only. No assumption of injury or cause. Only bind snaps when GSIS, historical role, team, opponent and event match. Preserve zero, shortened offensive use, nonappearances, absent records and conflicts separately.",
+  "comparisons": "Development-only, no training/calibration/method selection. Wins/losses/unknown/DNP/unfilled and source identities. For Top 12 and six, report game-/week-cluster intervals on paired point model direction changes on the identical selected cases. Include leave-one-week and game sensitivity; no fitted inference. Confirmatory endpoints belong to separately registered W14\u201318 origins only.",
+  "privacy": "Price-free owner case ledger, source identifiers verified privately. Public outputs are aggregates."
+}
