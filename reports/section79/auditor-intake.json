@@ -1,0 +1,53 @@
+{
+  "attachments": {
+    "NFL_LAB_SECTION79_CHECKPOINT.md": {
+      "bytes": 22481,
+      "sha256": "56723482879c1e9ff813c93caed1f0c0f0a9a91a4b831f5e0d4d265d25a9ab4d"
+    },
+    "NFL_LAB_SECTION79_DEPLOYMENT_RECEIPT.json": {
+      "bytes": 38452,
+      "sha256": "c5d0cd866592229405c8b4bafed513519e852b9d6bd3ff620ffc6b08955b0ac0"
+    },
+    "NFL_LAB_SECTION79_OWNER_20261204.zip": {
+      "bytes": 247313416,
+      "sha256": "0f3bf7940384b4e0d77f9463b8cf6317fc54f051c38f8caeb848f7bc0af0cbc4"
+    },
+    "NFL_LAB_SECTION79_PHYSICAL_REPLAY.json": {
+      "bytes": 188596,
+      "sha256": "93a6f627acc259cacff2c3387d5777b190c95e9d246002ee5aa960f3df9d94af"
+    },
+    "NFL_LAB_SECTION79_REQUIREMENT_MATRIX.json": {
+      "bytes": 297690,
+      "sha256": "b50603ec16f705585ffe0e50809455ecad2ca2b3d773654a645f5e0de0da9356"
+    },
+    "NFL_LAB_SECTION79_SHA256SUMS.txt": {
+      "bytes": 522,
+      "sha256": "d423d7bba11257945e25ce92c3eda4d6c324b32e9a0e3e63d7ee5ce2038af27f"
+    }
+  },
+  "detached_internal_documents_matched": 3,
+  "disposition": "PASS \u2014 Delivery and archive integrity",
+  "earlier_matrices": "Recipient independently reopened and hashed Section 77 and Section 78 detached matrices and matched their preserved records.",
+  "embedded_replay_log_hashes_matched": 22,
+  "files_opened_and_hashed": 6,
+  "hash_or_size_mismatches": 0,
+  "implementation": "b065e04a2529ef8a8b86f81271f1c2f235b65020",
+  "manifest_payloads_matched": 188,
+  "manifest_sha256": "b3e8c39d0f894eae05602a9cb2d5046064d9ba4a25ff3a5d8c6cf685251e9ed2",
+  "observed_utc": "2026-12-04T21:05:47.638224+00:00",
+  "pages": "a44d89bd307cbdccf11060bba44c84f4119f1c8a",
+  "physical_replay_scope": "Codex cold-replayed 553 scientific/site files and passed 664 tests. The observed recipient receipt verifies delivery, archive bytes and embedded log hashes. It does not attest that the recipient independently ran the 664 tests or repeated every scientific calculation.",
+  "recipient": {
+    "conversation": "Audit GitHub Website Progress",
+    "project": "NFL github"
+  },
+  "requirements": 321,
+  "schema": "section79-recipient-intake/1",
+  "section79_dispositions": {
+    "PARTIAL": 6,
+    "PASS": 6
+  },
+  "total_zip_file_members": 189,
+  "uncompressed_payload_bytes": 267349935,
+  "verification": "a39a3e293ab7eea3b30a873151770d563981144f"
+}
