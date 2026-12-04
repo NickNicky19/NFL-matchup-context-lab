@@ -1,0 +1,101 @@
+{
+  "checked_at": "2026-12-04T09:50:20.166713+00:00",
+  "chicago_completed": "2026-12-04T03:14:28-06:00",
+  "chicago_started": "2026-12-04T03:10:02-06:00",
+  "deployment_commit": "f6a1d406d911e732ea77ee9f2154b724984c10c1",
+  "extended_data_rows": 200287,
+  "extended_tables": 17,
+  "forecast_revision": "8534e47038645f9deb832c01528f2f48de4c3546",
+  "frozen_point_origins": {
+    "6894e30222fd6523c31a4bcc726deadd91375fb3": "1e0dc2fcc71030579526e84e962d4f892ea7c73ad90d79201a8cecf1c5eca9fb",
+    "8534e47038645f9deb832c01528f2f48de4c3546": "6629ed4e0f4cb37ad88f3230445e4657a06ecb1dbb70f9543c297853947ba4b9",
+    "c218236cc3a5ddeeb449828f11ea382caa35db1e": "a26d82c78781bdc7ad371a1be61d62c43aa90160b2ec2bd69a7f52b0b016d1ae",
+    "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f": "580d4659b4f7f63b5d33255aeedcabcfcad72c8ad910607a7af5a048d25760de"
+  },
+  "frozen_selection_manifest": "7b354881f2fc24c40157ea1dd992b1933428b1224a6dc7cb23e7d11707e06c54",
+  "independent_artifact": {
+    "created_at": "2026-12-04T09:15:07Z",
+    "digest": "sha256:df72b2f1b8c1d61db03f726072e31cec4674d5968f835d858375916a66632c50",
+    "expires_at": "2027-03-04T09:14:33Z",
+    "id": 15825788527,
+    "name": "verified-refresh-47303965464-audit-attempt-1"
+  },
+  "independent_outcomes": {
+    "2026-w13": "df6fc456ead0ef44d1c3b6dba13f3a75c2241ab186ac139491307d2653e76905"
+  },
+  "independent_verifier": {
+    "conclusion": "success",
+    "created_at": "2026-12-04T09:14:32Z",
+    "created_at_chicago": "2026-12-04T03:14:32-06:00",
+    "event": "workflow_run",
+    "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47304677956",
+    "id": 47304677956,
+    "run_attempt": 1,
+    "status": "completed",
+    "updated_at": "2026-12-04T09:15:09Z",
+    "updated_at_chicago": "2026-12-04T03:15:09-06:00"
+  },
+  "integration_commit": "b9850e2b6d7f7eb90124bc0dcdd901056da4fa2b",
+  "nominal_schedule_tick": "GitHub recorded its matched cron expression and the actual run timestamps. A nominal triggering instant was not independently established.",
+  "official_json_sha256": "f3d9444a000bebf408f3ef8ddf6fdfafd690ed3b9a733b4f6af6829309230d32",
+  "owner_receipt_sha256": "373896016c24e5cea7b949cc45eb01c8781cedcfd1c77c86159e814886abf37d",
+  "ranking_steps": [
+    {
+      "completed_at": "2026-12-04T09:10:46Z",
+      "conclusion": "success",
+      "name": "Refresh from the verified producer and preserve the first capture",
+      "started_at": "2026-12-04T09:10:31Z"
+    },
+    {
+      "completed_at": "2026-12-04T09:11:33Z",
+      "conclusion": "success",
+      "name": "Update official first-five, receiving maxima and period rankings",
+      "started_at": "2026-12-04T09:11:04Z"
+    },
+    {
+      "completed_at": "2026-12-04T09:11:50Z",
+      "conclusion": "success",
+      "name": "Publish extended history comparisons and witnessed grade coverage",
+      "started_at": "2026-12-04T09:11:38Z"
+    },
+    {
+      "completed_at": "2026-12-04T09:12:30Z",
+      "conclusion": "success",
+      "name": "Check each dataset, Pages subpath, mobile widths and browser interactions",
+      "started_at": "2026-12-04T09:11:50Z"
+    },
+    {
+      "completed_at": "2026-12-04T09:13:12Z",
+      "conclusion": "success",
+      "name": "Verify publication and persist only research outputs",
+      "started_at": "2026-12-04T09:12:30Z"
+    },
+    {
+      "completed_at": "2026-12-04T09:14:24Z",
+      "conclusion": "success",
+      "name": "Publish the site-only branch and verify GitHub Pages",
+      "started_at": "2026-12-04T09:13:12Z"
+    }
+  ],
+  "schema": "s79-previous-scheduled-acceptance/1",
+  "scope": "Genuine scheduled expanded rankings and Section 78. Section 79 has separate publication, future issue and grading evidence.",
+  "site_tree": "7745592d93c6796f8c549a020b44e8d43ad575ae",
+  "utc_completed": "2026-12-04T09:14:28Z",
+  "utc_started": "2026-12-04T09:10:02Z",
+  "verified_checkout": "3ac159e8edb196b46dc1014512e96e6db99dc8fc",
+  "verifier_download_sha256": "df72b2f1b8c1d61db03f726072e31cec4674d5968f835d858375916a66632c50",
+  "writer": {
+    "conclusion": "success",
+    "created_at": "2026-12-04T09:09:59Z",
+    "created_at_chicago": "2026-12-04T03:09:59-06:00",
+    "event": "schedule",
+    "head_branch": "main",
+    "head_sha": "3ac159e8edb196b46dc1014512e96e6db99dc8fc",
+    "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47303965464",
+    "id": 47303965464,
+    "run_attempt": 1,
+    "status": "completed",
+    "updated_at": "2026-12-04T09:14:28Z",
+    "updated_at_chicago": "2026-12-04T03:14:28-06:00"
+  }
+}

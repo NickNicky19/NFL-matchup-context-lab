@@ -1,0 +1,108 @@
+{
+  "admission": "Primary binary Brier gain of at least 0.002 versus the strongest of neutral, earlier prevalence, and fixed half-contracted on matched prospective cases. For the three fixed contrasts require upper paired game- and week-block Bonferroni 98.33% limits below zero, at least 250 positive-use decisions, 40 games, 8 weeks and 60% coverage of eligible reception offers. Report log loss, bias, reliability, DNPs, unknowns, and original fixed-capacity comparisons separately. No exact-settlement or whole-ticket claim.",
+  "alternatives": [
+    {
+      "disposition": "Separate existing numerical protocol reports/audit5/advanced-fit-request.json; two tactical residual predictors and one fixed fit. Existing 413 training, 168 diagnostic, 544 exposed replication. It does not supply calibrated threshold probabilities.",
+      "family": "receiving-yard provider residual ridge"
+    },
+    {
+      "disposition": "Defer until a fixed residual law establishes a reproducible reference and cross-season source clocks qualify.",
+      "family": "hierarchical probability pooling"
+    },
+    {
+      "disposition": "A/B/C already own count and hurdle laws. Reuse only on matching horizon, support and action.",
+      "family": "opportunity-first count distributions"
+    },
+    {
+      "disposition": "C has monotone boosting. Flexible classifier would increase search on exposed offers; compare saved laws before a new fit.",
+      "family": "direct threshold classification"
+    },
+    {
+      "disposition": "Priority one, limited to the single proposed reception calibration.",
+      "family": "time-separated calibration"
+    },
+    {
+      "disposition": "Missing independent same-origin chronological out-of-fold predictions across owners; do not stack the exposed evaluation panel.",
+      "family": "stacking"
+    },
+    {
+      "disposition": "Keep prespecified fixed gates and equal slot comparisons. Small seven-week samples cannot validate additional learned thresholds.",
+      "family": "selective classification and abstention"
+    }
+  ],
+  "controls": [
+    "neutral 0.50",
+    "fixed earlier category prevalence",
+    "unchanged and half-contracted local residual",
+    "S78 fixed equal and 75% player mixtures, plus prior-season reception on its intersection",
+    "saved C H1 raw and calibrated with identical original horizon",
+    "unchanged provider, half/full Classic and Website Top Picks for selection outcomes only"
+  ],
+  "exact_inputs": {
+    "labels_sha256": "368e6f630500bc4877e2f18bd380a58cc91f0aa742755884ddc596217588f20d",
+    "residual_forecasts_sha256": "229282e73b2a7452bf310da055ae2a28d4d9b3975857975088674079b17ca42e",
+    "variable": "x = logit(q) of preregistered s79-local-residual-v1, finite by construction. Outcome 1 = actual receptions above an original full-game half-point threshold with known positive offensive participation. Preserve ordinary eligible and fallback counts. No player, venue, outcome or mutable model ID as predictors."
+  },
+  "historical_counts": {
+    "diagnostic": {
+      "distinct_games": 15,
+      "distinct_player_game_thresholds": 150,
+      "distinct_players": 141,
+      "distinct_weeks": [
+        9
+      ],
+      "original_offers": 284,
+      "positive_use_decisive": 271,
+      "qualified_predictions": 282
+    },
+    "historical_replication": {
+      "distinct_games": 41,
+      "distinct_player_game_thresholds": 441,
+      "distinct_players": 207,
+      "distinct_weeks": [
+        10,
+        11,
+        12
+      ],
+      "original_offers": 857,
+      "positive_use_decisive": 823,
+      "qualified_predictions": 857
+    },
+    "train": {
+      "distinct_games": 42,
+      "distinct_player_game_thresholds": 375,
+      "distinct_players": 190,
+      "distinct_weeks": [
+        6,
+        7,
+        8
+      ],
+      "original_offers": 810,
+      "positive_use_decisive": 708,
+      "qualified_predictions": 735
+    }
+  },
+  "id": "proposed-reception-provider-error-calibration-v1",
+  "method": "One penalized logistic model with intercept a and slope b constrained to [0,1]. Minimize weighted mean Bernoulli negative log likelihood plus 0.05*(a*a+(b-0.5)**2). One unit of training weight per unique athlete/game, distributed equally across its qualified original offers. No tuning, feature selection, or refitting. All eligible official half-point classes retain their original direction.",
+  "periods": {
+    "diagnostic": "W9 checks data identities and numerical convergence; no hyperparameter decisions",
+    "historical_replication": "W10\u201312 development-exposed; W13 shared issues already frozen",
+    "prospective": "W14\u201318 and later untouched eligible weeks after both authorizations and witnessed registration. Any elapsed game is excluded. Track at least 8 distinct weeks if five are insufficient.",
+    "training": "2026 W5\u20138; only forecasts with sufficient strictly earlier qualified residuals"
+  },
+  "question": "Does a two-parameter contraction of local provider-error probabilities improve reception Over/Under calibration at original Website origins?",
+  "rationale": "A fixed local residual law changes ranking, a half contraction changes confidence while preserving its ranking, and a neutral law removes discrimination. Fit one small correction to isolate calibration. The threshold model produces a marginal probability; changing a common monotone slope alone cannot improve within-category order. Evaluate cross-side or mixed capacity separately.",
+  "resources": {
+    "additional_disk_MiB": 32,
+    "cpu_seconds": 60,
+    "maximum_fits": 1,
+    "network_during_fit": false,
+    "paid_services": 0,
+    "ram_MiB": 256,
+    "threads": 1,
+    "wall_seconds": 120
+  },
+  "review": "C must compare exact feature, grade, horizon and candidate to its existing W8 calibrated residual laws and direct threshold products. Reuse any authenticated identical forecast instead. Owner controls authorization. Hold all selection gates fixed. Independent solver and KKT check, row-order/future mutations, duplicate-offer weighting, source and prospective timestamp/readback checks. Halt on overlap, missing authorization, nonfinite fit, data drift, resource limit, insufficient future support or adverse controls.",
+  "schema": "s79-single-fit-proposal/1",
+  "status": "Awaiting separate owner authorization and a C-owned nonduplication disposition. Zero fits executed."
+}
