@@ -1,0 +1,10 @@
+{
+  "id": "s78-carryover-depth-comparison-v1",
+  "parent": "s78-multiseason-player-empirical-v1",
+  "status": "Secondary exploratory comparison of already frozen predictions, registered after current-only versus prior contrasts were exposed and before opening direct depth contrasts. No new forecast, fitted parameter or selection.",
+  "forecast_sha256": "54ef9970de41666bca30e63228ce16754f85671f1f2230acf6adc6374ea83122",
+  "grade_sha256": "3cd7b77e1b10fa5dbd5240c25f5cfcaaf0585139828142df1d51e6f671ba15c5",
+  "controls": "Within each pooled/decay/shrink4 family compare two versus one preceding seasons, three versus two and three versus one, scoring the same case identities in each pair. The three versus one comparison also holds support for all three variants fixed because eligibility is nested. Within each prior depth compare decay versus pooled and shrink4 versus pooled and decay. No direction of difference presumed.",
+  "outcomes": "Binary Brier, MAE and directional accuracy among common issued, decided cases; available cases, distinct evaluation players, games, weeks. Separate each of ten ordinary categories in original 2026 W5–12 offers and each 2023–25 statistical season. Carry forward the original undefined venue and conditioned-appearance scope.",
+  "uncertainty": "Report exploratory unadjusted game- and week-cluster normal 95% intervals for all contrasts. Apply a separate familywise Bonferroni-30 two-sided 4096-replicate game/week bootstrap to the three-vs-one binary Brier contrast for 3 families x 10 original-offer categories. No confirmatory admission. One or two seasons with the best historical scores do not establish the best future rule."
+}

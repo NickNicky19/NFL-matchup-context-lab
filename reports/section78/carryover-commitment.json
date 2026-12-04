@@ -1,0 +1,11 @@
+{
+  "schema": "s78-blinded-aggregate-commitment/1",
+  "issued_at": "2026-12-04T04:04:37.803837+00:00",
+  "cohort_first_kickoff": "2026-12-06T18:00Z",
+  "case_count": 486,
+  "case_identity_sha256": "58de5795b85019f85ea23235eb7a8b06a7d99876881e8d6ace7d2983017210fe",
+  "ordered_membership_sha256": "108c4818f4290bdb9db8f64d26088e72648ee37b694bc6a0dd746bdf0f119aa7",
+  "private_packet_sha256": "b0990f5f15bdd56f25100bc65c286f85459bd231713e9e741dc0d64163e85fbf",
+  "manifest_sha256": "951cc11b849de655cba300f0c511fb89d7fc8cc63ce9121281fa8a4a824b222d",
+  "registration_sha256": "b8b667ea1b28aa012504fd0895f1db3f18e97558a68ccc1d76d04a68984eea80"
+}
