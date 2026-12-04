@@ -1,0 +1,33 @@
+{
+  "id": "s78-rational-empirical-rank-amendment-v1",
+  "parent": "s78-exact-threshold-fixed-mixtures-v1",
+  "registration_revision": "ea469ebde1e1c08023643f6723400c042ac247a1",
+  "status": "Corrective arithmetic edition registered after seeing the original historical results and the existence of ties, before computing revised grades. No discovered weight selected.",
+  "original_freeze": {
+    "files": {
+      "forecasts.ndjson.gz": "e938f34eef4c144c09efa208d3a08ab6db03ec7477be95254c5c3a94570e6f77",
+      "ranks.ndjson.gz": "984d4608b733ccec16f128cf4e91883559b50e127370e6458e45ed0b223d7582",
+      "tickets.ndjson.gz": "9f08d73b25f63f10316250899e215f872b9810a0d4555eb0ed62c76d97e7791f"
+    },
+    "methods": 41,
+    "original_offers": 7653,
+    "registration": "9addd783b137d07e4c260ea1a1815d3e1000518850b93bd5a7a765701953970c",
+    "revision": "ea469ebde1e1c08023643f6723400c042ac247a1"
+  },
+  "original_public_files": {
+    "mixtures-pairs.json": "930f080caf69dfa570ec6dede7145151048aad86bd2af0ab82645454451d0c55",
+    "mixtures-panels.ndjson.gz": "2fc3bf34df0d8c9c5d46c51c47db58cde5974deaf5747bc4481af6ff64554ecc",
+    "mixtures-portfolios.json": "ec5d65bffa0344fe24761173a1a84c6ca0370b620a346bac85f06f5681c9bdef",
+    "mixtures-ranked.ndjson.gz": "24eae2f6b7e4970c54a28daab98b0af655b20810e1df62780ba36ea9af2ec792",
+    "mixtures-registration.json": "9addd783b137d07e4c260ea1a1815d3e1000518850b93bd5a7a765701953970c",
+    "mixtures-reliability.ndjson.gz": "e09406ee8cdbb43813ed8850db68fc06ae9313b2fb76f610fefb22163370e7d3",
+    "mixtures-summary.json": "d75d60b63edb2109a1c75f4be206e1f75893acef288cf69161fac7552cc091a9"
+  },
+  "source_hashes": {
+    "history.ndjson.gz": "703076bde1a0ba89dd95e99775a26220d0cce198153ea6fc3f0b15731252313a",
+    "schedule.ndjson.gz": "5e8a08e4f081471e8958a4a3b23665ae37003f7b93859185dc6a058a12e86059"
+  },
+  "affected": "The ten s78 fixed player/comparable-defense mixtures at all-earlier and eight calendar weeks and five weights. Recompute exact over/under/push counts from game-block donor sets on the original thresholds, then mix Fractions at rational weights. Require equality of active identities and successful mass checks against original floating law within 1e-11. Certify that all 76530 case-method directions match; abort if they do not. Compare integer numerator/denominator exactly for every ordering and bin or threshold membership; stable original case ID breaks true ties. Keep forecast, point and probability bytes and external, native, inherited and C-containing source scores as originally issued. A changed tie order is a distinct retrospective calculated edition, never a new original or prospective issue.",
+  "scope": "Retain all original pregrade forecasts, ranks, ticket memberships, graded public aggregates and their hashes in the owner-only archive. Compute a new price-free rank-score ledger, ranked lists, tickets and grade receipts; retain before/after grade changes including all capacity prefixes, coverage, confidence-bin moves, wins, losses, unknown/unfilled, all-hit lists and complete ticket memberships. Statistical side grades, point values and proper-scoring comparisons must be identical. Do not change the 77 or 78 prospective issues, rules, or deadlines.",
+  "verification": "Registered from a QA finding of last-bit floating tie sensitivity. Two independently implemented exact-reconstruction paths must agree on the ten weights' scores/order; rerun scientific tests and confirm actual public/owner output hashes. No digital signature, settlement, new training, or independent prospective superiority."
+}
