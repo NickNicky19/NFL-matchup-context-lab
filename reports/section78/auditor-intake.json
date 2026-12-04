@@ -1,0 +1,35 @@
+{
+  "schema": "section78-recipient-delivery-and-intake/1",
+  "observed_utc": "2026-12-04T04:33:08.144072+00:00",
+  "implementation": "b9850e2b6d7f7eb90124bc0dcdd901056da4fa2b",
+  "pages": "40d626eff61f0207ae55deadc440a381366b035b",
+  "verification": "e49ee939f6c008debd354b72b1db3ffd12b4a643",
+  "recipient_disposition": "PASS — Delivery and archive integrity",
+  "channel": {
+    "project": "NFL github",
+    "conversation": "Audit GitHub Website Progress"
+  },
+  "actual_opened_and_hashed": 6,
+  "recipient_matched_payloads": 215,
+  "missing_or_unexpected": 0,
+  "hash_or_size_mismatches": 0,
+  "archive_bytes": 274701296,
+  "archive_sha256": "d285cd8c0ca686efb4b4a076ed635d5993da99c607158dd5a16a5dd4f58edfd7",
+  "manifest_bytes": 34422,
+  "manifest_sha256": "8eaf9be01ada45036bf36aa2c82bdd11e6dbb6f4e3ae1a43cf18dda1f8b43a56",
+  "zip_file_entries": 216,
+  "detached_and_internal_documents_matched": 3,
+  "embedded_logs_independently_hashed": 39,
+  "case_scope": "Four prospective origins on 486 unique offer identities. Initial qualified outcome count zero.",
+  "requirement_comparison": "Recipient rehashed the preceding Section 77 matrix and compared its parsed history to the preserved Section 78 history. There are 297 prior plus 12 current requirement dispositions.",
+  "departmental_readbacks": "Website, A, B and C product acknowledgements remain separate.",
+  "independent_scientific_replay": "Pending. Recipient authenticated the recorded 622-test Codex physical replay. A recipient-executed full scientific replay and prospective validation require separate evidence.",
+  "detached_attachment_sha256": {
+    "NFL_LAB_SECTION78_CHECKPOINT.md": "8d637ee32a5aca4b9563aa94a415e0105bf5e60ceb020ec95d04b0417177fe6f",
+    "NFL_LAB_SECTION78_DEPLOYMENT_RECEIPT.json": "00b05e3f5088a89a86394a88cef95fa94011f331ffd9687a4bb521819c002440",
+    "NFL_LAB_SECTION78_OWNER_20261204.zip": "d285cd8c0ca686efb4b4a076ed635d5993da99c607158dd5a16a5dd4f58edfd7",
+    "NFL_LAB_SECTION78_PHYSICAL_REPLAY.json": "73d2e35f785dc23196bc7001583734f27a34737af659099a46089ab2a70231a1",
+    "NFL_LAB_SECTION78_REQUIREMENT_MATRIX.json": "23733593fb6f93300540e9f55189a3d077343b0f9e9bbf67e89f6743cf7e9c1d",
+    "NFL_LAB_SECTION78_SHA256SUMS.txt": "a6a0ea3bc0282597a535cff422162a880ddaab931629f06da743544fb89eda12"
+  }
+}
