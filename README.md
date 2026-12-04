@@ -51,3 +51,7 @@ The fourth audit grades the original historical forecasts on a separately reconc
 ## Player and defensive history against original prop thresholds
 
 Across 6,282 matched historical decisions, equal player and defensive weights scored 0.265262 binary Brier against neutral 0.250000. Prior-season history helped reception forecasts, while the original Website selections retained the stronger observed Under record. Four separately witnessed Week 13 issues preserve the future comparison. [Research, coverage and uncertainty](reports/section78/README.md) · [Window and matchup tables](https://nicknicky19.github.io/NFL-matchup-context-lab/#/history-length)
+
+## Exact-line selection and probability research
+
+The Website's common-mask Top 12 Unders went 56–24 while its Overs went 34–47. A fixed earlier-provider-error law scored 0.248945 binary Brier on 6,051 matched decisions, with uncertainty spanning the neutral reference. The Section 79 checkpoint separates original orders, point errors, probability reliability, capacity and prospective confirmation. [Research and independent checks](reports/section79/README.md) · [Scientific leaderboard](https://nicknicky19.github.io/NFL-matchup-context-lab/#/leaderboard)

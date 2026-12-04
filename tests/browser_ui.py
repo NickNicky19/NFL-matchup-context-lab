@@ -236,6 +236,43 @@ def check_scientific_leaderboard(page,url):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
 
 
+def check_selection_research(page, url, screenshot=None):
+    page.goto(url+'#/leaderboard?dataset=pick_capacity')
+    chart=page.get_by_role('figure',name='Selection outcomes by requested slot')
+    expect(chart).to_be_visible()
+    expect(page.locator('[data-filter=mask]')).to_have_value('common-all')
+    expect(chart).to_contain_text('29 wins in 41 decided selections')
+    if screenshot:
+        page.screenshot(path=screenshot)
+    set_filter(page,'capacity','12')
+    expect(chart).to_contain_text('56 wins in 80 decided selections')
+    set_filter(page,'method','saved-website-frozen')
+    selected_records(page,1)
+    page.locator('#q').fill('saved-website-frozen')
+    page.locator('[data-sort=wins]').click()
+    expect(page.locator('th[aria-sort=ascending]')).to_contain_text('Wins')
+    with page.expect_download() as dl:
+        page.get_by_role('button',name='Export results').click()
+    data=json.loads(Path(dl.value.path()).read_text())
+    assert data['dataset']=='pick_capacity' and len(data['records'])==1
+    row=data['records'][0]
+    assert (row['wins'],row['losses'],row['side'],row['capacity'])==(56,24,'under',12)
+    assert all(len(p['sha256'])==64 for p in data['partitions'])
+    page.get_by_role('link',name='Matched prior-season selections').click()
+    selected_records(page,2)
+    expect(page.locator('#table-wrap tbody')).to_contain_text('1,484')
+    for label,table in [('Native Website orders','pick_native'),
+                        ('Projection and line gaps','pick_margin'),
+                        ('Provider error distributions','pick_bias'),
+                        ('Confidence reliability','pick_confidence'),
+                        ('Prospective confirmation','pick_confirmation')]:
+        page.get_by_role('link',name=label,exact=True).click()
+        expect(page.locator('#dataset-select')).to_have_value(table)
+        expect(page.locator('#table-wrap tbody tr').first).to_be_visible()
+    expect(page.locator('#table-wrap tbody')).to_contain_text('Registered for Week 14')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
+
 def check_extended_windows(page, url, screenshot=None):
     page.goto(url+'#/history-length?dataset=history_interactions')
     matrix=page.get_by_role('region',name='Window comparison matrix')
@@ -573,6 +610,7 @@ def run(args):
         check_selection_members(page,url)
         check_audit_diagrams(page,url)
         check_scientific_leaderboard(page,url)
+        check_selection_research(page,url,args.screenshots/'selection-desktop.png' if args.screenshots else None)
         check_history_length(page,url,args.screenshots/'windows-desktop.png' if args.screenshots else None)
         check_extended_windows(page,url,args.screenshots/'extended-history-desktop.png' if args.screenshots else None)
         check_sequence_rankings(page,url,args.screenshots/'rankings-desktop.png' if args.screenshots else None)
@@ -602,6 +640,7 @@ def run(args):
                 check_selection_members(page,url)
                 check_audit_diagrams(page,url)
                 check_scientific_leaderboard(page,url)
+                check_selection_research(page,url,args.screenshots/'selection-mobile.png' if args.screenshots else None)
                 check_history_length(page,url,args.screenshots/'windows-mobile.png' if args.screenshots else None)
                 check_extended_windows(page,url,args.screenshots/'extended-history-mobile.png' if args.screenshots else None)
                 check_sequence_rankings(page,url,args.screenshots/'rankings-mobile.png' if args.screenshots else None)

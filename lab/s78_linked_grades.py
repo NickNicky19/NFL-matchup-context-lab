@@ -219,9 +219,23 @@ def evaluate(rows, lists, parent, labels, arms, contrasts):
     return dict(ordinary=panels, lists=scored, paired=matched)
 
 
-def run(source, model, ledger, output, *, live=False):
+def run(source, model, ledger, output, *, live=False, current_parent=False):
     public = primary.REPORT
-    if live:
+    if live and current_parent:
+        raise ValueError("Choose one authenticated primary intake")
+    if current_parent:
+        public_path = public / "forward-issue.json"
+        witness_path = public / "forward-witness.json"
+        primary_grade.authenticate_documents(public_path, witness_path)
+        _, pp, _ = primary.verified_issue(source / "issued.json.gz", public_path, witness_path)
+        with s77_grade.locked_folder(ledger / "grades"):
+            _, parent, pending = s77_grade.reopen(ledger / "grades", issue_sha=digest(pp), input_sha=pp["private_packet_sha256"])
+        if not parent or pending:
+            raise ValueError("Incomplete primary grade ledger")
+        intake = primary_grade.intake.previous_source(ledger)
+        if not intake or intake["revision"] != parent["source_revision"] or intake["assets"] != parent["source_assets"]:
+            raise ValueError("Primary grade differs from its authenticated canonical intake")
+    elif live:
         parent = primary_grade.run(
             source / "issued.json.gz",
             public / "forward-issue.json",

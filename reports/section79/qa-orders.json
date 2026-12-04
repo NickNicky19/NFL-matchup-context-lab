@@ -1,0 +1,59 @@
+{
+  "matched_random_mean_wins": {
+    "over": {
+      "1": 3.58984375,
+      "3": 10.578125,
+      "6": 21.0546875,
+      "12": 42.20703125,
+      "20": 70.23828125
+    },
+    "under": {
+      "1": 3.9609375,
+      "3": 11.56640625,
+      "6": 23.265625,
+      "12": 46.35546875,
+      "20": 77.3828125
+    }
+  },
+  "orders": 22216,
+  "original_broad_orders": 624,
+  "pooled_capacity_grades": 24993,
+  "rank_keys": 174714,
+  "scope": "All exact Section 79 selection-factorial list orders and statistical grades in the frozen frame. No retrospective quote clocks or venue settlement.",
+  "source_multiplier_common": 3212,
+  "supported_by_arm": {
+    "all-p000": 6526,
+    "all-p050": 6404,
+    "all-p075": 6404,
+    "all-p100": 7177,
+    "c08-p075": 3884,
+    "carry-current": 6857,
+    "carry-prior1": 6187,
+    "earlier-prevalence": 7350,
+    "gate-C-agreement": 1696,
+    "gate-point-agreement": 6270,
+    "gate-prior-agreement": 3203,
+    "gate-snap-stability": 3655,
+    "gate-support-agreement": 1367,
+    "gate-window-agreement": 1932,
+    "original-website-selection": 192,
+    "saved-c-0_cal": 2301,
+    "saved-c-1_cal": 2301,
+    "saved-full-decimal": 7647,
+    "saved-full-proportional": 7647,
+    "saved-full-unscaled": 7647,
+    "saved-half-decimal": 7647,
+    "saved-half-proportional": 7647,
+    "saved-half-unscaled": 7647,
+    "saved-raw-decimal": 7647,
+    "saved-raw-proportional": 7647,
+    "saved-raw-unscaled": 7647,
+    "saved-support-aware-partially-identified-decimal": 1573,
+    "saved-website-decimal": 7653,
+    "saved-website-proportional": 7653,
+    "saved-website-unscaled": 7653,
+    "window-all-league": 7653
+  },
+  "verified_random_seeds": 256,
+  "weekly_capacity_grades": 199944
+}

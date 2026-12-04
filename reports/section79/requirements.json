@@ -1,0 +1,147 @@
+{
+  "schema": "s79-append-only-requirements/1",
+  "prior_requirements": 309,
+  "owner_prior_complete_sha256": "23733593fb6f93300540e9f55189a3d077343b0f9e9bbf67e89f6743cf7e9c1d",
+  "total_requirements": 321,
+  "section79": [
+    {
+      "id": "79.1",
+      "status": "PASS",
+      "requirement": "Reconstruct scoped Website selector, clocks, ranks and composition",
+      "evidence": [
+        "reports/section79/selection-native.json",
+        "reports/section79/selection-registration.json",
+        "reports/section79/selection-attribution.json"
+      ],
+      "limitation": "All 192 positions replayed. Archived terms have no independent original quote clock. The eight source-issued weekly editions and reconstructed common ranks retain separate identities."
+    },
+    {
+      "id": "79.2",
+      "status": "PARTIAL",
+      "requirement": "Explain Under and Over results using same-case controls",
+      "evidence": [
+        "reports/section79/margin-findings.md",
+        "reports/section79/selection-random.json",
+        "reports/section79/margin-results.json"
+      ],
+      "limitation": "The exact margin, side prevalence, category composition, realized workload and random-order controls are measured. Causal attribution to injury, pricing or the adjustment cannot be established from these weeks."
+    },
+    {
+      "id": "79.3",
+      "status": "PASS",
+      "requirement": "Separate numerical, side, rank and whole-list objectives on compatible masks",
+      "evidence": [
+        "reports/section79/selection-summary.json",
+        "reports/section79/selection-capacity.ndjson.gz",
+        "reports/section79/residual-ranks.json"
+      ],
+      "limitation": "Lists preserve missing cases, unfilled slots, and repeated weeks. B native products at incompatible horizons and private C v2 are unavailable."
+    },
+    {
+      "id": "79.4",
+      "status": "PASS",
+      "requirement": "Evaluate bounded earlier provider residual probability laws",
+      "evidence": [
+        "reports/section79/residual-registration.json",
+        "reports/section79/residual-results.json",
+        "reports/section79/residual.md",
+        "reports/section79/qa-probabilities.json"
+      ],
+      "limitation": "Six fixed methods and strong matched controls. Prior-season provider residuals at matching horizons are unavailable."
+    },
+    {
+      "id": "79.5",
+      "status": "PASS",
+      "requirement": "Diagnose overconfidence and test fixed shrinkage controls",
+      "evidence": [
+        "reports/section79/confidence-findings.md",
+        "reports/section79/confidence-results.json",
+        "reports/section79/qa-probabilities.json"
+      ],
+      "limitation": "Effective support and overlap are measurable. Injury, role drift and distribution shift remain possible mechanisms without causal identification. Market no-vig references lack a qualified source."
+    },
+    {
+      "id": "79.6",
+      "status": "PARTIAL",
+      "requirement": "Validate selective accuracy at fixed requested capacities",
+      "evidence": [
+        "reports/section79/selection-registration.json",
+        "reports/section79/selection-capacity.ndjson.gz",
+        "reports/section79/selection-random.json"
+      ],
+      "limitation": "Nine capacities, both sides and mixed, exact orders with abstentions. Seven exposed active weeks, and no separately qualified private model agreement or venue-settled high-confidence product."
+    },
+    {
+      "id": "79.7",
+      "status": "PARTIAL",
+      "requirement": "Report all twelve categories and qualify remaining target contracts",
+      "evidence": [
+        "reports/section79/assets-and-targets.json",
+        "reports/section79/residual-results.json"
+      ],
+      "limitation": "Ten exact-line categories qualified. The current edition has zero ordinary two-sided anytime-TD or chart-PPR offers; native TD events and candidate fantasy components do not complete these contracts."
+    },
+    {
+      "id": "79.8",
+      "status": "PARTIAL",
+      "requirement": "Continue 459 window designs and prior-season research through later weeks",
+      "evidence": [
+        "reports/section79/forward-current.json",
+        "reports/section79/forward-registration.json",
+        "reports/section79/../section78/carryover-findings.md"
+      ],
+      "limitation": "Reopened and regraded W13; W14 board has not arrived. A successful later fully witnessed issue, hosted private grading and eligible future grades remain open."
+    },
+    {
+      "id": "79.9",
+      "status": "PASS",
+      "requirement": "Review existing assets and submit one bounded fit proposal",
+      "evidence": [
+        "reports/section79/assets-and-targets.json",
+        "reports/section79/fit-request.json"
+      ],
+      "limitation": "17 public files reopened. Lab issue #1 requests a separate C nonduplication decision. One conditional fit proposed, zero fitted models executed."
+    },
+    {
+      "id": "79.10",
+      "status": "PASS",
+      "requirement": "Challenge chronology, exact orders, support and original editions",
+      "evidence": [
+        "reports/section79/qa-protocol.json",
+        "reports/section79/qa-source.json",
+        "reports/section79/qa-probabilities.json",
+        "reports/section79/qa-orders.json"
+      ],
+      "limitation": "Independent Codex reference implementation and integrated tests. Recipient-owned archive and scientific acceptance are separate receipts."
+    },
+    {
+      "id": "79.11",
+      "status": "PARTIAL",
+      "requirement": "Preserve five overlapping W13 issues and prospectively register fixed confirmation",
+      "evidence": [
+        "reports/section79/forward-registration.json",
+        "reports/section79/forward-current.json"
+      ],
+      "limitation": "All five issues have the same 486 offers. No eligible final at readback. Two primary endpoints publicly registered ahead of W14. Minimum eight observed weeks exceeds W14\u201318 alone."
+    },
+    {
+      "id": "79.12",
+      "status": "PARTIAL",
+      "requirement": "Publish research views, verify operations and private grading",
+      "evidence": [
+        "reports/section79/operational-readback.json",
+        "reports/section79/forward-current.json",
+        "reports/section79/../../site/data/section79/index.json"
+      ],
+      "limitation": "Genuine expanded schedule verified and owner-local grading run. Private hosted secret provisioning returned HTTP 403. Separately witnessed source and site evidence required for each new release."
+    }
+  ],
+  "prior_overlay": [
+    {
+      "id": "78.11",
+      "status": "PARTIAL",
+      "evidence": "reports/section79/operational-readback.json",
+      "detail": "Expanded scheduled run and independent verifier passed. Hosted private grading still lacks secret provisioning. Original status preserved."
+    }
+  ]
+}

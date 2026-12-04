@@ -60,6 +60,8 @@ STATISTICAL_PROJECTIONS = {
         '2fc3bf34df0d8c9c5d46c51c47db58cde5974deaf5747bc4481af6ff64554ecc',
     ROOT/'reports/section78/mixtures-ranked.ndjson.gz':
         '7c0ad7665d3bb5dd525b5f457b371d2cd367162d36a7817dd4caa5dc09409f3a',
+    ROOT/'reports/section79/selection-capacity.ndjson.gz':
+        '25eed65264961110610f0f717c746113f9799a48a70db3a5fb144a7f631ccc90',
     ROOT/'reports/section78/mixtures-reliability.ndjson.gz':
         'e57b871c1e440bddd0249a338674db4ec7ed60ac7d4ee10ebf3732e7a13368cb',
 }

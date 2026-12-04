@@ -1,0 +1,152 @@
+{
+  "confidence": {
+    "cases": 7653,
+    "distributions": {
+      "block_shrink4": 6401,
+      "combined_shrink": 6401,
+      "defense": 6401,
+      "defense_shrink": 6401,
+      "earlier_category": 6401,
+      "half_neutral": 6401,
+      "league": 6401,
+      "neutral": 6401,
+      "p75": 6401,
+      "player": 6401,
+      "player_shrink": 6401
+    },
+    "proper_scores": {
+      "block_shrink4": {
+        "brier": 0.2575134612668776,
+        "infinite_log_loss": false,
+        "log_loss": 0.7094601915865595,
+        "n": 6282
+      },
+      "combined_shrink": {
+        "brier": 0.26834906395995645,
+        "infinite_log_loss": false,
+        "log_loss": 0.7372384977702848,
+        "n": 6282
+      },
+      "defense": {
+        "brier": 0.2997819042736527,
+        "infinite_log_loss": true,
+        "log_loss": null,
+        "n": 6282
+      },
+      "defense_shrink": {
+        "brier": 0.29199482998720944,
+        "infinite_log_loss": false,
+        "log_loss": 0.8137016279819257,
+        "n": 6282
+      },
+      "earlier_category": {
+        "brier": 0.24918409629038127,
+        "infinite_log_loss": false,
+        "log_loss": 0.6915165294393335,
+        "n": 6282
+      },
+      "half_neutral": {
+        "brier": 0.2529608404396543,
+        "infinite_log_loss": false,
+        "log_loss": 0.6993611361015577,
+        "n": 6282
+      },
+      "league": {
+        "brier": 0.2910373557734733,
+        "infinite_log_loss": false,
+        "log_loss": 0.8104677533120135,
+        "n": 6282
+      },
+      "neutral": {
+        "brier": 0.25,
+        "infinite_log_loss": false,
+        "log_loss": 0.6931471805599453,
+        "n": 6282
+      },
+      "p75": {
+        "brier": 0.2677624883700492,
+        "infinite_log_loss": true,
+        "log_loss": null,
+        "n": 6282
+      },
+      "player": {
+        "brier": 0.2834360059537299,
+        "infinite_log_loss": true,
+        "log_loss": null,
+        "n": 6282
+      },
+      "player_shrink": {
+        "brier": 0.26496712317833415,
+        "infinite_log_loss": false,
+        "log_loss": 0.728477830335572,
+        "n": 6282
+      }
+    },
+    "terms_with_common_support": 6401
+  },
+  "frozen_sha256": {
+    "confidence": "6ed79f0697e5d083ec88177f69661044e4f0ceb3122ec96d4a14d8f8114b0104",
+    "donors": "5b77e437eaf6034a2dbc9fa3974440d330ef606cf608e6b2d802696006ee63e3",
+    "residual": "229282e73b2a7452bf310da055ae2a28d4d9b3975857975088674079b17ca42e"
+  },
+  "residual": {
+    "all_case_keys": 7653,
+    "arithmetic_sample_cases": 246,
+    "exact_distributions_recomputed": {
+      "earlier-category-prevalence": 189,
+      "s79-category-residual-v1": 189,
+      "s79-local-residual-half-v1": 189,
+      "s79-local-residual-v1": 189,
+      "s79-person-residual-v1": 189,
+      "s79-residual-history-blend-v1": 157,
+      "s79-robust-residual-v1": 189
+    },
+    "proper_scores": {
+      "s79-category-residual-v1": {
+        "brier": 0.25747626689367514,
+        "log_loss": 0.7104691384183721,
+        "n": 6720
+      },
+      "s79-local-residual-half-v1": {
+        "brier": 0.24995642161138304,
+        "log_loss": 0.6931204217595031,
+        "n": 6720
+      },
+      "s79-local-residual-v1": {
+        "brier": 0.2568177725322981,
+        "log_loss": 0.7088957107245739,
+        "n": 6720
+      },
+      "s79-person-residual-v1": {
+        "brier": 0.2601424133780563,
+        "log_loss": 0.715837912110085,
+        "n": 6720
+      },
+      "s79-residual-history-blend-v1": {
+        "brier": 0.24918996171307406,
+        "log_loss": 0.6915663431922693,
+        "n": 6051
+      },
+      "s79-robust-residual-v1": {
+        "brier": 0.2570570865183757,
+        "log_loss": 0.709288453533598,
+        "n": 6720
+      }
+    },
+    "qualified_unique_donors": 3847,
+    "sample": "First three stable offer IDs per week/category/literal-point availability before inspecting grades",
+    "support": {
+      "s79-category-residual-v1": 6975,
+      "s79-local-residual-half-v1": 6975,
+      "s79-local-residual-v1": 6975,
+      "s79-person-residual-v1": 6975,
+      "s79-residual-history-blend-v1": 6169,
+      "s79-robust-residual-v1": 6975
+    }
+  },
+  "residual_ranks": {
+    "pooled_capacity_aggregates": 12636,
+    "rational_nonempty_orders": 7004
+  },
+  "review": "Codex independent reference. All retrospective. The private ZIP supports recipient replay."
+}
