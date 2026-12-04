@@ -1,0 +1,1077 @@
+{
+  "schema": "nfl-lab-section77-release-verification/1",
+  "recorded_at": "2026-12-04T02:48:48.076767+00:00",
+  "repository": "NickNicky19/NFL-matchup-context-lab",
+  "branch": "main",
+  "accepted_predecessor": "167256f8b78b7af4e736a30f0e949db4900cc760",
+  "implementation": "8e8de505c34e6a7df041d3ae8b6e0fcaaf502ab2",
+  "forecast_commit": "9c09a53ebfbedd19939b8893729297edeec1170b",
+  "first_scientific_implementation": "1367eac34a291f0cba8cc69fb05fc91b8d26fffa",
+  "writer": {
+    "id": 47253312728,
+    "event": "push",
+    "head_sha": "8e8de505c34e6a7df041d3ae8b6e0fcaaf502ab2",
+    "run_attempt": 1,
+    "created_at": "2026-12-04T02:39:45Z",
+    "run_started_at": "2026-12-04T02:39:45Z",
+    "updated_at": "2026-12-04T02:42:17Z",
+    "conclusion": "success",
+    "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47253312728"
+  },
+  "jobs": [
+    {
+      "id": 144774344956,
+      "conclusion": "success",
+      "started_at": "2026-12-04T02:39:57Z",
+      "completed_at": "2026-12-04T02:42:16Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned workbook and scientific test dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Offline contracts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Refresh from the verified producer and preserve the first capture",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Capture upcoming venue weather at its own observation time",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Check registered current-season roster, snap and participation sources",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Grade the frozen statistical threshold cohort after authenticated finals",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Install official credited-play reader",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Update official first-five, receiving maxima and period rankings",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Grade the frozen team play distribution from independent final revisions",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Prepare the first qualified successor week using the verified producer",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Independently timestamp the complete weekly research issue on GitHub",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Read back the independent artifact hash, scope, deadline and exact forecast contents",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Grade and publish only original, witnessed weekly play products",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Update source-specific operational clocks",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Check each dataset, Pages subpath, mobile widths and browser interactions",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify publication and persist only research outputs",
+          "conclusion": "success"
+        },
+        {
+          "name": "Publish the site-only branch and verify GitHub Pages",
+          "conclusion": "success"
+        },
+        {
+          "name": "Surface degraded upstream health after publishing retained research",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "pages_commit": "c5e4948b04ed4d86d7ec971fa60ac0363e6e95fa",
+  "site_tree": "2ad929bc0eb0a74d9967bb991129951808225e6e",
+  "pages_tree": "2ad929bc0eb0a74d9967bb991129951808225e6e",
+  "build": {
+    "status": "built",
+    "commit": "c5e4948b04ed4d86d7ec971fa60ac0363e6e95fa",
+    "created_at": "2026-12-04T02:41:40Z",
+    "updated_at": "2026-12-04T02:42:11Z",
+    "duration": 31239
+  },
+  "live_readbacks": [
+    {
+      "path": "index.html",
+      "bytes": 2677,
+      "date_headers": {
+        "Date": "Fri, 04 Dec 2026 02:48:46 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "ETag": "\"6b122882-a75\"",
+        "Last-Modified": "Fri, 04 Dec 2026 02:42:10 GMT"
+      },
+      "sha256": "2b36c51562193253bf57f9c92238c402a4967de547e37bf7790498089b07ce95"
+    },
+    {
+      "path": "app.js",
+      "bytes": 54383,
+      "date_headers": {
+        "Date": "Fri, 04 Dec 2026 02:48:46 GMT",
+        "Content-Type": "application/javascript; charset=utf-8",
+        "ETag": "\"6b122882-d46f\"",
+        "Last-Modified": "Fri, 04 Dec 2026 02:42:10 GMT"
+      },
+      "sha256": "968913d05d9acad27e5c02b705ab2424fb3bdeac2c25a88abb333f3575cc2124"
+    },
+    {
+      "path": "history-length.js",
+      "bytes": 6122,
+      "date_headers": {
+        "Date": "Fri, 04 Dec 2026 02:48:46 GMT",
+        "Content-Type": "application/javascript; charset=utf-8",
+        "ETag": "\"6b122882-17ea\"",
+        "Last-Modified": "Fri, 04 Dec 2026 02:42:10 GMT"
+      },
+      "sha256": "c72ad10a9454e55477da146da89990906ade97bd04386b0edccacf621452b230"
+    },
+    {
+      "path": "private-matchups.html",
+      "bytes": 5629,
+      "date_headers": {
+        "Date": "Fri, 04 Dec 2026 02:48:46 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "ETag": "\"6b122882-15fd\"",
+        "Last-Modified": "Fri, 04 Dec 2026 02:42:10 GMT"
+      },
+      "sha256": "f87f072630ad18e4953a7e555d92a1c8e0441bf3028d7fd75f24e144300cc7f7"
+    },
+    {
+      "path": "private-matchups.js",
+      "bytes": 11525,
+      "date_headers": {
+        "Date": "Fri, 04 Dec 2026 02:48:46 GMT",
+        "Content-Type": "application/javascript; charset=utf-8",
+        "ETag": "\"6b122882-2d05\"",
+        "Last-Modified": "Fri, 04 Dec 2026 02:42:10 GMT"
+      },
+      "sha256": "30063595af41e9f9a4292a20f1af3cda0f75eac6bbfb3774d952866af01df8d4"
+    },
+    {
+      "path": "data/status.json",
+      "bytes": 20236,
+      "date_headers": {
+        "Date": "Fri, 04 Dec 2026 02:48:46 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "ETag": "\"6b122882-4f0c\"",
+        "Last-Modified": "Fri, 04 Dec 2026 02:42:10 GMT"
+      },
+      "sha256": "f0acefefabfc209faa67c64fa395de39b9be588b5f8d70a52ca1edefea1ff4f2"
+    },
+    {
+      "path": "data/section77/index.json",
+      "bytes": 1440419,
+      "date_headers": {
+        "Date": "Fri, 04 Dec 2026 02:48:46 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "ETag": "\"6b122882-15faa3\"",
+        "Last-Modified": "Fri, 04 Dec 2026 02:42:10 GMT"
+      },
+      "sha256": "d6952dbef9f0f19858cd65c23547c186b14bd123d008f96f0048786d310e5320"
+    },
+    {
+      "path": "data/section77/window_leaders/2025-pooled-001.json",
+      "bytes": 839,
+      "date_headers": {
+        "Date": "Fri, 04 Dec 2026 02:48:46 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "ETag": "\"6b122882-347\"",
+        "Last-Modified": "Fri, 04 Dec 2026 02:42:10 GMT"
+      },
+      "sha256": "72949dc6038a56a5b7a6917037dfbe3eaa8258b511c90638833a4f3a9c3b9060"
+    },
+    {
+      "path": "data/section77/window_bands/2026-pooled-001.json",
+      "bytes": 129925,
+      "date_headers": {
+        "Date": "Fri, 04 Dec 2026 02:48:47 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "ETag": "\"6b122882-1fb85\"",
+        "Last-Modified": "Fri, 04 Dec 2026 02:42:10 GMT"
+      },
+      "sha256": "e0f727019c4f7f83ec955071351a2e68d2ef656101887dfb44f059f86aa617e6"
+    },
+    {
+      "path": "data/section77/window_points/2026-pooled-001.json",
+      "bytes": 295892,
+      "date_headers": {
+        "Date": "Fri, 04 Dec 2026 02:48:47 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "ETag": "\"6b122882-483d4\"",
+        "Last-Modified": "Fri, 04 Dec 2026 02:42:10 GMT"
+      },
+      "sha256": "047eb682cbf66096f286db3a006b9844cefeec451dc4b13a06cc667a54ae32d9"
+    },
+    {
+      "path": "data/section77/window_scores/2026-pooled-001.json",
+      "bytes": 363247,
+      "date_headers": {
+        "Date": "Fri, 04 Dec 2026 02:48:47 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "ETag": "\"6b122882-58aef\"",
+        "Last-Modified": "Fri, 04 Dec 2026 02:42:10 GMT"
+      },
+      "sha256": "aba2b4d77272844f2dbf402d67011fd4e1ea149da0187dbcba84c03f9cb4da31"
+    },
+    {
+      "path": "data/section77/window_confidence/2026-pooled-001.json",
+      "bytes": 259582,
+      "date_headers": {
+        "Date": "Fri, 04 Dec 2026 02:48:47 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "ETag": "\"6b122882-3f5fe\"",
+        "Last-Modified": "Fri, 04 Dec 2026 02:42:10 GMT"
+      },
+      "sha256": "d9a41be6e334c32e35872e28b24a42ff63fe3d2a160397242aa766e3b31ca6a9"
+    },
+    {
+      "path": "data/section77/window_paired/2026-pooled-001.json",
+      "bytes": 336672,
+      "date_headers": {
+        "Date": "Fri, 04 Dec 2026 02:48:47 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "ETag": "\"6b122882-52320\"",
+        "Last-Modified": "Fri, 04 Dec 2026 02:42:10 GMT"
+      },
+      "sha256": "4ddcddff501d2bc11efa4632f2e6e357a11c73dc7ac7924537d686df72cea0a0"
+    },
+    {
+      "path": "data/section77/window_support/2026-pooled-001.json",
+      "bytes": 113624,
+      "date_headers": {
+        "Date": "Fri, 04 Dec 2026 02:48:47 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "ETag": "\"6b122882-1bbd8\"",
+        "Last-Modified": "Fri, 04 Dec 2026 02:42:10 GMT"
+      },
+      "sha256": "4430054de027613a5112782030b64c3fa8fa4ab932341cc74bf216c6ca09254a"
+    },
+    {
+      "path": "data/section77/window_ranked/2026-pooled-001.json",
+      "bytes": 141,
+      "date_headers": {
+        "Date": "Fri, 04 Dec 2026 02:48:47 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "ETag": "\"6b122882-8d\"",
+        "Last-Modified": "Fri, 04 Dec 2026 02:42:10 GMT"
+      },
+      "sha256": "1d2987f3763b5d42da8c864440757f7e8a7e335b7385df49d82e6fc5a097d2a3"
+    },
+    {
+      "path": "data/section77/window_portfolios/2026-pooled-001.json",
+      "bytes": 508442,
+      "date_headers": {
+        "Date": "Fri, 04 Dec 2026 02:48:47 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "ETag": "\"6b122882-7c21a\"",
+        "Last-Modified": "Fri, 04 Dec 2026 02:42:10 GMT"
+      },
+      "sha256": "5b8512751fcec4da997d745845785b73c49124b98968ad9527ccc34951b761af"
+    },
+    {
+      "path": "data/section77/window_portfolio_pairs/2026-pooled-001.json",
+      "bytes": 37295,
+      "date_headers": {
+        "Date": "Fri, 04 Dec 2026 02:48:47 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "ETag": "\"6b122882-91af\"",
+        "Last-Modified": "Fri, 04 Dec 2026 02:42:10 GMT"
+      },
+      "sha256": "024f52d78c469787e9dd772b8022f6fb7fc60121ba769bed6b12758f7dd6873a"
+    },
+    {
+      "path": "data/section77/window_expanded/2025-pooled-001.json",
+      "bytes": 462939,
+      "date_headers": {
+        "Date": "Fri, 04 Dec 2026 02:48:47 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "ETag": "\"6b122882-7105b\"",
+        "Last-Modified": "Fri, 04 Dec 2026 02:42:10 GMT"
+      },
+      "sha256": "e013c45dd9b0fc99a3b548f33bed20113a22660b19549e42b0b6bf9d2a4e92e0"
+    },
+    {
+      "path": "data/section77/window_expanded_scores/2025-pooled-001.json",
+      "bytes": 11677,
+      "date_headers": {
+        "Date": "Fri, 04 Dec 2026 02:48:47 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "ETag": "\"6b122882-2d9d\"",
+        "Last-Modified": "Fri, 04 Dec 2026 02:42:10 GMT"
+      },
+      "sha256": "92ed49ed7e12faf66416c3ba83738133106a595212a7c134029d6d5b1fa532b8"
+    },
+    {
+      "path": "data/section77/window_forecasts/2026-w13-001.json",
+      "bytes": 5,
+      "date_headers": {
+        "Date": "Fri, 04 Dec 2026 02:48:47 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "ETag": "\"6b122882-5\"",
+        "Last-Modified": "Fri, 04 Dec 2026 02:42:10 GMT"
+      },
+      "sha256": "a930ec39e7339fde7af6a7f1009d621c595aab52ec9324dde1e8387212ae64aa"
+    },
+    {
+      "path": "data/section77/window_qualification/2026-pooled-001.json",
+      "bytes": 1716,
+      "date_headers": {
+        "Date": "Fri, 04 Dec 2026 02:48:48 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "ETag": "\"6b122882-6b4\"",
+        "Last-Modified": "Fri, 04 Dec 2026 02:42:10 GMT"
+      },
+      "sha256": "94ee34e43d1cc10ce2a0eb4a51b299b6aba453bbe2a9f4047a9d9f9a82091bd1"
+    }
+  ],
+  "publication_check": {
+    "files": 3075,
+    "packs": 31,
+    "board_revision": "8534e47038645f9deb832c01528f2f48de4c3546",
+    "sha256": "1463c48d3de0a2fb625df0edaf84b6d413e55edac5875be82b84c387abcfab64"
+  },
+  "public_files_in_served_tree": 3075,
+  "tests": {
+    "count": 560,
+    "status": "passed",
+    "sha256": "59fc894b97b5664427ef3bd03b5fc53d71988047ed58210613b257b784643594",
+    "runtime": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "independent_chatgpt_replay": "Pending"
+  },
+  "browser": {
+    "actual_board_forecasts": 1493,
+    "browser": "Chromium",
+    "browser_log_sha256": "805c57e170e7c40b7fb73d75cd350c78c5a4dbd3cea85ef99502766daf5cfae0",
+    "browser_version": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+    "checked_utc": "2026-12-04T02:46:44.699794+00:00",
+    "checks": [
+      "source-matched dimensions and sample sizes",
+      "ordered selection and first-six membership",
+      "category and issuance evidence lanes",
+      "history length, recency, matchup and portfolio filters",
+      "four window choices and matched evidence charts",
+      "individual and defense rankings",
+      "player and team evidence links",
+      "ascending and descending numeric sort",
+      "search, paging and downloadable filtered results",
+      "desktop and mobile bounds and navigation",
+      "confidence bins, empty evidence and interval coordinates"
+    ],
+    "exit_code": 0,
+    "manifest_datasets": 190,
+    "operation": "Live HTTPS response bodies authenticated against the system CA and rendered by Chromium using Playwright",
+    "owner_reader": {
+      "cases": 486,
+      "network_requests_after_local_packet": 0,
+      "neutralized_tamper": true,
+      "offline_after_load": true,
+      "persistent_storage_keys": 0,
+      "receipt_sha256": "5f3be5d197509d40d765c0b9b40b110f0f5f87c06533c7c6e12de50caefc39a0",
+      "source_bytes_verified": {
+        "private-matchups.html": "f87f072630ad18e4953a7e555d92a1c8e0441bf3028d7fd75f24e144300cc7f7",
+        "private-matchups.js": "30063595af41e9f9a4292a20f1af3cda0f75eac6bbfb3774d952866af01df8d4"
+      },
+      "windows": 4
+    },
+    "pages_commit": "c5e4948b04ed4d86d7ec971fa60ac0363e6e95fa",
+    "pages_site_tree": "2ad929bc0eb0a74d9967bb991129951808225e6e",
+    "public_screenshot_sha256": {
+      "dashboard-desktop.png": "8b98b5483fd75e51d3055c0297348496261be022220f763616894ca637ef794e",
+      "dashboard-mobile.png": "d5514201cd95c1b4f28acda8c963ecab131e58560e2cc37fd7a0735c35628be1",
+      "defense-mobile.png": "fb93f6b1ac390eddb5f0aa3d1ceb1633417b76b96dbfed7ce2f23998c6b525fe",
+      "players-desktop.png": "45f7d117a8cc8452bb3815ea2e6da757073ec7c4442ad8e0e36f79055a8695c0",
+      "rankings-desktop.png": "2e852f52dc4c07c42aeaf0abf58b5773c483e610731a32ec8d77b185e7a1ef89",
+      "rankings-mobile.png": "9b8346a2cfa74536b6827dce50bab5e4006a9cee76cfa2cb24d971c908ed4bcb",
+      "reliability-mobile.png": "31fa06136af9be9216cabf6feb1fe44ff884142ae25148de270e95f072348236",
+      "windows-desktop-chart.png": "28fee7e286d736168fb64e996a89aa3d955a071c1a7642bfc1aefb170a6f5fff",
+      "windows-desktop.png": "7328fe407960e6ced5a575c96265fcb6502564c579bd309c0fc5e4cbc2e7ae62",
+      "windows-mobile-chart.png": "67dec2d07f838e3d5a5be6a89dde7066001be0401109792001b92609c8176c50",
+      "windows-mobile.png": "61c34bf47bc52abb18cda39e28ed533633abfcf8e22e8835ba60dd8c72c3e1bc"
+    },
+    "real_shared_chrome_verified_route": "#/history-length?comparison=Identical+scored+directions&dataset=window_bands&origin=original_preslate&reference=player_direction&sort=side&week=%7E",
+    "registered_tables": 191,
+    "schema": "section77-cumulative-hosted-browser/1",
+    "season": 2026,
+    "sections": 22,
+    "site": "https://nicknicky19.github.io/NFL-matchup-context-lab/",
+    "source_commit": "8e8de505c34e6a7df041d3ae8b6e0fcaaf502ab2",
+    "status": "Passed",
+    "test_source": "tests/browser_ui.py",
+    "test_source_sha256": "10ffa5e3971e6f6c0b0909a9fa88ad5f68bcf1309ea29dbaa8652080410d75ae",
+    "verified_at": "2026-12-04T02:46:44.699794+00:00",
+    "viewports_px": [
+      [
+        1440,
+        1050
+      ],
+      [
+        320,
+        844
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        768,
+        844
+      ]
+    ],
+    "week": 13
+  },
+  "hosted_entire_tree": {
+    "after": {
+      "build": {
+        "commit": "c5e4948b04ed4d86d7ec971fa60ac0363e6e95fa",
+        "created_at": "2026-12-04T02:41:40Z",
+        "duration": 31239,
+        "error": {
+          "message": null
+        },
+        "status": "built",
+        "updated_at": "2026-12-04T02:42:11Z",
+        "url": "https://api.github.com/repos/NickNicky19/NFL-matchup-context-lab/pages/builds/1429832875"
+      },
+      "deploy_message": "Render research release 8e8de505c34e6a7df041d3ae8b6e0fcaaf502ab2",
+      "main": "8e8de505c34e6a7df041d3ae8b6e0fcaaf502ab2",
+      "observed_at": "2026-12-04T02:43:28.418+00:00",
+      "pages_branch": "c5e4948b04ed4d86d7ec971fa60ac0363e6e95fa",
+      "pages_commit": "c5e4948b04ed4d86d7ec971fa60ac0363e6e95fa",
+      "pages_tree": "2ad929bc0eb0a74d9967bb991129951808225e6e"
+    },
+    "before": {
+      "build": {
+        "commit": "c5e4948b04ed4d86d7ec971fa60ac0363e6e95fa",
+        "created_at": "2026-12-04T02:41:40Z",
+        "duration": 31239,
+        "error": {
+          "message": null
+        },
+        "status": "built",
+        "updated_at": "2026-12-04T02:42:11Z",
+        "url": "https://api.github.com/repos/NickNicky19/NFL-matchup-context-lab/pages/builds/1429832875"
+      },
+      "deploy_message": "Render research release 8e8de505c34e6a7df041d3ae8b6e0fcaaf502ab2",
+      "main": "8e8de505c34e6a7df041d3ae8b6e0fcaaf502ab2",
+      "observed_at": "2026-12-04T02:42:40.902+00:00",
+      "pages_branch": "c5e4948b04ed4d86d7ec971fa60ac0363e6e95fa",
+      "pages_commit": "c5e4948b04ed4d86d7ec971fa60ac0363e6e95fa",
+      "pages_tree": "2ad929bc0eb0a74d9967bb991129951808225e6e"
+    },
+    "checked_from_utc": "2026-12-04T02:42:40.902847+00:00",
+    "checked_through_utc": "2026-12-04T02:43:29.512630+00:00",
+    "dataset_count": 190,
+    "expected_body_bytes": 456206360,
+    "expected_files": 3075,
+    "expected_source": "8e8de505c34e6a7df041d3ae8b6e0fcaaf502ab2",
+    "failed_paths": [],
+    "http_file_receipts_sha256": "899b60db307ff7b37e774233f3554fa89a38f335e3f537cf3b2d7785f7062511",
+    "live_http_key_files": {
+      "app.js": {
+        "expected_bytes": 54383,
+        "expected_sha256": "968913d05d9acad27e5c02b705ab2424fb3bdeac2c25a88abb333f3575cc2124",
+        "git_blob": "32ad20ece0760dec86cd8b0338145f835c68db52",
+        "status": 200,
+        "url": "https://nicknicky19.github.io/NFL-matchup-context-lab/app.js?audit-tree=c5e4948b04ed4d86d7ec971fa60ac0363e6e95fa",
+        "validation": "HTTP 200 complete response",
+        "verified": true
+      },
+      "catalog.js": {
+        "expected_bytes": 13421,
+        "expected_sha256": "c3f5190728ea95883d0f2591d7705fc654af34d5f03d50981028dcfc651d82b4",
+        "git_blob": "4da095036e81d6bf812869aa6a1bc7116221c6a4",
+        "status": 200,
+        "url": "https://nicknicky19.github.io/NFL-matchup-context-lab/catalog.js?audit-tree=c5e4948b04ed4d86d7ec971fa60ac0363e6e95fa",
+        "validation": "HTTP 200 complete response",
+        "verified": true
+      },
+      "data/period_rankings/index.json": {
+        "expected_bytes": 52017,
+        "expected_sha256": "2e39579a8281fd0c9fc944408418e841e38625f4d5c4c3942a3ead486d114f98",
+        "git_blob": "06ddc688cee6f6dc9aac8c22dc49e0d5dd5e8a2f",
+        "status": 200,
+        "url": "https://nicknicky19.github.io/NFL-matchup-context-lab/data/period_rankings/index.json?audit-tree=c5e4948b04ed4d86d7ec971fa60ac0363e6e95fa",
+        "validation": "HTTP 200 complete response",
+        "verified": true
+      },
+      "data/ranking_updates/index.json": {
+        "expected_bytes": 1150,
+        "expected_sha256": "66ffd329b226b7ba603b7d48427a20f82d342d34ee29c94ecd2f9cb6055016ac",
+        "git_blob": "a19353a331bce5c968c5ad21373c1e699cb400e5",
+        "status": 200,
+        "url": "https://nicknicky19.github.io/NFL-matchup-context-lab/data/ranking_updates/index.json?audit-tree=c5e4948b04ed4d86d7ec971fa60ac0363e6e95fa",
+        "validation": "HTTP 200 complete response",
+        "verified": true
+      },
+      "data/section77/index.json": {
+        "expected_bytes": 1440419,
+        "expected_sha256": "d6952dbef9f0f19858cd65c23547c186b14bd123d008f96f0048786d310e5320",
+        "git_blob": "24a90afec196a5f5b3f46f89d9af0a6b73185a28",
+        "status": 200,
+        "url": "https://nicknicky19.github.io/NFL-matchup-context-lab/data/section77/index.json?audit-tree=c5e4948b04ed4d86d7ec971fa60ac0363e6e95fa",
+        "validation": "HTTP 200 complete response",
+        "verified": true
+      },
+      "data/sequence_rankings/index.json": {
+        "expected_bytes": 152392,
+        "expected_sha256": "54fbe892a9c055ce67fe2926bbe6227d84eb6ea9f1077eb886ca899062f46999",
+        "git_blob": "37d87275505ecb7d818223d6457c547e55d05533",
+        "status": 200,
+        "url": "https://nicknicky19.github.io/NFL-matchup-context-lab/data/sequence_rankings/index.json?audit-tree=c5e4948b04ed4d86d7ec971fa60ac0363e6e95fa",
+        "validation": "HTTP 200 complete response",
+        "verified": true
+      },
+      "data/status.json": {
+        "expected_bytes": 20236,
+        "expected_sha256": "f0acefefabfc209faa67c64fa395de39b9be588b5f8d70a52ca1edefea1ff4f2",
+        "git_blob": "bfd08a48b53c4a04d97e8c4b29fcb7955af783fa",
+        "status": 200,
+        "url": "https://nicknicky19.github.io/NFL-matchup-context-lab/data/status.json?audit-tree=c5e4948b04ed4d86d7ec971fa60ac0363e6e95fa",
+        "validation": "HTTP 200 complete response",
+        "verified": true
+      },
+      "history-length.js": {
+        "expected_bytes": 6122,
+        "expected_sha256": "c72ad10a9454e55477da146da89990906ade97bd04386b0edccacf621452b230",
+        "git_blob": "1d32596acdaa9814bf518140a42ff842d19cdc12",
+        "status": 200,
+        "url": "https://nicknicky19.github.io/NFL-matchup-context-lab/history-length.js?audit-tree=c5e4948b04ed4d86d7ec971fa60ac0363e6e95fa",
+        "validation": "HTTP 200 complete response",
+        "verified": true
+      },
+      "index.html": {
+        "expected_bytes": 2677,
+        "expected_sha256": "2b36c51562193253bf57f9c92238c402a4967de547e37bf7790498089b07ce95",
+        "git_blob": "6485009387cd9e3ec66ced8eead2217f54171ad4",
+        "status": 200,
+        "url": "https://nicknicky19.github.io/NFL-matchup-context-lab/index.html?audit-tree=c5e4948b04ed4d86d7ec971fa60ac0363e6e95fa",
+        "validation": "HTTP 200 complete response",
+        "verified": true
+      },
+      "private-matchups.html": {
+        "expected_bytes": 5629,
+        "expected_sha256": "f87f072630ad18e4953a7e555d92a1c8e0441bf3028d7fd75f24e144300cc7f7",
+        "git_blob": "4ea7e1e80eb8f062637c999687425807db66dc5e",
+        "status": 200,
+        "url": "https://nicknicky19.github.io/NFL-matchup-context-lab/private-matchups.html?audit-tree=c5e4948b04ed4d86d7ec971fa60ac0363e6e95fa",
+        "validation": "HTTP 200 complete response",
+        "verified": true
+      },
+      "private-matchups.js": {
+        "expected_bytes": 11525,
+        "expected_sha256": "30063595af41e9f9a4292a20f1af3cda0f75eac6bbfb3774d952866af01df8d4",
+        "git_blob": "312f45e98d9497cda118cce2c31a075206a99dc6",
+        "status": 200,
+        "url": "https://nicknicky19.github.io/NFL-matchup-context-lab/private-matchups.js?audit-tree=c5e4948b04ed4d86d7ec971fa60ac0363e6e95fa",
+        "validation": "HTTP 200 complete response",
+        "verified": true
+      },
+      "store.js": {
+        "expected_bytes": 11632,
+        "expected_sha256": "90b5f83548cdc1d232967a63ea97cc0a3507e0285e241f48c98c346abc682e26",
+        "git_blob": "517715985b722d31f13622bcb4e2adb1f0cc90a2",
+        "status": 200,
+        "url": "https://nicknicky19.github.io/NFL-matchup-context-lab/store.js?audit-tree=c5e4948b04ed4d86d7ec971fa60ac0363e6e95fa",
+        "validation": "HTTP 200 complete response",
+        "verified": true
+      },
+      "style.css": {
+        "expected_bytes": 25201,
+        "expected_sha256": "f2c6b823769762de92665beb3a8dc4484755110207b9ba62255878240421896a",
+        "git_blob": "a357c548a566b7ea1d79a3cba777c58ec30842a5",
+        "status": 200,
+        "url": "https://nicknicky19.github.io/NFL-matchup-context-lab/style.css?audit-tree=c5e4948b04ed4d86d7ec971fa60ac0363e6e95fa",
+        "validation": "HTTP 200 complete response",
+        "verified": true
+      }
+    },
+    "manifest_count": 31,
+    "manifested_partitions": 3026,
+    "repo": "NickNicky19/NFL-matchup-context-lab",
+    "schema": "s77-complete-hosted-pages-v1",
+    "section77_dataset_count": 14,
+    "section77_rows": 899032,
+    "site": "https://nicknicky19.github.io/NFL-matchup-context-lab/",
+    "site_sha256": "1463c48d3de0a2fb625df0edaf84b6d413e55edac5875be82b84c387abcfab64",
+    "source_site_tree": "2ad929bc0eb0a74d9967bb991129951808225e6e",
+    "stable_publication": true,
+    "status": "Verified complete public Pages tree",
+    "verified_https": 3075,
+    "workflow": {
+      "conclusion": "success",
+      "created_at": "2026-12-04T02:39:45Z",
+      "event": "push",
+      "head_branch": "main",
+      "head_sha": "8e8de505c34e6a7df041d3ae8b6e0fcaaf502ab2",
+      "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47253312728",
+      "id": 47253312728,
+      "jobs": [
+        {
+          "completed_at": "2026-12-04T02:42:16Z",
+          "conclusion": "success",
+          "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47253312728/job/144774344956",
+          "id": 144774344956,
+          "name": "build",
+          "started_at": "2026-12-04T02:39:57Z",
+          "steps": [
+            {
+              "completed_at": "2026-12-04T02:40:00Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "started_at": "2026-12-04T02:39:58Z"
+            },
+            {
+              "completed_at": "2026-12-04T02:40:07Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "number": 2,
+              "started_at": "2026-12-04T02:40:00Z"
+            },
+            {
+              "completed_at": "2026-12-04T02:40:07Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "number": 3,
+              "started_at": "2026-12-04T02:40:07Z"
+            },
+            {
+              "completed_at": "2026-12-04T02:40:15Z",
+              "conclusion": "success",
+              "name": "Install pinned workbook and scientific test dependencies",
+              "number": 4,
+              "started_at": "2026-12-04T02:40:07Z"
+            },
+            {
+              "completed_at": "2026-12-04T02:40:26Z",
+              "conclusion": "success",
+              "name": "Offline contracts",
+              "number": 5,
+              "started_at": "2026-12-04T02:40:15Z"
+            },
+            {
+              "completed_at": "2026-12-04T02:40:26Z",
+              "conclusion": "skipped",
+              "name": "Refresh from the verified producer and preserve the first capture",
+              "number": 6,
+              "started_at": "2026-12-04T02:40:26Z"
+            },
+            {
+              "completed_at": "2026-12-04T02:40:26Z",
+              "conclusion": "skipped",
+              "name": "Capture upcoming venue weather at its own observation time",
+              "number": 7,
+              "started_at": "2026-12-04T02:40:26Z"
+            },
+            {
+              "completed_at": "2026-12-04T02:40:26Z",
+              "conclusion": "skipped",
+              "name": "Check registered current-season roster, snap and participation sources",
+              "number": 8,
+              "started_at": "2026-12-04T02:40:26Z"
+            },
+            {
+              "completed_at": "2026-12-04T02:40:26Z",
+              "conclusion": "skipped",
+              "name": "Grade the frozen statistical threshold cohort after authenticated finals",
+              "number": 9,
+              "started_at": "2026-12-04T02:40:26Z"
+            },
+            {
+              "completed_at": "2026-12-04T02:40:26Z",
+              "conclusion": "skipped",
+              "name": "Install official credited-play reader",
+              "number": 10,
+              "started_at": "2026-12-04T02:40:26Z"
+            },
+            {
+              "completed_at": "2026-12-04T02:40:26Z",
+              "conclusion": "skipped",
+              "name": "Update official first-five, receiving maxima and period rankings",
+              "number": 11,
+              "started_at": "2026-12-04T02:40:26Z"
+            },
+            {
+              "completed_at": "2026-12-04T02:40:26Z",
+              "conclusion": "skipped",
+              "name": "Grade the frozen team play distribution from independent final revisions",
+              "number": 12,
+              "started_at": "2026-12-04T02:40:26Z"
+            },
+            {
+              "completed_at": "2026-12-04T02:40:26Z",
+              "conclusion": "skipped",
+              "name": "Prepare the first qualified successor week using the verified producer",
+              "number": 13,
+              "started_at": "2026-12-04T02:40:26Z"
+            },
+            {
+              "completed_at": "2026-12-04T02:40:26Z",
+              "conclusion": "skipped",
+              "name": "Independently timestamp the complete weekly research issue on GitHub",
+              "number": 14,
+              "started_at": "2026-12-04T02:40:26Z"
+            },
+            {
+              "completed_at": "2026-12-04T02:40:26Z",
+              "conclusion": "skipped",
+              "name": "Read back the independent artifact hash, scope, deadline and exact forecast contents",
+              "number": 15,
+              "started_at": "2026-12-04T02:40:26Z"
+            },
+            {
+              "completed_at": "2026-12-04T02:40:26Z",
+              "conclusion": "skipped",
+              "name": "Grade and publish only original, witnessed weekly play products",
+              "number": 16,
+              "started_at": "2026-12-04T02:40:26Z"
+            },
+            {
+              "completed_at": "2026-12-04T02:40:26Z",
+              "conclusion": "skipped",
+              "name": "Update source-specific operational clocks",
+              "number": 17,
+              "started_at": "2026-12-04T02:40:26Z"
+            },
+            {
+              "completed_at": "2026-12-04T02:41:06Z",
+              "conclusion": "success",
+              "name": "Check each dataset, Pages subpath, mobile widths and browser interactions",
+              "number": 18,
+              "started_at": "2026-12-04T02:40:26Z"
+            },
+            {
+              "completed_at": "2026-12-04T02:41:28Z",
+              "conclusion": "success",
+              "name": "Verify publication and persist only research outputs",
+              "number": 19,
+              "started_at": "2026-12-04T02:41:06Z"
+            },
+            {
+              "completed_at": "2026-12-04T02:42:13Z",
+              "conclusion": "success",
+              "name": "Publish the site-only branch and verify GitHub Pages",
+              "number": 20,
+              "started_at": "2026-12-04T02:41:28Z"
+            },
+            {
+              "completed_at": "2026-12-04T02:42:13Z",
+              "conclusion": "skipped",
+              "name": "Surface degraded upstream health after publishing retained research",
+              "number": 21,
+              "started_at": "2026-12-04T02:42:13Z"
+            },
+            {
+              "completed_at": "2026-12-04T02:42:13Z",
+              "conclusion": "success",
+              "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "number": 41,
+              "started_at": "2026-12-04T02:42:13Z"
+            },
+            {
+              "completed_at": "2026-12-04T02:42:13Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "number": 42,
+              "started_at": "2026-12-04T02:42:13Z"
+            },
+            {
+              "completed_at": "2026-12-04T02:42:13Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 43,
+              "started_at": "2026-12-04T02:42:13Z"
+            }
+          ]
+        }
+      ],
+      "name": "Research refresh and Pages",
+      "path": ".github/workflows/research.yml",
+      "run_attempt": 1,
+      "run_started_at": "2026-12-04T02:39:45Z",
+      "status": "completed",
+      "updated_at": "2026-12-04T02:42:17Z"
+    }
+  },
+  "hosted_private_reader": {
+    "actual_https_bodies": {
+      "private-matchups.html": "f87f072630ad18e4953a7e555d92a1c8e0441bf3028d7fd75f24e144300cc7f7",
+      "private-matchups.js": "30063595af41e9f9a4292a20f1af3cda0f75eac6bbfb3774d952866af01df8d4"
+    },
+    "browser": "Chromium",
+    "launch_response": "HTTP",
+    "network_disabled_after_load": true,
+    "site": "https://nicknicky19.github.io/NFL-matchup-context-lab/",
+    "source_commit": "8e8de505c34e6a7df041d3ae8b6e0fcaaf502ab2",
+    "verified_at": "2026-12-04T02:42:38.585949+00:00",
+    "verified_packets": [
+      {
+        "browser_offline_after_page_load": true,
+        "cases": 486,
+        "clear_discarded_state": true,
+        "compressed_sha256": "cfa34a1232a4289eec8b9bd8a1aeb2940cf8ff61d71ddf99a9b3db5dd5c0af05",
+        "connection_denied": "connect-src",
+        "desktop_mobile": true,
+        "local_storage_keys": 0,
+        "session_storage_keys": 0,
+        "subsequent_reader_requests": 0,
+        "tamper_rejected": true,
+        "windows_checked": 4
+      }
+    ]
+  },
+  "verifier_scope": "The independent verify-refresh workflow excludes push events. Independent HTTPS/Git tree and Chromium checks apply to this deployment. The registration-specific scheduled operation remains a distinct gate.",
+  "exchange": {
+    "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/issues/1#issuecomment-7399264289",
+    "comment_id": 7399264289,
+    "created_at": "2026-12-04T02:43:02Z",
+    "body_sha256": "05d2019f2f95c5f9fd2a559a0f86b7752818b7e42c82376e0cac674afe741c65",
+    "state": "Lab sender-side publication and GitHub readback; no new recipient-specific Section 77 acknowledgement observed"
+  },
+  "private_reader": {
+    "browser": "Chromium",
+    "launch_response": "HTTP",
+    "verified_packets": [
+      {
+        "browser_offline_after_page_load": true,
+        "cases": 486,
+        "clear_discarded_state": true,
+        "compressed_sha256": "cfa34a1232a4289eec8b9bd8a1aeb2940cf8ff61d71ddf99a9b3db5dd5c0af05",
+        "connection_denied": "connect-src",
+        "desktop_mobile": true,
+        "local_storage_keys": 0,
+        "session_storage_keys": 0,
+        "subsequent_reader_requests": 0,
+        "tamper_rejected": true,
+        "windows_checked": 4
+      },
+      {
+        "browser_offline_after_page_load": true,
+        "cases": 486,
+        "clear_discarded_state": true,
+        "compressed_sha256": "14e70ab7cf2f594aeed5b325e1344acb0c112979e99e722523a30f20dfb2980f",
+        "connection_denied": "connect-src",
+        "desktop_mobile": true,
+        "local_storage_keys": 0,
+        "session_storage_keys": 0,
+        "subsequent_reader_requests": 0,
+        "tamper_rejected": true,
+        "windows_checked": 4
+      }
+    ]
+  },
+  "scheduled_ranking_gate": {
+    "actions_query": "https://api.github.com/repos/NickNicky19/NFL-matchup-context-lab/actions/workflows/research.yml/runs?event=schedule&branch=main&per_page=100&t=1796352343",
+    "checked_central": "2026-12-03T20:45:44.446383-06:00",
+    "checked_utc": "2026-12-04T02:45:44.446383+00:00",
+    "configured_eligible_slot": "2026-12-04T02:17:00Z",
+    "configured_timezone": "America/Chicago",
+    "gate": "Awaiting an original GitHub schedule event after ranking integration",
+    "github_etag": "W/\"29600efff3734f41005a1eaf0385bd7c6cf8e9c4da80de55119f9911b29da369\"",
+    "github_raw_http_sha256": "819d8e112227aa75fb59c1b0978a95d363fa3cb64f3d9e7b39d99e607ee4962c",
+    "github_request_id": "B576:50057:19758E2:5022ABA:6B122958",
+    "github_server_date": "Fri, 04 Dec 2026 02:45:44 GMT",
+    "integration_time": "2026-12-04T01:27:06Z",
+    "latest_historical_run": {
+      "conclusion": "success",
+      "created_at": "2026-12-03T21:46:12Z",
+      "event": "schedule",
+      "head_branch": "main",
+      "head_sha": "7924ece6fa5d7e1798c756adfcb8d4136d554241",
+      "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47210183897",
+      "id": 47210183897,
+      "status": "completed",
+      "updated_at": "2026-12-03T21:48:18Z"
+    },
+    "observed_original_scheduled_runs_total": 1,
+    "original_runs_after_integration": [],
+    "ranking_integration": "167256f8b78b7af4e736a30f0e949db4900cc760",
+    "repository": "NickNicky19/NFL-matchup-context-lab",
+    "schema": "s77-native-scheduler-gate-v1"
+  },
+  "science_pack": {
+    "rows": 899032,
+    "datasets": 14,
+    "pack_manifest_sha256": "d6952dbef9f0f19858cd65c23547c186b14bd123d008f96f0048786d310e5320",
+    "source_and_local_rebuild": {
+      "all_paths_and_digests_sha256": "eba16896d92789baa6f7ab02998d69ce2168fdde4a61a26d25a6a6cba1d6a32b",
+      "bytes": 194443846,
+      "counts": {
+        "window_bands": 613,
+        "window_confidence": 37608,
+        "window_expanded": 27790,
+        "window_expanded_scores": 51156,
+        "window_forecasts": 106,
+        "window_leaders": 1558,
+        "window_paired": 31800,
+        "window_points": 101216,
+        "window_portfolio_pairs": 19416,
+        "window_portfolios": 170784,
+        "window_qualification": 53,
+        "window_ranked": 355340,
+        "window_scores": 101120,
+        "window_support": 472
+      },
+      "datasets": 14,
+      "files": 1238,
+      "identical_independent_directories": true,
+      "index_sha256": "d6952dbef9f0f19858cd65c23547c186b14bd123d008f96f0048786d310e5320",
+      "partitions": 1237,
+      "rows": 899032,
+      "sources": {
+        "expanded-pairs.ndjson.gz": "7563bf5793fd920bd5a8914b07b54866968f9aeb6e7ef16c319f3cee22a5e185",
+        "expanded-primary.json": "eea60ef42fc7ac2fd8f3391b0486232018c5e4ad6872dde671df7a6561542ab1",
+        "expanded-scores.ndjson.gz": "339def49e51206ba2dc963db8bf5a667141659c376a366e799809baf4bcb02c5",
+        "forward-grading-contract.json": "b563647acf6a7be9a6c222f7ce0733d3a9a2b421ce8650b566da6fa40cf99b44",
+        "forward-issue.json": "33b9e11446f168a9a42bedbb97a94470c2a04e8a9de08c37b499b3b63e16eee1",
+        "forward-witness.json": "cf8b6b616e2aa241e338b3e61b7c8acdc1edad1cd44637b2e6c90922058f7890",
+        "intake.json": "da336b8ec25272945aadee7e36c9511a30846a1e95d9523b0d1f371c7d0ff1be",
+        "matchup-bands-results.json": "bf561bbcf870e015994ac7a1f3106c666500ee920cd991b9415f6aa97823547d",
+        "originals-website.json": "7319d4e5362f31567d96ec30b734546b71352563aeb710cd2ec3466791d7cf84",
+        "portfolio-paired.json": "5b351dcfdbcaed70d1374cecbb3684f620b7c4a29e2ca56e909f33feaa2f049f",
+        "portfolio-registration.json": "f89d1c025ec04c0726b28dccd386f07bbe91bda1da7e533867359b2dd807ea14",
+        "portfolio-repeat.json": "6c28426488b574a92dc3c1655f6cd102570abe6302f1e8744149ad3b7996b1fc",
+        "portfolio-results.json": "6062e9ce945afdaf9a4d0ef221b51b0ba4ef99c27c482e6ee90a7aa9ca2a94e2",
+        "portfolio-weekly.ndjson.gz": "43c0b1b9a72dcbf6ba345cfc20ff9aca4c7ec59fd6979849d4008d3316701bec",
+        "rank-weekly.ndjson.gz": "20bb242fd738dec4147cdc087c13a8c8937300b93208c52b74aade3967d3ee08",
+        "ranked-results.json": "dfe675d110acd5dbbb31f884cb1c775b96914ffb5c044cddd34b87ca5b7fec0e",
+        "windows-matched.ndjson.gz": "1826ae490bb4698fd81fedc2fa27d47ab568379f31eb1c7e99c1679fd24a0117",
+        "windows-panels.ndjson.gz": "a9d38ee0e90ee4f07423daba067f686366ab34f3441524ade3e48177e20eb0c3",
+        "windows-rank-tie-audit.json": "cb99164f087075e0002349eadeeebda7edd903675e123ff8e72c12e6b1665d8c",
+        "windows-reliability.ndjson.gz": "3baee2f98845db1171da03aaf336a67a88d42b2d66bab94f8fbe5fcbb21de0af",
+        "windows-results.json": "95fb6a6ab5dd783438b067a4a2686aeabce6ac5d3a36ece8e14da23b893ac76e"
+      }
+    }
+  },
+  "original_requirements": [
+    {
+      "path": "reports/audit5/acceptance.json",
+      "sha256": "b52bcacc76ccd5a33aee44cb71aadef89631a056fd12b68729709a5235ef4327",
+      "requirements": 264
+    },
+    {
+      "path": "reports/ranking-supplement/requirements.json",
+      "sha256": "c9b039c64a9c86efa770b41c986a78c2531db0a673d887c12f731a148da9d3c8",
+      "requirements": 19
+    },
+    {
+      "path": "reports/ranking-supplement/requirements-auditor-intake-20261204.json",
+      "sha256": "975ed9b4636c541c9b703068d19a1097d3bf0c4e1ea19705033057ead7ea5b3d",
+      "requirements": 0
+    },
+    {
+      "path": "reports/ranking-supplement/requirements-owner-delivery-20261204.json",
+      "sha256": "1a830b93ba2faa7b3438be1489b93a975b0a44221382942cc5d4951c070b7e1f",
+      "requirements": 0
+    },
+    {
+      "path": "reports/ranking-supplement/requirements-publication-20261204T002555Z.json",
+      "sha256": "762b02578c08582a725fb2cdab483d69f3658dd5d22d91b215e2bcf739f371b4",
+      "requirements": 0
+    }
+  ],
+  "scientific_receipts": {
+    "README.md": "6d658305f39a9594592a88cc498d8291af35ed6ebadd093e801fb0a8de47f429",
+    "acceptance.json": "ecac7cac4d3a210b4bda524be71aeca2fff61b49203d8f43a56b58d7d80a4ed3",
+    "expanded-findings.md": "88546958ed9a9fc649f282a7c6a23a212ab57b13c39594f607b2e8a7ce82f5a9",
+    "expanded-pairs.ndjson.gz": "7563bf5793fd920bd5a8914b07b54866968f9aeb6e7ef16c319f3cee22a5e185",
+    "expanded-primary.json": "eea60ef42fc7ac2fd8f3391b0486232018c5e4ad6872dde671df7a6561542ab1",
+    "expanded-provider-source-binding.json": "a6e204885d65c1cc728a348152b7098b541d3fe61967cf195278843c6e49ee75",
+    "expanded-reference.json": "edcae5d14e3e8e6d487156bcf6c045667fa9220b37baa72f10a3c5db748610ae",
+    "expanded-reference.py": "00c30489c30e22b149c3e0b340cda7286eefa30a739800ddbc76e17724c76961",
+    "expanded-registration.json": "e5576382ed929d7c46ab6550065701b0c8400075c94a618b9c5114930dc3b4d3",
+    "expanded-scores.ndjson.gz": "339def49e51206ba2dc963db8bf5a667141659c376a366e799809baf4bcb02c5",
+    "forward-grading-contract.json": "b563647acf6a7be9a6c222f7ce0733d3a9a2b421ce8650b566da6fa40cf99b44",
+    "forward-issue.json": "33b9e11446f168a9a42bedbb97a94470c2a04e8a9de08c37b499b3b63e16eee1",
+    "forward-registration.json": "6276caff92de7d24a3616b56a155c6f07bc4fae44d7b3d2b22967604db929913",
+    "forward-witness.json": "cf8b6b616e2aa241e338b3e61b7c8acdc1edad1cd44637b2e6c90922058f7890",
+    "intake.json": "da336b8ec25272945aadee7e36c9511a30846a1e95d9523b0d1f371c7d0ff1be",
+    "matchup-bands-registration.json": "c25f2871705ff4bdbeda2047f43c98813658c8ddbf6d9d1c17f118867afacd53",
+    "matchup-bands-results.json": "bf561bbcf870e015994ac7a1f3106c666500ee920cd991b9415f6aa97823547d",
+    "originals-pilot-provenance.json": "4855dd40315977a53f7b21e71a2e38e2c1ff3a27bbc25b0aa08ecadb3669da1f",
+    "originals-website.json": "7319d4e5362f31567d96ec30b734546b71352563aeb710cd2ec3466791d7cf84",
+    "pilot-protocol.json": "b6c441b63965c01329e257bb696107c84fbb6ca1f7d6a05d1533fd79acf2adb8",
+    "pilot-results.json": "e419cd3a106ac63213b4048d75a85e82bb40537ba05d282a49c986e3c3222b28",
+    "portfolio-cold-verification.json": "d76c4089676bb59e2a1d94f64aac9922dfc1edd8caa11bf4bc598fbbf56b5ca3",
+    "portfolio-paired.json": "5b351dcfdbcaed70d1374cecbb3684f620b7c4a29e2ca56e909f33feaa2f049f",
+    "portfolio-qualified-laws-registration.json": "737537ca3a18d9e8fd088dde0c61de03b179580ab32e1c4d462c9bd0736de0ab",
+    "portfolio-rational-rank-audit.json": "336fa4b4c9765a7d0d1911a486bf20c367d5b32767e1190fd00dc6786c89ce2a",
+    "portfolio-registration.json": "f89d1c025ec04c0726b28dccd386f07bbe91bda1da7e533867359b2dd807ea14",
+    "portfolio-repeat-reference.json": "0c833c7567c2bb12cd64279115095e6d97cc40d32b561931cc33c4d20d5f6aaf",
+    "portfolio-repeat-reference.py": "28b5aa1a9d2445abbeccb069fa16196ef4e08280f2f5a8fd9085f781c7e484e1",
+    "portfolio-repeat.json": "6c28426488b574a92dc3c1655f6cd102570abe6302f1e8744149ad3b7996b1fc",
+    "portfolio-repeated-ticket-registration.json": "d21da88f73de604f2dceed3957c571e02a7d08489c8cd827086ec1d7c0f3e6f8",
+    "portfolio-results.json": "6062e9ce945afdaf9a4d0ef221b51b0ba4ef99c27c482e6ee90a7aa9ca2a94e2",
+    "portfolio-source-abstention-audit.json": "3b018c5a6e171e1e17f93f3b141ffa722934d5deb84ef9913fdd2334cfbfcc4e",
+    "portfolio-weekly.ndjson.gz": "43c0b1b9a72dcbf6ba345cfc20ff9aca4c7ec59fd6979849d4008d3316701bec",
+    "portfolios.md": "19f9de008ab428634b72a5ed0a561d8b328084d9c3de780c08f7c7aed034605f",
+    "qa-adverse-rank-ties.json": "b7d93d6e18d0d48706299c118e90e4b681bff62a3ac847371c7e2e2ce609382f",
+    "qa-bands.json": "600c720656c68db91b842ab2f5f13c93493dc51da648e99ecbfae67880f70bde",
+    "qa-forward.json": "e679d84ce93b230aff20096c8600b89fd1f8ffe4775ff2224d22389543e3b564",
+    "qa-minimized-originals.json": "6d03c950e029ebbf62c8bb9b239a4793cc3a4f73cf551e227433cadc339f8a17",
+    "qa-pilot.json": "aad48c57ed299028241b34bbf5da1b80e401b9e5bd09dbc3190c95fd3e8b439f",
+    "qa-portfolios.json": "8a56326cc2817e9c8e140c0e6283aa78abf83ffe93142fbf678ee67eaf0c7a6e",
+    "qa-windows.json": "c8cbd99972223b36efc63df3a559bd10fd5b2701e0715b9bf91e639fde9f0c5a",
+    "rank-weekly.ndjson.gz": "20bb242fd738dec4147cdc087c13a8c8937300b93208c52b74aade3967d3ee08",
+    "ranked-results.json": "dfe675d110acd5dbbb31f884cb1c775b96914ffb5c044cddd34b87ca5b7fec0e",
+    "recency-workload-strata-registration.json": "9101420cfdd8ae2263625d2942e1cb4988666d36bcee33e6876359d331db6fdc",
+    "recency-workload-strata-results.json": "0e557f74b5b1bfa72354a9196dc2984ab5d55219d3b07535462b096ce477ff12",
+    "windows-matched.ndjson.gz": "1826ae490bb4698fd81fedc2fa27d47ab568379f31eb1c7e99c1679fd24a0117",
+    "windows-panels.ndjson.gz": "a9d38ee0e90ee4f07423daba067f686366ab34f3441524ade3e48177e20eb0c3",
+    "windows-rank-tie-audit.json": "cb99164f087075e0002349eadeeebda7edd903675e123ff8e72c12e6b1665d8c",
+    "windows-registration.json": "e748721666c53709aa2d075672800338b93376f7244531bad77990b943716420",
+    "windows-reliability.ndjson.gz": "3baee2f98845db1171da03aaf336a67a88d42b2d66bab94f8fbe5fcbb21de0af",
+    "windows-report.md": "9ddfd017bdae8b13f4b274a462dbbae6e1e6c0ab9f51dfd770cbf76e6e090012",
+    "windows-results.json": "95fb6a6ab5dd783438b067a4a2686aeabce6ac5d3a36ece8e14da23b893ac76e"
+  },
+  "limits": {
+    "external_auditor": "No Section 77 ChatGPT scientific/operational acceptance at publication time.",
+    "raw_quotes": "Owner transport is minimized, original price bodies have SHA-only references.",
+    "hosted_grading": "Private capsule permission unavailable to this GitHub integration (HTTP 403). Owner-local GET-only grader verified. No eligible W13 finals.",
+    "venue_settlement": "Unqualified.",
+    "fits_launched": 0
+  }
+}
