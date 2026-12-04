@@ -1,0 +1,73 @@
+{
+  "counts_after_this_observation": {
+    "PARTIAL": 7,
+    "PASS": 12
+  },
+  "master_unchanged_requirement_count": 264,
+  "observations": [
+    {
+      "id": "auditor_consumer_readback",
+      "independent_results": {
+        "archived_website_file_hashes": {
+          "expected": 1834,
+          "matched": 1834
+        },
+        "attachments_opened": 7,
+        "direct_predecessor_manifest": {
+          "expected": 145,
+          "matched": 145
+        },
+        "original_git_commitments_reopened": 5,
+        "original_selection_membership_sha256": "ee7b573b8135a56dac1fe6b49eed01185bd5dbea18bed68caf2f1225c24799cb",
+        "original_selection_orders": {
+          "expected": 48,
+          "matched": 48
+        },
+        "recipient_reported_independent_replay_sha256": "df31e3f16f0d9786366447cf1c751029080b700d0e22cdaff19dff659e432af4",
+        "regenerated_outputs": {
+          "byte_equal": 571,
+          "checked": 571
+        },
+        "scientific_replay_steps": {
+          "executed": 28,
+          "passed": 28
+        },
+        "supplement_manifest": {
+          "expected": 120,
+          "matched": 120
+        },
+        "tests": {
+          "executed": 465,
+          "passed": 465
+        },
+        "tracked_source_files": {
+          "expected": 2744,
+          "matched": 2744
+        }
+      },
+      "named_independent_auditor": "PASS",
+      "outside_this_audit": [
+        "Fresh independent acquisition from the original publishers",
+        "A new live browser test by this recipient",
+        "A prospective predictive accuracy or offer settlement certification",
+        "Feature admission or compatibility certification by Website, A, B or C"
+      ],
+      "owner_package_sha256": "81d36f8ebea17e4e24e80cec4807b6b66afd6bb4a90c1961127bad9ace80986b",
+      "pending": "Website, A, B and C retain responsibility for accepting features and checking model compatibility and contribution at their origins. Their prior coordination records contain no independent admission of these target features.",
+      "prior_status": "BLOCKED",
+      "private_delivery_and_intake_receipt_sha256": "b93bfa9ab8bd8c1bfea3667ab671d8d6c223933055fc2de80c51c49ee05ba099",
+      "recipient_disposition_verbatim": "independently accepted for delivery, integrity and complete offline reproducibility",
+      "scientific_source": "5fdf9c84d27bd2da9af22e036c1a1e49f70cfab6",
+      "status": "PARTIAL"
+    }
+  ],
+  "original_supplemental_matrix_sha256": "c9b039c64a9c86efa770b41c986a78c2531db0a673d887c12f731a148da9d3c8",
+  "previous_overlay": {
+    "path": "requirements-owner-delivery-20261204.json",
+    "sha256": "1a830b93ba2faa7b3438be1489b93a975b0a44221382942cc5d4951c070b7e1f"
+  },
+  "recorded_through_utc": "2026-12-04T00:48:00.332626+00:00",
+  "schema": "lab-ranking-supplement-dated-acceptance-overlay/1",
+  "scope": "Named-auditor terminal response for the sealed ranking supplement. Its intake is independently accepted. Downstream model adoption and scientific performance are separate requirements.",
+  "supplemental_facets": 19
+}

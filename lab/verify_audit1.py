@@ -3,12 +3,13 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter, defaultdict
+import gzip
 from datetime import datetime, timedelta, timezone
 import re
 from functools import lru_cache
 import hashlib
 import json
-from math import fsum, isclose, sqrt
+from math import fsum, isclose, isfinite, log, sqrt
 import os
 from pathlib import Path
 from urllib.parse import urlencode
@@ -45,37 +46,502 @@ def github_get(url):
     return lab_get(url)
 
 
+# Only these versioned contracts permit a moving pointer. Every target and
+# every unrelated release file still requires one immutable Git addition.
+RANK_POINTER = re.compile(r"releases/sequence-rankings/([0-9]{4})/current\.json")
+PERIOD_POINTER = "releases/period-prediction-grades/2026-w13/current.json"
+SEQUENCE_POINTER = "releases/ranking-supplement/sequence-w13-grades/current.json"
+SHA256 = re.compile(r"[0-9a-f]{64}")
+PERIOD_ISSUE = "6ef26a1b8748a183bf5cf932958b868f1f57d1370da881904957a591cb65be0b"
+PERIOD_PUBLIC = "ecf614f2a0a3a4523a85c818fede5426cd956768441f9646dbf023c26a4f158a"
+
+
+def canonical(value):
+    return (json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n").encode()
+
+
+def rank_pointer(root, directory, year):
+    records = {}
+    for path in directory.glob("*/source.json"):
+        key = path.parent.name
+        body = path.read_bytes()
+        r = parse(body)
+        assets = r["assets"]
+        expected = sha(canonical(["official-sequence-period-update/1", year, assets]))
+        require(
+            key == expected == r["revision"]
+            and r["season"] == year
+            and r["model"] == "official-sequence-period-update/1",
+            "Invalid ranking source revision",
+        )
+        require(
+            len(set(r["events"])) == len(r["events"])
+            and bool(r["events"])
+            and all(re.fullmatch(rf"{year}_[0-9]{{2}}_[A-Z0-9]+_[A-Z0-9]+", g) for g in r["events"])
+            and r["last_week"] == max(int(g.split("_")[1]) for g in r["events"]),
+            "Unbound ranking calendar or repeated final",
+        )
+        require(
+            set(r["pack_sha256"]) == {"sequence_rankings", "period_rankings"},
+            "Incomplete versioned ranking pack pair",
+        )
+        for pack, digest in r["pack_sha256"].items():
+            registered = path.parent / (pack + ".json")
+            require(sha(registered.read_bytes()) == digest, "Changed original ranking pack binding")
+            metadata = parse(registered.read_bytes())
+            editions = metadata["seasons" if pack == "period_rankings" else "editions"]
+            require(
+                set(editions) == {str(year)}
+                and editions[str(year)]["revision"] == key
+                and editions[str(year)]["as_of"] == r["as_of"]
+                and all(part["season"] == year for ds in metadata["datasets"] for part in ds["partitions"]),
+                "Ranking pack mixes seasons in its immutable original edition",
+            )
+        require(
+            {p.name for p in path.parent.iterdir()}
+            == {"source.json", "period_rankings.json", "sequence_rankings.json"},
+            "Unregistered ranking edition member",
+        )
+        require(
+            all(
+                SHA256.fullmatch(a["sha256"]) and instant(a["updated_at"]) <= instant(r["as_of"])
+                for a in assets.values()
+            ),
+            "Unbound ranking asset or source clock",
+        )
+        records[key] = (r["prior_revision"], path, r, {"revision": key, "receipt_sha256": sha(body)})
+    require(
+        {p.name for p in directory.iterdir()} == set(records) | {"current.json"},
+        "Unregistered ranking source artifact",
+    )
+    return records
+
+
+def grade_registry(root, name, directory):
+    from . import rs_extremes_public_grade as sequence
+
+    if name == PERIOD_POINTER:
+        folder = root / "reports/ranking-supplement"
+        issue_body = (folder / "period-eval-w13-issue.json").read_bytes()
+        saved = (folder / "period-eval-w13-public.ndjson.gz").read_bytes()
+        require(
+            sha(issue_body) == PERIOD_ISSUE and sha(saved) == PERIOD_PUBLIC,
+            "Wrong frozen statistical period issue",
+        )
+        issue = parse(issue_body)
+        subjects = [parse(line) for line in gzip.decompress(saved).splitlines()]
+        keys = [(r["event"], r["team"], r["player"] or "", r["target"], r["period"]) for r in subjects]
+        require(
+            len(keys) == len(set(keys)) == issue["targets"]
+            and sha(b"".join(canonical(k) for k in keys)) == issue["case_id_sha256"],
+            "Changed original period subjects",
+        )
+    else:
+        issue, subjects = sequence.reopen(root)
+    records = {}
+    for path in directory.iterdir():
+        if path.name == "current.json":
+            continue
+        key = path.stem
+        require(
+            path.is_file()
+            and path.suffix == ".json"
+            and SHA256.fullmatch(key)
+            and sha(path.read_bytes()) == key,
+            "Invalid content-addressed statistical grade",
+        )
+        r = parse(path.read_bytes())
+        if name == PERIOD_POINTER:
+            require(
+                r["schema"] == "ordered-statistical-period-outcome-revisions/1"
+                and (r["origin_sha256"], r["frozen_public_sha256"], r["original_persistence_utc"])
+                == (PERIOD_ISSUE, PERIOD_PUBLIC, issue["first_local_persistence_utc"]),
+                "Period grade changed its frozen forecast identity",
+            )
+            pointer = dict(
+                schema="period-grade-pointer/1",
+                revision=key,
+                source_revision=r["source_revision"],
+                observed_at=r["observed_at"],
+                original_issue_sha256=PERIOD_ISSUE,
+                **r["summary"],
+            )
+            parent = r["previous"]
+        else:
+            require(
+                r["schema"] == "sequence-target-public-statistical-grades/1"
+                and (
+                    r["original_forecast_sha256"],
+                    r["original_case_sha256"],
+                    r["public_projection_sha256"],
+                )
+                == (sequence.offers.LAW_ISSUE, issue["case_sha256"], sequence.PUBLIC_SHA),
+                "Sequence grade changed its frozen forecast identity",
+            )
+            pointer = dict(sha256=key, source_revision=r["source_revision"], known=r["known"])
+            parent = r["previous_grade_sha256"]
+        records[key] = parent, path, r, pointer
+    return records, issue, subjects
+
+
+def period_grade_state(row, subjects, values, finals):
+    changed = row["changed_statistical_grades"]
+    held = row["previous_known_retained_after_source_gap"]
+    ids = [i for i, y in changed]
+    require(
+        len(ids) == len(set(ids))
+        and all(type(i) is int and 0 <= i < len(subjects) for i in ids)
+        and all(type(i) is int for i in held)
+        and len(held) == len(set(held))
+        and set(held) <= set(values)
+        and not set(held) & set(ids),
+        "Invalid changed or held statistical period case identity",
+    )
+    require(
+        row["corrected_previously_known"] == len(set(values) & set(ids))
+        and all(
+            type(y) in (int, float)
+            and isfinite(y)
+            and subjects[i]["event"] in finals
+            and values.get(i) != y
+            for i, y in changed
+        ),
+        "Unqualified or repeated statistical grade",
+    )
+    values.update(changed)
+    states = row["current_source_states"]
+    require(
+        all(type(c) is int and c >= 0 for c in states.values())
+        and sum(states.values()) == len(subjects)
+        and SHA256.fullmatch(row["candidate_sha256"]),
+        "Unbound complete period candidate population",
+    )
+    if not finals:
+        require(
+            row["candidate_sha256"]
+            == sha(canonical([[None, "awaiting qualified final"] for _ in subjects]))
+            and states == {"awaiting qualified final": len(subjects)},
+            "Pregame source contains an invented final",
+        )
+    require(
+        len({subjects[i]["event"] for i in values}) == row["summary"]["distinct_graded_games"]
+        and (
+            row["summary"]["eligible"],
+            row["summary"]["known"],
+            row["summary"]["unknown"],
+            row["summary"]["zero_outcomes"],
+            row["summary"]["venue_graded"],
+        )
+        == (
+            len(subjects),
+            len(values),
+            len(subjects) - len(values),
+            sum(x == 0 for x in values.values()),
+            0,
+        ),
+        "Period case coverage or settlement changed",
+    )
+    measures = defaultdict(lambda: defaultdict(list))
+    for i, y in sorted(values.items()):
+        subject = subjects[i]
+        hit = int(y >= subject["threshold"])
+        for arm, forecast in subject["forecasts"].items():
+            scores = measures[subject["target"], subject["period"], arm]
+            p = forecast["p"]
+            scores["brier"].append((p - hit) ** 2)
+            scores["natural_log_loss"].append(-log(p if hit else 1 - p))
+            if forecast["point"] is not None:
+                e = forecast["point"] - y
+                scores["mae"].append(abs(e))
+                scores["mse"].append(e * e)
+                scores["signed_bias"].append(e)
+    expected = []
+    for (target, period, arm), metrics in sorted(measures.items()):
+        averages = {k: round(fsum(v) / len(v), 9) for k, v in metrics.items()}
+        if "mse" in averages:
+            averages["rmse"] = round(sqrt(averages.pop("mse")), 9)
+        expected.append(dict(target=target, period=period, arm=arm, n=len(metrics["brier"]), **averages))
+    require(
+        expected == row["summary"]["score_panels"],
+        "Period scores disagree with the original predictions and retained grades",
+    )
+
+
+def sequence_grade_state(row, subjects, values, finals):
+    rows = row["case_grades"]
+    require(
+        len(rows) == len(subjects) == row["eligible"] and row["venue_settlements_verified"] == 0,
+        "Sequence eligibility or settlement changed",
+    )
+    states = Counter()
+    measures = defaultdict(lambda: defaultdict(list))
+    for i, (case, frozen) in enumerate(zip(rows, subjects)):
+        y, qualified = case["signed_yards"], case["qualification"]
+        states[case["state"]] += 1
+        require(
+            type(case["index"]) is int
+            and case["index"] == i
+            and (qualified is None or type(qualified) is bool)
+            and ((qualified is True and type(y) is int) or (qualified is not True and y is None)),
+            "Sequence case identity, qualification or signed yardage changed",
+        )
+        if frozen["event"] not in finals:
+            require(
+                case
+                == dict(
+                    index=i,
+                    state="Awaiting qualified final",
+                    signed_yards=None,
+                    qualification=None,
+                    offensive_appearance=None,
+                ),
+                "Original sequence case was altered before its final",
+            )
+        if qualified is None:
+            require(i not in values, "Known sequence observation became unknown")
+            continue
+        require(
+            case["state"] == ("Known signed credit" if qualified else "Known nonqualification")
+            and frozen["event"] in finals
+            and case["offensive_appearance"] is True,
+            "Sequence case requires positive appearance and a qualified final",
+        )
+        values[i] = qualified
+        for model, f in frozen["forecasts"].items():
+            panel = measures[frozen["target"], frozen["role"], model]
+            panel["qualification_brier"].append((f["qualification"] - qualified) ** 2)
+            for threshold, p in zip((10, 20, 30), f["joint_thresholds"], strict=True):
+                panel[f"joint_ge_{threshold}_brier"].append((p - int(qualified and y >= threshold)) ** 2)
+            if qualified and f["conditional_point"] is not None:
+                e = f["conditional_point"] - y
+                panel["conditional_mae"].append(abs(e))
+                panel["conditional_bias"].append(e)
+                panel["conditional_squared_error"].append(e * e)
+    require(
+        row["known"] == len(values) and dict(states) == row["outcome_states"],
+        "Sequence grade counts differ from cases",
+    )
+    expected = []
+    for (target, role, model), metrics in sorted(measures.items()):
+        scores = {}
+        for k, v in metrics.items():
+            avg = fsum(v) / len(v)
+            scores["conditional_rmse" if k == "conditional_squared_error" else k] = dict(
+                n=len(v), value=sqrt(avg) if k == "conditional_squared_error" else avg
+            )
+        expected.append(dict(target=target, role=role, model=model, scores=scores))
+    require(
+        row["score_panels"] == expected,
+        "Sequence scores disagree with original forecasts and retained cases",
+    )
+
+
+def verify_pointer_history(root, name, versions, additions):
+    folder = (root / name).parent
+    match = RANK_POINTER.fullmatch(name)
+    if match:
+        records = rank_pointer(root, folder, int(match.group(1)))
+    else:
+        records, issue, subjects = grade_registry(root, name, folder)
+        kickoffs = {r["event"]: instant(r["kickoff"]) for r in issue["games"]}
+    consumed = set()
+    sources_seen = set()
+    previous = None
+    previous_record = None
+    values = {}
+    for index, (commit, change) in enumerate(reversed(versions)):
+        require(
+            change == ("M" if index else "A"), "Unqualified moving pointer creation, recreation or deletion"
+        )
+        require(
+            git(root, "ls-tree", commit, "--", name).startswith(b"100644 blob "),
+            "Nonregular historical pointer",
+        )
+        pointer = parse(git(root, "show", commit + ":" + name))
+        head = pointer.get("revision" if match or name == PERIOD_POINTER else "sha256")
+        require(
+            isinstance(head, str)
+            and SHA256.fullmatch(head)
+            and head in records
+            and pointer == records[head][3]
+            and head not in consumed,
+            "Moving pointer does not match a fresh immutable target",
+        )
+        chain = []
+        visiting = set()
+        key = head
+        while key != previous:
+            require(
+                key in records and key not in consumed and key not in visiting,
+                "Broken, forked or rolled-back pointer chain",
+            )
+            visiting.add(key)
+            parent, path, row, _ = records[key]
+            first = additions.get(path.relative_to(root).as_posix())
+            require(first == commit, "Pointer advanced without committing its new immutable revision")
+            chain.append(row)
+            key = parent
+        for row in reversed(chain):
+            if match:
+                if previous_record:
+                    from .rs_refresh import verify_progress
+
+                    verify_progress(previous_record, row["assets"], row["events"])
+                    require(
+                        instant(row["as_of"]) >= instant(previous_record["as_of"]),
+                        "Ranking observation clock regressed",
+                    )
+            else:
+                src = row["source_revision"]
+                require(
+                    isinstance(src, str) and SHA256.fullmatch(src) and src not in sources_seen,
+                    "Repeated or malformed outcome source revision",
+                )
+                source_name = f"releases/sequence-rankings/2026/{src}/source.json"
+                require(
+                    source_name in additions, "Grade has no independently retained outcome source edition"
+                )
+                git(root, "merge-base", "--is-ancestor", additions[source_name], commit)
+                authority = parse((root / source_name).read_bytes())
+                finals = row["source_final_games" if name == PERIOD_POINTER else "qualified_final_games"]
+                clock = instant(row["observed_at"])
+                require(
+                    len(set(finals)) == len(finals)
+                    and set(finals) <= set(authority["events"])
+                    and set(finals) <= set(kickoffs)
+                    and all(kickoffs[e] < clock for e in finals)
+                    and instant(authority["as_of"]) <= clock
+                    and (not previous_record or instant(previous_record["observed_at"]) <= clock),
+                    "Grade source, original kickoff or final chronology differs",
+                )
+                if name == PERIOD_POINTER:
+                    if (
+                        sha(canonical(row))
+                        != "45e30c7d467d6e4f832bf29dd36a0b8f68a05da0bdb37a73d3f3e59231704f7f"
+                    ):
+                        require(
+                            row.get("source_observation_precedes_original_issue")
+                            is (clock < instant(issue["first_local_persistence_utc"])),
+                            "Changed original source versus issue chronology",
+                        )
+                    period_grade_state(row, subjects, values, set(finals))
+                else:
+                    require(
+                        not previous_record or set(previous_record["qualified_final_games"]) <= set(finals),
+                        "Source revision dropped a previously qualified sequence final",
+                    )
+                    sequence_grade_state(row, subjects, values, set(finals))
+                sources_seen.add(src)
+            previous_record = row
+        consumed.update(visiting)
+        previous = head
+    require(consumed == set(records), "Unreferenced, forked or omitted immutable pointer target")
+
+
+def pointer_path(name):
+    return name in (PERIOD_POINTER, SEQUENCE_POINTER) or RANK_POINTER.fullmatch(name) is not None
+
+
+def release_file_evidence(root, changes):
+    pointers = {key: first for key, first in changes.items() if pointer_path(key)}
+    result = dict(immutable_release_files=len(changes) - len(pointers))
+    if pointers:
+        members = {
+            key: dict(first_git_commit=first, sha256=sha((root / key).read_bytes()))
+            for key, first in sorted(changes.items())
+            if key not in pointers
+        }
+        result.update(
+            immutable_release_members=members,
+            immutable_release_manifest_sha256=sha(canonical(members)),
+            versioned_pointer_files=len(pointers),
+            versioned_pointers={},
+        )
+        for key, first in sorted(pointers.items()):
+            body = (root / key).read_bytes()
+            pointer = parse(body)
+            result["versioned_pointers"][key] = dict(
+                first_git_commit=first,
+                sha256=sha(body),
+                current_revision=pointer.get("revision") or pointer["sha256"],
+            )
+    return result
+
+
 def first_changes(root):
     """Check append-only Git history including paths deleted before the selected checkout."""
     origins.check_full_history(root)
-    lines = git(root, 'log', '--first-parent', '--no-renames', '--format=%H', '--name-status',
-                'HEAD', '--', 'releases').decode().splitlines()
+    lines = (
+        git(
+            root,
+            "log",
+            "--first-parent",
+            "--no-renames",
+            "--format=%H",
+            "--name-status",
+            "HEAD",
+            "--",
+            "releases",
+        )
+        .decode()
+        .splitlines()
+    )
     result = {}
+    pointers = defaultdict(list)
     for line in filter(None, lines):
-        if '\t' not in line:
+        if "\t" not in line:
             commit = sources.immutable_revision(line)
             continue
-        change, name = line.split('\t', 1)
-        require(change == 'A' and name not in result, 'Release history was amended or deleted: ' + name)
-        if name.startswith('releases/outcomes/'):
-            require(re.fullmatch(r'releases/outcomes/\d{4}/w\d{2}/[0-9a-f]{64}\.json', name), 'Unexpected outcome receipt path')
-        if name.startswith('releases/point-witness/'):
-            require(re.fullmatch(r'releases/point-witness/[0-9]{4}/w[0-9]{2}/[0-9a-f]{40}\.json', name),
-                    'Unexpected point availability witness path')
-        if name.startswith('releases/grades/'):
-            require(re.fullmatch(r'releases/grades/\d{4}/w\d{2}/[0-9a-f]{40}/[0-9a-f]{64}\.json', name), 'Unexpected point grade path')
-        if name.startswith('releases/selections/'):
-            require(re.fullmatch(r'releases/selections/\d{4}/w\d{2}/(?:freeze|first_git|grades/[0-9a-f]{64})\.json', name),
-                    'Unexpected selection ledger path')
+        change, name = line.split("\t", 1)
+        if pointer_path(name):
+            require(change in ("A", "M"), "Release pointer was deleted, moved or replaced: " + name)
+            pointers[name].append((commit, change))
+        else:
+            require(change == "A" and name not in result, "Release history was amended or deleted: " + name)
+        if name.startswith("releases/outcomes/"):
+            require(
+                re.fullmatch(r"releases/outcomes/\d{4}/w\d{2}/[0-9a-f]{64}\.json", name),
+                "Unexpected outcome receipt path",
+            )
+        if name.startswith("releases/point-witness/"):
+            require(
+                re.fullmatch(r"releases/point-witness/[0-9]{4}/w[0-9]{2}/[0-9a-f]{40}\.json", name),
+                "Unexpected point availability witness path",
+            )
+        if name.startswith("releases/grades/"):
+            require(
+                re.fullmatch(r"releases/grades/\d{4}/w\d{2}/[0-9a-f]{40}/[0-9a-f]{64}\.json", name),
+                "Unexpected point grade path",
+            )
+        if name.startswith("releases/selections/"):
+            require(
+                re.fullmatch(
+                    r"releases/selections/\d{4}/w\d{2}/(?:freeze|first_git|grades/[0-9a-f]{64})\.json", name
+                ),
+                "Unexpected selection ledger path",
+            )
         result[name] = commit
-    present = {p.relative_to(root).as_posix() for p in (root/'releases').rglob('*') if p.is_file()}
-    require(present == set(result), 'Working release ledger differs from Git history')
-    members = git(root, 'ls-tree', '-r', 'HEAD', '--', 'releases').decode().splitlines()
+    present = {p.relative_to(root).as_posix() for p in (root / "releases").rglob("*") if p.is_file()}
+    require(present == set(result), "Working release ledger differs from Git history")
+    members = git(root, "ls-tree", "-r", "HEAD", "--", "releases").decode().splitlines()
     for entry in members:
-        attrs, name = entry.split('\t', 1)
+        attrs, name = entry.split("\t", 1)
         mode, kind, blob = attrs.split()
-        require(mode == '100644' and kind == 'blob' and sources.git_blob((root/name).read_bytes()) == blob,
-                'Release bytes differ from their Git blob: ' + name)
+        require(
+            mode == "100644" and kind == "blob" and sources.git_blob((root / name).read_bytes()) == blob,
+            "Release bytes differ from their Git blob: " + name,
+        )
+    for name in result:
+        family = re.match(
+            r"(releases/sequence-rankings/[0-9]{4}|releases/period-prediction-grades/2026-w13|releases/ranking-supplement/sequence-w13-grades)/",
+            name,
+        )
+        require(
+            not family or family.group(1) + "/current.json" in pointers,
+            "Recognized versioned release lacks its pointer",
+        )
+    for name, versions in pointers.items():
+        verify_pointer_history(root, name, versions, result)
     return result
 
 
@@ -557,7 +1023,7 @@ def audit(root, cache, *, fetch=False):
             'schema':'lab-independent-release-audit-v1','commit':git(root,'rev-parse','HEAD').decode().strip(),
             'outcome_checked_head':status['outcome_checked_head'],'outcome_receipts':observed,'point_grades':grades,
             'origins':results,'selection_freezes':selection,
-            'selection_manifest_sha256':status['selection_manifest_sha256'],'immutable_release_files':len(changes)}
+            'selection_manifest_sha256':status['selection_manifest_sha256'],**release_file_evidence(root,changes)}
 
 
 if __name__ == '__main__':
