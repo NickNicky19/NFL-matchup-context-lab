@@ -159,7 +159,11 @@ def gradeable_events(schedule, frozen, finals, clock):
 
 
 def update_grades(root, data, assets, revision, clock):
-    from . import rs_extremes_public_grade as extremes, rs_period_eval_grade as period
+    from . import (
+        rs_extremes_public_grade as extremes,
+        rs_period_eval_grade as period,
+        s77_grade,
+    )
 
     reports = Path("reports/ranking-supplement")
     first = load(root / reports / "period-eval-w13-issue.json")
@@ -174,7 +178,11 @@ def update_grades(root, data, assets, revision, clock):
             schedule = {r["game_id"]: r for r in rows if r["game_id"] in frozen}
         eligible, withheld = gradeable_events(schedule, frozen, data["events"], clock)
         data = data | {"events": eligible}
-    stores = [extremes.OUT, Path("releases/period-prediction-grades/2026-w13")]
+    stores = [
+        extremes.OUT,
+        Path("releases/period-prediction-grades/2026-w13"),
+        s77_grade.OUT,
+    ]
     with TemporaryDirectory(dir=root / "site", prefix=".grade-") as working:
         staging = Path(working)
         for rel in stores:
@@ -185,6 +193,25 @@ def update_grades(root, data, assets, revision, clock):
             os.link(root / reports / name, staging / reports / name)
         for persist in (extremes.persist, period.persist):
             persist(staging, data, source_revision=revision, observed_at=clock)
+        s77_out = staging / s77_grade.OUT
+        s77_out.mkdir(parents=True, exist_ok=True)
+        grade = s77_grade.hosted(
+            root,
+            data,
+            assets,
+            source_revision=revision,
+            observed_at=clock,
+            output=s77_out,
+        )
+        if "state" in grade:
+            # The private threshold projection is optional on GitHub. Keep the most
+            # recent public grade intact and identify precisely what the runner saw.
+            grade["included_finals_in_source"] = sorted(
+                set(data["events"]) & set(s77_grade.binding()["games"])
+            )
+            put(s77_out / "runner" / "availability.json", grade)
+        else:
+            (s77_out / "runner" / "availability.json").unlink(missing_ok=True)
         if withheld:
             rel = Path("releases/sequence-grade-exclusions") / (revision + ".json")
             sources.immutable_write(

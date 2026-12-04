@@ -1,0 +1,43 @@
+{
+  "input_sha256": {
+    "audit4/expanded/derived_players.json": "4c248a23bddc212dc1426561313572e64faa58d0c6ed3a67914639c7f58a86d8",
+    "audit4/expanded/derived_schedule.json": "089fa49bd2cc5b8709aba38d78f470c08c52c960880aff93fd73402ff3ba8fd0",
+    "audit4/expanded/derived_teams.json": "1690719ea04be0bd4b4c131a9d3fafbbcc9bd0f28c54b7ea1b80a25db8a6bbdd",
+    "ranking-supplement/extremes/case-laws.ndjson.gz": "1819908210dabf232550b19b595449782b8243a118095f8a6a12aefbfa7037d7",
+    "ranking-supplement/period-eval/first-five-evidence.ndjson.gz": "a37f3c258b087bb0eae257a69f8a5334dbb73fe805586e7c26c43deeb9a0b6d7",
+    "ranking-supplement/period-eval/period-eval-cases.ndjson.gz": "35651a9d1f7b7202181c25136620915eb91dbeb33da18a2303f490e71536262d",
+    "ranking-supplement/period-eval/provider-full-cases.ndjson.gz": "eda4a8c4cc4099e7372cc7d2427dcdc51edf611b8e526af20526d6b90b0406b4"
+  },
+  "panels": [
+    {
+      "basis_forecasts_reopened": 3393,
+      "independent_eligible": 1131,
+      "scored_contrasts": 2,
+      "season": 2025,
+      "target": "rb_first_five"
+    },
+    {
+      "basis_forecasts_reopened": 14097,
+      "independent_eligible": 4699,
+      "scored_contrasts": 2,
+      "season": 2025,
+      "target": "receiver_longest"
+    },
+    {
+      "basis_forecasts_reopened": 1827,
+      "independent_eligible": 609,
+      "scored_contrasts": 2,
+      "season": 2026,
+      "target": "rb_first_five"
+    },
+    {
+      "basis_forecasts_reopened": 7689,
+      "independent_eligible": 2563,
+      "scored_contrasts": 2,
+      "season": 2026,
+      "target": "receiver_longest"
+    }
+  ],
+  "schema": "s77-expanded-independent-reference/1",
+  "scope": "Direct independent reconstruction against original player and schedule rows. All primary case identities, known and undefined outcome states, both window and reference probability estimates, score masks, means and differences. Does not independently repeat bootstrap intervals or original source acquisition."
+}

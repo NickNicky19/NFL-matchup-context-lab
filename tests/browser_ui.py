@@ -21,7 +21,7 @@ SUBPATH = '/NFL-matchup-context-lab/'
 LOCAL = 'https://nfl-lab.test' + SUBPATH
 SECTIONS = ('players', 'defense', 'offense', 'profiles', 'factors', 'adjustments', 'comparables',
             'workload', 'injuries', 'weather', 'splits', 'offers', 'accuracy', 'picks',
-            'experiments', 'sources', 'coverage', 'status','leaderboard','rankings')
+            'experiments', 'sources', 'coverage', 'status','leaderboard','rankings','history-length')
 
 
 def intercept_local(page, site, transform=None):
@@ -233,6 +233,65 @@ def check_scientific_leaderboard(page,url):
     expect(page.locator('#table-wrap tbody')).to_contain_text('21')
     page.get_by_role('link',name='Venue settlement').click()
     expect(page.locator('#table-wrap')).to_contain_text('Verified exact venue settlements')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
+
+def check_history_length(page,url,screenshot=None):
+    page.goto(url+'#/history-length')
+    expect(page.locator('h1')).to_have_text('History length, recency & matchup selection')
+    expect(page.locator('#table-wrap tbody tr').first).to_be_visible()
+    expect(page.locator('.window-reading')).to_contain_text('No admitted window preference')
+    page.get_by_role('link',name='High and low matchup bands').click()
+    selected_records(page,2)
+    expect(page.locator('#table-wrap tbody')).to_contain_text('276')
+    expect(page.locator('#table-wrap tbody')).to_contain_text('344')
+    expect(page.locator('#table-wrap tbody')).to_contain_text('623')
+    page.get_by_role('link',name='Point-error leaders').click()
+    expect(page.locator('#table-wrap tbody')).to_contain_text('Lowest observed score')
+    page.get_by_role('link',name='Reception probability comparison').click()
+    selected_records(page,1)
+    expect(page.locator('#table-wrap tbody')).to_contain_text('975')
+    page.get_by_role('link',name='Mixed Top 12').click()
+    expect(page.locator('#table-wrap tbody tr').first).to_be_visible()
+    expect(page.locator('[data-filter="side"]')).to_have_value('mixed')
+    set_filter(page,'capacity','6')
+    expect(page.locator('[data-filter="capacity"]')).to_have_value('6')
+    expect(page.locator('#table-wrap tbody tr').first).to_be_visible()
+    page.get_by_role('link',name='38-slot portfolios').click()
+    expect(page.locator('#table-wrap tbody tr').first).to_be_visible()
+    expect(page.locator('[data-filter="schedule"]')).to_have_value('3x6+10x2')
+    expect(page.locator('[data-sort="tickets_won"]')).to_be_visible()
+    page.get_by_role('link',name='Repeat the same ticket').click()
+    selected_records(page,1)
+    page.locator('[data-record="0"]').click()
+    expect(page.locator('#detail')).to_contain_text('Duplicate completed tickets')
+    page.get_by_role('button',name='Close record').click()
+    page.get_by_role('link',name='Longest reception',exact=True).click()
+    selected_records(page,2)
+    expect(page.locator('#table-wrap tbody')).to_contain_text('Higher loss')
+    page.get_by_role('link',name='Same-case 3–12 weeks').click()
+    selected_records(page,10)
+    expect(page.locator('.window-comparison meter')).to_have_count(10)
+    set_filter(page,'calendar_window','4')
+    selected_records(page,1)
+    expect(page.locator('#table-wrap tbody')).to_contain_text('cal4')
+    page.locator('[data-record="0"]').click()
+    expect(page.locator('#detail')).to_contain_text('Weekly available-window common intersection',ignore_case=True)
+    expect(page.locator('#detail')).to_contain_text('Interval low')
+    page.get_by_role('button',name='Close record').click()
+    page.get_by_role('link',name='Original Top 12 Unders').click()
+    selected_records(page,1)
+    row=page.locator('#table-wrap tbody tr').first
+    expect(row).to_contain_text('original_preslate')
+    assert row.locator('td').all_text_contents()[4:6]==['37','9']
+    page.get_by_role('link',name='Pregame coverage').click()
+    expect(page.locator('#table-wrap tbody tr').first).to_be_visible()
+    expect(page.locator('#table-wrap')).to_contain_text('486')
+    if screenshot:
+        page.get_by_role('link',name='Same-case 3–12 weeks').click()
+        expect(page.locator('.window-comparison meter')).to_have_count(10)
+        page.screenshot(path=screenshot)
+        page.locator('.window-comparison').screenshot(path=screenshot.with_stem(screenshot.stem+'-chart'))
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
 
 
@@ -476,6 +535,7 @@ def run(args):
         check_selection_members(page,url)
         check_audit_diagrams(page,url)
         check_scientific_leaderboard(page,url)
+        check_history_length(page,url,args.screenshots/'windows-desktop.png' if args.screenshots else None)
         check_sequence_rankings(page,url,args.screenshots/'rankings-desktop.png' if args.screenshots else None)
         if args.screenshots:
             page.goto(url + '#/players')
@@ -503,6 +563,7 @@ def run(args):
                 check_selection_members(page,url)
                 check_audit_diagrams(page,url)
                 check_scientific_leaderboard(page,url)
+                check_history_length(page,url,args.screenshots/'windows-mobile.png' if args.screenshots else None)
                 check_sequence_rankings(page,url,args.screenshots/'rankings-mobile.png' if args.screenshots else None)
                 if args.screenshots:
                     page.goto(url+'#/offers?'+urlencode({'dataset':'h1_confidence','cohort':'Frozen Top 12 selections','side':'under','model':'1'}))
@@ -556,7 +617,7 @@ def run(args):
         assert not errors, errors
         browser.close()
         print(f'Passed Chromium desktop and 320/390/768px checks on {season} W{week} ({len(board):,} real forecasts).')
-        print('Checked 21 sections, evidence lanes, matched leaderboard panels, ordered membership, first-six flags, player/team deep links, sorting, filtering, pagination, downloads and evidence dialogs.')
+        print('Checked 22 sections, history windows and statistical selections, evidence lanes, matched leaderboard panels, ordered membership, first-six flags, player/team deep links, sorting, filtering, pagination, downloads and evidence dialogs.')
         print('Verified Leaf, H1 and workload reliability coordinates, sample sizes, uncertainty intervals and empty confidence bins on desktop and mobile.')
         print('Verified current season and period ranks, signed first-five sequences, player GSIS drill-down and per-catch threshold rates.\nVerified corrected H1 scores, confidence-group outcomes, 53 target admission rows, matched longest-reception results, defensive support and weekly issuance on desktop and mobile.')
 

@@ -1,4 +1,5 @@
 const indices = [
+  ['section77','./data/section77/index.json'],
   ['sequence_rankings','./data/sequence_rankings/index.json'],
   ['period_rankings','./data/period_rankings/index.json'],
   ['ranking_updates','./data/ranking_updates/index.json'],
@@ -151,7 +152,18 @@ async function readPartition(ds, part, key) {
     const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
     if (hash !== part.sha256) throw Error('The partition checksum differs from the release index');
   }
-  const records = JSON.parse(new TextDecoder().decode(bytes));
+  const payload = JSON.parse(new TextDecoder().decode(bytes));
+  let records=payload;
+  if (ds.encoding==='field-arrays-v1') {
+    const keys=part.value_fields, constants=part.constant_fields;
+    if (!Array.isArray(keys) || !constants || typeof constants!=='object' || Array.isArray(constants) ||
+        new Set(keys).size!==keys.length || keys.some(k=>Object.hasOwn(constants,k)) ||
+        ![...keys,...Object.keys(constants)].every(k=>ds.columns.some(c=>c.key===k)) ||
+        !Array.isArray(payload) || payload.some(r=>!Array.isArray(r) || r.length!==keys.length)) {
+      throw Error('The compact score partition differs from its declared columns');
+    }
+    records=payload.map(row=>({...constants,...Object.fromEntries(keys.map((k,i)=>[k,row[i]]))}));
+  }
   if (!Array.isArray(records) || records.length !== part.rows || records.some(r=>r == null || typeof r !== 'object' || Array.isArray(r))) {
     throw Error('The partition schema or count differs from the release index');
   }
@@ -199,7 +211,10 @@ export function datasetPeriods(ds, params, history=false) {
   const weeks = unique(forSeason.map(p=>p.week));
   const hasPooled = weeks.length && forSeason.some(p=>p.week===null);
   const week = params.get('week') || (history ? '*' : hasPooled ? '~' : weeks.at(-1)) || '*';
-  const parts = forSeason.filter(p=>week==='*' || p.week===undefined || (week==='~' ? p.week===null : String(p.week)===week));
+  const inPeriod = forSeason.filter(p=>week==='*' || p.week===undefined || (week==='~' ? p.week===null : String(p.week)===week));
   if (hasPooled) weeks.unshift('~');
-  return {seasons,season,weeks,week,parts};
+  const dimensionValues={};
+  for (const field of ds.partition_fields || []) dimensionValues[field]=unique(inPeriod.map(p=>p.facet?.[field]));
+  const parts=inPeriod.filter(p=>(ds.partition_fields || []).every(k=>!params.has(k)||params.get(k)==='*'||p.facet?.[k]===params.get(k)));
+  return {seasons,season,weeks,week,parts,dimensionValues};
 }

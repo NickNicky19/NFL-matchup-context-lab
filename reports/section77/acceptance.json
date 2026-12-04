@@ -1,0 +1,203 @@
+{
+  "schema": "nfl-context-section77-dispositions/1",
+  "previous_checkpoint": "167256f8b78b7af4e736a30f0e949db4900cc760",
+  "preserved": [
+    {
+      "path": "reports/audit5/acceptance.json",
+      "sha256": "b52bcacc76ccd5a33aee44cb71aadef89631a056fd12b68729709a5235ef4327",
+      "requirements": 264
+    },
+    {
+      "path": "reports/ranking-supplement/requirements.json",
+      "sha256": "c9b039c64a9c86efa770b41c986a78c2531db0a673d887c12f731a148da9d3c8",
+      "requirements": 19
+    },
+    {
+      "path": "reports/ranking-supplement/requirements-auditor-intake-20261204.json",
+      "sha256": "975ed9b4636c541c9b703068d19a1097d3bf0c4e1ea19705033057ead7ea5b3d",
+      "requirements": 0
+    },
+    {
+      "path": "reports/ranking-supplement/requirements-owner-delivery-20261204.json",
+      "sha256": "1a830b93ba2faa7b3438be1489b93a975b0a44221382942cc5d4951c070b7e1f",
+      "requirements": 0
+    },
+    {
+      "path": "reports/ranking-supplement/requirements-publication-20261204T002555Z.json",
+      "sha256": "762b02578c08582a725fb2cdab483d69f3658dd5d22d91b215e2bcf739f371b4",
+      "requirements": 0
+    }
+  ],
+  "definitions": "PASS indicates completion of the specified scientific comparison or engineering deliverable. Prospective superiority, venue qualification, and production admission require separate evidence. PARTIAL denotes demonstrated work with a material open part.",
+  "section77": [
+    {
+      "id": "77.1",
+      "status": "PARTIAL",
+      "requirement": "Original and later editions, prior-week clock and witnessed prospective issue",
+      "evidence": [
+        "reports/section77/intake.json",
+        "reports/section77/forward-witness.json"
+      ],
+      "limitation": "Historical book-side update times and venue settlement are unavailable. Later weeks still require their own genuine origins."
+    },
+    {
+      "id": "77.2",
+      "status": "PARTIAL",
+      "requirement": "Preregistered reconstruction and original Website orders",
+      "evidence": [
+        "reports/section77/pilot-protocol.json",
+        "reports/section77/originals-pilot-provenance.json",
+        "reports/section77/pilot-results.json",
+        "reports/section77/qa-pilot.json",
+        "reports/section77/originals-website.json"
+      ],
+      "limitation": "Owner does not have the original independent script or case list. Both tested origins disagree with its reported totals."
+    },
+    {
+      "id": "77.3",
+      "status": "PARTIAL",
+      "requirement": "Player versus opponent history, exact-threshold signals, workload and nine production-band combinations",
+      "evidence": [
+        "reports/section77/matchup-bands-results.json",
+        "reports/section77/qa-bands.json",
+        "reports/section77/windows-results.json"
+      ],
+      "limitation": "Starting-status changes, causal personnel effects, routes and earlier workload clocks are incomplete. Current joint source agreements cannot resolve the pilot's missing original mask."
+    },
+    {
+      "id": "77.4",
+      "status": "PARTIAL",
+      "requirement": "Strong separate, joint, rank, workload, capped and saved-model controls",
+      "evidence": [
+        "reports/section77/windows-registration.json",
+        "reports/section77/windows-results.json",
+        "reports/section77/portfolio-paired.json"
+      ],
+      "limitation": "Saved C H1 was available at matching offers. Equivalent A/B original-horizon matrices are unavailable. Support-aware coverage is limited."
+    },
+    {
+      "id": "77.5",
+      "status": "PASS",
+      "requirement": "Fixed eligible counts, graded directions, class-ordered scores, ranks, side-specific sixes, mixed capacities, uncertainty and abstentions",
+      "evidence": [
+        "reports/section77/windows-panels.ndjson.gz",
+        "reports/section77/windows-matched.ndjson.gz",
+        "reports/section77/ranked-results.json",
+        "reports/section77/rank-weekly.ndjson.gz",
+        "reports/section77/pilot-results.json"
+      ],
+      "limitation": "Proper scores require actual predictive distributions. Reportable statistical results do not determine venue payout."
+    },
+    {
+      "id": "77.6",
+      "status": "PARTIAL",
+      "requirement": "Deterministic multi-entry portfolio policies, short-only controls, athlete/game caps, paired all-hit results with losing and unfilled slates",
+      "evidence": [
+        "reports/section77/portfolio-registration.json",
+        "reports/section77/portfolio-qualified-laws-registration.json",
+        "reports/section77/portfolio-results.json",
+        "reports/section77/portfolio-paired.json",
+        "reports/section77/qa-portfolios.json"
+      ],
+      "limitation": "Marginal laws failed high-confidence calibration. Joint win probabilities, platform action and financial results are unqualified. Fixed allocator exhaustion need not imply global infeasibility."
+    },
+    {
+      "id": "77.7",
+      "status": "PASS",
+      "requirement": "Source-bound issue and edition identities, immutable original membership, statistical and market contracts, timing/missingness/identity tests",
+      "evidence": [
+        "reports/section77/forward-grading-contract.json",
+        "reports/section77/forward-witness.json",
+        "reports/section77/qa-forward.json",
+        "reports/section77/originals-website.json",
+        "tests/test_s77_grade.py"
+      ],
+      "limitation": "Eligibility remains limited by source-specific terms. Authenticated venue settlements are unavailable."
+    },
+    {
+      "id": "77.8",
+      "status": "PASS",
+      "requirement": "Expanding week-of-origin views and pairwise full calendar windows with explicit availability and common case masks",
+      "evidence": [
+        "reports/section77/windows-registration.json",
+        "reports/section77/windows-panels.ndjson.gz",
+        "reports/section77/windows-matched.ndjson.gz",
+        "reports/section77/expanded-pairs.ndjson.gz"
+      ],
+      "limitation": "W5\u201312 comparisons cannot evaluate week-12-length histories. Multi-season statistical targets and future native exact offers retain separate status."
+    },
+    {
+      "id": "77.9",
+      "status": "PASS",
+      "requirement": "Individual appearance windows, defensive game windows and bounded interactions, eligibility and abstentions",
+      "evidence": [
+        "reports/section77/windows-registration.json",
+        "reports/section77/windows-results.json",
+        "reports/section77/windows-matched.ndjson.gz",
+        "reports/section77/expanded-primary.json"
+      ],
+      "limitation": "Empty intersections and bye-adjusted eligibility preclude general rankings of all nine interactions."
+    },
+    {
+      "id": "77.10",
+      "status": "PARTIAL",
+      "requirement": "Equal weighting, three/six appearance/game half-lives, shrinkage and prior same-team snap change sensitivity",
+      "evidence": [
+        "reports/section77/windows-results.json",
+        "reports/section77/recency-workload-strata-registration.json",
+        "reports/section77/recency-workload-strata-results.json"
+      ],
+      "limitation": "Observed snap changes are available. Authenticated starter, injury and committee change clocks do not exist for every historical case."
+    },
+    {
+      "id": "77.11",
+      "status": "PARTIAL",
+      "requirement": "Category-, side-, capacity- and objective-specific results and coverage for mandatory and supported expanded targets",
+      "evidence": [
+        "reports/section77/windows-results.json",
+        "reports/section77/ranked-results.json",
+        "reports/section77/expanded-primary.json",
+        "reports/section77/portfolio-paired.json"
+      ],
+      "limitation": "No eligible ordinary exact-offer chart-PPR or anytime-TD panel. No twelve-week exact-line historical winner or generally superior prospective policy."
+    },
+    {
+      "id": "77.12",
+      "status": "PASS",
+      "requirement": "Reuse of qualified 2025/26 sources, corrections, provider controls, original first-six and preserved adverse evidence",
+      "evidence": [
+        "reports/section77/expanded-primary.json",
+        "reports/section77/expanded-findings.md",
+        "reports/section77/originals-website.json",
+        "reports/ranking-supplement/README.md"
+      ],
+      "limitation": "Previously registered results keep their original estimands."
+    },
+    {
+      "id": "77.13",
+      "status": "PARTIAL",
+      "requirement": "Matched multi-season statistical histories, game/week uncertainty, carryover and independent pregame issue",
+      "evidence": [
+        "reports/section77/expanded-primary.json",
+        "reports/section77/expanded-reference.json",
+        "reports/section77/forward-witness.json",
+        "reports/section77/matchup-bands-results.json"
+      ],
+      "limitation": "The additional seasons lack equivalent authenticated original offer panels. Prospective games and later weeks have yet to produce evidence for superiority."
+    },
+    {
+      "id": "77.14",
+      "status": "PARTIAL",
+      "requirement": "Research release, leaderboard, immune original issue and grader, retained case evidence and audit handoff",
+      "evidence": [
+        "reports/section77/README.md",
+        "reports/section77/forward-grading-contract.json",
+        "site/data/section77/index.json",
+        "reports/section77/verification.json",
+        "site/private-matchups.html",
+        "reports/section77/portfolio-cold-verification.json"
+      ],
+      "limitation": "Full independent auditor intake and future grades require later receipts. Hosted private-input provisioning is pending. A/B/C retain ownership and fit authority."
+    }
+  ]
+}

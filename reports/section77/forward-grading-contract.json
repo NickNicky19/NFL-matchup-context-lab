@@ -1,0 +1,108 @@
+{
+  "first_actual_verification": {
+    "cold_prefinal_matches_full_source_evaluation": true,
+    "current_pointer_sha256": "9891ac82b6bf751bd39e24acaadc35d9e89e1efe45eeafae810911ccd5b9a982",
+    "eligible": 486,
+    "first_eligible_kickoff_utc": "2026-12-06T18:00Z",
+    "grade_sha256": "9059f4926d982a5a7b3383b5e84861b62b98222767452cdba2de79c9588e213f",
+    "known": 0,
+    "observed_utc": "2026-12-04T02:14:29.109247+00:00",
+    "official_source_assets": {
+      "games.csv.gz": {
+        "asset_id": 830030735,
+        "bytes": 518379,
+        "sha256": "b463d895726420a5f518457ab07be19f97c378951b56daf9890888bf74f6a47a",
+        "updated_at": "2026-12-04T02:06:06Z",
+        "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv.gz"
+      },
+      "play_by_play_2026.csv.gz": {
+        "asset_id": 826857214,
+        "bytes": 12545463,
+        "sha256": "c0693dbdc1d1fa0b3a0f723361918afaf778b295594fa377517cf7f94bcdffa2",
+        "updated_at": "2026-12-03T11:19:15Z",
+        "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
+      },
+      "play_stats_2026.rds": {
+        "asset_id": 826857544,
+        "bytes": 631352,
+        "sha256": "6985d265e6e67d546c24d4f5ce8c135a07aceae5795080a1f149e911ee10c5b0",
+        "updated_at": "2026-12-03T11:19:20Z",
+        "url": "https://github.com/nflverse/nflverse-pbp/releases/download/playstats/play_stats_2026.rds"
+      },
+      "players.csv.gz": {
+        "asset_id": 826633000,
+        "bytes": 2628360,
+        "sha256": "79a4d09229d71887a50fd92c450620e39ac6fb306837937afbdc1457d122ddc7",
+        "updated_at": "2026-12-03T10:13:07Z",
+        "url": "https://github.com/nflverse/nflverse-data/releases/download/players/players.csv.gz"
+      },
+      "roster_weekly_2026.csv.gz": {
+        "asset_id": 825984824,
+        "bytes": 623286,
+        "sha256": "829906fbb5d4e4ccf0254571258545e2b497f2c445a7f56e12d531acfd5f1ccf",
+        "updated_at": "2026-12-03T07:03:41Z",
+        "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.csv.gz"
+      },
+      "snap_counts_2026.csv.gz": {
+        "asset_id": 817234225,
+        "bytes": 316233,
+        "sha256": "0430d1ab75ff536bb6b793a4ef932a2dcd5eaf16f02f6ff0aa88718724410b57",
+        "updated_at": "2026-12-01T12:01:31Z",
+        "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.csv.gz"
+      },
+      "stats_player_week_2026.csv.gz": {
+        "asset_id": 826860399,
+        "bytes": 806601,
+        "sha256": "82efd6799566f99c0e8e6c85ebe7e594d6cddb9f63e2f5d622e72b1ee969dd3d",
+        "updated_at": "2026-12-03T11:20:04Z",
+        "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv.gz"
+      },
+      "stats_team_week_2026.csv.gz": {
+        "asset_id": 826860581,
+        "bytes": 48802,
+        "sha256": "770d115e449c7a94020cee6f155cb08988fd219d317b3b0a639e26a4f78f02f0",
+        "updated_at": "2026-12-03T11:20:06Z",
+        "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2026.csv.gz"
+      }
+    },
+    "ordinary_model_side_panels": 30,
+    "original_ordered_lists": 90,
+    "primary_paired_panels": 3,
+    "qualified_original_final_games": [],
+    "source_receipt_sha256": "35e74771a8d56c52995f835eee226f62bef802ca7f6ba7be5bae1645cd0eac62",
+    "source_revision": "73722348381779cf96aaf4c0eaebf7ae6307a9042e50eb0c52e573fc295c9a85",
+    "unresolved": 486,
+    "venue_settlements_verified": 0
+  },
+  "governance": "Post-issue grading only. No new prediction, fitting, imputation or bookmaker settlement.",
+  "id": "section77-future-statistical-grading-v1",
+  "ledger": "Single writer locks the target directory. A source revision with lost known case or finalized game raises an error and retains the last qualified grade. Authenticated later grade corrections append a content-addressed receipt with predecessor, original-issue and source bindings. Atomic current pointer updates are safe to retry after partial completion. Changed scope, altered clocks, changed immutable outcomes on the same source revision, forks and corrupted grade receipts are rejected. Known identity commitments are HMAC tags. Public files contain aggregate model and original ordered-ticket results and anonymous commitments only.",
+  "metrics": "Ordinary overs and unders are separate for 15 methods. Each of the 90 original over/under/mixed six-/twelve-member selections retains its predeclared ordering, chosen capacity, empty slots, wins/losses/push/DNP/unresolved and complete-ticket state. The primary instrument compares mixed-all versus player-all on identical decisive cases, overall and by mixed-all predicted side, with game-cluster uncertainty when at least two NFL games contribute. This cohort spans one week. Week-cluster inference and whole-ticket probabilities are unavailable. Venue terms remain unverified.",
+  "operating_scope": "The reusable callback accepts separately authorized owner-supplied grading input or an existing private environment binding. A missing private binding returns an explicit unprovisioned status. This implementation does not install credentials or declare a hosted owner-only workflow provisioned; such operations have their own receipts. A direct positive future result requires actual completion of the original games.",
+  "owner_commands": {
+    "full_verified_source_replay": "python -m lab.s77_grade --capsule PRIVATE.b64 --capture FINAL_SOURCE_RECEIPT.json --assets VERIFIED_ASSET_DIRECTORY --out OWNER_AGGREGATE_LEDGER --observed ORIGINAL_SOURCE_OBSERVATION_UTC",
+    "hosting": "lab.s77_grade.hosted(root, qualified_data, original_source_assets, source_revision=..., observed_at=..., output=staged_ledger). A secure owner installation may provide S77_PRIVATE_GRADE_CAPSULE. Public aggregate proofs expose no private source lines.",
+    "portable_prefinal": "python -m lab.s77_grade --prefinal --capsule PRIVATE.b64 --capture ORIGINAL_PREFINAL_SOURCE_RECEIPT.json --out EMPTY_AGGREGATE_DIRECTORY",
+    "portable_scope": "The portable prefinal replay authenticates the source receipts and complete 486-case original. Its verified observation predates every bound kickoff, proving an empty eligible final set. Reopening the eight statistical source bodies is required for the full independent calculation after kickoff.",
+    "reopen_original": "python -m lab.s77_grade --pack ORIGINAL_ISSUED.json.gz --capsule PRIVATE.b64"
+  },
+  "pregame_issue": {
+    "case_identity_sha256": "58de5795b85019f85ea23235eb7a8b06a7d99876881e8d6ace7d2983017210fe",
+    "durable_witness_sha256": "cf8b6b616e2aa241e338b3e61b7c8acdc1edad1cd44637b2e6c90922058f7890",
+    "first_host_commit": "9c09a53ebfbedd19939b8893729297edeec1170b",
+    "issue_sha256": "33b9e11446f168a9a42bedbb97a94470c2a04e8a9de08c37b499b3b63e16eee1",
+    "ordered_membership_sha256": "98681b5e0e913688a384814abfd10cf62f18cb98e782d503149809c7a937d1eb",
+    "registration_sha256": "6276caff92de7d24a3616b56a155c6f07bc4fae44d7b3d2b22967604db929913"
+  },
+  "private_input": {
+    "base64_bytes_excluding_newline": 9668,
+    "canonical_sha256": "8bd81119567675205acd5e98c91cffd3b604378f2b7ada0f144b665f849c6a88",
+    "coverage": "Contains case identities, exact statistical thresholds, original ordinal model directions, list member indices and a private anonymous-support commitment key. It contains no original payouts, player names, complete point forecasts, source option IDs, sportsbook credentials, or raw publisher bodies. Keep outside the public repository and website.",
+    "methods": 15,
+    "original_cases": 486,
+    "original_lists": 90,
+    "schema": "s77-private-statistical-grading-capsule/1",
+    "storage_file_sha256": "7e39661ac80812e97ce3e45f37c5ce9ed0b6505827608183e218ffb33948c72b"
+  },
+  "source_qualification": "The existing official sequence refresh validates 8 individually versioned release assets. Source game has final scores, all four regulation periods, original game-end marker, exact named GSIS play credits, two reconciled sides, compatible source publication clocks and original NFL event/ESPN event/teams/season/week/kickoff. Require bound positive offensive use and valid full-game team and individual category credits, including both official components for combined yards. Preserve zero. Unknown offensive status remains unresolved. An optional existing authenticated independent final source can verify an explicit DNP. Zero offensive snaps, a roster listing, absence from the player box and a bookmaker void are distinct."
+}

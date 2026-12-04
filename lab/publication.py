@@ -19,13 +19,27 @@ PRIVATE_TEXT = (
 SITE_TYPES = {'.json','.js','.css','.html','.webp','.woff','.woff2','.txt','.md','.svg','.ico','.png'}
 
 
-# Only the exact, individually reviewed projections of native statistical forecasts.
+# Only the exact, individually reviewed forecast projections and aggregate scoring tables.
 # The two original offer cohorts and source law payloads are kept outside Git.
 STATISTICAL_PROJECTIONS = {
     ROOT/'reports/ranking-supplement/extremes-w13-public.ndjson.gz':
         '0db4618c973f07cd9d43ba429e8068d8584087d85db40eacbe74567d19c47a27',
     ROOT/'reports/ranking-supplement/period-eval-w13-public.ndjson.gz':
         'ecf614f2a0a3a4523a85c818fede5426cd956768441f9646dbf023c26a4f158a',
+    ROOT/'reports/section77/expanded-pairs.ndjson.gz':
+        '7563bf5793fd920bd5a8914b07b54866968f9aeb6e7ef16c319f3cee22a5e185',
+    ROOT/'reports/section77/expanded-scores.ndjson.gz':
+        '339def49e51206ba2dc963db8bf5a667141659c376a366e799809baf4bcb02c5',
+    ROOT/'reports/section77/portfolio-weekly.ndjson.gz':
+        '43c0b1b9a72dcbf6ba345cfc20ff9aca4c7ec59fd6979849d4008d3316701bec',
+    ROOT/'reports/section77/rank-weekly.ndjson.gz':
+        '20bb242fd738dec4147cdc087c13a8c8937300b93208c52b74aade3967d3ee08',
+    ROOT/'reports/section77/windows-matched.ndjson.gz':
+        '1826ae490bb4698fd81fedc2fa27d47ab568379f31eb1c7e99c1679fd24a0117',
+    ROOT/'reports/section77/windows-panels.ndjson.gz':
+        'a9d38ee0e90ee4f07423daba067f686366ab34f3441524ade3e48177e20eb0c3',
+    ROOT/'reports/section77/windows-reliability.ndjson.gz':
+        '3baee2f98845db1171da03aaf336a67a88d42b2d66bab94f8fbe5fcbb21de0af',
 }
 
 
