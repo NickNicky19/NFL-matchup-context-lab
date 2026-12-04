@@ -1,5 +1,6 @@
 const indices = [
   ['section77','./data/section77/index.json'],
+  ['section78','./data/section78/index.json'],
   ['sequence_rankings','./data/sequence_rankings/index.json'],
   ['period_rankings','./data/period_rankings/index.json'],
   ['ranking_updates','./data/ranking_updates/index.json'],
