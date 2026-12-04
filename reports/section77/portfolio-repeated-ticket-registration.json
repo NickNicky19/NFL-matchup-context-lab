@@ -1,0 +1,6 @@
+{
+  "id": "s77-portfolio-v1/completely-unrestricted-repeat-control",
+  "parent": "reports/section77/portfolio-registration.json",
+  "scope": "Secondary exact comparator requested in Section 77.6. The parent U comparison allowed unlimited reuse of legs but prevented identical complete entries. Historical performance of U and diversified variants is already exposed. This benchmark has not yet been scored.",
+  "policy": "Take the first K admissible distinct-athlete, distinct underlying noncontradictory selections in the existing frozen rank-first pool, in original order, for each requested K-leg entry. Identical complete tickets may now recur. No cross-entry athlete, game, category or duplicate-ticket cap. Retain zero-to-K-1 unfilled membership, original DNP/unknown states, same weekly gates, offered threshold and slate. Evaluate against the distinct-complete-ticket U allocation without changing any frozen U order. Cover registered three sixes plus ten two-leg, varied small-entry, 13 all-two and 19 all-two formats. Keep at least the original Website side lists, qualified windows and comparable baselines, plus mixed pools where genuinely reconstructible. Give counts for entries, distinct tickets, weeks, overlap and simultaneous losses. No calibrated joint probabilities, financial/settlement outcomes or new fits."
+}
