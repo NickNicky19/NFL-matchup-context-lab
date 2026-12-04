@@ -1,0 +1,9 @@
+{
+  "id": "s77-expanded-registered-provider-control-source-correction/1",
+  "original_registration_sha256": "e5576382ed929d7c46ab6550065701b0c8400075c94a618b9c5114930dc3b4d3",
+  "scope": "The source lock originally pointed to the first sequence export, which contained no provider_opportunity predictions. The already independently accepted supplemental verified sibling contains that exact preregistered saved arm. Append only the previously registered provider arm from its case records after confirming identical common forecast bodies and outcomes. No primary case, window, feature, method, uncertainty or registration decision changes.",
+  "original": {"file":"ranking-supplement/extremes/case-laws.ndjson.gz","sha256":"1819908210dabf232550b19b595449782b8243a118095f8a6a12aefbfa7037d7"},
+  "additional": {"file":"ranking-supplement/extremes/verified/case-laws.ndjson.gz","sha256":"0af699ecfcf2fdee697018f849d96f53252c5590801e5959940f9c0dfd2329e5"},
+  "review": "The two input files contain the same 8,290 at-risk subject keys. The original input has zero provider_opportunity laws. The verified file adds 2,419. Preserve the separation of strong external opportunity inputs and direct predictions of a sequence outcome. No compatible original full-game longest-reception forecast was acquired.",
+  "timing": "First full new historical calculation had finished when absence of the registered saved provider arm was found. Additional source binding was identified by the historical independent audit, before calculating any new provider-arm contrast. This is a retrospective recovery of the registered comparator."
+}
