@@ -1,0 +1,19 @@
+{
+  "implementation_commit": "5fdf9c84d27bd2da9af22e036c1a1e49f70cfab6",
+  "main_cases": 8290,
+  "main_case_sha256": "1cdc9bd7df6f16b36ba83f19f8414a717da7bc16a3dc9d610b6615bafbde99f3",
+  "checked_signed_laws": 42896,
+  "checked_distinct_signed_yard_atoms": 2199522,
+  "main_primary_point_contrasts": 4,
+  "provider_pooled_secondary_point_contrasts": 2,
+  "team_sides": 902,
+  "qualified_team_sides": 901,
+  "tail_cases": 29108,
+  "tail_case_sha256": "dbdf015a8b14676c49af0e7608b362b2b4b5bf29706e0f2c43a570f39d1fafb2",
+  "tail_primary_point_contrasts": 16,
+  "max_tolerance": 1e-10,
+  "main_public_sha256": "8c7a3c8d4586f9341fb74c4147b32001e4e91b8e4dea66e01d4b0251bfef46a1",
+  "tail_public_sha256": "dafddc1f60b83bfe58ccd0a487085329326a1f7defe1ac487b7cb785c2b4d67c",
+  "source_raw_reacquired": false,
+  "bootstrap_independently_recomputed": false
+}

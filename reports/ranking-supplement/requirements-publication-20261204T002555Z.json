@@ -1,0 +1,62 @@
+{
+  "schema": "lab-ranking-supplement-dated-acceptance-overlay/1",
+  "recorded_through_utc": "2026-12-04T00:25:55.417+00:00",
+  "superseded_requirements": 0,
+  "original_supplemental_matrix_sha256": "c9b039c64a9c86efa770b41c986a78c2531db0a673d887c12f731a148da9d3c8",
+  "master_unchanged_requirement_count": 264,
+  "supplemental_facets": 19,
+  "scientific_source": "5fdf9c84d27bd2da9af22e036c1a1e49f70cfab6",
+  "counts_after_this_observation": {
+    "BLOCKED": 1,
+    "PARTIAL": 7,
+    "PASS": 11
+  },
+  "observations": [
+    {
+      "id": "automatic_publication",
+      "status": "PARTIAL",
+      "completed": [
+        "The push-triggered workflow published the qualified scientific revision.",
+        "The independent HTTPS check matched every server response with the expected Git tree.",
+        "Hosted Chromium exercised the ranking views, links, downloads, sorting and filtering on desktop and 320, 390 and 768 px viewports."
+      ],
+      "workflow_event": "push",
+      "workflow_run_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47235439566",
+      "workflow_completed_utc": "2026-12-04T00:22:49Z",
+      "pages_commit": "a8f0ce394b973a45d353458f79f794fcacc52dda",
+      "pages_tree": "ced27bac43e33d1927dcdbc768ba003c415c6f3b",
+      "matched_http_files": 1834,
+      "functional_tables": 177,
+      "sections": 21,
+      "browser_log_sha256": "c13790c82789868f571e1f4e10675ba79e1d88ac9d44ac07566c6c4ff35e8406",
+      "public_evidence": "deployment.json",
+      "receipt_sha256": "90fe11e7c7bc369d35a0330980faa30a0ebcc53d37a8aed6d647c820d5b4246b",
+      "schedule_observed_utc": "2026-12-04T00:23:51.404+00:00",
+      "schedule_runs_observed": 1,
+      "latest_genuine_scheduled_writer": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47210183897",
+      "pending": "The observed scheduled run predates the expanded rankings. The selection and ranking collection steps still require their own successful schedule-triggered receipt."
+    },
+    {
+      "id": "owner_delivery",
+      "status": "PARTIAL",
+      "base_edition_only": {
+        "scientific_revision": "709abb917f385ee0dc791a4d28cabd481b8c2c85",
+        "owner_zip_sha256": "2804efa94807a30cdc7195344fc7c58d810ce993b589978a9e087425fbd7551c",
+        "recipient_attachments_opened": 7,
+        "recipient_successful_tests": 412,
+        "recipient_regenerated_scientific_outputs": 69,
+        "public_evidence": "audit5-base-intake.json",
+        "receipt_sha256": "2fe0c8917b0effacc0539a531784122249869f78c37716216d01187c90d7621c"
+      },
+      "pending": "Supplemental physical archive, offline replay and owner-private delivery require separately dated receipts for this scientific revision."
+    },
+    {
+      "id": "auditor_consumer_readback",
+      "status": "BLOCKED",
+      "completed": "The named independent auditor acknowledged the base Audit 5 archive under its own identity.",
+      "public_evidence": "audit5-base-intake.json",
+      "pending": "No verified named-auditor intake for the ranking supplement or consumer adoption of these target features was available at this closure time."
+    }
+  ],
+  "scope": "Post-publication and pre-owner-delivery observations. The original 264-row base and 19-row supplement remain intact. Delivery and recipient acknowledgements are separate dated events."
+}
