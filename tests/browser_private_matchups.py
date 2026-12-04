@@ -1,6 +1,9 @@
 """Exercise the sealed private reader in Chromium without hosting or uploading its packet."""
 
 import argparse
+from contextlib import contextmanager
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
 import gzip
 import hashlib
 import json
@@ -15,6 +18,40 @@ ROOT = Path(__file__).resolve().parents[1]
 def check(yes, message):
     if not yes:
         raise AssertionError(message)
+
+
+@contextmanager
+def loopback_reader():
+    """Serve only the two published assets, never any file in the owner packet directory."""
+    assets = {
+        "/private-matchups.html": "text/html; charset=utf-8",
+        "/private-matchups.js": "text/javascript; charset=utf-8",
+    }
+
+    class Files(BaseHTTPRequestHandler):
+        def do_GET(self):
+            if self.path not in assets:
+                self.send_error(404)
+                return
+            data = (ROOT / "site" / self.path[1:]).read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", assets[self.path])
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+
+        def log_message(self, *args):
+            pass
+
+    http = ThreadingHTTPServer(("127.0.0.1", 0), Files)
+    thread = Thread(target=http.serve_forever, daemon=True)
+    thread.start()
+    try:
+        yield f"http://127.0.0.1:{http.server_port}/private-matchups.html"
+    finally:
+        http.shutdown()
+        http.server_close()
+        thread.join()
 
 
 def run(page_url, files):
@@ -38,10 +75,11 @@ def run(page_url, files):
                 "Private records appeared before explicit file selection",
             )
             pre = len(attempted)
+            # The page has finished loading its two public assets; subsequent operations must work offline.
+            ctx.set_offline(True)
             page.locator("#packet").set_input_files(str(path))
-            page.wait_for_function(
-                "document.getElementById('status').textContent.includes('verified locally')",
-                timeout=12000,
+            page.locator("#status").filter(has_text="verified locally").wait_for(
+                timeout=12000
             )
             check(
                 "486" in page.locator("#matches").inner_text(),
@@ -97,6 +135,14 @@ def run(page_url, files):
                         ),
                         "Historical count or distinct NFL game count changed",
                     )
+                    for column, field in [(5, "mean"), (6, "median")]:
+                        value = s[key][field]
+                        check(
+                            cells[column] == "Unavailable"
+                            if value is None
+                            else abs(float(cells[column]) - value) <= 0.000500001,
+                            "Descriptive mean or median differs from the source",
+                        )
                     if s[key]["known"]:
                         check(
                             cells[3].startswith(f"{s[key]['over']} / {s[key]['known']}")
@@ -168,8 +214,8 @@ def run(page_url, files):
                     "buffer": bytes(payload),
                 }
             )
-            page.wait_for_function(
-                "document.getElementById('status').textContent.includes('SHA-256 differs')"
+            page.locator("#status").filter(has_text="SHA-256 differs").wait_for(
+                timeout=12000
             )
             check(
                 page.locator("#slate").is_hidden()
@@ -200,6 +246,7 @@ def run(page_url, files):
                     cases=len(baseline["cases"]),
                     windows_checked=4,
                     desktop_mobile=True,
+                    browser_offline_after_page_load=True,
                     connection_denied=block[1],
                     subsequent_reader_requests=len(sources),
                     local_storage_keys=block[2],
@@ -219,11 +266,15 @@ def run(page_url, files):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--url", default=(ROOT / "site/private-matchups.html").as_uri())
+    p.add_argument("--url")
     p.add_argument("--packet", type=Path, action="append", required=True)
     p.add_argument("--output", type=Path)
     a = p.parse_args()
-    r = run(a.url, a.packet)
+    if a.url:
+        r = run(a.url, a.packet)
+    else:
+        with loopback_reader() as url:
+            r = run(url, a.packet)
     raw = json.dumps(r, sort_keys=True, indent=2) + "\n"
     if a.output:
         a.output.write_text(raw)

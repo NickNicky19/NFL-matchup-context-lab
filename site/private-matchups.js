@@ -34,7 +34,10 @@
     return value;
   };
   const number = value => Number.isFinite(value) ? value.toLocaleString("en-US", {maximumFractionDigits: 3, useGrouping: false}) : "Unavailable";
-  const time = value => new Date(value).toISOString().replace("T", " ").replace(/\.000Z$/, "Z");
+  const time = value => {
+    if (typeof value === "string" && /(?:Z|\+00:00)$/.test(value)) return value.replace("T", " ").replace(/\+00:00$/, "Z");
+    return new Date(value).toISOString().replace("T", " ").replace(/\.000Z$/, "Z");
+  };
   const priorShare = (n, known) => known ? `${n} / ${known} (${(100*n/known).toFixed(1)}%)` : "Unavailable";
   let active = null;
   let filtered = [];
