@@ -278,7 +278,11 @@ function exactMatches(row,params) {
 function syncURL(params) {
   history.replaceState(null,'',route(view.name,Object.fromEntries(params)));
 }
-function releaseStamp(ds) {
+function seasonEdition(ds,season) {
+  const m=manifests.get(ds.pack);
+  return m?.editions?.[season] || m?.seasons?.[season];
+}
+function releaseStamp(ds,season) {
   const m=manifests.get(ds.pack);
   if (!m) return '';
   const name={sequence_rankings:'Credited final-game sequences',period_rankings:'Credited quarter and half rankings',ranking_updates:'Official rank-source checks',audit5_leader:'Objective-specific research comparisons',research:'Producer board',studies:'Pinned research study',reviewed:'Pinned reviewed evidence',
@@ -295,7 +299,9 @@ function releaseStamp(ds) {
   const seasons=unique(ds.partitions.map(p=>p.season));
   const weeks=unique(ds.partitions.map(p=>p.week));
   const range=(values,unit)=>values.length?unit+' '+values[0]+(values.length>1?'–'+values.at(-1):''):'';
-  const components=[name,range(seasons,'Season'),range(weeks,'Week'),ds.as_of?issued(ds.as_of):'',m.revision?'Rev '+String(m.revision).slice(0,8):''].filter(Boolean);
+  const edition=seasonEdition(ds,season);
+  const asOf=edition?.as_of || ds.as_of, revision=edition?.revision || m.revision;
+  const components=[name,edition?'Season '+season:range(seasons,'Season'),range(weeks.filter(w=>!edition || w!=='0'),'Week'),asOf?issued(asOf):'',revision?'Rev '+String(revision).slice(0,8):''].filter(Boolean);
   return '<div class="release-stamp">'+icon('layers')+esc(components.join(' · '))+'</div>';
 }
 function activeGroup(name) {
@@ -357,7 +363,7 @@ async function explorer(name,params,token) {
     return;
   }
   const periods=datasetPeriods(active,params,(name==='profiles' && active.id==='history') || active.id==='top_picks');
-  const activeEdition=manifests.get(active.pack)?.editions?.[periods.season];
+  const activeEdition=seasonEdition(active,periods.season);
   const sourceForSelection=activeEdition?.source_url || active.source_url;
   const asOfSelection=activeEdition?.as_of || active.as_of;
   const notes='<details class="source-details"><summary>'+icon('source')+'Source &amp; denominator</summary><div><p>'+esc(active.denominator || 'See the row fields and linked source for the measurement definition.')+'</p>'+
@@ -379,7 +385,7 @@ async function explorer(name,params,token) {
   ].map(([label,q])=>link(route('rankings',q),esc(label),'btn small')).join('')+'</nav>':'';
   const rankingStatus=(name==='rankings' || specialRank)?'<div id="ranking-status" role="status"></div>':'';
   const tabs=candidates.length>1?'<label class="dataset-choice"><span>Dataset</span><select id="dataset-select">'+candidates.map(d=>option(d.id,d.title,active.id)).join('')+'</select></label>':'';
-  page.innerHTML=header+'<section class="panel workspace"><div class="workspace-head"><div><div class="eyebrow">'+esc(activeGroup(name))+'</div><h2>'+esc(active.title)+'</h2></div>'+tabs+'</div><p class="dataset-desc">'+esc(active.description || description)+'</p>'+releaseStamp(active)+leaderboardLinks+rankingLinks+rankingStatus+notes+
+  page.innerHTML=header+'<section class="panel workspace"><div class="workspace-head"><div><div class="eyebrow">'+esc(activeGroup(name))+'</div><h2>'+esc(active.title)+'</h2></div>'+tabs+'</div><p class="dataset-desc">'+esc(active.description || description)+'</p>'+releaseStamp(active,periods.season)+leaderboardLinks+rankingLinks+rankingStatus+notes+
     '<div id="explorer-body"><p class="loading">Loading selected research records…</p></div></section>'+
     (extraNotes[name]?'<p class="scope-note">'+icon('info')+esc(extraNotes[name])+'</p>':'')+noteBlocks;
   if (rankingStatus) drawRankingStatus(token,params.get('season') || periods.season);
@@ -522,13 +528,14 @@ function drawStudyVisual() {
 function detail(row) {
   const ds=view.ds;
   const part=originPart.get(row);
+  const edition=seasonEdition(ds,row.season??part?.season);
   const evidenceFile=part?'<p>'+link(partitionUrl(ds,part),'Public source partition','text-link')+'</p><p class="digest">SHA-256 · '+esc(part.sha256||'Unknown')+'</p>':'';
   $('#detail-heading').textContent=row.player || ds.title;
   const tableFields=new Map(ds.columns.map(c=>[c.key,c.label||words(c.key)]));
   for (const key of Object.keys(row)) if (!tableFields.has(key)) tableFields.set(key,labels[key]||words(key));
   $('#detail-content').innerHTML='<div class="detail-intro"><span>'+esc(ds.title)+'</span>'+statusPill(row.status||ds.status)+'</div><dl class="record-fields">'+
     [...tableFields].map(([key,label])=>'<div><dt>'+esc(label)+'</dt><dd>'+(row[key]==null?'Unknown':cell(row,key))+'</dd></div>').join('')+'</dl><div class="detail-notes"><h3>Evidence</h3><p>'+
-    esc(ds.denominator||ds.description||'No denominator supplied.')+'</p><p>Source timestamp · '+esc(part?.as_of||ds.as_of||'Unknown')+'</p>'+sourceLink(part?.source_url || ds.source_url,'Versioned source')+evidenceFile+'</div>'+
+    esc(ds.denominator||ds.description||'No denominator supplied.')+'</p><p>Source timestamp · '+esc(part?.as_of||edition?.as_of||ds.as_of||'Unknown')+'</p>'+sourceLink(part?.source_url || edition?.source_url || ds.source_url,'Versioned source')+evidenceFile+'</div>'+
     '<div class="detail-links">'+(playerHref(row)?link(playerHref(row),'Player profile','btn small'):'')+(teamHref(row)?link(teamHref(row),'Team evidence','btn small'):'')+'</div>';
   $('#detail').showModal();
 }

@@ -39,6 +39,41 @@ class RankingLifecycle(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "four regulation"):
             source.complete_events(read, 2026, CLOCK)
 
+    def test_rescheduled_or_misidentified_final_preserves_original_issue(self):
+        fixture = {
+            "2026_13_X": dict(
+                week="13",
+                espn="77",
+                gameday="2026-12-03",
+                gametime="20:15",
+                home_team="NE",
+                away_team="BUF",
+            )
+        }
+        frozen = {
+            "2026_13_X": dict(
+                teams=["BUF", "NE"], espn="77", kickoff="2026-12-04T01:15Z"
+            )
+        }
+        finals = {"2026_13_X": {"game_id": "2026_13_X"}}
+        clock = "2026-12-04T05:30Z"
+        self.assertEqual(
+            rf.gradeable_events(fixture, frozen, finals, clock), (finals, {})
+        )
+        for delta in [
+            {"gametime": "20:16"},
+            {"espn": "78"},
+            {"away_team": "NYJ"},
+            {"week": "14"},
+        ]:
+            changed = {"2026_13_X": fixture["2026_13_X"] | delta}
+            eligible, held = rf.gradeable_events(changed, frozen, finals, clock)
+            self.assertFalse(eligible)
+            self.assertIn("2026_13_X", held)
+        self.assertFalse(
+            rf.gradeable_events(fixture, frozen, finals, "2026-12-04T01:00Z")[0]
+        )
+
     def test_asset_clock_and_previous_game_identity_cannot_regress(self):
         old = dict(updated_at="2026-11-30T21:00:00Z", sha256="a", asset_id=3)
         prior = {"events": ["g1"], "assets": {"stat": old}}

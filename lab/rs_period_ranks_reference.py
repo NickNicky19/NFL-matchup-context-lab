@@ -256,7 +256,7 @@ def qualify(value, others, side):
     )
 
 
-def check(data, folder, season):
+def check(data, folder, season, *, individual_path=None):
     individual = []
     rows, missing, rates_missing, last = reconstruct(data, season, individual)
     slices, clubs, weeks = expected_values(rows)
@@ -444,9 +444,10 @@ def check(data, folder, season):
     summary_out["player_ranking_reference"] = verify_player_rankings(
         folder, season, index, individual
     )
-    summary_out["player_case_level_reference_sha256"] = sha256(
-        pack(sorted(individual))
-    ).hexdigest()
+    player_cases = pack(sorted(individual))
+    summary_out["player_case_level_reference_sha256"] = sha256(player_cases).hexdigest()
+    if individual_path is not None:
+        individual_path.write_bytes(gzip.compress(player_cases, mtime=0))
     return summary_out, cases
 
 
@@ -459,8 +460,13 @@ def main():
     o = p.parse_args()
     with gzip.open(o.input, "rt") as f:
         data = json.load(f)
-    result, cases = check(data, o.pack, o.season)
     o.output.mkdir(parents=True, exist_ok=True)
+    result, cases = check(
+        data,
+        o.pack,
+        o.season,
+        individual_path=o.output / f"{o.season}-reference-player-cases.json.gz",
+    )
     (o.output / f"{o.season}-reference.json").write_bytes(pack(result))
     (o.output / f"{o.season}-reference-cases.json.gz").write_bytes(
         gzip.compress(pack(cases), mtime=0)

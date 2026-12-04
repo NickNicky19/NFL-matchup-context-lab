@@ -11,6 +11,7 @@ from tempfile import TemporaryDirectory
 
 from . import rs_period_ranks, rs_ranks, rs_source, sources
 from .evaluate import instant
+from .tactical_credits import team
 from .release import single_writer, validate_pack
 from .rs_period_ranks_roles import correct_roles
 
@@ -79,7 +80,8 @@ def verify_retained(root, receipts):
         catalog = validate_pack(root / SITE / pack / "index.json")
         indexed = {
             (d["id"], part["path"]): (part["sha256"], part["rows"])
-            for d in catalog["datasets"] for part in d["partitions"]
+            for d in catalog["datasets"]
+            for part in d["partitions"]
         }
         expected = {}
         for receipt in receipts:
@@ -91,7 +93,9 @@ def verify_retained(root, receipts):
                         raise ValueError("Repeated historical partition identity")
                     expected[key] = (part["sha256"], part["rows"])
         if indexed != expected:
-            raise ValueError("Published partitions differ from the witnessed season manifests")
+            raise ValueError(
+                "Published partitions differ from the witnessed season manifests"
+            )
 
 
 def support_counts(index, parent):
@@ -101,10 +105,21 @@ def support_counts(index, parent):
             for row in load(parent / part["path"]):
                 if row.get("week") == 0 or "known_games" not in row:
                     continue
-                key = (dataset["id"],) + tuple(row.get(k) for k in (
-                    "season", "week", "side", "team", "position", "gsis_id",
-                    "period", "category", "threshold", "window"
-                ))
+                key = (dataset["id"],) + tuple(
+                    row.get(k)
+                    for k in (
+                        "season",
+                        "week",
+                        "side",
+                        "team",
+                        "position",
+                        "gsis_id",
+                        "period",
+                        "category",
+                        "threshold",
+                        "window",
+                    )
+                )
                 if key in counts:
                     raise ValueError("Duplicate historical ranking identity")
                 counts[key] = (row["known_games"], row.get("rate_games", 0))
@@ -115,15 +130,70 @@ def verify_support(old, new):
     for key, (outcomes, denominators) in old.items():
         observed, measured = new.get(key, (0, 0))
         if observed < outcomes or measured < denominators:
-            raise ValueError("A previously qualified weekly ranking lost historical support")
+            raise ValueError(
+                "A previously qualified weekly ranking lost historical support"
+            )
 
 
-def update_grades(root, data, revision, clock):
-    from .rs_extremes_public_grade import persist as extremes_grade
-    from .rs_period_eval_grade import persist as period_grade
+def gradeable_events(schedule, frozen, finals, clock):
+    """Keep the exact bound event, people and kickoff on every outcome revision."""
+    eligible, withheld = {}, {}
+    for event in set(frozen).intersection(finals):
+        original, current = frozen[event], schedule.get(event)
+        if not current or (
+            str(current["espn"]) != str(original["espn"])
+            or int(current["week"]) != 13
+            or sorted([team(current["away_team"]), team(current["home_team"])])
+            != original["teams"]
+        ):
+            withheld[event] = "Original event identity changed"
+            continue
+        kickoff = rs_source.start_utc(current)
+        if not kickoff or instant(kickoff) != instant(original["kickoff"]):
+            withheld[event] = "Final schedule differs from witnessed kickoff"
+        elif instant(kickoff) >= instant(clock):
+            withheld[event] = "Completion not yet qualified at observation"
+        else:
+            eligible[event] = finals[event]
+    return eligible, withheld
 
-    for persist in (extremes_grade, period_grade):
-        persist(root, data, source_revision=revision, observed_at=clock)
+
+def update_grades(root, data, assets, revision, clock):
+    from . import rs_extremes_public_grade as extremes, rs_period_eval_grade as period
+
+    reports = Path("reports/ranking-supplement")
+    first = load(root / reports / "period-eval-w13-issue.json")
+    second = load(root / reports / "extremes-w13-issue.json")
+    if first["games"] != second["games"]:
+        raise ValueError("The two registered evaluation slates disagree")
+    frozen = {r["event"]: r for r in first["games"]}
+    withheld = {}
+    if set(data["events"]).intersection(frozen):
+        spec = rs_source.src.SCHEDULE
+        with rs_source.records(assets[spec][1], rs_source.src.LOCK[spec]) as rows:
+            schedule = {r["game_id"]: r for r in rows if r["game_id"] in frozen}
+        eligible, withheld = gradeable_events(schedule, frozen, data["events"], clock)
+        data = data | {"events": eligible}
+    stores = [extremes.OUT, Path("releases/period-prediction-grades/2026-w13")]
+    with TemporaryDirectory(dir=root / "site", prefix=".grade-") as working:
+        staging = Path(working)
+        for rel in stores:
+            if (root / rel).exists():
+                shutil.copytree(root / rel, staging / rel)
+        (staging / reports).mkdir(parents=True)
+        for name in ("extremes-w13-issue.json", "extremes-w13-public.ndjson.gz"):
+            os.link(root / reports / name, staging / reports / name)
+        for persist in (extremes.persist, period.persist):
+            persist(staging, data, source_revision=revision, observed_at=clock)
+        if withheld:
+            rel = Path("releases/sequence-grade-exclusions") / (revision + ".json")
+            sources.immutable_write(
+                root / rel,
+                rs_source.canonical(
+                    {"source_revision": revision, "withheld_games": withheld}
+                ),
+            )
+        safe_repo_update([(staging / rel, root / rel) for rel in stores], staging)
 
 
 def materialize(old_index, parent, dest):
@@ -213,7 +283,9 @@ def status(root, season, state, clock, receipt, reason):
         safe_repo_update([(fresh, path)], stage)
 
 
-def run(root, cache, season, clock, *, capture=None, directory=None, grade_capture=False):
+def run(
+    root, cache, season, clock, *, capture=None, directory=None, grade_capture=False
+):
     cache.mkdir(parents=True, exist_ok=True)
     (root / "site").mkdir(parents=True, exist_ok=True)
     with single_writer(cache / "sequence-ranking.lock"):
@@ -237,16 +309,23 @@ def run(root, cache, season, clock, *, capture=None, directory=None, grade_captu
                     verify_retained(root, [prior, *others])
                 if prior and prior["revision"] == revision:
                     if (not capture or grade_capture) and season == 2026:
-                        final_w13 = any(e.startswith("2026_13_") for e in prior["events"])
+                        final_w13 = any(
+                            e.startswith("2026_13_") for e in prior["events"]
+                        )
                         if final_w13:
                             with TemporaryDirectory(dir=cache) as scratch:
-                                data = rs_source.prepare(assets, season, clock, Path(scratch))
-                            if data["source_quality"]["exceptions"] or data["unfinished_targets"]:
+                                data = rs_source.prepare(
+                                    assets, season, clock, Path(scratch)
+                                )
+                            if (
+                                data["source_quality"]["exceptions"]
+                                or data["unfinished_targets"]
+                            ):
                                 raise ValueError("Incomplete final credits for grading")
                             data = correct_roles(data, season=season)
                         else:
                             data = {p: [] for p in (*rs_source.PERIOD_FILES, "events")}
-                        update_grades(root, data, revision, clock)
+                        update_grades(root, data, assets, revision, clock)
                     status(
                         root,
                         season,
@@ -309,7 +388,7 @@ def run(root, cache, season, clock, *, capture=None, directory=None, grade_captu
                 }
                 proof["prior_revision"] = prior["revision"] if prior else None
                 if (not capture or grade_capture) and season == 2026:
-                    update_grades(root, inputs, revision, clock)
+                    update_grades(root, inputs, assets, revision, clock)
                 for pack in MODELS:
                     sources.immutable_write(
                         root / dest / (pack + ".json"),
@@ -364,11 +443,16 @@ def main():
     ap.add_argument("--capture", type=Path)
     ap.add_argument("--directory", type=Path)
     ap.add_argument("--observed")
-    ap.add_argument("--grade-capture", action="store_true",
-                    help="Replay a later, witnessed final-source edition and original statistical grades")
+    ap.add_argument(
+        "--grade-capture",
+        action="store_true",
+        help="Replay a later, witnessed final-source edition and original statistical grades",
+    )
     args = ap.parse_args()
     if args.grade_capture and not (args.capture and args.observed):
-        ap.error("--grade-capture requires the original later asset receipt and observation clock")
+        ap.error(
+            "--grade-capture requires the original later asset receipt and observation clock"
+        )
     if bool(args.capture) != bool(args.directory) or args.observed and not args.capture:
         ap.error(
             "Recorded editions require both their manifest and their original local bodies"

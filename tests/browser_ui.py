@@ -323,6 +323,7 @@ def check_sequence_rankings(page, url, screenshot=None):
     page.goto(url+'#/rankings?dataset=period_qb_pass_yards&season=2025&week=1&side=defense&period=Q1')
     expect(page.locator('#dataset-select')).to_have_value('period_qb_pass_yards')
     selected_records(page,32)
+    assert '/2025/' in page.locator('.source-details a').first.get_attribute('href')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.goto(url+'#/rankings?dataset=period_rb_player_yards&season=2026&week=1&period=H2')
     expect(page.locator('#dataset-select')).to_have_value('period_rb_player_yards')

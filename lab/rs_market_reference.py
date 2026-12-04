@@ -8,27 +8,58 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import re
 import sqlite3
+
+
+def epoch(value):
+    if isinstance(value, str):
+        instant = datetime.datetime.fromisoformat(value)
+        if instant.utcoffset() is None:
+            raise ValueError("clock without offset")
+        return instant.timestamp()
+    return value / 1000 if value else None
+
+
+def provider_contract(row):
+    longest = ("longest_reception", "FULL", "normal")
+    label = row["label"]
+    if row["source"] == "Sleeper":
+        return longest if label == "longest_reception" else None
+    if row["source"] != "ESPN_DraftKings_100":
+        return None
+    if label == "Longest Reception (incl. overtime)":
+        return longest
+    ordinary = re.fullmatch(r"1st (Quarter|Half) Total (Passing|Rushing) Yards", label)
+    milestone = re.fullmatch(
+        r"(Passing|Rushing) Yards Milestones - 1st (Quarter|Half)", label
+    )
+    if ordinary:
+        period, stat = ordinary.groups()
+        kind = "normal"
+    elif milestone:
+        stat, period = milestone.groups()
+        kind = "milestone"
+    else:
+        return None
+    return (
+        "pass_yd" if stat == "Passing" else "rush_yd",
+        "Q1" if period == "Quarter" else "H1",
+        kind,
+    )
 
 
 def audit(facts, issued):
     db = sqlite3.connect(":memory:")
     db.executescript("""
-      create table game(id primary key, home, away, kickoff real);
+      create table game(id primary key, home, away, kickoff real, native_id);
       create table roster(gsis, sleeper, espn, pos, team);
       create table raw(i integer primary key, book, event, native, subject_team, subject_role, cat, period, kind, target real, obs real, upd real, valid integer);
     """)
-    stamp = (
-        lambda s: datetime.datetime.fromisoformat(s).timestamp()
-        if isinstance(s, str)
-        else s / 1000
-        if s
-        else None
-    )
     db.executemany(
-        "insert into game values(?,?,?,?)",
+        "insert into game values(?,?,?,?,?)",
         [
-            (g["event"], g["home"], g["away"], stamp(g["kickoff"]))
+            (g["event"], g["home"], g["away"], epoch(g["kickoff"]), g["sleeper_game"])
             for g in facts["games"]
         ],
     )
@@ -44,7 +75,10 @@ def audit(facts, issued):
         is_sleeper = r["source"] == "Sleeper"
         t = r["line"]
         valid = (
-            isinstance(t, (int, float)) and not isinstance(t, bool) and math.isfinite(t)
+            isinstance(t, (int, float))
+            and not isinstance(t, bool)
+            and math.isfinite(t)
+            and provider_contract(r) == (r["category"], r["period"], r["kind"])
         )
         who = r["sleeper"] if is_sleeper else r["espn"]
         tm = pos = None
@@ -55,6 +89,11 @@ def audit(facts, issued):
                 and len(opts) == 2
                 and sorted(o["outcome"] for o in opts) == ["over", "under"]
                 and r["status"] == "active"
+                and db.execute(
+                    "select 1 from game where id=? and native_id=?",
+                    (r["event"], r["sleeper_game"]),
+                ).fetchone()
+                is not None
             )
             for o in opts:
                 a = {"LA": "LAR", "JAC": "JAX", "WSH": "WAS"}.get(
@@ -103,8 +142,8 @@ def audit(facts, issued):
                 r["period"],
                 r["kind"],
                 t,
-                stamp(r["observed"]),
-                stamp(r["source_updated"]),
+                epoch(r["observed"]),
+                epoch(r["source_updated"]),
                 bool(valid),
             ),
         )

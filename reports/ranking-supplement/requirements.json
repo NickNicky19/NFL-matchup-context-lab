@@ -111,7 +111,9 @@
       "verified_evidence": "Six period datasets include QB and RB position-group and individual views. Regulation, half, quarter and OT periods preserve separate game and opportunity denominators. Role and interval coverage can be unknown.",
       "public_evidence": [
         "site/data/period_rankings/index.json",
+        "reports/ranking-supplement/period-rank-results.md",
         "reports/ranking-supplement/period-rank-role-bindings.json",
+        "reports/ranking-supplement/period-rank-verification.json",
         "lab/rs_period_ranks_reference.py"
       ],
       "open": null
@@ -123,6 +125,8 @@
       "verified_evidence": "All-position team gross passing and rushing period tables retain all credited player roles; QB-only passing and RB-only rushing use separate fields. Mirrored offense/defense and regulation/half relationships are independently checked.",
       "public_evidence": [
         "site/data/period_rankings/index.json",
+        "reports/ranking-supplement/period-rank-results.md",
+        "reports/ranking-supplement/period-rank-verification.json",
         "lab/rs_period_ranks.py",
         "lab/rs_period_ranks_reference.py"
       ],
@@ -132,7 +136,7 @@
       "id": "statistical_attribution",
       "owner_requirement": "Preserve totals, per-game and eligible per-opportunity rates, sample sizes, missingness, established zeros and role evidence.",
       "status": "PARTIAL",
-      "verified_evidence": "Separate official credits, positive-use markers, period and game denominators, distinct NFL games, missing counts and source clocks are exported. Literal zeros are retained only under the relevant statistical contract.",
+      "verified_evidence": "Separate official credits, positive-use markers, period and game denominators, distinct NFL games, missing counts and source clocks are exported. Unknown offensive positions remain for 121/24 positive appearances in 2025/2026 and 408/5 rushes and 143/12 catches. Independent period-role review qualified 45 RB/FB appearances in 2026; eight contested JAX WR/CB appearances remain withheld.",
       "public_evidence": [
         "reports/ranking-supplement/rankings.md",
         "reports/ranking-supplement/rank-source-checks.json",
@@ -159,12 +163,14 @@
       "id": "incremental_baselines",
       "owner_requirement": "Test each opponent-specific signal against strong player history, league, expected opportunity and compatible provider forecasts.",
       "status": "PARTIAL",
-      "verified_evidence": "Period controls include own, league, marginal opponent, opportunity-rescaled own and fixed mixture. For 167 comparable full-game QB and 385 comparable full-game RB player-game cases the raw provider beat own history. Team opening-five mixture improved development error; multiple player period contrasts worsened. Additional maxima/first-five analyses are separately registered.",
+      "verified_evidence": "Period controls include own, league, marginal opponent, opportunity-rescaled own and fixed mixture. For 167 comparable full-game QB and 385 comparable full-game RB player-game cases the raw provider beat own history. Team opening-five mixture improved development error; multiple player period contrasts worsened. The opponent addition raised the joint 20-yard Brier loss for both individual first-five and longest reception in both seasons; all four adjusted intervals included zero.",
       "public_evidence": [
         "reports/ranking-supplement/period-eval.md",
         "reports/ranking-supplement/period-eval.json",
         "reports/ranking-supplement/extremes-w13-issue.json",
-        "reports/ranking-supplement/extremes-registration.json"
+        "reports/ranking-supplement/extremes-registration.json",
+        "reports/ranking-supplement/extremes-report.md",
+        "reports/ranking-supplement/extremes-provider-bindings.json"
       ],
       "open": "Historical raw-provider quarter, half, first-five and longest forecasts are unavailable at those exact horizons. Prospective incremental superiority is open."
     },
@@ -172,12 +178,13 @@
       "id": "feature_combinations",
       "owner_requirement": "Evaluate separate features and qualified combinations on identical chronological samples.",
       "status": "PASS",
-      "verified_evidence": "The period study compares earlier single components and fixed mixtures on matched target rows and documents game/week dependence, adverse results and uncertainty. The extrema registration evaluates fixed opponent/role and opportunity combinations. These passes concern execution of bounded comparisons.",
+      "verified_evidence": "The period study compares earlier single components and fixed mixtures on matched target rows and documents game/week dependence, adverse results and uncertainty. The extrema comparison actually scored fixed opponent/role and opportunity combinations, including 8,290 eligible case-targets. All four primary individual joint-event Brier contrasts worsened. These passes concern execution of the bounded comparisons.",
       "public_evidence": [
         "reports/ranking-supplement/period-eval.md",
         "reports/ranking-supplement/period-eval.json",
         "reports/ranking-supplement/extremes-w13-issue.json",
-        "reports/ranking-supplement/extremes-registration.json"
+        "reports/ranking-supplement/extremes-registration.json",
+        "reports/ranking-supplement/extremes-report.md"
       ],
       "open": null
     },
@@ -190,6 +197,7 @@
         "reports/ranking-supplement/market-w13-source-issue.json",
         "reports/ranking-supplement/market-w13-witness.json",
         "reports/ranking-supplement/market-history.json",
+        "reports/ranking-supplement/market-reference.json",
         "reports/ranking-supplement/period-eval-market-w13-issue.json",
         "reports/ranking-supplement/extremes-w13-offers-issue.json"
       ],
@@ -205,7 +213,8 @@
         "reports/ranking-supplement/period-eval.json",
         "reports/ranking-supplement/market-w13-source-issue.json",
         "reports/ranking-supplement/market-w13-witness.json",
-        "reports/ranking-supplement/market-history.json"
+        "reports/ranking-supplement/market-history.json",
+        "reports/ranking-supplement/market-reference.json"
       ],
       "open": "Actual current-offer probability calibration, final leg accuracy and whole-ticket success need authenticated outcomes across additional games."
     },
@@ -219,7 +228,8 @@
         "reports/ranking-supplement/period-eval.json",
         "reports/ranking-supplement/market-w13-source-issue.json",
         "reports/ranking-supplement/market-w13-witness.json",
-        "reports/ranking-supplement/market-history.json"
+        "reports/ranking-supplement/market-history.json",
+        "reports/ranking-supplement/market-reference.json"
       ],
       "open": null
     },

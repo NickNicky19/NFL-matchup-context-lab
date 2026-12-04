@@ -280,11 +280,15 @@ def qualify(r, events, roster):
     bad = []
     if not g:
         bad.append("unresolved event")
-    elif observed >= ts(g["kickoff"]):
+    elif r["source"] == "Sleeper" and r.get("sleeper_game") != g["sleeper_game"]:
+        bad.append("native event differs from schedule")
+    if not observed:
+        bad.append("missing observation time")
+    elif g and observed >= ts(g["kickoff"]):
         bad.append("not recorded before kickoff")
     if not update:
         bad.append("missing source update")
-    elif update > observed:
+    elif observed and update > observed:
         bad.append("reported update after observation")
     if not numeric(r["line"]):
         bad.append("missing numeric threshold")
@@ -292,6 +296,13 @@ def qualify(r, events, roster):
     if r["source"] == "Sleeper":
         pid = r["sleeper"]
         roles = ("RB", "WR", "TE")
+        if (r["category"], r["period"], r["kind"], r["label"]) != (
+            "longest_reception",
+            "FULL",
+            "normal",
+            "longest_reception",
+        ):
+            bad.append("target differs from source contract")
         opts = r["options"]
         sides = {o["outcome"]: o for o in opts}
         if not (
@@ -331,7 +342,14 @@ def qualify(r, events, roster):
         if not all(numeric(v) and v > 0 for v in pay.values()):
             bad.append("missing source payout")
     else:
-        roles = MARKETS[r["label"]][3]
+        contract = MARKETS.get(r["label"])
+        roles = contract[3] if contract else ()
+        if (
+            r["source"] != "ESPN_DraftKings_100"
+            or not contract
+            or contract[:3] != (r["category"], r["period"], r["kind"])
+        ):
+            bad.append("target differs from source contract")
         have = roster.get(("espn_id", r["espn"]), set())
         disp = str(r.get("display") or "")
         try:

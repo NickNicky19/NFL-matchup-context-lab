@@ -1,6 +1,8 @@
 import unittest
 
 from lab.rs_market import evaluate
+from lab.rs_market_history import summarize
+from lab.rs_market_reference import audit
 
 KICK = "2026-12-04T01:15:00Z"
 OBS = "2026-12-03T23:54:20+00:00"
@@ -157,3 +159,41 @@ class ExactMarketTests(unittest.TestCase):
         q, e, _ = evaluate(d)
         self.assertEqual([r["source"] for r in q], ["ESPN_DraftKings_100"])
         self.assertIn("unresolved stable player or team", e[0]["reasons"])
+
+    def test_independent_sql_rejects_stale_or_manipulated_frozen_keys(self):
+        d = data()
+        q, _, _ = evaluate(d)
+        self.assertEqual(audit(d, q)["exact_key_agreements"], 2)
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            audit(d, q + q[:1])
+        for i, change in (
+            (0, {"observed": None}),
+            (0, {"period": "H1"}),
+            (1, {"category": "rush_yd"}),
+            (1, {"sleeper_game": "different-native-game"}),
+        ):
+            new = data()
+            new["target_rows"][i].update(change)
+            current, rejected, _ = evaluate(new)
+            self.assertEqual(len(rejected), 1)
+            self.assertEqual(audit(new, current)["exact_key_agreements"], 1)
+            with self.assertRaisesRegex(ValueError, "disagreement"):
+                audit(new, q)
+        q[0]["venue_settlement"] = "void"
+        with self.assertRaisesRegex(ValueError, "book determination"):
+            audit(d, q)
+
+    def test_history_keeps_full_game_counts_and_slate_labels_separate(self):
+        counts = summarize(
+            [
+                ["pass_yd", "FULL", "website", 3],
+                ["pass_yd", "Q1", "website", 2],
+                ["longest_reception", "FULL", "native", 1],
+                ["receptions", "FIRST5", "C", 4],
+                ["team_points", "Q1", "website", 5],
+            ]
+        )
+        self.assertEqual(counts["rows"], 15)
+        self.assertEqual(counts["expanded_labels"], 3)
+        with self.assertRaisesRegex(ValueError, "multiplicity"):
+            summarize([["passing_yards", "Q1", "website", -1]])

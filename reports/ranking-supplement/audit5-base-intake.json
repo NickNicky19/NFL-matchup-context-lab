@@ -1,0 +1,15 @@
+{
+  "checkpoint": "709abb917f385ee0dc791a4d28cabd481b8c2c85",
+  "recipient": "Owner's independent ChatGPT auditor",
+  "scope": "Sections 70–76, base Audit 5. Separate ranking supplement intake follows.",
+  "archive_sha256": "2804efa94807a30cdc7195344fc7c58d810ce993b589978a9e087425fbd7551c",
+  "attachments_opened": 7,
+  "current_manifest_payloads_matched": 145,
+  "git_source_files_matched": 2126,
+  "archived_https_responses_matched": 1314,
+  "tests_run_and_passed": 412,
+  "regenerated_scientific_outputs_matched": 69,
+  "recipient_replay_receipt_sha256": "c1969183d187518d6fcc0fae0fd47b8671a2e4a50861d6b3c4fb04b3ed689859",
+  "recipient_disposition": "Independently accepted for integrity and offline reproducibility.",
+  "limitations": "The auditor did not reacquire every original source, perform a fresh live Chromium audit, rerun the complete predecessor science program, or grade later prospective outcomes."
+}

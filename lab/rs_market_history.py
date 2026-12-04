@@ -3,12 +3,13 @@
 import argparse
 from collections import Counter
 import gzip
+import hashlib
 import json
 import lzma
 from pathlib import Path
 import re
 
-from .rs_market import MARKETS, dump, numeric, sha, ts
+from .rs_market import MARKETS, ROOT, canon, dump, numeric, sha, ts
 
 
 def expanded(category, period=""):
@@ -86,6 +87,12 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
+def git_check(path, expected):
+    data = path.read_bytes()
+    if hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest() != expected:
+        raise ValueError("public Git blob differs: " + path.name)
+
+
 def source_file(p, name, ref, items, extra=None):
     return dict(
         name=name,
@@ -153,11 +160,15 @@ def collect(directory, website, origins, h1):
     segments = []
     base = "c218236cc3a5ddeeb449828f11ea382caa35db1e"
     trees = {k: read(directory / "trees" / (k + ".json")) for k in ("A", "B", "C", "W")}
+    bound = {r["path"]: r["sha"] for r in trees["W"]["tree"] if r["type"] == "blob"}
     for p in sorted((website / "output/data/weeks").glob("2026_w*.json")):
+        git_check(p, bound[str(p.relative_to(website))])
         segments.append(from_board(p, "historical weekly", base))
     for p in sorted((website / "output/data/archive").glob("2026_w*.json")):
-        segments.append(from_board(p, "saved pregame archive", base))
+        git_check(p, bound[str(p.relative_to(website))])
+        segments.append(from_board(p, "saved Website weekly archive", base))
     archive = private / "W_output__data__archive__2026_w13.json"
+    git_check(archive, bound["output/data/archive/2026_w13.json"])
     segments.append(from_board(archive, "saved W13 archive", base))
     for rev in (
         "6894e30222fd6523c31a4bcc726deadd91375fb3",
@@ -169,7 +180,16 @@ def collect(directory, website, origins, h1):
             if rev == base
             else origins / rev / "output/data/week.json"
         )
+        git_check(
+            p, read(ROOT / "releases/2026/w13" / rev / "origin.json")["board_blob"]
+        )
         segments.append(from_board(p, "witnessed current issue", rev))
+    git_check(
+        h1,
+        read(ROOT / "registry/probability-audit-inputs.json")[
+            "H1_WEBSITE_REFERENCE.json.gz"
+        ]["git_blob"],
+    )
     h1_rows = read(h1)
     segments.append(
         source_file(
@@ -363,15 +383,9 @@ def report(facts):
                 for r in historical
             ],
         },
-        facts_sha256=sha(canon_for_hash(facts)),
+        facts_sha256=sha(canon(facts) + b"\n"),
         scope="Within-source counts. Revisions, methods, repeated replay identities and overlapping source bodies cannot be summed as independent offers or NFL games.",
     )
-
-
-def canon_for_hash(data):
-    from .rs_market import canon
-
-    return canon(data) + b"\n"
 
 
 if __name__ == "__main__":
