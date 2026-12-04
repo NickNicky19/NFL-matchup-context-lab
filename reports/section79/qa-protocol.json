@@ -1,0 +1,17 @@
+{
+  "id": "s79-independent-verification-v1",
+  "scope": "Independent arithmetic, data contracts and adversarial verification. No model fitting or additional outcome-discovered hypothesis.",
+  "previous_source": "b9850e2b6d7f7eb90124bc0dcdd901056da4fa2b",
+  "previous_owner_zip_sha256": "d285cd8c0ca686efb4b4a076ed635d5993da99c607158dd5a16a5dd4f58edfd7",
+  "previous_manifest_sha256": "8eaf9be01ada45036bf36aa2c82bdd11e6dbb6f4e3ae1a43cf18dda1f8b43a56",
+  "horizon": "Original historical editions are development-exposed. Same-week or later realized outcomes and retrospectively retained but clock-unqualified information cannot become authenticated pregame inputs.",
+  "verification": [
+    "Bind original intake, prediction and ranking files to committed source hashes. Recheck unique provider, athlete, event, season/week, team, opponent, position, statistical category, book, exact threshold and edition identities under declared contracts. Verify every reported causal qualification, grade denominator and overlap separately.",
+    "Reproduce inherited benchmark first-six and Top 12 orders and independent win/loss/DNP/unknown/unfilled accounting. Check new exact deterministic comparisons for all supported selections and fixed capacities, preserving tie semantics, sole-athlete constraints and underlying order.",
+    "Recompute a deterministic sample or census of new residual probabilities and outcomes using independent arithmetic and strictly prior-week donor identities. Challenge future-row mutation, input order, negative and zero outcomes, statistical DNPs, missing values, wrong thresholds and duplicate observations. Describe exact verification coverage.",
+    "Recompute the high-confidence reference cohort and its category/game/week composition from frozen probabilities and later authenticated grades. Check probability class orientation, positive-use scope, log loss for an impossible outcome, neutral equality and matched versus own-policy coverage.",
+    "Check that original W13 issues remain byte-identical to recognized bindings, their common case overlap, separately timed new outcome evidence and append-only grade preservation. Keep future registration distinct from actual issuance.",
+    "Preserve familywise uncertainty and fixed comparisons, limited distinct weeks and games, multiple testing, repeated players and original side availability. Ship price-minimized case data exclusively to the private recipient and anonymous aggregates to the website."
+  ],
+  "execution": "Read only existing source versions and subject-specific new output freezes. Historical case QA precedes scientific acceptance. The private cold replay verifies the delivered ZIP, exact audited Git and Pages, and the tested execution; independent recipient intake and scientific replay require their own receipts."
+}
