@@ -256,3 +256,11 @@ dialog::backdrop{background:#10242e99}
 .lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.7rem}.lane{display:grid;gap:.25rem;padding:.8rem;border:1px solid var(--line,#d5dedb);border-radius:5px;color:inherit}.lane small{line-height:1.35}.lane:hover,.lane:focus-visible{border-color:currentColor}
 
 .workspace > nav[aria-label="Leaderboard comparisons"]{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 1.45rem 1rem}
+.window-reading{margin:.8rem 0 1rem;padding:1rem 1.1rem;border-left:3px solid #478284;background:#f1f6f4;color:#173c40}
+.window-reading p{margin:.3rem 0 0;line-height:1.45}
+.window-comparison figcaption{margin-bottom:.6rem}
+.window-value{display:grid;grid-template-columns:minmax(8rem,1.4fr) minmax(4rem,2fr) 4.5rem;align-items:center;column-gap:.6rem;font-size:.84rem}
+.window-value span{overflow-wrap:anywhere}
+.window-value meter{width:100%;height:.85rem}
+.window-value b{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:530px){.window-value{grid-template-columns:minmax(4rem,1.3fr) minmax(2rem,1fr) 3.5rem}.window-reading{padding:.75rem}}
