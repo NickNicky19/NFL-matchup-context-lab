@@ -1,0 +1,12 @@
+{
+  "id": "s78-external-side-support-sensitivity-v1",
+  "parent": "s78-exact-threshold-fixed-mixtures-v1",
+  "scope": "Registered after the primary all-line outputs and before calculating this secondary validation. A saved exact threshold permits evaluating both statistical directions. Reconstructing a historical quote with both native side IDs, contemporaneous timestamps and confirmed tradability remains unavailable.",
+  "basis": "For all 7653 original keys the private raw boolean (over_price and under_price both non-null) exactly equals the minimized field price_type==Source multiplier. Multiplier values are not redistributed or converted to money/probabilities. Only the aggregate support counts and a SHA-256 of the sorted supported case IDs are public.",
+  "original_sha256": "e4f0148617e76669be024f40c3b5fb5a6bbd2da9b741ba06f89b43ac04dc975c",
+  "portable_sha256": "b453d06dc6f08b8fb0a747aa6c09b52ee3cc6415772a7127f987572975783a8d",
+  "supported": 3854,
+  "missing_both": 3799,
+  "qualified_sorted_id_sha256": "beaef2f2078780b614fe61ccd8b84c9a1a4d0d014f0a21026087a20b4fc3a065",
+  "methods": "All five all-earlier history weights, fixed neutral and original raw, half and full points and Website reconstructed point-gap order. Compare on all source groups with both reported multipliers and separately on a common mask additionally requiring both personal/comparable components and literal provider before outcomes. Both groups remain retrospective statistical research. Recompute in four strictly ordered stages: verify exact case eligibility/side support; subset untouched forecast and rational score arrays; reconstruct unique-player Over/Under/mixed caps 1/3/6/10/12/20; then join unchanged grade edition. Keep native original membership and scores out of reconstructed ranking. Aggregate proper/point/direction results by category including unsupported endpoints and all-category rank grades. Store all ordered memberships privately and publish a distinct source-sensitivity receipt. No trained or prospective rule, protected execution, settlement or prices."
+}
