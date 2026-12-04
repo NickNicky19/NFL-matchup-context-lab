@@ -1,0 +1,15 @@
+{
+  "bytes": 5187,
+  "case_keys_sha256": "a5d1b6e109b5f712cf9e1de96104cbbba573708c258ae9d35282f472cef910b0",
+  "case_sha256": "56ffff585a99fa254bb43a0a4d65a5c7d2d9a78c8f54c1bee9427136beac2011",
+  "commit": "b1ad085cfa48a472698dd2bfd2add64211e5c516",
+  "commit_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/commit/b1ad085cfa48a472698dd2bfd2add64211e5c516",
+  "commit_utc": "2026-12-03T23:55:07Z",
+  "first_kickoff": "2026-12-04T01:15Z",
+  "http_date": "Thu, 03 Dec 2026 23:55:37 GMT",
+  "membership": 419,
+  "observed_utc": "2026-12-03T23:55:37.239800+00:00",
+  "pregame_games": 14,
+  "record": "reports/ranking-supplement/extremes-w13-issue.json",
+  "sha256": "c36be60b8fc5328665b34d30875fd0da7cbd31de8e53e743e793920ef598afad"
+}

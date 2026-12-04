@@ -1,0 +1,13 @@
+{
+  "source": "GitHub connector fetch_file, exact commit, base64 and git blob independently verified",
+  "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/0e4053df345bcc7178765ee359f6846e31bcdd9b/reports/ranking-supplement/period-eval-w13-issue.json",
+  "verified_commit": "0e4053df345bcc7178765ee359f6846e31bcdd9b",
+  "path": "reports/ranking-supplement/period-eval-w13-issue.json",
+  "checked_utc": "2026-12-03T23:58:49.933119+00:00",
+  "git_blob": "fc349b55aaa320765641e0bb110a4968f1bda0ca",
+  "bytes": 3181,
+  "sha256": "6ef26a1b8748a183bf5cf932958b868f1f57d1370da881904957a591cb65be0b",
+  "canonical_rows_sha256": "10abd190488e2412dcb1da90e46da575994f78858bacbabb74a62de13d74d481",
+  "earliest_kickoff_utc": "2026-12-04T01:15:00+00:00",
+  "observed_before_earliest_kickoff": true
+}

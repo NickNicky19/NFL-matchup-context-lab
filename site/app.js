@@ -8,10 +8,10 @@ import {
 const $ = selector => document.querySelector(selector);
 const page = $('#page');
 const size = 30;
-const fields = ['season','week','position','category','team','opponent','player','event','model','context_type','status','side','arm','strength','cohort','period','book','group','capacity','source_dataset','view','stage_name','objective','origin','mask','window','minimum_probability'];
+const fields = ['season','week','position','category','team','opponent','player','event','model','context_type','status','side','arm','strength','cohort','period','book','group','capacity','source_dataset','view','stage_name','objective','origin','mask','window','minimum_probability','threshold'];
 const commonFields = ['position','category','team'];
-const labels = {player_id:'Player ID', status:'Qualification', event:'Event', model:'Model version', context_type:'Context type',group:'Tendency group',capacity:'Selection capacity',source_dataset:'Source dataset',stage_name:'Scientific stage',origin:'Forecast origin',mask:'Eligibility and comparison',view:'Grade edition',minimum_probability:'Minimum probability',window:'Evaluation window'};
-const plural = {position:'positions', category:'categories', team:'teams', opponent:'opponents', player:'players', event:'events', model:'models', context_type:'context types', status:'statuses', season:'seasons', week:'weeks', side:'sides',arm:'arms',strength:'strengths',cohort:'cohorts',period:'periods',book:'books',group:'groups',capacity:'capacities',source_dataset:'source datasets',view:'grade editions',stage_name:'scientific stages',objective:'objectives',origin:'forecast origins',mask:'eligibility rules',window:'evaluation windows',minimum_probability:'thresholds'};
+const labels = {threshold:'Minimum receiving yards',player_id:'Player ID', status:'Qualification', event:'Event', model:'Model version', context_type:'Context type',group:'Tendency group',capacity:'Selection capacity',source_dataset:'Source dataset',stage_name:'Scientific stage',origin:'Forecast origin',mask:'Eligibility and comparison',view:'Grade edition',minimum_probability:'Minimum probability',window:'Evaluation window'};
+const plural = {threshold:'thresholds',position:'positions', category:'categories', team:'teams', opponent:'opponents', player:'players', event:'events', model:'models', context_type:'context types', status:'statuses', season:'seasons', week:'weeks', side:'sides',arm:'arms',strength:'strengths',cohort:'cohorts',period:'periods',book:'books',group:'groups',capacity:'capacities',source_dataset:'source datasets',view:'grade editions',stage_name:'scientific stages',objective:'objectives',origin:'forecast origins',mask:'eligibility rules',window:'evaluation windows',minimum_probability:'thresholds'};
 const repo = 'https://github.com/NickNicky19/NFL-matchup-context-lab';
 let seq = 0;
 let view;
@@ -28,6 +28,8 @@ const categoryNames = {
 function display(key,value) {
   if (key==='season' && Number.isInteger(value)) return String(value);
   if (view?.ds.id.startsWith('leader_') && ['observed_hit','coverage','minimum_probability'].includes(key) && value!=null && Number.isFinite(Number(value))) return new Intl.NumberFormat('en-US',{style:'percent',maximumFractionDigits:2}).format(Number(value));
+  if (key==='week' && String(value)==='0' && ['sequence_rankings','period_rankings'].includes(view?.ds.pack)) return 'Season to date';
+  if (['reception_frequency','appearance_frequency','game_frequency','receiver_frequency','reach_rate'].includes(key) && value!=null && Number.isFinite(Number(value))) return new Intl.NumberFormat('en-US',{style:'percent',maximumFractionDigits:2}).format(Number(value));
   if (key==='week' && value==='~') return 'Pooled / unspecified';
   if (key==='category' && value!=null) return categoryNames[value] || words(value);
   return format(value);
@@ -100,6 +102,7 @@ function sectionHeader(section,title,description) {
 }
 function researchOrigins() {
   const items=[
+    ['Player and team rankings','rankings','rush_five_teams','First five rushes, longest catches, explosive receptions and period yards'],
     ['Published points','players','players','Latest Website forecast issuance'],
     ['Frozen selection cohorts','picks','frozen_selection_members','Original slots, order and pregame cutoffs'],
     ['Prospective point grading','accuracy','forward_grading','Statistical results as each outcome qualifies'],
@@ -201,11 +204,17 @@ function renderMiniBoard() {
 }
 
 function playerHref(row) {
-  if (row.player_id==null || row.player_id==='') return '';
+  if (row.player_id==null || row.player_id==='') {
+    if (!row.gsis_id) return '';
+    const ds=view?.ds;
+    return route('profiles',{gsis_id:row.gsis_id,season:row.season,
+      dataset:['sequence_rankings','period_rankings'].includes(ds?.pack)?ds.id:'expanded_player_stats',
+      week:['sequence_rankings','period_rankings'].includes(ds?.pack)?row.week:undefined});
+  }
   return route('profiles',{player_id:row.player_id,season:row.season});
 }
 function teamHref(row,key='team') {
-  return row[key] ? route('team',{team:row[key],season:row.season}) : '';
+  return row[key] && row[key]!=='Multiple teams' ? route('team',{team:row[key],season:row.season}) : '';
 }
 function cell(row,key) {
   const val=row[key];
@@ -230,6 +239,16 @@ function statusHeader() {
   const overdue=['Refresh overdue','Source issuance stale'].includes(healthState().text) ? stagedStatus() : '';
   return overdue+'<div class="status-grid"><div><small>Release status</small>'+statusPill(r.state)+'</div><div><small>Source check</small><b>'+esc(issued(r.checked_at))+'</b></div><div><small>Board issuance</small><b>'+esc(issued(r.issued_at))+'</b></div><div><small>Source revision</small><code title="'+esc(r.source_revision)+'">'+esc(r.source_revision?.slice(0,12)||'Unknown')+'</code></div></div>'+
     '<p class="state-detail">'+esc(r.detail||'')+' '+(r.lab_run_url ? sourceLink(r.lab_run_url,'Lab refresh')+' · ' : '')+sourceLink(r.upstream_run_url,'Upstream run')+'</p>';
+}
+function rankingStudies() {
+  const dir=repo+'/blob/main/reports/ranking-supplement/';
+  return '<aside class="notes"><h3>Forecast evidence for these rankings</h3>'+
+    '<p>In 2026 Weeks 6–12, the offense–opponent mixture had a 9.088-yard mean absolute error for the first five team carries across 200 team sides. The team’s own recent history scored 9.580 and the league reference scored 9.078. These games were available during development. '+sourceLink(dir+'period-eval.md','Quarter, half and opening-five results')+'</p>'+
+    '<p>Matchup corrections reduced the joint 20-yard reception Brier score in zero of four historical season comparisons. The prospective Week 13 extreme-statistics issue covers 419 player targets. '+sourceLink(dir+'extremes-report.md','Individual first-five and longest-catch results')+'</p>'+
+    '<div class="note-links">'+sourceLink(dir+'period-eval-w13-issue.json','Week 13 period issuance')+
+    sourceLink(dir+'period-eval-market-w13-issue.json','1,569 of 1,647 observed period thresholds issued')+
+    sourceLink(dir+'market-w13-source-issue.json','Market and settlement coverage')+
+    sourceLink(dir+'rankings.md','Ranking definitions and credit checks')+'</div></aside>';
 }
 function sourceNotes() {
   return '<aside class="notes"><h3>Publication evidence</h3><p>Research exports expose the fields and qualification in each dataset. Original workbooks and restricted inputs remain in the private migration store.</p>'+
@@ -262,7 +281,7 @@ function syncURL(params) {
 function releaseStamp(ds) {
   const m=manifests.get(ds.pack);
   if (!m) return '';
-  const name={audit5_leader:'Objective-specific research comparisons',research:'Producer board',studies:'Pinned research study',reviewed:'Pinned reviewed evidence',
+  const name={sequence_rankings:'Credited final-game sequences',period_rankings:'Credited quarter and half rankings',ranking_updates:'Official rank-source checks',audit5_leader:'Objective-specific research comparisons',research:'Producer board',studies:'Pinned research study',reviewed:'Pinned reviewed evidence',
     monitoring:'Issued-board monitoring',environment:'Pinned environmental research',laws:'Pinned probability study',
     stability:'Exposed week-block sensitivity',weather_live:'Operational weather',
     tactical:'Fixed defensive and play-by-play research edition',selections:'Prospective Lab-observed selection origin',probability_audit:'Development-exposed probability replay',
@@ -284,11 +303,21 @@ function activeGroup(name) {
 }
 async function explorer(name,params,token) {
   const [title, ids, description]=sections[name];
-  const candidates=ids.map(id=>datasets.get(id)).filter(Boolean);
+  const gsisProfile=name==='profiles' && params.get('gsis_id');
+  const candidates=ids.map(id=>datasets.get(id)).filter(ds=>ds && (!gsisProfile || ds.columns.some(c=>c.key==='gsis_id')));
   const active=candidates.find(d=>d.id===params.get('dataset')) || candidates[0];
   // Start each ranking at a comparable cohort. Explicit link filters take precedence.
   if (active && [...params.keys()].every(k=>['dataset','season','week'].includes(k))) {
     const defaults = {
+      period_qb_player_yards:{period:'H1',sort:'production_rank'},
+      period_rb_player_yards:{period:'H1',sort:'production_rank'},
+      rush_five_teams:{position:'RB',side:name==='offense'?'offense':'defense',sort:'rank'},
+      rush_five_players:{sort:'rank'},
+      reception_long_players:{position:'WR',sort:'rank'},
+      reception_long_teams:{position:'WR',side:name==='offense'?'offense':'defense',sort:'rank'},
+      reception_threshold_players:{position:'WR',threshold:'20',sort:'rank'},
+      reception_threshold_teams:{position:'WR',threshold:'20',side:name==='offense'?'offense':'defense',sort:'rank'},
+      ...Object.fromEntries(['period_qb_pass_yards','period_rb_rush_yards','period_team_pass_yards','period_team_rush_yards'].map(id=>[id,{period:'H1',side:name==='offense'?'offense':'defense',sort:'production_rank'}])),
       leader_points:{objective:'MAE',origin:'Website archived literal provider forecasts',view:'revised',category:'pass_yd',sort:'rank'},
       leader_distributions:{objective:'Binary Over Brier',origin:'Audit 5 fixed historical H1 replay',view:'final',category:'all',sort:'rank'},
       leader_ordinary:{origin:'Audit 5 fixed historical H1 replay',view:'final',category:'all',side:'over',sort:'rank'},
@@ -313,11 +342,14 @@ async function explorer(name,params,token) {
     };
     for (const [k,v] of Object.entries(defaults[active.id] || {})) params.set(k,v);
   }
-  const isProfile=name==='profiles' && !!params.get('player_id');
+  const specialRank=active && ['sequence_rankings','period_rankings'].includes(active.pack);
+  if (specialRank && !params.has('week')) params.set('week','0');
+  const profileField=gsisProfile?'gsis_id':'player_id';
+  const isProfile=name==='profiles' && !!params.get(profileField);
   const isTeam=name==='team' && !!params.get('team');
-  const titleText=isTeam ? params.get('team')+' team profile' : isProfile ? ('Player '+params.get('player_id')) : title;
-  const noteBlocks=(name==='sources'?sourceNotes():'')+(name==='coverage'||name==='status'?packErrors():'');
-  const identity=isProfile?'<div class="identity">'+icon('players')+'Sleeper player ID <code>'+esc(params.get('player_id'))+'</code></div>':'';
+  const titleText=isTeam ? params.get('team')+' team profile' : isProfile ? ('Player '+params.get(profileField)) : title;
+  const noteBlocks=(['rankings','experiments','players'].includes(name)?rankingStudies():'')+(name==='sources'?sourceNotes():'')+(name==='coverage'||name==='status'?packErrors():'');
+  const identity=isProfile?'<div class="identity">'+icon('players')+(gsisProfile?'GSIS':'Sleeper')+' player ID <code>'+esc(params.get(profileField))+'</code></div>':'';
   const header=sectionHeader(name,titleText,description)+identity+(name==='status'?statusHeader():'');
   if (!active) {
     page.innerHTML=header+'<section class="panel unavailable"><span class="eyebrow">Coverage</span><h2>No public dataset available</h2><p>'+esc(extraNotes[name] || 'Qualified records for this section are awaiting a public release.')+'</p>'+
@@ -325,26 +357,39 @@ async function explorer(name,params,token) {
     return;
   }
   const periods=datasetPeriods(active,params,(name==='profiles' && active.id==='history') || active.id==='top_picks');
+  const activeEdition=manifests.get(active.pack)?.editions?.[periods.season];
+  const sourceForSelection=activeEdition?.source_url || active.source_url;
+  const asOfSelection=activeEdition?.as_of || active.as_of;
   const notes='<details class="source-details"><summary>'+icon('source')+'Source &amp; denominator</summary><div><p>'+esc(active.denominator || 'See the row fields and linked source for the measurement definition.')+'</p>'+
-    '<dl class="metadata"><div><dt>Qualification</dt><dd>'+esc(prettyStatus(active.status))+'</dd></div><div><dt>Source timestamp</dt><dd>'+esc(active.as_of || 'Unknown')+'</dd></div><div><dt>Release size</dt><dd>'+nf.format(rowsCount(active))+' records</dd></div></dl>'+
-    '<div class="note-links">'+sourceLink(active.source_url,'Versioned source')+(active.manifestUrl?link(active.manifestUrl,'Release index (JSON)','text-link'):'')+'</div></div></details>';
+    '<dl class="metadata"><div><dt>Qualification</dt><dd>'+esc(prettyStatus(active.status))+'</dd></div><div><dt>Source timestamp</dt><dd>'+esc(asOfSelection || 'Unknown')+'</dd></div><div><dt>Release size</dt><dd>'+nf.format(rowsCount(active))+' records</dd></div></dl>'+
+    '<div class="note-links">'+sourceLink(sourceForSelection,'Versioned source')+(active.manifestUrl?link(active.manifestUrl,'Release index (JSON)','text-link'):'')+'</div></div></details>';
   const leaderboardLinks=name==='leaderboard' ? '<nav class="note-links" aria-label="Leaderboard comparisons">'+[
     ['Mixed Top 6 by book',{dataset:'leader_selections',origin:'C v9, last-recorded lines by book and event',category:'all',book:'pinnacle',side:'mixed',capacity:6,sort:'rank'}],
     ['Original first-six Unders',{dataset:'leader_tickets',origin:'Session C frozen H1 retrospective replay',side:'under',capacity:6,view:'final',mask:'Same Website eligibility and side',sort:'rank'}],
     ['90% confidence calls',{dataset:'leader_confidence',origin:'Audit 5 fixed historical H1 replay',category:'all',view:'final',side:'chosen',minimum_probability:0.9}],
     ['Venue settlement',{dataset:'leader_qualifications'}],
   ].map(([label,choice])=>link(route('leaderboard',choice),esc(label),'btn small')).join('')+'</nav>' : '';
+  const rankingLinks=name==='rankings' ? '<nav class="note-links" aria-label="Ranking examples">'+[
+    ['RB first five allowed',{dataset:'rush_five_teams',position:'RB',side:'defense',sort:'rank'}],
+    ['Offense’s opening five',{dataset:'rush_five_teams',position:'ALL',side:'offense',sort:'rank'}],
+    ['WR longest catches',{dataset:'reception_long_players',position:'WR',sort:'rank'}],
+    ['40-yard receptions allowed',{dataset:'reception_threshold_teams',position:'ALL',side:'defense',threshold:40,sort:'rank'}],
+    ['QB passing by half',{dataset:'period_qb_pass_yards',period:'H1',side:'defense',sort:'production_rank'}],
+    ['Refresh evidence',{dataset:'ranking_updates'}],
+  ].map(([label,q])=>link(route('rankings',q),esc(label),'btn small')).join('')+'</nav>':'';
+  const rankingStatus=(name==='rankings' || specialRank)?'<div id="ranking-status" role="status"></div>':'';
   const tabs=candidates.length>1?'<label class="dataset-choice"><span>Dataset</span><select id="dataset-select">'+candidates.map(d=>option(d.id,d.title,active.id)).join('')+'</select></label>':'';
-  page.innerHTML=header+'<section class="panel workspace"><div class="workspace-head"><div><div class="eyebrow">'+esc(activeGroup(name))+'</div><h2>'+esc(active.title)+'</h2></div>'+tabs+'</div><p class="dataset-desc">'+esc(active.description || description)+'</p>'+releaseStamp(active)+leaderboardLinks+notes+
+  page.innerHTML=header+'<section class="panel workspace"><div class="workspace-head"><div><div class="eyebrow">'+esc(activeGroup(name))+'</div><h2>'+esc(active.title)+'</h2></div>'+tabs+'</div><p class="dataset-desc">'+esc(active.description || description)+'</p>'+releaseStamp(active)+leaderboardLinks+rankingLinks+rankingStatus+notes+
     '<div id="explorer-body"><p class="loading">Loading selected research records…</p></div></section>'+
     (extraNotes[name]?'<p class="scope-note">'+icon('info')+esc(extraNotes[name])+'</p>':'')+noteBlocks;
+  if (rankingStatus) drawRankingStatus(token,params.get('season') || periods.season);
   // Dataset selection remains available even if a partition fails verification.
   view={name,params,ds:active,periods,rows:[],page:1,all:false,filtered:[]};
   try {
     const rows=active.localRows || await loadRows(active,periods.parts);
     if (token!==seq) return;
     if (isProfile) {
-      view.rows=rows.filter(r=>String(r.player_id??'')===params.get('player_id'));
+      view.rows=rows.filter(r=>String(r[profileField]??'')===params.get(profileField));
       if (view.rows.some(r=>r.player)) $('.section-heading h1').textContent=view.rows.find(r=>r.player).player;
     } else if (isTeam) {
       view.rows=rows.filter(r=>String(r.team??'')===params.get('team'));
@@ -357,6 +402,21 @@ async function explorer(name,params,token) {
     if (token!==seq) return;
     $('#explorer-body').innerHTML=issue(err.message);
   }
+}
+async function drawRankingStatus(token,selected) {
+  const ds=datasets.get('ranking_updates');
+  let notice='';
+  try {
+    if (!ds) throw Error('No public ranking source check');
+    const rows=await loadRows(ds,ds.partitions.filter(p=>p.season==null || String(p.season)===String(selected) || selected==='*'));
+    const last=[...rows].filter(r=>!selected || selected==='*' || String(r.season)===String(selected)).sort((a,b)=>Number(b.season)-Number(a.season) || String(b.checked_at).localeCompare(String(a.checked_at)))[0];
+    if (!last) throw Error('Source check unavailable for this season');
+    if (/stale|unavailable|degrad|failed|withheld|retained/i.test(last.state || '')) {
+      notice=esc(last.state)+' · '+esc(last.reason || 'Using the prior qualified source edition')+' · Last qualified week '+esc(last.last_qualified_week??'unknown');
+    }
+  } catch(err) {notice=esc(err.message);}
+  const el=$('#ranking-status');
+  if (token===seq && el && notice) el.innerHTML='<div class="alert">'+icon('info')+notice+' '+link(route('status',{dataset:'ranking_updates'}),'Refresh evidence','text-link')+'</div>';
 }
 function initializeControls() {
   const {ds,rows,params,periods}=view;
@@ -375,7 +435,7 @@ function initializeControls() {
       if (values.length) dims.set(key,dimField(key,values,params.get(key)||'*'));
     }
   }
-  const primaryFields=ds.id.startsWith('leader_') ? ['objective','origin','view','category','model','side','capacity','mask'] : commonFields;
+  const primaryFields=ds.id.startsWith('leader_') ? ['objective','origin','view','category','model','side','capacity','mask'] : ['sequence_rankings','period_rankings'].includes(ds.pack) ? ['side','position','period','threshold','team'] : commonFields;
   const primary=[...periodControls,...primaryFields.filter(k=>dims.has(k)).map(k=>dims.get(k))];
   const secondary=[...dims].filter(([k])=>!primaryFields.includes(k)).map(([,v])=>v);
   const expanded=secondary.some(x=>x.includes(' selected')&&!x.includes('value="*" selected'));
@@ -403,6 +463,15 @@ function drawResults() {
     players:['rank','player','position','team','opponent','category','factor','point'],
     integrity_game_groups:['team','position','category','production_rank','prior_production_rank','known','appearances','group_rank','complete','scheduled_games','efficiency_rank','opportunities'],
     h1_grade_diagnostics:['view','category','model','eligible','available','graded','scored_games','binary_brier','natural_log_loss','calibration_bias'],
+    ...Object.fromEntries(['period_qb_player_yards','period_rb_player_yards'].map(id=>[id,['production_rank','player','team','period','total_yards','production','efficiency','known_games','opportunities','verified_zeros']])),
+    rush_five_teams:['rank','team','position','reached_five','mean_qualified_yards','partial_appearances','reach_rate','known_games'],
+    rush_five_players:['rank','player','team','reached_five','mean_qualified_yards','partial_appearances','reach_rate','known_games'],
+    reception_long_players:['rank','player','position','team','longest','mean_player_longest','receptions','zero_reception_appearances'],
+    reception_long_teams:['rank','team','position','longest','mean_player_longest','mean_game_longest','receptions','known_games'],
+    reception_threshold_players:['rank','player','team','threshold','qualifying_receptions','receptions','reception_frequency','appearance_frequency','hit_games'],
+    reception_threshold_teams:['rank','team','threshold','qualifying_receptions','receptions','reception_frequency','per_game','hit_games','game_frequency'],
+    ...Object.fromEntries(['period_qb_pass_yards','period_rb_rush_yards','period_team_pass_yards','period_team_rush_yards'].map(id=>[id,['production_rank','team','period','yards','production','efficiency','efficiency_rank','known_games']])),
+    ranking_updates:['season','state','last_qualified_week','completed_games','checked_at','reason'],
     leader_points:['rank','model','value','signed_bias','scored','games','category','objective','mask'],
     leader_distributions:['rank','model','value','value_state','scored','games','objective','mask'],
     leader_ordinary:['rank','model','side','eligible','issued','wins','losses','observed_hit','coverage','scored'],
@@ -459,7 +528,7 @@ function detail(row) {
   for (const key of Object.keys(row)) if (!tableFields.has(key)) tableFields.set(key,labels[key]||words(key));
   $('#detail-content').innerHTML='<div class="detail-intro"><span>'+esc(ds.title)+'</span>'+statusPill(row.status||ds.status)+'</div><dl class="record-fields">'+
     [...tableFields].map(([key,label])=>'<div><dt>'+esc(label)+'</dt><dd>'+(row[key]==null?'Unknown':cell(row,key))+'</dd></div>').join('')+'</dl><div class="detail-notes"><h3>Evidence</h3><p>'+
-    esc(ds.denominator||ds.description||'No denominator supplied.')+'</p><p>Source timestamp · '+esc(ds.as_of||'Unknown')+'</p>'+sourceLink(part?.source_url || ds.source_url,'Versioned source')+evidenceFile+'</div>'+
+    esc(ds.denominator||ds.description||'No denominator supplied.')+'</p><p>Source timestamp · '+esc(part?.as_of||ds.as_of||'Unknown')+'</p>'+sourceLink(part?.source_url || ds.source_url,'Versioned source')+evidenceFile+'</div>'+
     '<div class="detail-links">'+(playerHref(row)?link(playerHref(row),'Player profile','btn small'):'')+(teamHref(row)?link(teamHref(row),'Team evidence','btn small'):'')+'</div>';
   $('#detail').showModal();
 }
@@ -531,7 +600,7 @@ document.addEventListener('click',event=>{
   }
   if (el.hasAttribute('data-reset')) {
     const params=new URLSearchParams();
-    for (const k of ['dataset',...(view.name==='profiles'?['player_id']:[]),...(view.name==='team'?['team']:[])]) if (view.params.get(k)) params.set(k,view.params.get(k));
+    for (const k of ['dataset',...(view.name==='profiles'?['player_id','gsis_id']:[]),...(view.name==='team'?['team']:[])]) if (view.params.get(k)) params.set(k,view.params.get(k));
     syncURL(params); runRender();
   }
 });
@@ -557,7 +626,7 @@ document.addEventListener('change',e=>{
   if (el.id==='dataset-select') {
     const p=new URLSearchParams();
     p.set('dataset',el.value);
-    for (const key of ['player_id',...(view.name==='team'?['team']:[])]) if (view.params.has(key)) p.set(key,view.params.get(key));
+    for (const key of ['player_id','gsis_id',...(view.name==='team'?['team']:[])]) if (view.params.has(key)) p.set(key,view.params.get(key));
     syncURL(p); return runRender();
   }
   if (el.dataset.period) {

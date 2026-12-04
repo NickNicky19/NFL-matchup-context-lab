@@ -155,10 +155,11 @@ def classify(record, credits):
     return "other_scrimmage"
 
 
-def build(external, prior_result, out, *, ledger=None, read=src.table, group_rows=None, rating_rule=RATING_RETAINED_V1):
+def build(external, prior_result, out, *, ledger=None, read=src.table, group_rows=None, rating_rule=RATING_RETAINED_V1, credit_file=None):
     src.private(out)
-    ledger = ledger or Ledger(external, external / "play_stats_2026.rds")
-    extra = extra_credits(rds_file(external / "play_stats_2026.rds"), ledger.games)
+    credit_file = credit_file or external / "play_stats_2026.rds"
+    ledger = ledger or Ledger(external, credit_file)
+    extra = extra_credits(rds_file(credit_file), ledger.games)
     pg = (
         group_rows
         if group_rows is not None

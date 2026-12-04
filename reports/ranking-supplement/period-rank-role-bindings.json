@@ -1,0 +1,838 @@
+{
+  "input_sha256": {
+    "historical-role-decisions.json": "6ac877f9781eca5d6a5b77dd322f4de94d92617214b82705212d99a82501504e",
+    "period_credit_plays.json": "bd9b2a6fc3cabad908d0b99a95558f21aa631626e29ff69decfb49d68a117c6a",
+    "position-game-v3.json": "bca034b714431934a6a03bf796e482e65ac5a5419e00c779344a2ba2e8a8e8e5",
+    "position_games.json": "6338878ff487640d82aa063e42a04627f6a02cdb0d744858792ae74bc707f697"
+  },
+  "known_player_labels": {
+    "00-0033376": "Patrick Ricard",
+    "00-0033526": "Samaje Perine",
+    "00-0036187": "Reggie Gilliam",
+    "00-0038488": "Brady Russell",
+    "00-0038597": "Chase Brown",
+    "00-0038738": "Hunter Luepke",
+    "00-0040208": "Tahj Brooks",
+    "00-0040718": "Travis Hunter",
+    "00-0041081": "Max Bredeson",
+    "00-0041436": "DJ Herman"
+  },
+  "label_source_sha256": "79a4d09229d71887a50fd92c450620e39ac6fb306837937afbdc1457d122ddc7",
+  "schema": "reviewed-event-role-derivatives/1",
+  "season": 2026,
+  "sides": [
+    {
+      "credits_sha256": "5701441c9d25ba5c6ae2a8f33b11e58657d9903db8bd67169fd9211887b1bb0c",
+      "event": "2026_01_CLE_JAX",
+      "new_group_totals": [],
+      "roles": {
+        "00-0040718": null
+      },
+      "team": "JAX"
+    },
+    {
+      "credits_sha256": "197506184fd3ebf52c2b1a9cd417e884849ea9dd4aa5ce12e01c5bee724938fa",
+      "event": "2026_01_DAL_NYG",
+      "new_group_totals": [
+        [
+          "RB",
+          "rush_att",
+          14
+        ],
+        [
+          "RB",
+          "rush_yd",
+          48
+        ]
+      ],
+      "roles": {
+        "00-0038738": "FB"
+      },
+      "team": "DAL"
+    },
+    {
+      "credits_sha256": "58ab36eb2c5885dbc38bb0b6cdc4be24bc0ee25639b289ce052a6a9120762696",
+      "event": "2026_01_DAL_NYG",
+      "new_group_totals": [],
+      "roles": {
+        "00-0033376": "FB"
+      },
+      "team": "NYG"
+    },
+    {
+      "credits_sha256": "2e0eb3f7695c4221f54c661f5dbc9bfdd66cf41099372d0c31a97de62f540186",
+      "event": "2026_01_NE_SEA",
+      "new_group_totals": [
+        [
+          "TE",
+          "rec",
+          2
+        ],
+        [
+          "WR",
+          "rec",
+          11
+        ]
+      ],
+      "roles": {
+        "00-0038488": "FB"
+      },
+      "team": "SEA"
+    },
+    {
+      "credits_sha256": "bab7020ed0740316036d8d508918460ab8daed5c88e097502c638719907f024e",
+      "event": "2026_01_TB_CIN",
+      "new_group_totals": [
+        [
+          "RB",
+          "rush_att",
+          21
+        ],
+        [
+          "RB",
+          "rush_yd",
+          76
+        ],
+        [
+          "TE",
+          "rec",
+          9
+        ],
+        [
+          "WR",
+          "rec",
+          8
+        ]
+      ],
+      "roles": {
+        "00-0033526": "RB",
+        "00-0038597": "RB"
+      },
+      "team": "CIN"
+    },
+    {
+      "credits_sha256": "dac0ede0bafb07e975ddd5d6780693c6813b3be19f6bd5ff2a3b863d932243e6",
+      "event": "2026_02_CIN_HOU",
+      "new_group_totals": [
+        [
+          "RB",
+          "rush_att",
+          22
+        ],
+        [
+          "RB",
+          "rush_yd",
+          86
+        ],
+        [
+          "TE",
+          "rec",
+          2
+        ],
+        [
+          "WR",
+          "rec",
+          14
+        ]
+      ],
+      "roles": {
+        "00-0033526": "RB",
+        "00-0038597": "RB"
+      },
+      "team": "CIN"
+    },
+    {
+      "credits_sha256": "ae06fe5b83e2e873d08911da356d2bd95603e8f3e7e31a04d976ee49f6e8c3df",
+      "event": "2026_02_MIA_SF",
+      "new_group_totals": [
+        [
+          "TE",
+          "rec",
+          3
+        ],
+        [
+          "WR",
+          "rec",
+          7
+        ]
+      ],
+      "roles": {
+        "00-0041436": "FB"
+      },
+      "team": "MIA"
+    },
+    {
+      "credits_sha256": "a164832cd2cfc85fd5e561730e87a43494a02720442441376303a2f5335b3cf9",
+      "event": "2026_02_PIT_NE",
+      "new_group_totals": [
+        [
+          "TE",
+          "rec",
+          4
+        ],
+        [
+          "WR",
+          "rec",
+          8
+        ]
+      ],
+      "roles": {
+        "00-0036187": "FB"
+      },
+      "team": "NE"
+    },
+    {
+      "credits_sha256": "61a5982859e0909c332422aaafacf34f1fb80f7b2549048c6c640dbd626f0c14",
+      "event": "2026_02_WAS_DAL",
+      "new_group_totals": [
+        [
+          "RB",
+          "rush_att",
+          15
+        ],
+        [
+          "RB",
+          "rush_yd",
+          38
+        ]
+      ],
+      "roles": {
+        "00-0038738": "FB"
+      },
+      "team": "DAL"
+    },
+    {
+      "credits_sha256": "aaa757752cbad265fa353cda1ee370bd66c598a89ff34ba3e6d85fbec0e105d6",
+      "event": "2026_03_CIN_PIT",
+      "new_group_totals": [
+        [
+          "RB",
+          "rush_att",
+          16
+        ],
+        [
+          "RB",
+          "rush_yd",
+          70
+        ],
+        [
+          "TE",
+          "rec",
+          6
+        ],
+        [
+          "WR",
+          "rec",
+          19
+        ]
+      ],
+      "roles": {
+        "00-0033526": "RB",
+        "00-0038597": "RB"
+      },
+      "team": "CIN"
+    },
+    {
+      "credits_sha256": "56f7882a6ac9020f5c673cbe6290889ac0167c2dfe46b4e8e6f6a74fa894e73e",
+      "event": "2026_03_SEA_WAS",
+      "new_group_totals": [
+        [
+          "TE",
+          "rec",
+          6
+        ],
+        [
+          "WR",
+          "rec",
+          19
+        ]
+      ],
+      "roles": {
+        "00-0038488": "FB"
+      },
+      "team": "SEA"
+    },
+    {
+      "credits_sha256": "a2b45303674deebfc78d7ee5626795a3f928d93ffe91670f0c2416918f8fcb61",
+      "event": "2026_04_ARI_NYG",
+      "new_group_totals": [
+        [
+          "TE",
+          "rec",
+          8
+        ],
+        [
+          "WR",
+          "rec",
+          8
+        ]
+      ],
+      "roles": {
+        "00-0033376": "FB"
+      },
+      "team": "NYG"
+    },
+    {
+      "credits_sha256": "98f16bb3e939e195e43fa98fcfa4f9cac42cd8953be36e005a58b23d30433e57",
+      "event": "2026_04_DAL_HOU",
+      "new_group_totals": [
+        [
+          "TE",
+          "rec",
+          3
+        ],
+        [
+          "WR",
+          "rec",
+          23
+        ]
+      ],
+      "roles": {
+        "00-0038738": "FB"
+      },
+      "team": "DAL"
+    },
+    {
+      "credits_sha256": "fa0430542c0df2ac22f1d9e522e0894c3740195bf914edcb0d8272f4d88e3415",
+      "event": "2026_04_JAX_CIN",
+      "new_group_totals": [
+        [
+          "RB",
+          "rush_att",
+          12
+        ],
+        [
+          "RB",
+          "rush_yd",
+          17
+        ],
+        [
+          "TE",
+          "rec",
+          4
+        ],
+        [
+          "WR",
+          "rec",
+          24
+        ]
+      ],
+      "roles": {
+        "00-0033526": "RB",
+        "00-0038597": "RB"
+      },
+      "team": "CIN"
+    },
+    {
+      "credits_sha256": "ee6f1e1820958e70eb23a8e1716b45a290d72661c99ce2a56cba889a0fe6ea35",
+      "event": "2026_05_CIN_MIA",
+      "new_group_totals": [
+        [
+          "RB",
+          "rush_att",
+          27
+        ],
+        [
+          "RB",
+          "rush_yd",
+          107
+        ],
+        [
+          "TE",
+          "rec",
+          8
+        ],
+        [
+          "WR",
+          "rec",
+          10
+        ]
+      ],
+      "roles": {
+        "00-0033526": "RB",
+        "00-0038597": "RB"
+      },
+      "team": "CIN"
+    },
+    {
+      "credits_sha256": "7c1dc4237b9cd288fddb467943587e34127bfbd62076a5ba394376aafd50dc6f",
+      "event": "2026_05_PHI_JAX",
+      "new_group_totals": [],
+      "roles": {
+        "00-0040718": null
+      },
+      "team": "JAX"
+    },
+    {
+      "credits_sha256": "5de3d4d7bfdeb54eb25f5380754f7b13bf8d27ea87fcce9c0dbbf29c6c8e9802",
+      "event": "2026_05_TB_DAL",
+      "new_group_totals": [
+        [
+          "RB",
+          "rush_att",
+          12
+        ],
+        [
+          "RB",
+          "rush_yd",
+          45
+        ]
+      ],
+      "roles": {
+        "00-0038738": "FB"
+      },
+      "team": "DAL"
+    },
+    {
+      "credits_sha256": "56cf264382b94f5dad0582e9c99325b24350368b3e6cf664c1625e14af67f4d9",
+      "event": "2026_06_DAL_GB",
+      "new_group_totals": [
+        [
+          "TE",
+          "rec",
+          6
+        ],
+        [
+          "WR",
+          "rec",
+          22
+        ]
+      ],
+      "roles": {
+        "00-0038738": "FB"
+      },
+      "team": "DAL"
+    },
+    {
+      "credits_sha256": "6caf34aeffe57c7184664cbda3a6bec54feae853b8761016e3e2b18d1293a28a",
+      "event": "2026_06_HOU_JAX",
+      "new_group_totals": [],
+      "roles": {
+        "00-0040718": null
+      },
+      "team": "JAX"
+    },
+    {
+      "credits_sha256": "bc008b2dc16cd7fc2952e01cf93a5718000ba8c2af6e57aff1dd5fb14f844bc4",
+      "event": "2026_07_CIN_BAL",
+      "new_group_totals": [
+        [
+          "RB",
+          "rush_att",
+          18
+        ],
+        [
+          "RB",
+          "rush_yd",
+          61
+        ],
+        [
+          "TE",
+          "rec",
+          6
+        ],
+        [
+          "WR",
+          "rec",
+          12
+        ]
+      ],
+      "roles": {
+        "00-0033526": "RB",
+        "00-0038597": "RB",
+        "00-0040208": "RB"
+      },
+      "team": "CIN"
+    },
+    {
+      "credits_sha256": "3de83d6417b6be08368c5d58a0b0da43ad226191ce98d5dbbb0fccb0467080f7",
+      "event": "2026_07_DAL_PHI",
+      "new_group_totals": [
+        [
+          "RB",
+          "rush_att",
+          35
+        ],
+        [
+          "RB",
+          "rush_yd",
+          193
+        ]
+      ],
+      "roles": {
+        "00-0038738": "FB"
+      },
+      "team": "DAL"
+    },
+    {
+      "credits_sha256": "b2f86f8cfd5634ad3f645dd300122558224b0db29638004654f84008fd2c4fbf",
+      "event": "2026_07_IND_MIN",
+      "new_group_totals": [],
+      "roles": {
+        "00-0041081": "FB"
+      },
+      "team": "MIN"
+    },
+    {
+      "credits_sha256": "31f3f2dc454a9e06864aa568c2e907a82e5e6ac40d2fefdfa15f360eb1ade97d",
+      "event": "2026_08_IND_JAX",
+      "new_group_totals": [],
+      "roles": {
+        "00-0040718": null
+      },
+      "team": "JAX"
+    },
+    {
+      "credits_sha256": "14251a421abfdf7a96cf7219fd549024d3dfb283d5305527da3194e02006e47e",
+      "event": "2026_08_TEN_CIN",
+      "new_group_totals": [
+        [
+          "RB",
+          "rush_att",
+          16
+        ],
+        [
+          "RB",
+          "rush_yd",
+          65
+        ],
+        [
+          "TE",
+          "rec",
+          5
+        ],
+        [
+          "WR",
+          "rec",
+          24
+        ]
+      ],
+      "roles": {
+        "00-0033526": "RB",
+        "00-0038597": "RB"
+      },
+      "team": "CIN"
+    },
+    {
+      "credits_sha256": "55134316ec2c0faaedcab4e3709815066006463d60c7f7960a8816ac0b6f7e5b",
+      "event": "2026_09_CIN_ATL",
+      "new_group_totals": [
+        [
+          "RB",
+          "rush_att",
+          20
+        ],
+        [
+          "RB",
+          "rush_yd",
+          100
+        ],
+        [
+          "TE",
+          "rec",
+          3
+        ],
+        [
+          "WR",
+          "rec",
+          18
+        ]
+      ],
+      "roles": {
+        "00-0033526": "RB",
+        "00-0038597": "RB"
+      },
+      "team": "CIN"
+    },
+    {
+      "credits_sha256": "c817d5240596363db81fee6b0c33bce43fd455f959a2493012808f7ae3903761",
+      "event": "2026_09_JAX_BAL",
+      "new_group_totals": [],
+      "roles": {
+        "00-0040718": null
+      },
+      "team": "JAX"
+    },
+    {
+      "credits_sha256": "62fbf4f2d2f18ce1b48a56d4ecc3e9575cd9d0160d2f88fe849dff6007e795c6",
+      "event": "2026_10_JAX_TEN",
+      "new_group_totals": [],
+      "roles": {
+        "00-0040718": null
+      },
+      "team": "JAX"
+    },
+    {
+      "credits_sha256": "4a4d37e517d92b67ef6894f027445ab55d286210661793d6e1ec00bc229c992d",
+      "event": "2026_10_MIA_IND",
+      "new_group_totals": [
+        [
+          "TE",
+          "rec",
+          1
+        ],
+        [
+          "WR",
+          "rec",
+          9
+        ]
+      ],
+      "roles": {
+        "00-0041436": "FB"
+      },
+      "team": "MIA"
+    },
+    {
+      "credits_sha256": "ccdb06b02d6b5e98a54faa25322131e20511da7f8a59aae66e4c630c24d256ec",
+      "event": "2026_10_MIN_GB",
+      "new_group_totals": [],
+      "roles": {
+        "00-0041081": "FB"
+      },
+      "team": "MIN"
+    },
+    {
+      "credits_sha256": "fa241eab2da30ea241b9ead4af92fe524031d528fd14eb0780387c5c5e565640",
+      "event": "2026_10_NE_DET",
+      "new_group_totals": [
+        [
+          "TE",
+          "rec",
+          3
+        ],
+        [
+          "WR",
+          "rec",
+          8
+        ]
+      ],
+      "roles": {
+        "00-0036187": "FB"
+      },
+      "team": "NE"
+    },
+    {
+      "credits_sha256": "5a868d0f55e5faf3d74a07cd2310c6a4227c2ca49fafec41fee8af06aff17107",
+      "event": "2026_10_PIT_CIN",
+      "new_group_totals": [
+        [
+          "RB",
+          "rush_att",
+          19
+        ],
+        [
+          "RB",
+          "rush_yd",
+          70
+        ],
+        [
+          "TE",
+          "rec",
+          5
+        ],
+        [
+          "WR",
+          "rec",
+          18
+        ]
+      ],
+      "roles": {
+        "00-0033526": "RB",
+        "00-0038597": "RB",
+        "00-0040208": "RB"
+      },
+      "team": "CIN"
+    },
+    {
+      "credits_sha256": "e82aca1335a5dc15a289b55fcc51c17f4d7b79f9f7db0b0f61f1fe9e63d0841d",
+      "event": "2026_10_SF_DAL",
+      "new_group_totals": [
+        [
+          "RB",
+          "rush_att",
+          18
+        ],
+        [
+          "RB",
+          "rush_yd",
+          71
+        ],
+        [
+          "TE",
+          "rec",
+          2
+        ],
+        [
+          "WR",
+          "rec",
+          25
+        ]
+      ],
+      "roles": {
+        "00-0038738": "FB"
+      },
+      "team": "DAL"
+    },
+    {
+      "credits_sha256": "8bdc3b92ae3136866e4e4f82e683a8c972220d6d5a567f75dc634dc89cdd2f37",
+      "event": "2026_11_CIN_WAS",
+      "new_group_totals": [
+        [
+          "RB",
+          "rush_att",
+          12
+        ],
+        [
+          "RB",
+          "rush_yd",
+          32
+        ],
+        [
+          "TE",
+          "rec",
+          10
+        ],
+        [
+          "WR",
+          "rec",
+          9
+        ]
+      ],
+      "roles": {
+        "00-0033526": "RB",
+        "00-0038597": "RB"
+      },
+      "team": "CIN"
+    },
+    {
+      "credits_sha256": "f57f84c2d81c4479c3af01eb091600539694ac13a00fa42d1bfb986276b77ef8",
+      "event": "2026_11_JAX_NYG",
+      "new_group_totals": [],
+      "roles": {
+        "00-0040718": null
+      },
+      "team": "JAX"
+    },
+    {
+      "credits_sha256": "5bf6148d0cdd3f560015b161a191cddf283410150dfe2f788f235fb9ab61e17a",
+      "event": "2026_11_MIA_BUF",
+      "new_group_totals": [
+        [
+          "TE",
+          "rec",
+          2
+        ],
+        [
+          "WR",
+          "rec",
+          7
+        ]
+      ],
+      "roles": {
+        "00-0041436": "FB"
+      },
+      "team": "MIA"
+    },
+    {
+      "credits_sha256": "b1cc6341453fd0e12c3ef0f3422975c0b8531526cdce7da5fb4307691d1d368b",
+      "event": "2026_12_NO_CIN",
+      "new_group_totals": [
+        [
+          "RB",
+          "rush_att",
+          26
+        ],
+        [
+          "RB",
+          "rush_yd",
+          91
+        ],
+        [
+          "TE",
+          "rec",
+          5
+        ],
+        [
+          "WR",
+          "rec",
+          5
+        ]
+      ],
+      "roles": {
+        "00-0033526": "RB",
+        "00-0038597": "RB"
+      },
+      "team": "CIN"
+    },
+    {
+      "credits_sha256": "295bf93b89231a929b4a5c01a4b043220b5f1f1403440e613bfe42796d749402",
+      "event": "2026_12_NYG_IND",
+      "new_group_totals": [
+        [
+          "TE",
+          "rec",
+          2
+        ],
+        [
+          "WR",
+          "rec",
+          9
+        ]
+      ],
+      "roles": {
+        "00-0033376": "FB"
+      },
+      "team": "NYG"
+    },
+    {
+      "credits_sha256": "a65ebe9ca66723d0e5556c6be1b094b2bd23e6a396086bdda33fe300a0e2ffab",
+      "event": "2026_12_NYJ_MIA",
+      "new_group_totals": [
+        [
+          "TE",
+          "rec",
+          8
+        ],
+        [
+          "WR",
+          "rec",
+          9
+        ]
+      ],
+      "roles": {
+        "00-0041436": "FB"
+      },
+      "team": "MIA"
+    },
+    {
+      "credits_sha256": "d3d699357c39816b5eb764e83af7ee2c8f98034bb153700974d90d3d6e180ef8",
+      "event": "2026_12_PHI_DAL",
+      "new_group_totals": [
+        [
+          "TE",
+          "rec",
+          1
+        ],
+        [
+          "WR",
+          "rec",
+          14
+        ]
+      ],
+      "roles": {
+        "00-0038738": "FB"
+      },
+      "team": "DAL"
+    },
+    {
+      "credits_sha256": "98cd8cd6e6153e972cb90fa7007da18c9fa2eae8b92954e21e1da1b5c00fefd4",
+      "event": "2026_12_TEN_JAX",
+      "new_group_totals": [],
+      "roles": {
+        "00-0040718": null
+      },
+      "team": "JAX"
+    }
+  ],
+  "source": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/cfebd2e6b0df548346f48e648445218d82b8a72b/reports/audit4/integrity-summary.json"
+}

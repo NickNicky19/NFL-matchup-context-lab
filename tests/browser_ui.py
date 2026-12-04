@@ -4,6 +4,7 @@ Run: python tests/browser_ui.py
 Use --url to repeat the same checks against a deployed project Pages subpath.
 """
 import argparse
+import hashlib
 import json
 import mimetypes
 import os
@@ -20,7 +21,7 @@ SUBPATH = '/NFL-matchup-context-lab/'
 LOCAL = 'https://nfl-lab.test' + SUBPATH
 SECTIONS = ('players', 'defense', 'offense', 'profiles', 'factors', 'adjustments', 'comparables',
             'workload', 'injuries', 'weather', 'splits', 'offers', 'accuracy', 'picks',
-            'experiments', 'sources', 'coverage', 'status','leaderboard')
+            'experiments', 'sources', 'coverage', 'status','leaderboard','rankings')
 
 
 def intercept_local(page, site, transform=None):
@@ -285,6 +286,55 @@ def check_tactical_periods(page,url):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
 
 
+def check_sequence_rankings(page, url, screenshot=None):
+    page.goto(url+'#/rankings')
+    expect(page.locator('h1')).to_have_text('Rush, reception & period rankings')
+    selected_records(page,32)
+    expect(page.locator('[data-period="week"]')).to_have_value('0')
+    expect(page.locator('[data-filter="position"]')).to_have_value('RB')
+    if screenshot:
+        page.screenshot(path=screenshot)
+    page.get_by_role('link',name='Offense’s opening five').click()
+    expect(page.locator('[data-filter="position"]')).to_have_value('ALL')
+    expect(page.locator('[data-filter="side"]')).to_have_value('offense')
+    page.locator('[data-period="week"]').select_option('1')
+    page.locator('[data-filter="team"]').select_option('ARI')
+    selected_records(page,1)
+    page.locator('#table-wrap [data-record]').click()
+    expect(page.locator('#detail')).to_contain_text('2, 11, 4, 2, 0')
+    page.locator('#detail [data-close]').click()
+    page.goto(url+'#/rankings?dataset=reception_threshold_teams&season=2026&week=1&side=offense&team=BUF&position=WR&threshold=40')
+    expect(page.locator('#dataset-select')).to_have_value('reception_threshold_teams')
+    selected_records(page,1)
+    headings=page.locator('#table-wrap th [data-sort]').evaluate_all('(b)=>b.map(t=>t.dataset.sort)')
+    cells=page.locator('#table-wrap tbody tr').first.locator('td')
+    assert cells.nth(headings.index('reception_frequency')).inner_text()=='9.09%'
+    page.locator('[data-filter="threshold"]').select_option('50')
+    expect(cells.nth(headings.index('qualifying_receptions'))).to_have_text('0')
+    page.goto(url+'#/rankings?dataset=reception_long_players&season=2026&week=1&team=BUF&position=WR')
+    expect(page.locator('#dataset-select')).to_have_value('reception_long_players')
+    selected_records(page,4)
+    page.locator('#table-wrap').get_by_role('link', name='DJ Moore').click()
+    expect(page.locator('.identity')).to_contain_text('GSIS player ID')
+    expect(page.locator('h1')).to_have_text('DJ Moore')
+    selected_records(page,1)
+    page.reload()
+    expect(page.locator('#table-wrap tbody tr').first).to_contain_text('43')
+    page.goto(url+'#/rankings?dataset=period_qb_pass_yards&season=2025&week=1&side=defense&period=Q1')
+    expect(page.locator('#dataset-select')).to_have_value('period_qb_pass_yards')
+    selected_records(page,32)
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.goto(url+'#/rankings?dataset=period_rb_player_yards&season=2026&week=1&period=H2')
+    expect(page.locator('#dataset-select')).to_have_value('period_rb_player_yards')
+    expect(page.locator('#table-wrap tbody tr').first).to_be_visible()
+    link=page.locator('#table-wrap a.player-link').first
+    expect(link).to_be_visible()
+    assert 'gsis_id=' in link.get_attribute('href')
+    page.goto(url+'#/rankings?dataset=ranking_updates')
+    expect(page.locator('#dataset-select')).to_have_value('ranking_updates')
+    expect(page.locator('#table-wrap tbody tr').first).to_be_visible()
+
+
 def run(args):
     site = args.site.resolve()
     url = args.url.rstrip('/') + '/' if args.url else LOCAL
@@ -425,6 +475,7 @@ def run(args):
         check_selection_members(page,url)
         check_audit_diagrams(page,url)
         check_scientific_leaderboard(page,url)
+        check_sequence_rankings(page,url,args.screenshots/'rankings-desktop.png' if args.screenshots else None)
         if args.screenshots:
             page.goto(url + '#/players')
             expect(page.locator('#result-count')).to_be_visible()
@@ -451,6 +502,7 @@ def run(args):
                 check_selection_members(page,url)
                 check_audit_diagrams(page,url)
                 check_scientific_leaderboard(page,url)
+                check_sequence_rankings(page,url,args.screenshots/'rankings-mobile.png' if args.screenshots else None)
                 if args.screenshots:
                     page.goto(url+'#/offers?'+urlencode({'dataset':'h1_confidence','cohort':'Frozen Top 12 selections','side':'under','model':'1'}))
                     chart=page.locator('.reliability-chart')
@@ -468,6 +520,25 @@ def run(args):
             expect(damaged.get_by_role('alert')).to_contain_text('checksum differs')
             assert not damaged.locator('#table-wrap tbody tr').count()
             damaged.close()
+            rank_alert=browser.new_page()
+            prefix='data/ranking_updates/'
+            altered={}
+            index=json.loads((site/prefix/'index.json').read_bytes())
+            for ds in index['datasets']:
+                for part in ds['partitions']:
+                    path=prefix+part['path']
+                    data=json.loads((site/path).read_bytes())
+                    for r in data:
+                        if int(r['season'])==2026: r.update(state='Degraded',reason='Incomplete official credits')
+                    body=json.dumps(data,separators=(',',':')).encode()
+                    altered[path]=body
+                    part['sha256']=hashlib.sha256(body).hexdigest()
+            altered[prefix+'index.json']=json.dumps(index).encode()
+            intercept_local(rank_alert,site,lambda suffix,data:altered.get(suffix,data))
+            rank_alert.goto(url+'#/rankings')
+            expect(rank_alert.locator('#ranking-status')).to_contain_text('Incomplete official credits')
+            selected_records(rank_alert,32)
+            rank_alert.close()
             stale=browser.new_page()
             def old_status(suffix,data):
                 if suffix!='data/status.json':
@@ -484,9 +555,9 @@ def run(args):
         assert not errors, errors
         browser.close()
         print(f'Passed Chromium desktop and 320/390/768px checks on {season} W{week} ({len(board):,} real forecasts).')
-        print('Checked 20 sections, evidence lanes, matched leaderboard panels, ordered membership, first-six flags, player/team deep links, sorting, filtering, pagination, downloads and evidence dialogs.')
+        print('Checked 21 sections, evidence lanes, matched leaderboard panels, ordered membership, first-six flags, player/team deep links, sorting, filtering, pagination, downloads and evidence dialogs.')
         print('Verified Leaf, H1 and workload reliability coordinates, sample sizes, uncertainty intervals and empty confidence bins on desktop and mobile.')
-        print('Verified corrected H1 scores, confidence-group outcomes, 53 target admission rows, matched longest-reception results, defensive support and weekly issuance on desktop and mobile.')
+        print('Verified current season and period ranks, signed first-five sequences, player GSIS drill-down and per-catch threshold rates.\nVerified corrected H1 scores, confidence-group outcomes, 53 target admission rows, matched longest-reception results, defensive support and weekly issuance on desktop and mobile.')
 
 
 if __name__ == '__main__':

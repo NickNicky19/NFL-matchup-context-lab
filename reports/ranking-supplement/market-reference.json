@@ -1,0 +1,14 @@
+{
+  "by_source": {
+    "ESPN_DraftKings_100": 1723,
+    "Sleeper": 109
+  },
+  "checked_case_sha256": "29588d2b9f0aa413d26495195c304bbffe689dda4a0a3602d048311c7cfd3edd",
+  "duplicate_qualified_source_rows": 140,
+  "eligible_source_rows": 1972,
+  "exact_key_agreements": 1832,
+  "mismatches": 0,
+  "quarantined_raw_rows": 454,
+  "schema": "expanded-market-independent-sql/1",
+  "target_source_rows": 2426
+}

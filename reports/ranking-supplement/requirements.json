@@ -1,0 +1,276 @@
+{
+  "schema": "lab-ranking-supplement-acceptance/1",
+  "authority": "Owner supplement to Sections 74–75, Specific statistical rankings and incremental predictive validation; no master section renumbering.",
+  "base_commit": "709abb917f385ee0dc791a4d28cabd481b8c2c85",
+  "base_matrix_path": "reports/audit5/acceptance.json",
+  "base_matrix_sha256": "b52bcacc76ccd5a33aee44cb71aadef89631a056fd12b68729709a5235ef4327",
+  "unchanged_base_requirements": 264,
+  "original_base_counts": {
+    "BLOCKED": 17,
+    "FAIL": 1,
+    "NOT STARTED": 2,
+    "PARTIAL": 66,
+    "PASS": 178
+  },
+  "base_preexisting_effective_counts": {
+    "BLOCKED": 14,
+    "FAIL": 1,
+    "NOT STARTED": 1,
+    "PARTIAL": 68,
+    "PASS": 180
+  },
+  "supplemental_requirement_count": 19,
+  "supplemental_counts": {
+    "BLOCKED": 1,
+    "PARTIAL": 7,
+    "PASS": 11
+  },
+  "disposition_note": "Counts are unweighted requirement rows. Product calculations, historical evaluation, forward confirmation, publication and recipient readback are separate criteria.",
+  "requirements": [
+    {
+      "id": "rb_own_first_five",
+      "owner_requirement": "Rank individual RB first-five official carries with signed partial/completed yards, attempts and probability of reaching five.",
+      "status": "PASS",
+      "verified_evidence": "Retained official carry sequences across 1,421 positive-offense RB appearances in 2025 and 922 in 2026 W1–12; 856/594 reached five, 385/229 had 1–4 carries, and 180/99 had zero. Empirical reach rate and the prospectively issued reach law have separate contracts.",
+      "public_evidence": [
+        "reports/ranking-supplement/rankings.md",
+        "reports/ranking-supplement/rank-source-checks.json",
+        "site/data/sequence_rankings/index.json",
+        "reports/ranking-supplement/extremes-w13-issue.json",
+        "reports/ranking-supplement/extremes-registration.json"
+      ],
+      "open": null
+    },
+    {
+      "id": "rb_opponent_sequences",
+      "owner_requirement": "Rank defensive allowance against each opposing RB’s own first-five sequence.",
+      "status": "PASS",
+      "verified_evidence": "Offense and opponent mirrors bind the RB role, signed official carry order, completed and partial samples and distinct games. The denominator counts each eligible RB appearance. Availability and early exits remain separately uncertain.",
+      "public_evidence": [
+        "reports/ranking-supplement/rankings.md",
+        "reports/ranking-supplement/rank-source-checks.json",
+        "site/data/sequence_rankings/index.json"
+      ],
+      "open": null
+    },
+    {
+      "id": "team_first_five",
+      "owner_requirement": "Rank the first five official carries of the entire offense as a separate team statistic.",
+      "status": "PASS",
+      "verified_evidence": "All-ballcarrier team-opening-five appears separately from individual RB sequences. Independent verification re-opened 1,804 mirrored team-side opening sequences across 451 completed games.",
+      "public_evidence": [
+        "reports/ranking-supplement/rankings.md",
+        "reports/ranking-supplement/rank-source-checks.json",
+        "reports/ranking-supplement/period-eval.md",
+        "reports/ranking-supplement/period-eval.json"
+      ],
+      "open": null
+    },
+    {
+      "id": "individual_longest_reception",
+      "owner_requirement": "Calculate longest official reception separately for individual WRs, TEs and RBs.",
+      "status": "PASS",
+      "verified_evidence": "Individual position-tagged maxima preserve eligible reception counts. A no-catch player appearance has no observed longest reception. Full-game receipt and source expansion retain these separately from DNP and qualifying no-catch probability.",
+      "public_evidence": [
+        "reports/ranking-supplement/rankings.md",
+        "reports/ranking-supplement/rank-source-checks.json",
+        "site/data/sequence_rankings/index.json",
+        "reports/ranking-supplement/extremes-w13-issue.json",
+        "reports/ranking-supplement/extremes-registration.json"
+      ],
+      "open": null
+    },
+    {
+      "id": "position_maxima_defense",
+      "owner_requirement": "Rank defensive longest-reception allowance by WR, TE and RB using mean individual maximum and mean team-game maximum as distinct quantities.",
+      "status": "PASS",
+      "verified_evidence": "Public team and position partitions carry separate maxima and denominators. Replayed 1,804 mirrored all-position team-game catch maxima. Unknown play roles and lateral credits remain explicit.",
+      "public_evidence": [
+        "reports/ranking-supplement/rankings.md",
+        "reports/ranking-supplement/rank-source-checks.json",
+        "site/data/sequence_rankings/index.json"
+      ],
+      "open": null
+    },
+    {
+      "id": "reception_tail_frequencies",
+      "owner_requirement": "Rank frequencies of 20+, 30+, 40+ and 50+ yard receptions by receiver position and team.",
+      "status": "PASS",
+      "verified_evidence": "7,216 mirrored tail-frequency comparisons across the two NFL seasons were independently checked. Inclusive 20/30/40/50-yard catches numbered 1,551/563/227/96 in 2025 and 1,058/426/202/85 in 2026.",
+      "public_evidence": [
+        "reports/ranking-supplement/rankings.md",
+        "reports/ranking-supplement/rank-source-checks.json",
+        "site/data/sequence_rankings/index.json"
+      ],
+      "open": null
+    },
+    {
+      "id": "quarter_half_position_totals",
+      "owner_requirement": "Rank QB passing and RB rushing yards by quarter and half for offenses, defenses and individual players.",
+      "status": "PASS",
+      "verified_evidence": "Six period datasets include QB and RB position-group and individual views. Regulation, half, quarter and OT periods preserve separate game and opportunity denominators. Role and interval coverage can be unknown.",
+      "public_evidence": [
+        "site/data/period_rankings/index.json",
+        "reports/ranking-supplement/period-rank-role-bindings.json",
+        "lab/rs_period_ranks_reference.py"
+      ],
+      "open": null
+    },
+    {
+      "id": "quarter_half_team_totals",
+      "owner_requirement": "Provide separately labelled all-position offensive and defensive team period totals.",
+      "status": "PASS",
+      "verified_evidence": "All-position team gross passing and rushing period tables retain all credited player roles; QB-only passing and RB-only rushing use separate fields. Mirrored offense/defense and regulation/half relationships are independently checked.",
+      "public_evidence": [
+        "site/data/period_rankings/index.json",
+        "lab/rs_period_ranks.py",
+        "lab/rs_period_ranks_reference.py"
+      ],
+      "open": null
+    },
+    {
+      "id": "statistical_attribution",
+      "owner_requirement": "Preserve totals, per-game and eligible per-opportunity rates, sample sizes, missingness, established zeros and role evidence.",
+      "status": "PARTIAL",
+      "verified_evidence": "Separate official credits, positive-use markers, period and game denominators, distinct NFL games, missing counts and source clocks are exported. Literal zeros are retained only under the relevant statistical contract.",
+      "public_evidence": [
+        "reports/ranking-supplement/rankings.md",
+        "reports/ranking-supplement/rank-source-checks.json",
+        "site/data/period_rankings/index.json",
+        "reports/ranking-supplement/period-rank-role-bindings.json"
+      ],
+      "open": "Some official players, cross-provider role changes, no-catch maxima and unsupported period appearance/opportunity denominators remain unqualified. Complete role assignment is unavailable for some plays."
+    },
+    {
+      "id": "earlier_only",
+      "owner_requirement": "Use strictly earlier information for each historical forecast and test future mutations.",
+      "status": "PASS",
+      "verified_evidence": "Registered same-season weekly blocks were withheld from prior player, opponent and league histories. Future-target statistical grades remain separate. Chronological feature availability at the actual historical source publication time is still unverified.",
+      "public_evidence": [
+        "reports/ranking-supplement/period-eval.md",
+        "reports/ranking-supplement/period-eval.json",
+        "reports/ranking-supplement/extremes-w13-issue.json",
+        "reports/ranking-supplement/extremes-registration.json",
+        "lab/rs_period_eval_model.py"
+      ],
+      "open": null
+    },
+    {
+      "id": "incremental_baselines",
+      "owner_requirement": "Test each opponent-specific signal against strong player history, league, expected opportunity and compatible provider forecasts.",
+      "status": "PARTIAL",
+      "verified_evidence": "Period controls include own, league, marginal opponent, opportunity-rescaled own and fixed mixture. For 167 comparable full-game QB and 385 comparable full-game RB player-game cases the raw provider beat own history. Team opening-five mixture improved development error; multiple player period contrasts worsened. Additional maxima/first-five analyses are separately registered.",
+      "public_evidence": [
+        "reports/ranking-supplement/period-eval.md",
+        "reports/ranking-supplement/period-eval.json",
+        "reports/ranking-supplement/extremes-w13-issue.json",
+        "reports/ranking-supplement/extremes-registration.json"
+      ],
+      "open": "Historical raw-provider quarter, half, first-five and longest forecasts are unavailable at those exact horizons. Prospective incremental superiority is open."
+    },
+    {
+      "id": "feature_combinations",
+      "owner_requirement": "Evaluate separate features and qualified combinations on identical chronological samples.",
+      "status": "PASS",
+      "verified_evidence": "The period study compares earlier single components and fixed mixtures on matched target rows and documents game/week dependence, adverse results and uncertainty. The extrema registration evaluates fixed opponent/role and opportunity combinations. These passes concern execution of bounded comparisons.",
+      "public_evidence": [
+        "reports/ranking-supplement/period-eval.md",
+        "reports/ranking-supplement/period-eval.json",
+        "reports/ranking-supplement/extremes-w13-issue.json",
+        "reports/ranking-supplement/extremes-registration.json"
+      ],
+      "open": null
+    },
+    {
+      "id": "external_line_selection",
+      "owner_requirement": "Evaluate external-line directions, ordered selections and coverage where original offers exist.",
+      "status": "PARTIAL",
+      "verified_evidence": "The first W13 pregame capture identified 1,832 stable linked thresholds across 14 games. The period issue binds 1,647 period thresholds, 1,569 supported combinations of threshold and forecast and 78 abstentions. The longest-only Sleeper issue preserves 110 groups and 220 options, three model abstentions. A statistical score requires a final credit and a separate venue action contract where applicable.",
+      "public_evidence": [
+        "reports/ranking-supplement/market-w13-source-issue.json",
+        "reports/ranking-supplement/market-w13-witness.json",
+        "reports/ranking-supplement/market-history.json",
+        "reports/ranking-supplement/period-eval-market-w13-issue.json",
+        "reports/ranking-supplement/extremes-w13-offers-issue.json"
+      ],
+      "open": "No original historic target-specific ordered selections in the named retained archives. Pregame W13 legs and books await finals and qualified settlements."
+    },
+    {
+      "id": "proper_scores_uncertainty",
+      "owner_requirement": "Evaluate probability forecasts with proper scores, point errors, selection accuracy, coverage and appropriate uncertainty.",
+      "status": "PARTIAL",
+      "verified_evidence": "Retrospective statistical thresholds have Brier/log loss, mean errors, explicit counts and cluster sensitivity. Conditional-on-catch and appearance are separated. Source-reported payout multipliers and ESPN unpriced thresholds cannot create a no-vig reference or venue probability.",
+      "public_evidence": [
+        "reports/ranking-supplement/period-eval.md",
+        "reports/ranking-supplement/period-eval.json",
+        "reports/ranking-supplement/market-w13-source-issue.json",
+        "reports/ranking-supplement/market-w13-witness.json",
+        "reports/ranking-supplement/market-history.json"
+      ],
+      "open": "Actual current-offer probability calibration, final leg accuracy and whole-ticket success need authenticated outcomes across additional games."
+    },
+    {
+      "id": "statistical_targets",
+      "owner_requirement": "Retain distinct statistical-target evaluation where original markets or matched forecasts are missing.",
+      "status": "PASS",
+      "verified_evidence": "Archived full-game thresholds and source declarations were checked against the requested contracts. Independent 2025 and 2026 held-week periods, all-position team totals and fixed statistical thresholds are evaluated separately. Twelve after-game ESPN samples provide retrospective source reports only.",
+      "public_evidence": [
+        "reports/ranking-supplement/period-eval.md",
+        "reports/ranking-supplement/period-eval.json",
+        "reports/ranking-supplement/market-w13-source-issue.json",
+        "reports/ranking-supplement/market-w13-witness.json",
+        "reports/ranking-supplement/market-history.json"
+      ],
+      "open": null
+    },
+    {
+      "id": "adverse_and_prospective",
+      "owner_requirement": "Preserve adverse results and require genuine prospective evidence before admitting a method.",
+      "status": "PARTIAL",
+      "verified_evidence": "Frozen W13 individual and joint-period laws preceded the first kickoff. The historical period mixture worsened QB and RB regulation yardage on seven exposed evaluation weeks. Results retain matched counts, fallback and registered uncertainty; no fit or production-policy change occurred.",
+      "public_evidence": [
+        "reports/ranking-supplement/period-eval.md",
+        "reports/ranking-supplement/period-eval.json",
+        "reports/ranking-supplement/extremes-w13-issue.json",
+        "reports/ranking-supplement/extremes-registration.json",
+        "reports/ranking-supplement/period-eval-initial-grade.json"
+      ],
+      "open": "Prospective accuracy confirmation, across matched games and originally eligible observations, awaits authenticated outcomes."
+    },
+    {
+      "id": "automatic_publication",
+      "owner_requirement": "Maintain the requested offensive and defensive rankings as permanent automatically updated public research views.",
+      "status": "PARTIAL",
+      "verified_evidence": "Rank packs, incremental revision retention, public rendering and workflow logic exist. Earlier base deployment and schedule receipts belong to a separate edition.",
+      "public_evidence": [
+        "reports/ranking-supplement/rankings.md",
+        "reports/ranking-supplement/rank-source-checks.json",
+        "site/data/ranking_updates/index.json",
+        "lab/rs_refresh.py",
+        ".github/workflows/research.yml"
+      ],
+      "open": "Latest supplemental public tree, live browser readback and a genuine scheduled execution carrying this new logic must be independently verified."
+    },
+    {
+      "id": "owner_delivery",
+      "owner_requirement": "Deliver an independently reproducible owner checkpoint and retain restricted evidence privately.",
+      "status": "PARTIAL",
+      "verified_evidence": "The 264-row base archive is physically sealed, its cold replay passed and its separately delivered private Drive members matched their provider digests. A distinct supplemental owner package is in preparation.",
+      "public_evidence": [
+        "reports/audit5/acceptance.json",
+        "reports/ranking-supplement/market-w13-witness.json"
+      ],
+      "open": "The supplemental ZIP must pass a separate extracted cold replay, owner upload/readback and its own SHA-256 check."
+    },
+    {
+      "id": "auditor_consumer_readback",
+      "owner_requirement": "Verify actual independent auditor intake and preserve independent consumer decisions.",
+      "status": "BLOCKED",
+      "verified_evidence": "A private destination or uploaded file cannot establish that the named auditor or another forecasting owner read or admitted the supplement. Market contracts and scientific admission remain separately qualified.",
+      "public_evidence": [
+        "reports/ranking-supplement/market-w13-witness.json"
+      ],
+      "open": "Await actual named auditor intake and domain-specific consumer acknowledgements for the supplemental edition."
+    }
+  ]
+}

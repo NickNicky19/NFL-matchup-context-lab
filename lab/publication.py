@@ -1,6 +1,7 @@
 """Verify source-free deployment contents and every partition's digest before Pages publication."""
 import argparse
 import hashlib
+import gzip
 import json
 from pathlib import Path
 import re
@@ -18,12 +19,27 @@ PRIVATE_TEXT = (
 SITE_TYPES = {'.json','.js','.css','.html','.webp','.woff','.woff2','.txt','.md','.svg','.ico','.png'}
 
 
+# Only the exact, individually reviewed projections of native statistical forecasts.
+# The two original offer cohorts and source law payloads are kept outside Git.
+STATISTICAL_PROJECTIONS = {
+    ROOT/'reports/ranking-supplement/extremes-w13-public.ndjson.gz':
+        '0db4618c973f07cd9d43ba429e8068d8584087d85db40eacbe74567d19c47a27',
+    ROOT/'reports/ranking-supplement/period-eval-w13-public.ndjson.gz':
+        'ecf614f2a0a3a4523a85c818fede5426cd956768441f9646dbf023c26a4f158a',
+}
+
+
 def inspect(path, public_site):
-    if path.is_symlink() or path.suffix.lower() in PRIVATE_FILE or path.name.startswith('.env'):
+    projection_hash = None if public_site else STATISTICAL_PROJECTIONS.get(path)
+    if path.is_symlink() or (path.suffix.lower() in PRIVATE_FILE and not projection_hash) or path.name.startswith('.env'):
         raise ValueError(f'Nonpublishable file type: {path}')
     if public_site and path.name != '.nojekyll' and path.suffix not in SITE_TYPES:
         raise ValueError(f'Unregistered Pages asset type: {path}')
     data = path.read_bytes()
+    if projection_hash:
+        if hashlib.sha256(data).hexdigest() != projection_hash:
+            raise ValueError(f'Changed public statistical forecast projection: {path}')
+        data = gzip.decompress(data)
     if any(p.search(data) for p in PRIVATE_TEXT) or data.startswith((b'SQLite format 3',b'PK\x03\x04')):
         raise ValueError(f'Restricted source payload in {path}')
     return data

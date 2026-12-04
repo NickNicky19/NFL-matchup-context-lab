@@ -72,11 +72,11 @@ def unique(values):
 
 
 class Ledger:
-    def __init__(self, external, credit_file, *, read=source.table, event_ids=None, credit_spec=None):
+    def __init__(self, external, credit_file, *, read=source.table, event_ids=None, credit_spec=None, season=2026):
         self.games = {}
         for r in read(external, source.SCHEDULE):
             if (
-                r["season"] == "2026"
+                r["season"] == str(season)
                 and r["game_type"] == "REG"
                 and (r["game_id"] in event_ids if event_ids is not None else int(r["week"]) < source.WEEK)
                 and all(num(r[k]) is not None for k in ("home_score", "away_score"))

@@ -14,13 +14,20 @@ from .chart_amendment import FLAGS, REL
 from .evaluate import instant
 
 
-def acquire(name, cache):
-    if name == "play_stats_2026.rds":
+def acquire(name, cache, *, template=None):
+    template = template or name
+    if template == "play_stats_2026.rds":
         repo = "nflverse/nflverse-pbp"
-        url = src.REVISIONS[name]["url"]
+        url = src.REVISIONS[template]["url"]
     else:
         repo = "nflverse/nflverse-data"
-        url = src.LOCK[name]["url"]
+        url = src.LOCK[template]["url"]
+    if name != template:
+        from re import fullmatch, escape
+
+        if not fullmatch(escape(template).replace("2026", r"20[0-9]{2}"), name):
+            raise ValueError("Unsupported seasonal asset identity")
+        url = url.removesuffix(template) + name
     tag = url.split("/download/")[1].split("/")[0]
     meta = json.loads(sources.read_url(f"https://api.github.com/repos/{repo}/releases/tags/{tag}"))
     (item,) = [r for r in meta["assets"] if r["name"] == name]

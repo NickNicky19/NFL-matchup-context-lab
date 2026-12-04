@@ -1,0 +1,12 @@
+{
+  "schema": "lab-w13-original-market-github-readback/1",
+  "commit": "088fa634e1164acddb5619ada687f092c4216f37",
+  "commit_recorded_utc": "2026-12-04T00:04:18Z",
+  "independent_HTTPS_observed_utc": "2026-12-04T00:08:13.478101+00:00",
+  "git_blob": "b809cc99f9904f103bfe3c45a9c0c5a6d5ba1d34",
+  "url": "https://raw.githubusercontent.com/NickNicky19/NFL-matchup-context-lab/088fa634e1164acddb5619ada687f092c4216f37/reports/ranking-supplement/market-w13-source-issue.json",
+  "bytes": 17185,
+  "sha256": "0b6bfd1c366c0ff9ad8cb73e18ab4e00a5585a2711f3422e6b4204ca1e3c1875",
+  "verified_case_hash": "29588d2b9f0aa413d26495195c304bbffe689dda4a0a3602d048311c7cfd3edd",
+  "open_venue_grades": 0
+}

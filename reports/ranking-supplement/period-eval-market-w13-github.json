@@ -1,0 +1,13 @@
+{
+  "source": "GitHub fetch_file, exact named commit and independently decoded bytes",
+  "commit": "d79da26d63e589d64ab8985c6b5e094ce10afc79",
+  "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/d79da26d63e589d64ab8985c6b5e094ce10afc79/reports/ranking-supplement/period-eval-market-w13-issue.json",
+  "bytes": 7353,
+  "git_blob": "411871878e47e3bba36429480d394466e386405a",
+  "source_receipt_sha256": "8616c5e6e725c2bd4ee3d5dec5796ce79b6fdaf3c7cba9934e0a01f8f4c15d29",
+  "owner_gzip_sha256": "c7900fd6cd152117a4293352d18ab33701080add207c4b3403cdc114226cd363",
+  "statistical_order_sha256": "ee7b573b8135a56dac1fe6b49eed01185bd5dbea18bed68caf2f1225c24799cb",
+  "first_observed_utc": "2026-12-04T00:11:31.911165+00:00",
+  "earliest_kickoff_utc": "2026-12-04T01:15:00+00:00",
+  "before_kickoff": true
+}
