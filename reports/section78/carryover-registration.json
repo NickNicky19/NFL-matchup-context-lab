@@ -1,0 +1,62 @@
+{
+  "id": "s78-multiseason-player-empirical-v1",
+  "parent": "1b5a4edfac59678c210df3db3fde409fc3217334",
+  "status": "fixed exploratory development; register without new scores",
+  "hypotheses": [
+    "Pooling positive-offensive-appearance outcome histories across seasons may improve exact-line accuracy beyond same-season player history and unchanged literal provider.",
+    "Fixed four-game prior shrinkage may outperform unweighted pooling when observed production or team changes."
+  ],
+  "inputs": {
+    "environment/context-history-861f182bfcc82c70.sqlite": "3ec0229bf6edfd21ed3e8f7465671fd05f16b8d8f3197da8b6929d5074e82139",
+    "external/registered-v1.sqlite": "41ee738835d2fd529b48c0639ec6dfa3eaca27f945b45904e8f3414ed0342365",
+    "section77/intake/history.ndjson.gz": "703076bde1a0ba89dd95e99775a26220d0cce198153ea6fc3f0b15731252313a",
+    "section77/intake/offers.ndjson.gz": "984f69ed3cf8a1cff5bfd5449bd1b59c00cc768767f607827f497341b3d4974d",
+    "section77/intake/labels.ndjson.gz": "657ce1e9e6cb17334de518a7ee4609002b361e25803155cec601da8563fa1ec8",
+    "section77/intake/schedule.ndjson.gz": "5e8a08e4f081471e8958a4a3b23665ae37003f7b93859185dc6a058a12e86059"
+  },
+  "raw_locks": {
+    "stats_schedule": "registry/environment-sources.json",
+    "roster_snaps": "source table in pinned registered-v1.sqlite",
+    "corrected_2025_2026": "reports/section77/intake.json",
+    "offer_contracts": "reports/audit4/integrity-touchdown-fantasy.json"
+  },
+  "cohorts": {
+    "external": "All original preslate Section 77 2026 W5–12 full-game ordinary half-point offer groups. Individual GSIS/role/team and unique source offer ID. Grade exact source labels with confirmed offensive appearance. Denominators retain unqualified outcomes and actual abstentions. Comparators matched to each candidate. No dedup across legitimately distinct book/terms in ordinary scoring; use event-block uncertainty.",
+    "statistical": "Regular seasons 2023, 2024, 2025, W5 through end, separate per season, fixed player targets on the scheduled side, identified only from most recent earlier positive offense player observation within four weeks, with matching team/role and four prior same-season eligible observations for that category. Remain eligible even if absent from the target week. Statistically decided only when numeric with positive offensive appearance; no joined row remains unknown. No implied offer or bookmaker action.",
+    "donors": "2017–2024 retrospective archive, use exact event, stable GSIS, registered roster role, one positive and valid offensive snap record plus a finite explicit weekly value. Exclude role disagreement, absent components, duplicate or nonpositive snaps. 2025–2026 use separately bound Section 77 credited positive-offensive history. Wk strictly before target within evaluation year, even when an earlier target-week event has finished. Same-season donors also require current team and role. Prior-season donors require GSIS and matching historical role, allow changes of team. No missing zero imputation. Archive revision and collection clocks are retrospective; pregame row release times unresolved."
+  },
+  "arm_definitions": {
+    "current": "Unit weight for every eligible current-season individual appearance; >=4.",
+    "last_only": "Previous-season-only, >=4 previous known appearances, no current-season minimum on exact offers.",
+    "pooled_k": "k=1,2,3 prior seasons + current; >=4 current cases, >=4 pooled priors and each specifically requested season represented. Per-game unit weights.",
+    "decay_k": "Same eligibility as pooled_k. Current observation weight 1, age j seasons weight 2^-j. No additional within-year decay.",
+    "shrink4_k": "Same eligibility as pooled_k. Current observations carry one unit each. Give the pooled previous seasons four total pseudo-observations spread equally over all eligible prior appearances, independent of prior game count.",
+    "long_all": "Secondary fixed shrink4 over every available earlier season since 2017; >=4 prior occurrences, no contiguous seasons required.",
+    "league": "All earlier role-matched appearances in the current season with the same feature contract, each weighted equally; no matching to target outcomes.",
+    "neutral": "P(Over)=P(Under)=0.5 on decisive half-point thresholds only.",
+    "provider": "Literal unchanged provider point if specifically bound by Section77. Score point and strict direction only, retain ties as directional abstentions."
+  },
+  "fixed_statistical_targets": {
+    "QB": {
+      "pass_yd": 224.5,
+      "pass_att": 29.5,
+      "pass_cmp": 19.5,
+      "pass_td": 1.5,
+      "pass_int": 0.5
+    },
+    "RB": {
+      "rush_att": 9.5,
+      "rush_yd": 49.5,
+      "rush_rec_yd": 64.5
+    },
+    "WR_TE_RB": {
+      "rec": 3.5,
+      "rec_yd": 39.5
+    }
+  },
+  "metrics": "Weighted empirical numeric mean and weighted fraction strictly over exact line, unregularized. Half-point cuts for integer stats, no statistical pushes. Use higher than 0.5 for Over and less than 0.5 for Under, exact ties abstain. Binary Brier independent of decisions and natural log loss including infinite loss and zero-mass counts. MAE/RMSE/signed bias, all-direction accuracy, Over/Under, reliability 0.1-width bins, distinct game/player/week counts and availability. Compute each challenger against current and literal provider only on their exact common cases. P(Over) is an empirical distributional forecast with unvalidated calibration.",
+  "inference": "Primary external family: shrink4_k=1,2,3 versus current-only in each of ten categories, binary Brier, 30 comparisons; two-sided percentile intervals from 4096 game- and week-cluster bootstrap replicates of paired case-weighted differences, fixed RNG seed 7804, Bonferroni across 30. Other contrasts exploratory 95% game/week intervals; few weeks and repeated players limit inference. No fitting, tuning, final selection or production admission.",
+  "subgroups": "Use earlier-only last prior season same versus different observed franchise; positive evidence of a team switch does not establish transaction type. Official rookie season from previous-season versus current pregame roster year field only if source clock is authenticated. Otherwise describe absent prior evidence separately. QB/offensive coordinator/defensive personnel changes require pregame provenance; unknown when unavailable. Quantify subgroup sample and coverage without selecting a subgroup on outcomes.",
+  "boundaries": "No training, model-selection or calibration fits. Weeks and historical labels have already been exposed. Subsequent genuine prospective confirmation belongs to its separately signed origin. Preserve all other studies and original methods.",
+  "products": "Owner-private deterministic minimal case factors and forecasts, digest; public carryover-results.json summary, pairs and coverage; separate source qualification. Market terms, identities, quotes, full source bodies stay private."
+}
