@@ -1,0 +1,92 @@
+{
+  "schema": "section78-public-checkpoint-verification/1",
+  "observed_at": "2026-12-04T04:23:52.852500+00:00",
+  "repository": "NickNicky19/NFL-matchup-context-lab",
+  "branch": "main",
+  "implementation": "b9850e2b6d7f7eb90124bc0dcdd901056da4fa2b",
+  "pages": "40d626eff61f0207ae55deadc440a381366b035b",
+  "site_tree": "bc9df6f403d84f382d4e56b7b3c1fad0e5ef02f3",
+  "whole_site_sha256": "52e2a27e12238afec141ea7a7642dab038e5e70d9b3257005ee4ac58ed7eef53",
+  "http_expected": 3784,
+  "http_verified": 3784,
+  "http_bytes": 480518034,
+  "http_file_ledger_sha256": "0a9ee1bf41d4c0dc57aae6207640f5dc120181379596cf935fab98dc368d2a59",
+  "website": {
+    "sections": 22,
+    "tables": 208,
+    "section78_tables": 17,
+    "section78_rows": 200287,
+    "section78_hash_index": "d51e4fddc837a8176379dd24005135753d3575b6a19c40a19141000a74d8ac59",
+    "tested_widths_px": [
+      320,
+      390,
+      768,
+      1280
+    ],
+    "scope": "Local and live Chromium and independently transferred HTTPS assets; study-specific responsive grid checked at 320, 390 and 1280."
+  },
+  "runtime": {
+    "numpy": "2.3.5",
+    "openpyxl": "3.1.5"
+  },
+  "source_tests": {
+    "python": "3.12.14",
+    "integrated": 622,
+    "outcome": "pass",
+    "log_sha256": "be516814b97f3e77f767ddad8063700b3be0e01a91e05704da104bd5956f777a",
+    "github_ci_log_archive_sha256": "ac8bc2946e17a3a4207dcb06a25579d4655304f8dd5cbbd328327f971c80b718"
+  },
+  "writer": {
+    "conclusion": "success",
+    "created_at": "2026-12-04T04:17:44Z",
+    "event": "push",
+    "head_sha": "b9850e2b6d7f7eb90124bc0dcdd901056da4fa2b",
+    "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47265511373",
+    "id": 47265511373,
+    "name": "Research refresh and Pages",
+    "path": ".github/workflows/research.yml",
+    "run_attempt": 1,
+    "run_started_at": "2026-12-04T04:17:44Z",
+    "status": "completed",
+    "updated_at": "2026-12-04T04:20:35Z"
+  },
+  "workflow_run_follower": {
+    "conclusion": "skipped",
+    "created_at": "2026-12-04T04:20:38Z",
+    "event": "workflow_run",
+    "head_sha": "b9850e2b6d7f7eb90124bc0dcdd901056da4fa2b",
+    "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47265866591",
+    "id": 47265866591,
+    "name": "Verify completed refresh",
+    "path": ".github/workflows/verify-refresh.yml",
+    "run_attempt": 1,
+    "run_started_at": "2026-12-04T04:20:38Z",
+    "status": "completed",
+    "updated_at": "2026-12-04T04:20:48Z"
+  },
+  "workflow_run_follower_artifacts": [],
+  "deployment_receipt_sha256": "00b05e3f5088a89a86394a88cef95fa94011f331ffd9687a4bb521819c002440",
+  "source_clock": "Push-triggered publication. A later schedule-triggered ranking writer and successful independent verifier are separate evidence.",
+  "consumer_exchange": {
+    "issue": "https://github.com/NickNicky19/NFL-matchup-context-lab/issues/1#issuecomment-7401062887",
+    "sender_text_sha256": "bc7415026222ebdb3ca728af48200c2863403cf139e23a11fd2472440ef10b58",
+    "scope": "Sender-side readback. No product-specific Section 78 consumer reply at this checkpoint."
+  },
+  "independent_numerical_checks": {
+    "qa-carryover-forward.json": "90d3773f989efc4418c5a99571f766a3e0256ab6efa6e48e45ce7196a164afd8",
+    "qa-carryover.json": "3f65ec00f219b7a701de1983aba22bd6582106f6e0c85098ffef0ececbf625cc",
+    "qa-expanded.json": "40886b68b45456b3ba9eeae4dadf8c1b1899b326c9ceb894a704fd2ed5d1e112",
+    "qa-forward.json": "72bc2cc9a9a20b94d6bdd779b60a5ea3b99e0808acf3d1b9af8053ed01f7ef80",
+    "qa-grid.json": "7d62622159585d18577a1d9bba57631d72333c7c63ad8f76b4212852f2096fc8",
+    "qa-mixtures.json": "29fc126cc081a133bc8f5f6c2fccba998f09eec1dd34c012f789e63296b82cc8",
+    "qa-transport.json": "709f097571e62675d5e4c675cd1a4db3070daf19618d828bfe3e0e3311a0d69c",
+    "qa-weekly-grid.json": "8ea78db3021dd17b2cca90b6dddd961d978a684c5aeed582f1df8efb0ffa7c20"
+  },
+  "requirements": {
+    "previous": 297,
+    "current_added": 12,
+    "total": 309,
+    "matrix_sha256": "23733593fb6f93300540e9f55189a3d077343b0f9e9bbf67e89f6743cf7e9c1d"
+  },
+  "private_replay": "Separate owner ZIP, physical replay and external recipient receipt. No independent prospective result at this clock."
+}
