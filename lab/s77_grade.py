@@ -117,7 +117,7 @@ def unpack(value,root=ROOT):
     return rows,d
 
 
-def outcome_units(data,source_schedule,cases,at,*,native_book=None):
+def outcome_units(data,source_schedule,cases,at,*,native_book=None,season=2026,week=13):
     """The source loader already requires final scores, four periods, official END GAME and valid credits."""
     events=data["events"]
     finals=set(events)&{c["game"] for c in cases}
@@ -127,8 +127,8 @@ def outcome_units(data,source_schedule,cases,at,*,native_book=None):
     judged=set();withheld={}
     for game in finals:
         event,kick,sides=games[game];cur=source_schedule.get(game);e=events[game]
-        if not (cur and cur["game_type"]=="REG" and int(cur["season"])==2026 and int(cur["week"])==13 and
-                str(cur["espn"])==str(event)==str(e["espn"]) and e["game_id"]==game and int(e["week"])==13 and
+        if not (cur and cur["game_type"]=="REG" and int(cur["season"])==season and int(cur["week"])==week and
+                str(cur["espn"])==str(event)==str(e["espn"]) and e["game_id"]==game and int(e["week"])==week and
                 {team(cur["home_team"]),team(cur["away_team"])}==sides=={team(e["home_team"]),team(e["away_team"])} and
                 rs_source.start_utc(cur) and instant(rs_source.start_utc(cur))==instant(kick) and instant(kick)<instant(at)):
             withheld[game]="Game, kickoff, final revision or team identity did not match witnessed origin";continue
@@ -137,7 +137,7 @@ def outcome_units(data,source_schedule,cases,at,*,native_book=None):
     for r in data.get("period_team_games",[]):
         if r["event"] not in judged:continue
         k=(r["event"],team(r["team"]))
-        if k in team_totals or int(r["week"])!=13 or {team(r["team"]),team(r["opponent"])}!=games[r["event"]][2]:
+        if k in team_totals or int(r["week"])!=week or {team(r["team"]),team(r["opponent"])}!=games[r["event"]][2]:
             raise ValueError("Duplicate/unbound official final team side")
         if not {"Q1","Q2","Q3","Q4","FULL"}<=r["periods"].keys():
             raise ValueError("Incomplete final team periods")
@@ -148,7 +148,7 @@ def outcome_units(data,source_schedule,cases,at,*,native_book=None):
     for r in data.get("period_player_games",[]):
         if r["event"] not in judged:continue
         k=r["event"],team(r["team"]),r["gsis_id"]
-        if (k in player or int(r["week"])!=13 or r["appearance"]!="Positive offensive participation" or
+        if (k in player or int(r["week"])!=week or r["appearance"]!="Positive offensive participation" or
             {team(r["team"]),team(r["opponent"])}!=games[r["event"]][2]):
             raise ValueError("Conflicting final identity or offensive appearance")
         player[k]=r
@@ -165,7 +165,7 @@ def outcome_units(data,source_schedule,cases,at,*,native_book=None):
                     actual=sum(vals);state="over" if actual>c["line"] else "under" if actual<c["line"] else "push"
             if native_book is not None:
                 from .selection_grades import statistical
-                ob=native_book.lookup(2026,13,c["event"],c["player"],c["category"],c["kickoff"])
+                ob=native_book.lookup(season,week,c["event"],c["player"],c["category"],c["kickoff"])
                 _,status=statistical(c,ob,at)
                 if status=="DNP":
                     if p:raise ValueError("Verified nonappearance contradicts qualified offensive use")
@@ -238,12 +238,12 @@ def locked_folder(out):
     finally:os.close(fd)
 
 
-def reopen(out):
+def reopen(out, *, issue_sha=ISSUE_SHA, input_sha=CAPSULE_SHA):
     records={};successors={}
     for p in out.glob("*.json"):
         if p.name=='current.json':continue
         raw=p.read_bytes();k=hashed(raw);r=json.loads(raw)
-        if p.stem!=k or r["forecast_issue_sha256"]!=ISSUE_SHA or r["grade_input_sha256"]!=CAPSULE_SHA:raise ValueError("Stored grade revision or original was altered")
+        if p.stem!=k or r["forecast_issue_sha256"]!=issue_sha or r["grade_input_sha256"]!=input_sha:raise ValueError("Stored grade revision or original was altered")
         previous=r["previous_grade_sha256"]
         if previous in successors:raise ValueError("Forked grade revision chain")
         successors[previous]=k;records[k]=r
@@ -272,9 +272,11 @@ def reopen(out):
     return prev,old,dangling
 
 
-def persist(output,result):
+def persist(output,result, *, issue_sha=ISSUE_SHA, input_sha=CAPSULE_SHA):
     with locked_folder(output):
-        previous,old,dangling=reopen(output)
+        if result["forecast_issue_sha256"]!=issue_sha or result["grade_input_sha256"]!=input_sha:
+            raise ValueError("Source grade binding differs from the original issue")
+        previous,old,dangling=reopen(output,issue_sha=issue_sha,input_sha=input_sha)
         if dangling and old["source_revision"]!=result["source_revision"]:
             raise ValueError("Replay the unfinished original grade revision before accepting new data")
         if old:

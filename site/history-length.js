@@ -1,13 +1,14 @@
+import {activeHistoryPack, extendedFields, extendedLabels, extendedColumns, extendedControls, extendedLinks, interactionMatrix} from './history-grid.js';
 import {esc, nf, route, words} from './store.js';
 
-export const windowFields = ['player_window','defense_window','calendar_window','recency','method','selection','portfolio','family','comparison','metric','window_unit','team_window','reference','schedule','eligibility','ticket_size','player_band','defense_band','line_signal'];
-export const windowLabels = {
+export const windowFields = [...extendedFields,'player_window','defense_window','calendar_window','recency','method','selection','portfolio','family','comparison','metric','window_unit','team_window','reference','schedule','eligibility','ticket_size','player_band','defense_band','line_signal'];
+export const windowLabels = {...extendedLabels,
   player_window:'Prior player appearances', defense_window:'Prior defensive games', calendar_window:'Prior calendar weeks',
   recency:'History weights', method:'Matchup method', selection:'Selection policy', portfolio:'Portfolio policy',
   schedule:'Portfolio composition', eligibility:'Player history gate', ticket_size:'Legs per ticket', team_window:'Prior team games', reference:'Reference method', family:'Model family', comparison:'Comparison frame', metric:'Scoring objective', window_unit:'History unit',
 };
 
-export const windowColumns = {
+export const windowColumns = {...extendedColumns,
   window_leaders:['category','metric','side','within_mask_rank','model','value','reference','reference_value','matched','games','conclusion'],
   window_bands:['player_band','defense_band','side','wins','reference_wins','matched','games','difference','overs','unders','scored'],
   window_points:['model','player_window','defense_window','calendar_window','recency','mae','rmse','bias','eligible','scored','games','coverage'],
@@ -23,7 +24,7 @@ export const windowColumns = {
   window_forecasts:['model','category','position','eligible','available','scored','coverage','source_revision'],
   window_qualification:['category','objective','eligible','scored','conclusion'],
 };
-const controlGroups = {
+const controlGroups = {...extendedControls,
   window_bands:['origin','group','player_band','defense_band','category','line_signal','comparison','reference','side'],
   window_leaders:['category','metric','selection','portfolio','side','period','status'],
   window_ranked:['selection','side','capacity','category','window','model','comparison','eligibility','status'],
@@ -34,14 +35,15 @@ export function windowPrimary(ds) {
   return controlGroups[ds.id] || ['position','category','metric','player_window','defense_window','calendar_window','recency','method','side'];
 }
 export function windowDefaults(active) {
-  return active.pack==='section77' && active.default_filters ? {[active.id]:active.default_filters} : {};
+  return activeHistoryPack(active.pack) && active.default_filters ? {[active.id]:active.default_filters} : {};
 }
 export function windowLinks(active, candidates) {
-  const links=active.shortcuts || [];
+  const links=[...extendedLinks.map(([label,dataset])=>({label,query:{dataset}})),...(active.shortcuts || [])];
   return '<nav class="note-links" aria-label="History length comparisons">'+links.filter(item=>candidates.some(d=>d.id===item.query.dataset)).map(item=>
     '<a class="btn small" href="'+esc(route('history-length',item.query))+'">'+esc(item.label)+'</a>').join('')+'<a class="btn small" href="./private-matchups.html">Open owner matchup packet</a></nav>';
 }
-export function windowSummary(ds, rows) {
+export function windowSummary(ds, rows, matrixMetric) {
+  if (ds.id==='history_interactions') return interactionMatrix(rows, matrixMetric);
   if (!rows.length) return '';
   if (ds.id==='window_qualification') return '';
   if (ds.id==='window_leaders') {

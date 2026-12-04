@@ -1,0 +1,133 @@
+{
+  "id": "s78-fixed-mixture-prospective-v1",
+  "schema": "s78-forward-operations/1",
+  "scope": "Independent partial W13 issue on the Section 77 documented native thresholds. It uses smoothed, realized-historical-peer-snap-conditioned earlier frequencies. The separate secondary historical transport uses its own model and source clocks. Neither branch establishes venue action or calibrated probabilities.",
+  "registration": {
+    "commit": "ea469ebde1e1c08023643f6723400c042ac247a1",
+    "sha256": "f09c4f77e60ce1e4d71c627f2f9f4d6adda6c8715da2c3489f1fdb9a80ba1f05"
+  },
+  "issued_at": "2026-12-04T03:58:33.071300+00:00",
+  "pregame_git_readback": {
+    "blob": "655d6d1f4b8a2ac86544e6b5f5e809822f656d2b",
+    "case_count": 486,
+    "case_identity_sha256": "58de5795b85019f85ea23235eb7a8b06a7d99876881e8d6ace7d2983017210fe",
+    "commit": "6d4cde9b3a9f6f24f49f71c239f6a0658902dfca",
+    "first_kickoff": "2026-12-06T18:00Z",
+    "github_contents_date": "Fri, 04 Dec 2026 03:59:27 GMT",
+    "github_contents_url": "https://api.github.com/repos/NickNicky19/NFL-matchup-context-lab/contents/reports/section78/forward-issue.json?ref=6d4cde9b3a9f6f24f49f71c239f6a0658902dfca",
+    "github_raw_date": "Fri, 04 Dec 2026 03:59:27 GMT",
+    "github_raw_url": "https://raw.githubusercontent.com/NickNicky19/NFL-matchup-context-lab/6d4cde9b3a9f6f24f49f71c239f6a0658902dfca/reports/section78/forward-issue.json",
+    "issued_at": "2026-12-04T03:58:33.071300+00:00",
+    "observed_at": "2026-12-04T03:59:27.698855+00:00",
+    "ordered_membership_sha256": "a86a7805e06c610f7ddee6b47a02daf3e12ac2131a830bb35d363bdb462caec4",
+    "path": "reports/section78/forward-issue.json",
+    "private_packet_sha256": "865030c6c587ec3290bcfa02ecd8db6cc4f8c4489fdf81247eeda125df6db682",
+    "public_sha256": "9c32aae6af636b6175aaede7fbe93e7a7e57eb9eef58d52d5ba55b0daab6507f",
+    "schema": "s78-github-pregame-witness/1",
+    "source": "HTTPS GET for exact raw response bytes and pinned Git blob from GitHub Contents"
+  },
+  "coverage": [
+    {
+      "abstentions": 61,
+      "eligible": 486,
+      "model": "player",
+      "over": 209,
+      "supported": 464,
+      "unavailable": 22,
+      "under": 216
+    },
+    {
+      "abstentions": 41,
+      "eligible": 486,
+      "model": "p75d25",
+      "over": 212,
+      "supported": 452,
+      "unavailable": 34,
+      "under": 233
+    },
+    {
+      "abstentions": 46,
+      "eligible": 486,
+      "model": "p50d50",
+      "over": 193,
+      "supported": 452,
+      "unavailable": 34,
+      "under": 247
+    },
+    {
+      "abstentions": 486,
+      "eligible": 486,
+      "model": "neutral",
+      "over": 0,
+      "supported": 486,
+      "unavailable": 0,
+      "under": 0
+    },
+    {
+      "abstentions": 8,
+      "eligible": 486,
+      "model": "raw",
+      "over": 321,
+      "supported": 480,
+      "unavailable": 6,
+      "under": 157
+    }
+  ],
+  "backend": "Owner-local persisted, externally timestamped issue and separate versioned canonical official final-source intake. Hosted private materialization remains unprovisioned. No new scheduler. Week 14 and later require their board, exact-source prices/line identities privately, current role crosswalk, earlier-only completed credits and new original public Git witness. An unseen weekly board or missing roster does not issue.",
+  "current_grade": {
+    "source_revision": "28c9d928538eba524aacf3b336e54ad7656ceac0be58c42e0fc914af2aab1ed4",
+    "source_final_games": 179,
+    "known": 0,
+    "eligible": 486,
+    "observed_at": "2026-12-04T04:01:57.616782+00:00",
+    "grade_sha256": "893f94d13b3313eb6484724f4a6d3c810854badfc34e20fe61a366d3c605a1e6",
+    "statistical_label_sha256": "539c0d0f3709f1813ee3cc563227e10dca936401780db06819489f52d42fcf94"
+  },
+  "original_section77_terms_observed_at": "2026-12-04T01:58:50.783638+00:00",
+  "original_section77_provider_issued_at": "2026-12-04T00:17:19.736339+00:00",
+  "first_live_week14_check": {
+    "board_revision": "8534e47038645f9deb832c01528f2f48de4c3546",
+    "board_sha256": "9345e6c997a02cd4d190288b5b9eddfe69d0019fa3a8c3b643cceeacf62fef1c",
+    "observed_at": "2026-12-04T04:03:57.131844+00:00",
+    "observed_season": 2026,
+    "observed_week": 13,
+    "qualified": false,
+    "requested_season": 2026,
+    "requested_week": 14,
+    "state": "Awaiting a producer board for the registered season and week"
+  },
+  "weekly_products": "Stage owner-private rows in PRIVATE/<season>/w<week>/issued.json.gz. Use the original canonical writer for the aggregate commitment releases/section78/forward/<season>/w<week>/issue.json. The writer must publish the independent GitHub readback at witness.json before the applicable kickoff. Publish only the allowlisted aggregate grade, with the original grade content address and locator. Each retained grade points to its predecessor. The owner must persist private rows before releasing commitments. The owner-local grade ledger includes private exact case labels and source asset references.",
+  "commands": {
+    "portable_replay": "python -m lab.s78_forward_replay PRIVATE_S77_PRICE_MINIMIZED_PACKET PRIVATE_S78_FORWARD_EVIDENCE_DIRECTORY",
+    "future_week": "python -m lab.s78_forward_weekly --season 2026 --week 14 --owner PRIVATE_SEASON_STORAGE --cache PRIVATE_VERIFIED_ASSET_CACHE --public releases/section78/forward/2026/w14/issue.json",
+    "additional_pregame_witness": "After canonical publication: python -m lab.s78_forward_witness EXACT_ISSUE_GIT_SHA releases/section78/forward/2026/w14/issue.json releases/section78/forward/2026/w14/witness.json. The two HTTPS reads must occur before earliest included kickoff. Every origin has a distinct directory.",
+    "official_grade": "python -m lab.s78_forward_grade --private PRIVATE_ISSUE.json.gz --public reports/section78/forward-issue.json --witness reports/section78/forward-witness.json --out PERSISTENT_PRIVATE_LEDGER --cache PRIVATE_VERIFIED_ASSET_CACHE",
+    "combine_weeks": "python -m lab.s78_forward_confirmation --week PRIVATE_ISSUE.json.gz PUBLIC_ISSUE.json PUBLIC_WITNESS.json PRIVATE_LEDGER [--week ...]. Each season/week may enter once; exact offer IDs, actual earlier pregame witnesses, grade history, source bindings and ordered labels are checked. The W13 source pointer is hard-pinned. Subsequent witnesses must first be on the canonical GitHub path."
+  },
+  "portable_replay": {
+    "cases": 486,
+    "first_grade_sha256": "893f94d13b3313eb6484724f4a6d3c810854badfc34e20fe61a366d3c605a1e6",
+    "known": 0,
+    "methods": 5,
+    "ordered_lists": 72,
+    "ordered_membership_sha256": "a86a7805e06c610f7ddee6b47a02daf3e12ac2131a830bb35d363bdb462caec4",
+    "public_issue_sha256": "9c32aae6af636b6175aaede7fbe93e7a7e57eb9eef58d52d5ba55b0daab6507f",
+    "public_witness_sha256": "8e5eccf2d401c66738b4ea7bc584e5b09d152700aee51f81ebba18d90e705421"
+  },
+  "exclusions": "No authenticated original prices and actual settlement at this later decision origin. The historical saved thresholds remain the proper statistical target. Native full-price bodies omitted from the private offline transport. The initial zero-final grade is independently reproducible using the authenticated aggregate record ahead of every kickoff. Postgame replay requires eight exact source assets. 2027+ live source acquisition requires its annual archive to receive the canonical independent qualification.",
+  "exploratory_weekly_grid": {
+    "registration": "reports/section78/forward-grid-registration.json",
+    "first_issue_commit": "46e6adec50340e60a0a4fbc31ad70f8768ae4961",
+    "first_public_issue": "reports/section78/forward-grid-issue.json",
+    "first_witness": "reports/section78/forward-grid-witness.json",
+    "grade": "reports/section78/forward-grid-grade.json",
+    "availability": "459 predeclared designs. The W13 early issue has 206 supported player/comparable-defense combinations across 74,599 case/design intersections. All remaining 253 are explicitly empty. Complete calendar weeks and actual appearances/completed team games are distinct. Fourteen through seventeen earlier weeks cannot enter a Week 13 issue. Current primary and exploratory origins use the same exact native subjects and offer terms but retain different times, evidence and purposes.",
+    "retain": "Future owner stage writes a price-free earlier official history and schedule under the original weekly source lock, and computes features.npz and prepared.json for the entire grid under private_storage/SEASON/wWW/grid. After the original primary issue receives its public witness, the owner can publish an independent exploratory commitment and witness before upcoming games. An absent weekly source never fabricates future estimates.",
+    "commands": [
+      "python -m lab.s78_forward_grid PRIVATE_PRIOR_HISTORY_DIR PRIVATE_PRIMARY_ISSUE PRIMARY_PUBLIC_ISSUE PRIMARY_WITNESS PRIVATE_GRID_DIR EXPLORATORY_PUBLIC_ISSUE --capture",
+      "python -m lab.s78_forward_witness IMMUTABLE_EXPLORATORY_ISSUE_SHA EXPLORATORY_PUBLIC_ISSUE EXPLORATORY_PUBLIC_WITNESS",
+      "python -m lab.s78_forward_grid_grade PRIVATE_PRIMARY_ISSUE PRIMARY_PUBLIC_ISSUE PRIMARY_WITNESS PRIVATE_GRID_DIR EXPLORATORY_PUBLIC_ISSUE EXPLORATORY_PUBLIC_WITNESS PRIMARY_PRIVATE_LEDGER AGGREGATE_OUTPUT --live"
+    ],
+    "checkpoint": "11 focused prospective/weekly tests passed and 83 Section 77 regression tests passed. Source-specific future rollover is qualified only at actual future origins; W14 currently still reports the W13 upstream board."
+  }
+}

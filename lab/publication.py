@@ -40,6 +40,28 @@ STATISTICAL_PROJECTIONS = {
         'a9d38ee0e90ee4f07423daba067f686366ab34f3441524ade3e48177e20eb0c3',
     ROOT/'reports/section77/windows-reliability.ndjson.gz':
         '3baee2f98845db1171da03aaf336a67a88d42b2d66bab94f8fbe5fcbb21de0af',
+    ROOT/'reports/section78/expanded-grid.ndjson.gz':
+        '41c94fff9ddcffc4e9540b538d6ecd6fd265485222db8031313fb8e9156e08c7',
+    ROOT/'reports/section78/forward-grid-support.ndjson.gz':
+        'fecbf66b8822134ad120df59ad1a55e6614ce5be9e954101c26395d0986f2f41',
+    ROOT/'reports/section78/grid-bands.ndjson.gz':
+        'df220a8b0a8d2d642d91a83a68ae3f41a0abec9ea7daddd698ac2861cc695a31',
+    ROOT/'reports/section78/grid-components.ndjson.gz':
+        '59dc211f15af3aa105fb24cf17791cb00bf236582a1eb789978bb81b88b1b30c',
+    ROOT/'reports/section78/grid-pairs.ndjson.gz':
+        '4c0e720b6d318fb9567de7dee70e8a1b02720431c6f7b24fb4af1e82e4f7ea9c',
+    ROOT/'reports/section78/grid-panels.ndjson.gz':
+        '1385b4a6d401aeb180063136c90dc815b13f4dd1951cb318d9c037a26d37426a',
+    ROOT/'reports/section78/grid-stability.ndjson.gz':
+        'cdbe07b2daea15a91a8dcba6d186f34eefe6025c9ee3b9cf41e91dc791c86b10',
+    ROOT/'reports/section78/grid-weekly.ndjson.gz':
+        '385c22b0588831f53a0d9f4cfa3af128c170f2e8866ead21402af162415415f8',
+    ROOT/'reports/section78/mixtures-panels.ndjson.gz':
+        '2fc3bf34df0d8c9c5d46c51c47db58cde5974deaf5747bc4481af6ff64554ecc',
+    ROOT/'reports/section78/mixtures-ranked.ndjson.gz':
+        '7c0ad7665d3bb5dd525b5f457b371d2cd367162d36a7817dd4caa5dc09409f3a',
+    ROOT/'reports/section78/mixtures-reliability.ndjson.gz':
+        'e57b871c1e440bddd0249a338674db4ec7ed60ac7d4ee10ebf3732e7a13368cb',
 }
 
 

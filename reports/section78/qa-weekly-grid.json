@@ -1,0 +1,106 @@
+{
+  "case_identity_sha256": "58de5795b85019f85ea23235eb7a8b06a7d99876881e8d6ace7d2983017210fe",
+  "cases": 486,
+  "features_sha256": "41e3b83963c67b49ab04e8c54f186351218a3eeef1fe08235a4376b64b4a56f4",
+  "first_kickoff": "2026-12-06T18:00Z",
+  "games": 13,
+  "issue_sha256": "b9f2d8a3e3a7297ec49bef33a71e0329244adff1f8624ee1816bb800c94c6305",
+  "issued_at": "2026-12-04T04:10:44.773647+00:00",
+  "method": "Reconstruct every eligible law and every width-13+ abstention from earlier official rows, with separate exact player and equal-game defense calculations. Additional variance and band checks use prefix modulo 17. Verify prospective clocks and all aggregate support panels.",
+  "packet_sha256": "ec913f7cdcb9df9439e30b0d50d98e19f1cc2d3b76fd42dcdc5292fcb0e0ed2e",
+  "players": 151,
+  "public_compressed_schemas": {
+    "files": {
+      "expanded-grid.ndjson.gz": {
+        "distinct_field_names": 40,
+        "field_names_sha256": "ac34abc65493768b17cdd7564601e9c3d4d7cfe4f903256afd274a2793a1f123",
+        "file_sha256": "41c94fff9ddcffc4e9540b538d6ecd6fd265485222db8031313fb8e9156e08c7",
+        "rows": 1812
+      },
+      "forward-grid-support.ndjson.gz": {
+        "distinct_field_names": 10,
+        "field_names_sha256": "305f24f6b754dc77841dd90c1854defa043b4e0cca6b74992eda9a0f4a5ad450",
+        "file_sha256": "fecbf66b8822134ad120df59ad1a55e6614ce5be9e954101c26395d0986f2f41",
+        "rows": 5967
+      },
+      "grid-bands.ndjson.gz": {
+        "distinct_field_names": 6,
+        "field_names_sha256": "b2aa128c19f2e68350ea9517da598a37b7457b650e2989e34e449a95a4bdc1f3",
+        "file_sha256": "df220a8b0a8d2d642d91a83a68ae3f41a0abec9ea7daddd698ac2861cc695a31",
+        "rows": 11016
+      },
+      "grid-components.ndjson.gz": {
+        "distinct_field_names": 31,
+        "field_names_sha256": "010a2b399115c9b7473bd49fdb16e6419ee873e2c62c913593a715a30a04f70d",
+        "file_sha256": "59dc211f15af3aa105fb24cf17791cb00bf236582a1eb789978bb81b88b1b30c",
+        "rows": 2376
+      },
+      "grid-pairs.ndjson.gz": {
+        "distinct_field_names": 21,
+        "field_names_sha256": "c3a23e6f79e31e745ff96ecf49dd3316f85bcea4d44795e067a843575b4c1dee",
+        "file_sha256": "4c0e720b6d318fb9567de7dee70e8a1b02720431c6f7b24fb4af1e82e4f7ea9c",
+        "rows": 49536
+      },
+      "grid-panels.ndjson.gz": {
+        "distinct_field_names": 53,
+        "field_names_sha256": "db179890359c147b5e462c382ca6df12c845d518fae736f0008f04aae1fb3d33",
+        "file_sha256": "1385b4a6d401aeb180063136c90dc815b13f4dd1951cb318d9c037a26d37426a",
+        "rows": 11016
+      },
+      "grid-stability.ndjson.gz": {
+        "distinct_field_names": 12,
+        "field_names_sha256": "028855b73c6b329b6e2d704920d3408167b56f61ccb7538c4808d2424010ad40",
+        "file_sha256": "cdbe07b2daea15a91a8dcba6d186f34eefe6025c9ee3b9cf41e91dc791c86b10",
+        "rows": 18360
+      },
+      "grid-weekly.ndjson.gz": {
+        "distinct_field_names": 28,
+        "field_names_sha256": "8567dd30f04f134b103904dbdced14aa044c5b4bc129c5f8d3f03e96e404b49d",
+        "file_sha256": "385c22b0588831f53a0d9f4cfa3af128c170f2e8866ead21402af162415415f8",
+        "rows": 2640
+      },
+      "mixtures-panels.ndjson.gz": {
+        "distinct_field_names": 41,
+        "field_names_sha256": "acc7eed7d5503041d3f11492165e8ca350ddef58293107d1d5ca4cf8241ea4d1",
+        "file_sha256": "2fc3bf34df0d8c9c5d46c51c47db58cde5974deaf5747bc4481af6ff64554ecc",
+        "rows": 37791
+      },
+      "mixtures-ranked.ndjson.gz": {
+        "distinct_field_names": 25,
+        "field_names_sha256": "6366a43f3fe226645c17659b4ed760c2e9a539de404c98e9e93161fb9c462c27",
+        "file_sha256": "7c0ad7665d3bb5dd525b5f457b371d2cd367162d36a7817dd4caa5dc09409f3a",
+        "rows": 226746
+      },
+      "mixtures-reliability.ndjson.gz": {
+        "distinct_field_names": 29,
+        "field_names_sha256": "7dd0d05c462051440fe09e0e0cb3872a11f6ac5e404ec3e3e6b89fa231b070f7",
+        "file_sha256": "e57b871c1e440bddd0249a338674db4ec7ed60ac7d4ee10ebf3732e7a13368cb",
+        "rows": 67860
+      }
+    },
+    "rows": 435120,
+    "scope": "Schema-only review of every compressed Section 78 public report. Includes aggregate-only type checks on player, athlete and game count fields and nested schema inspection; free-text/opaque sequences are outside this check."
+  },
+  "schema": "s78-independent-week13-grid-qa/1",
+  "source_law_checks": {
+    "abstaining_laws_width_13_through_17": 14580,
+    "additional_band_and_variance_sample_cases": 33,
+    "band_checks": 11238,
+    "component_laws": 48114,
+    "earlier_completed_games": 179,
+    "earlier_source_appearances": 4209,
+    "supported_laws": 27974,
+    "variance_checks": 3267
+  },
+  "support_checks": {
+    "common_offer_designs": 74599,
+    "designs": 459,
+    "empty_designs": 253,
+    "public_cells": 5967,
+    "supported_designs": 206,
+    "width_13_or_larger_designs": 250
+  },
+  "witness_commit": "46e6adec50340e60a0a4fbc31ad70f8768ae4961",
+  "witness_sha256": "9711a850b49cd3ce74fc35160224e56f42ee3bad03098d64fdcdf800e88b86b1",
+  "witnessed_at": "2026-12-04T04:12:06.875566+00:00"
+}

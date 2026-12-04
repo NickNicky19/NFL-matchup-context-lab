@@ -57,7 +57,7 @@ def capture(directory, name, url):
     return record, value
 
 
-def collect(directory):
+def collect(directory, *, season=2026, week=13):
     directory = directory.resolve()
     if directory.is_relative_to(ROOT):
         raise ValueError(
@@ -69,7 +69,7 @@ def collect(directory):
             key: pool.submit(capture, directory, key, url)
             for key, url in (
                 ("native-regular", NATIVE),
-                ("espn-scoreboard", SCOREBOARD),
+                ("espn-scoreboard", f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week={week}&dates={season}"),
                 (
                     "website-board-commit",
                     f"https://api.github.com/repos/{REPO}/commits?path=output%2Fdata%2Fweek.json&sha=main&per_page=1",
@@ -85,6 +85,8 @@ def collect(directory):
         )
         records = {key: job.result()[0] for key, job in tasks.items()}
         records["website-board"] = board_receipt
+    if (board["season"], board["week"]) != (season, week):
+        raise ValueError("Production board differs from the requested observation week")
     lock = dict(
         schema="s77-forward-raw-observations/1",
         season=board["season"],

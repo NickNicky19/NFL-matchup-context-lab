@@ -236,6 +236,44 @@ def check_scientific_leaderboard(page,url):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
 
 
+def check_extended_windows(page, url, screenshot=None):
+    page.goto(url+'#/history-length?dataset=history_interactions')
+    matrix=page.get_by_role('region',name='Window comparison matrix')
+    expect(matrix).to_be_visible()
+    expect(page.locator('[data-filter="archive"]')).to_have_value('original_preslate')
+    expect(page.locator('[data-filter="category"]')).to_have_value('rec')
+    set_filter(page,'clock','appearance-game')
+    page.locator('#matrix-measure').select_option('mae')
+    cell=matrix.get_by_role('link',name='Player 4, defense 8, Mean absolute error 1.6259, 898 scored',exact=True)
+    expect(cell).to_be_visible()
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    if screenshot:
+        page.screenshot(path=screenshot)
+    cell.click()
+    selected_records(page,1)
+    for key,value in [('player_window','4'),('defense_window','8')]:
+        expect(page.locator('[data-filter="'+key+'"]')).to_have_value(value)
+    expect(page.locator('#table-wrap tbody')).to_contain_text('898')
+    page.locator('[data-sort="mae"]').click()
+    expect(page.locator('th[aria-sort="ascending"]')).to_contain_text('MAE')
+    with page.expect_download() as dl:
+        page.get_by_role('button',name='Export results').click()
+    data=json.loads(Path(dl.value.path()).read_text())
+    record=data["records"][0]
+    assert record['eligible']==1951 and record['scored']==898 and record['player_window']==4 and record['defense_window']==8
+    page.goto(url+'#/history-length?dataset=history_top_picks&category=all&week=~&side=under&capacity=6&method=all-p075&mask=own')
+    selected_records(page,1)
+    expect(page.locator('#table-wrap')).to_contain_text('all-p075')
+    page.goto(url+'#/history-length?dataset=history_interactions&category=rec&archive=original_preslate&clock=calendar&player_window=17&defense_window=17')
+    selected_records(page,1)
+    expect(page.locator('#table-wrap')).to_contain_text('—')
+    page.goto(url+'#/history-length?dataset=history_contracts')
+    selected_records(page,2)
+    page.goto(url+'#/history-length?dataset=history_confirmation&objective=Statistical+grades&category=all')
+    expect(page.locator('#table-wrap tbody')).to_contain_text('p75d25')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
+
 def check_history_length(page,url,screenshot=None):
     page.goto(url+'#/history-length')
     expect(page.locator('h1')).to_have_text('History length, recency & matchup selection')
@@ -536,6 +574,7 @@ def run(args):
         check_audit_diagrams(page,url)
         check_scientific_leaderboard(page,url)
         check_history_length(page,url,args.screenshots/'windows-desktop.png' if args.screenshots else None)
+        check_extended_windows(page,url,args.screenshots/'extended-history-desktop.png' if args.screenshots else None)
         check_sequence_rankings(page,url,args.screenshots/'rankings-desktop.png' if args.screenshots else None)
         if args.screenshots:
             page.goto(url + '#/players')
@@ -564,6 +603,7 @@ def run(args):
                 check_audit_diagrams(page,url)
                 check_scientific_leaderboard(page,url)
                 check_history_length(page,url,args.screenshots/'windows-mobile.png' if args.screenshots else None)
+                check_extended_windows(page,url,args.screenshots/'extended-history-mobile.png' if args.screenshots else None)
                 check_sequence_rankings(page,url,args.screenshots/'rankings-mobile.png' if args.screenshots else None)
                 if args.screenshots:
                     page.goto(url+'#/offers?'+urlencode({'dataset':'h1_confidence','cohort':'Frozen Top 12 selections','side':'under','model':'1'}))

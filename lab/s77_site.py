@@ -161,7 +161,7 @@ COMMON = (
 )
 
 
-def source(readme, name):
+def source(readme, name, *, section="section77"):
     raw = (readme / name).read_bytes()
     git_object = sha1(
         b"blob " + str(len(raw)).encode() + b"\0" + raw
@@ -175,8 +175,8 @@ def source(readme, name):
             "sha256": sha256(raw).hexdigest(),
             "git_blob": git_object,
             "source_url": BLOBS + git_object,
-            "download_url": "https://raw.githubusercontent.com/NickNicky19/NFL-matchup-context-lab/main/reports/section77/"
-            + name,
+            "download_url": "https://raw.githubusercontent.com/NickNicky19/NFL-matchup-context-lab/main/reports/"
+            + section + "/" + name,
         },
     )
 
@@ -242,27 +242,38 @@ def make_pack(readme, out):
     from .s77_site_rows import navigation
 
     defaults, shortcuts = navigation(rows)
+    facets = {
+        "window_ranked": ["window", "side", "capacity"],
+        "window_portfolios": ["window", "side", "schedule"],
+        "window_points": ["window", "origin", "group"],
+        "window_scores": ["window", "origin", "group"],
+        "window_portfolio_pairs": ["window", "side", "schedule"],
+        "window_confidence": ["origin", "window"],
+        "window_paired": ["origin", "window"],
+        "window_expanded": ["metric", "comparison"],
+        "window_expanded_scores": ["period"],
+    }
+    return write_study_pack(
+        out, rows, sources, TABLES, defaults, shortcuts, facets,
+        "section77", "Section 77 registered study",
+        {"window_forecasts", "window_qualification", "window_leaders"},
+    )
+
+
+def write_study_pack(out, rows, sources, tables, defaults, shortcuts, facets,
+                     section, source_edition, mixed_status, labels=LABELS):
+    """Encode aggregate reports in bounded partitions shared by history studies."""
     revision = sha256(
         json.dumps(
             {k: v["sha256"] for k, v in sources.items()}, sort_keys=True
         ).encode()
     ).hexdigest()
     datasets = []
-    for table, (title, desc) in TABLES.items():
+    for table, (title, desc) in tables.items():
         records = rows[table]
         if not records:
             continue
-        partition_fields = {
-            "window_ranked": ["window", "side", "capacity"],
-            "window_portfolios": ["window", "side", "schedule"],
-            "window_points": ["window", "origin", "group"],
-            "window_scores": ["window", "origin", "group"],
-            "window_portfolio_pairs": ["window", "side", "schedule"],
-            "window_confidence": ["origin", "window"],
-            "window_paired": ["origin", "window"],
-            "window_expanded": ["metric", "comparison"],
-            "window_expanded_scores": ["period"],
-        }.get(table, [])
+        partition_fields = facets.get(table, [])
         buckets = defaultdict(list)
         for row in records:
             assert isinstance(row.get("week"), (type(None), int)), (
@@ -312,7 +323,7 @@ def make_pack(readme, out):
         url = (
             sources[origin_files[0]]["source_url"]
             if len(origin_files) == 1
-            else REPO + "/tree/main/reports/section77"
+            else REPO + "/tree/main/reports/" + section
         )
         datasets.append(
             {
@@ -323,11 +334,11 @@ def make_pack(readme, out):
                 "complete_sources": [sources[n] for n in origin_files],
                 "status": HISTORICAL
                 if table
-                not in {"window_forecasts", "window_qualification", "window_leaders"}
+                not in mixed_status
                 else "See each cohort’s evidence status",
                 "source_url": url,
                 "columns": [
-                    {"key": k, "label": LABELS.get(k, k.replace("_", " ").capitalize())}
+                    {"key": k, "label": labels.get(k, k.replace("_", " ").capitalize())}
                     for k in keys
                 ],
                 "rows": len(records),
@@ -342,7 +353,7 @@ def make_pack(readme, out):
         "schema_version": 1,
         "revision": revision,
         "dataset_sources": list(sources.values()),
-        "source_edition": "Section 77 registered study",
+        "source_edition": source_edition,
         "encoding_note": "For each partition, combine constant_fields with each JSON array indexed by value_fields. Null means the supplied aggregate has no value. The browser exports filtered records as named JSON objects.",
         "datasets": datasets,
     }

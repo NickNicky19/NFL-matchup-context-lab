@@ -1,3 +1,4 @@
+import {activeHistoryPack} from './history-grid.js';
 import {windowFields, windowLabels, windowColumns, windowLinks, windowSummary, windowDefaults, windowPrimary} from './history-length.js';
 import {pilotChart, ticketSummary, reliabilityChart} from './charts.js';
 import {groups, sections, extraNotes, icon} from './catalog.js';
@@ -28,7 +29,7 @@ const categoryNames = {
 };
 function display(key,value) {
   if (key==='season' && Number.isInteger(value)) return String(value);
-  if (view?.ds.pack==='section77' && ['coverage','observed_hit'].includes(key) && typeof value==='number') return new Intl.NumberFormat('en-US',{style:'percent',maximumFractionDigits:1}).format(value);
+  if (activeHistoryPack(view?.ds.pack) && ['coverage','observed_hit'].includes(key) && typeof value==='number') return new Intl.NumberFormat('en-US',{style:'percent',maximumFractionDigits:1}).format(value);
   if (view?.ds.id.startsWith('leader_') && ['observed_hit','coverage','minimum_probability'].includes(key) && value!=null && Number.isFinite(Number(value))) return new Intl.NumberFormat('en-US',{style:'percent',maximumFractionDigits:2}).format(Number(value));
   if (key==='week' && String(value)==='0' && ['sequence_rankings','period_rankings'].includes(view?.ds.pack)) return 'Season to date';
   if (['reception_frequency','appearance_frequency','game_frequency','receiver_frequency','reach_rate'].includes(key) && value!=null && Number.isFinite(Number(value))) return new Intl.NumberFormat('en-US',{style:'percent',maximumFractionDigits:2}).format(Number(value));
@@ -222,7 +223,7 @@ function teamHref(row,key='team') {
 function cell(row,key) {
   const val=row[key];
   if (val===null || val===undefined || val==='') return '<span class="null" title="Unknown or unavailable">—</span>';
-  if (view?.ds.pack==='section77' && typeof val==='number') {
+  if (activeHistoryPack(view?.ds.pack) && typeof val==='number') {
     if (['over_rate','under_rate','observed_hit','coverage','mean_probability','minimum_probability','upper_probability'].includes(key) || row.metric==='Decided side accuracy' && ['value','reference_value'].includes(key)) {
       return esc(new Intl.NumberFormat('en-US',{style:'percent',maximumFractionDigits:2}).format(val));
     }
@@ -276,7 +277,7 @@ function dimensionOptions(key,values,selected) {
 }
 function dimField(key, values, selected, isPeriod=false) {
   const attr=isPeriod?'data-period':'data-filter';
-  const label=view?.ds.pack==='section77'?({group:'Breakdown',status:'Evidence status',model:'Model',view:'Grade edition'}[key]||labels[key]||words(key)):(labels[key]||words(key));
+  const label=activeHistoryPack(view?.ds.pack)?({group:'Breakdown',status:'Evidence status',model:'Model',view:'Grade edition'}[key]||labels[key]||words(key)):(labels[key]||words(key));
   return '<label class="control"><span>'+esc(label)+'</span><select '+attr+'="'+esc(key)+'">'+dimensionOptions(key,values,selected)+'</select></label>';
 }
 function exactMatches(row,params) {
@@ -297,7 +298,7 @@ function seasonEdition(ds,season) {
 function releaseStamp(ds,season) {
   const m=manifests.get(ds.pack);
   if (!m) return '';
-  const name={section77:'Registered historical window comparisons',sequence_rankings:'Credited final-game sequences',period_rankings:'Credited quarter and half rankings',ranking_updates:'Official rank-source checks',audit5_leader:'Objective-specific research comparisons',research:'Producer board',studies:'Pinned research study',reviewed:'Pinned reviewed evidence',
+  const name={section78:'Extended player and defensive history comparisons',section77:'Registered historical window comparisons',sequence_rankings:'Credited final-game sequences',period_rankings:'Credited quarter and half rankings',ranking_updates:'Official rank-source checks',audit5_leader:'Objective-specific research comparisons',research:'Producer board',studies:'Pinned research study',reviewed:'Pinned reviewed evidence',
     monitoring:'Issued-board monitoring',environment:'Pinned environmental research',laws:'Pinned probability study',
     stability:'Exposed week-block sensitivity',weather_live:'Operational weather',
     tactical:'Fixed defensive and play-by-play research edition',selections:'Prospective Lab-observed selection origin',probability_audit:'Development-exposed probability replay',
@@ -455,7 +456,7 @@ function initializeControls() {
       if (values.length) dims.set(key,dimField(key,values,params.get(key)||'*'));
     }
   }
-  const primaryFields=ds.pack==='section77' ? windowPrimary(ds) : ds.id.startsWith('leader_') ? ['objective','origin','view','category','model','side','capacity','mask'] : ['sequence_rankings','period_rankings'].includes(ds.pack) ? ['side','position','period','threshold','team'] : commonFields;
+  const primaryFields=activeHistoryPack(ds.pack) ? windowPrimary(ds) : ds.id.startsWith('leader_') ? ['objective','origin','view','category','model','side','capacity','mask'] : ['sequence_rankings','period_rankings'].includes(ds.pack) ? ['side','position','period','threshold','team'] : commonFields;
   const primary=[...periodControls,...primaryFields.filter(k=>dims.has(k)).map(k=>dims.get(k))];
   const secondary=[...dims].filter(([k])=>!primaryFields.includes(k)).map(([,v])=>v);
   const expanded=secondary.some(x=>x.includes(' selected')&&!x.includes('value="*" selected'));
@@ -534,7 +535,7 @@ function drawResults() {
 function drawStudyVisual() {
   const el=$('#study-visual');
   if (!el || !view) return;
-  if (view.ds.pack==='section77') el.innerHTML=windowSummary(view.ds,view.filtered);
+  if (activeHistoryPack(view.ds.pack)) el.innerHTML=windowSummary(view.ds,view.filtered,view.matrixMetric);
   if (view.ds.id==='accuracy') el.innerHTML=pilotChart(view.filtered);
   if (view.ds.id==='top_picks') el.innerHTML=ticketSummary(view.filtered,view.params.get('side'));
   if (['reliability','h1_confidence','workload_reliability'].includes(view.ds.id)) {
@@ -646,6 +647,12 @@ document.addEventListener('change',e=>{
   const el=e.target;
   if (el.id==='plot-series') {view.plotSeries=el.value; drawStudyVisual(); $('#plot-series')?.focus({preventScroll:true}); return;}
   if (el.id==='columns') {view.all=el.checked;return drawResults();}
+  if (el.id==='matrix-measure') {
+    view.matrixMetric=el.value;
+    drawStudyVisual();
+    document.getElementById('matrix-measure')?.focus();
+    return;
+  }
   if (el.id==='dataset-select') {
     const p=new URLSearchParams();
     p.set('dataset',el.value);

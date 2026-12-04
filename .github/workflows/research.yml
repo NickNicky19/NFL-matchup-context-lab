@@ -156,6 +156,8 @@ jobs:
       - name: Update source-specific operational clocks
         if: github.event_name != 'push'
         run: python -m lab.freshness
+      - name: Publish extended history comparisons and witnessed grade coverage
+        run: python -m lab.s78_site
       - name: Check each dataset, Pages subpath, mobile widths and browser interactions
         run: |
           python -m pip install playwright==1.62.0

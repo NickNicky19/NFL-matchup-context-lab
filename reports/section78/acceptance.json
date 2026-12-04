@@ -1,0 +1,154 @@
+{
+  "schema": "nfl-context-section78-dispositions/1",
+  "as_of_utc": "2026-12-04",
+  "prior_requirements": 297,
+  "historical_public_file": "reports/section77/acceptance.json",
+  "historical_public_sha256": "ecac7cac4d3a210b4bda524be71aeca2fff61b49203d8f43a56b58d7d80a4ed3",
+  "owner_prior_complete_sha256": "378cc9368c41fc6e63edca19f243f23ced5dbe55064011e1112bb6f610d28d20",
+  "meaning": "A PASS records completion of the specified comparison or implementation. Independent prospective superiority, external recipient acceptance and venue action each have their own evidence.",
+  "section78": [
+    {
+      "id": "78.1",
+      "status": "PARTIAL",
+      "requirement": "Calendar weeks 2–17, player appearances and defensive games 3–17, expanding and rolling controls",
+      "evidence": [
+        "reports/section78/grid-registration.json",
+        "reports/section78/grid-components.ndjson.gz",
+        "reports/section78/grid-weekly.ndjson.gz",
+        "reports/section78/expanded-summary.json"
+      ],
+      "limitation": "The full grid runs on available seasons and prospective inputs. Later weekly origins and finals require the arriving source data. Shorter histories never fill unavailable arms."
+    },
+    {
+      "id": "78.2",
+      "status": "PASS",
+      "requirement": "Full independent player and defense windows with all-earlier controls on both clocks",
+      "evidence": [
+        "reports/section78/grid-panels.ndjson.gz",
+        "reports/section78/grid-pairs.ndjson.gz",
+        "reports/section78/qa-grid.json"
+      ],
+      "limitation": "Exploratory historical evaluations, including empty designs. No adaptive history length has prospective admission."
+    },
+    {
+      "id": "78.3",
+      "status": "PASS",
+      "requirement": "Nine production and allowance bands, individual exact-threshold and qualified additional predictors",
+      "evidence": [
+        "reports/section78/grid-bands.ndjson.gz",
+        "reports/section78/grid-secondary-registration.json",
+        "reports/section78/grid-findings.md"
+      ],
+      "limitation": "Coverage and uncertainty depend on the comparator. Causes of workload changes lack a qualified historical clock."
+    },
+    {
+      "id": "78.4",
+      "status": "PARTIAL",
+      "requirement": "Historical seasons and fixed carryover, recency and depth comparisons",
+      "evidence": [
+        "reports/section78/carryover-sources.json",
+        "reports/section78/carryover-source-overlap.json",
+        "reports/section78/carryover-results.json",
+        "reports/section78/carryover-depth-results.json",
+        "reports/section78/qa-carryover.json"
+      ],
+      "limitation": "Qualified prior seasons and trade/role evidence vary. Coaching and individual personnel changes with original clocks remain incomplete. No historical lines were fabricated."
+    },
+    {
+      "id": "78.5",
+      "status": "PASS",
+      "requirement": "Five fixed weights and saved provider-law comparisons",
+      "evidence": [
+        "reports/section78/mixtures-registration.json",
+        "reports/section78/mixtures-pairs.json",
+        "reports/section78/mixtures-summary.json",
+        "reports/section78/qa-mixtures.json"
+      ],
+      "limitation": "Zero-probability events yield infinite log loss. Tested weights and the saved-law blend lose to neutral on the matched pools."
+    },
+    {
+      "id": "78.6",
+      "status": "PARTIAL",
+      "requirement": "All twelve categories and qualified expanded targets",
+      "evidence": [
+        "reports/section78/mixtures-summary.json",
+        "reports/section78/expanded-summary.json",
+        "reports/section78/expanded-grid.ndjson.gz",
+        "reports/section78/carryover-findings.md"
+      ],
+      "limitation": "Ten numerical exact-offer categories qualified. Anytime touchdown and exact chart-PPR need original offer and contract evidence. Existing period controls retain their separate studies."
+    },
+    {
+      "id": "78.7",
+      "status": "PASS",
+      "requirement": "Ordinary, side-specific and mixed capacities, confidence and portfolio evaluation",
+      "evidence": [
+        "reports/section78/mixtures-ranked.ndjson.gz",
+        "reports/section78/mixtures-reliability.ndjson.gz",
+        "reports/section78/mixtures-portfolios.json",
+        "reports/section78/mixtures-rational-changes.json"
+      ],
+      "limitation": "Development-exposed statistical outcomes. No qualified settlement, calibrated joint probability or demonstrated replacement."
+    },
+    {
+      "id": "78.8",
+      "status": "PASS",
+      "requirement": "Matched strong controls, uncertainty, multiplicity, independent verification and prospective registration",
+      "evidence": [
+        "reports/section78/grid-results.json",
+        "reports/section78/carryover-results.json",
+        "reports/section78/mixtures-pairs.json",
+        "reports/section78/forward-confirmation.json",
+        "reports/section78/transport-registration.json"
+      ],
+      "limitation": "Private C v2 and incompatible A/B horizons have no matched comparison. No new model fit or production admission."
+    },
+    {
+      "id": "78.9",
+      "status": "PARTIAL",
+      "requirement": "Immutable weekly prospective continuation and append-only grade",
+      "evidence": [
+        "reports/section78/forward-operations.json",
+        "reports/section78/transport-witness.json",
+        "reports/section78/carryover-witness.json",
+        "reports/section78/forward-grid-witness.json",
+        "reports/section78/forward-grid-grade.json"
+      ],
+      "limitation": "Zero target finals in the first grades. Further weekly origins and actual prospective scores require new pregame and final sources."
+    },
+    {
+      "id": "78.10",
+      "status": "PASS",
+      "requirement": "Existing history-length view, filtered public aggregates and downloadable tables",
+      "evidence": [
+        "reports/section78/../../site/history-grid.js",
+        "reports/section78/../../lab/s78_site.py",
+        "reports/section78/../../tests/test_s78_site.py"
+      ],
+      "limitation": "Public aggregates only. The detached deployment receipt records the independently checked actual live revision and browser result."
+    },
+    {
+      "id": "78.11",
+      "status": "PARTIAL",
+      "requirement": "Hosted scheduled writer, owner-local grading, research exchange",
+      "evidence": [
+        "reports/section78/forward-operations.json",
+        "reports/section78/../ranking-supplement/auditor-operations-acceptance.json"
+      ],
+      "limitation": "Original scheduled refresh accepted. Actual expanded-writer trigger, secret provisioning and cross-owner consumption require their own evidence. Operational overlays are reported separately."
+    },
+    {
+      "id": "78.12",
+      "status": "PARTIAL",
+      "requirement": "Reproducible release, specialist verification and delivery to the independent auditor",
+      "evidence": [
+        "reports/section78/README.md",
+        "reports/section78/qa-mixtures.json",
+        "reports/section78/qa-grid.json",
+        "reports/section78/qa-expanded.json",
+        "reports/section78/qa-carryover-forward.json"
+      ],
+      "limitation": "Codex verification and external recipient scientific acceptance have separate evidence. Detached archive and delivery receipts follow the implementation commit."
+    }
+  ]
+}

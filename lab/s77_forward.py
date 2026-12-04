@@ -49,10 +49,10 @@ def locked(path, expected):
     return data
 
 
-def source_files(directory, issuance):
+def source_files(directory, issuance, *, season=2026, week=13):
     meta = json.loads((directory / "source-lock.json").read_bytes())
     inputs = {}
-    if (meta["season"], meta["week"]) != (2026, 13):
+    if (meta["season"], meta["week"]) != (season, week):
         raise ValueError("Unexpected source season or week")
     required = {
         "native-regular",
@@ -74,8 +74,8 @@ def source_files(directory, issuance):
             raise ValueError("Unauthenticated or late source receipt")
         inputs[name] = json.loads(data)
     if (inputs["website-board"]["season"], inputs["website-board"]["week"]) != (
-        2026,
-        13,
+        season,
+        week,
     ):
         raise ValueError("Producer board season/week differs")
     if (
@@ -86,7 +86,7 @@ def source_files(directory, issuance):
     return meta, inputs
 
 
-def future_games(facts, scoreboard, board, at):
+def future_games(facts, scoreboard, board, at, *, season=2026, week=13):
     current = {str(e["id"]): e for e in scoreboard["events"]}
     primary = {str(e["id"]): e for e in board["games"]}
     if len(current) != len(scoreboard["events"]) or len(primary) != len(board["games"]):
@@ -116,7 +116,7 @@ def future_games(facts, scoreboard, board, at):
         }
         if (
             (e["season"]["year"], e["season"]["type"], e["week"]["number"])
-            != (2026, 2, 13)
+            != (season, 2, week)
             or not all(
                 team(g[k]) == sides.get(k) == team(b[k]) for k in ("home", "away")
             )
@@ -132,7 +132,7 @@ def future_games(facts, scoreboard, board, at):
     return scoped, exclusions
 
 
-def offered(group, games, roster, observed):
+def offered(group, games, roster, observed, *, season=2026, week=13):
     label = group.get("wager_type")
     if label not in CATEGORIES:
         return None, "other target"
@@ -142,7 +142,7 @@ def offered(group, games, roster, observed):
     pid = str(group.get("subject_id"))
     fixed = dict(
         sport="nfl",
-        season="2026",
+        season=str(season),
         season_type="regular",
         outcome_type="over_under",
         subject_type="player",
@@ -211,8 +211,8 @@ def offered(group, games, roster, observed):
         game=game["game"],
         event=game["event"],
         kickoff=game["kickoff"],
-        season=2026,
-        week=13,
+        season=season,
+        week=week,
         player=pid,
         gsis=next(iter(gsis)),
         team=tm,
@@ -244,7 +244,7 @@ def offered(group, games, roster, observed):
     return row, None
 
 
-def history_records(data, roles):
+def history_records(data, roles, *, season=2026, week=13):
     corrections = [
         ((s["event"], team(s["team"]), p), v)
         for s in roles["sides"]
@@ -256,7 +256,7 @@ def history_records(data, roles):
     person, defense = defaultdict(list), defaultdict(list)
     seen = set()
     for h in data:
-        if h["season"] != 2026 or not 1 <= h["week"] < 13:
+        if h["season"] != season or not 1 <= h["week"] < week:
             continue
         tm = team(h["team"])
         opp = team(h["opponent"])
@@ -287,8 +287,8 @@ def history_records(data, roles):
     return person, defense
 
 
-def facts_at(row, window, person, defense):
-    first = 1 if window == "all" else 13 - window
+def facts_at(row, window, person, defense, *, week=13):
+    first = 1 if window == "all" else week - window
     pos = row["role"]
     cat = row["category"]
     line = row["line"]
