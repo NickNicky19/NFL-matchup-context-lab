@@ -1,0 +1,18 @@
+{
+  "blob": "fe5475bd51f2aec57c5bcd211288bd813e406111",
+  "case_sha256": "58de5795b85019f85ea23235eb7a8b06a7d99876881e8d6ace7d2983017210fe",
+  "cases": 486,
+  "commit": "9c09a53ebfbedd19939b8893729297edeec1170b",
+  "eligible_games": 13,
+  "first_kickoff": "2026-12-06T18:00Z",
+  "github_contents_date": "Fri, 04 Dec 2026 02:07:16 GMT",
+  "github_raw_date": "Fri, 04 Dec 2026 02:07:16 GMT",
+  "issued_utc": "2026-12-04T02:02:18.109644+00:00",
+  "method": "GitHub raw HTTPS and GitHub contents API byte readback against local public commitment and Git object ID",
+  "observed_utc": "2026-12-04T02:07:17.495644+00:00",
+  "ordered_sha256": "98681b5e0e913688a384814abfd10cf62f18cb98e782d503149809c7a937d1eb",
+  "private_content_sha256": "a15cf39d23157705c970607c476d7d755272bf5d96148589b13777f42e71a892",
+  "public_sha256": "33b9e11446f168a9a42bedbb97a94470c2a04e8a9de08c37b499b3b63e16eee1",
+  "scope": "Codex readback of independent GitHub service persistence before every included kickoff. Independent auditor replay is separate.",
+  "tree": "1d336e23e358b5510bc66f505ef1e7fe2b51d99f"
+}
