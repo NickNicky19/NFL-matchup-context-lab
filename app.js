@@ -1,3 +1,4 @@
+import {pickColumns, pickLinks, pickPrimary, capacityChart} from './selection-research.js';
 import {activeHistoryPack} from './history-grid.js';
 import {windowFields, windowLabels, windowColumns, windowLinks, windowSummary, windowDefaults, windowPrimary} from './history-length.js';
 import {pilotChart, ticketSummary, reliabilityChart} from './charts.js';
@@ -28,6 +29,9 @@ const categoryNames = {
   rush_rec_yds:'Rushing + receiving yards', anytime_td:'Anytime touchdown', fpts:'Fantasy points',
 };
 function display(key,value) {
+  if (view?.ds.pack==='section79' && key==='mask' && value==='source-multipliers') return 'Common offers with both source-side multipliers';
+  if (view?.ds.id==='pick_confidence' && ['gap','game_low','game_high','week_low','week_high'].includes(key) && typeof value==='number') return nf.format(100*value)+' pp';
+  if (view?.ds.pack==='section79' && ['accuracy','mean_confidence','coverage','wins_per_slot','observed_over','mean_p_over'].includes(key) && typeof value==='number') return new Intl.NumberFormat('en-US',{style:'percent',maximumFractionDigits:1}).format(value);
   if (key==='season' && Number.isInteger(value)) return String(value);
   if (activeHistoryPack(view?.ds.pack) && ['coverage','observed_hit'].includes(key) && typeof value==='number') return new Intl.NumberFormat('en-US',{style:'percent',maximumFractionDigits:1}).format(value);
   if (view?.ds.id.startsWith('leader_') && ['observed_hit','coverage','minimum_probability'].includes(key) && value!=null && Number.isFinite(Number(value))) return new Intl.NumberFormat('en-US',{style:'percent',maximumFractionDigits:2}).format(Number(value));
@@ -298,7 +302,7 @@ function seasonEdition(ds,season) {
 function releaseStamp(ds,season) {
   const m=manifests.get(ds.pack);
   if (!m) return '';
-  const name={section78:'Extended player and defensive history comparisons',section77:'Registered historical window comparisons',sequence_rankings:'Credited final-game sequences',period_rankings:'Credited quarter and half rankings',ranking_updates:'Official rank-source checks',audit5_leader:'Objective-specific research comparisons',research:'Producer board',studies:'Pinned research study',reviewed:'Pinned reviewed evidence',
+  const name={section79:'Section 79 selection and forecast-error research',section78:'Extended player and defensive history comparisons',section77:'Registered historical window comparisons',sequence_rankings:'Credited final-game sequences',period_rankings:'Credited quarter and half rankings',ranking_updates:'Official rank-source checks',audit5_leader:'Objective-specific research comparisons',research:'Producer board',studies:'Pinned research study',reviewed:'Pinned reviewed evidence',
     monitoring:'Issued-board monitoring',environment:'Pinned environmental research',laws:'Pinned probability study',
     stability:'Exposed week-block sensitivity',weather_live:'Operational weather',
     tactical:'Fixed defensive and play-by-play research edition',selections:'Prospective Lab-observed selection origin',probability_audit:'Development-exposed probability replay',
@@ -329,6 +333,7 @@ async function explorer(name,params,token) {
   if (active && [...params.keys()].every(k=>['dataset','season','week'].includes(k))) {
     const defaults = {
       ...windowDefaults(active),
+      ...(active.pack==='section79'?{[active.id]:active.default_filters}:{}),
       period_qb_player_yards:{period:'H1',sort:'production_rank'},
       period_rb_player_yards:{period:'H1',sort:'production_rank'},
       rush_five_teams:{position:'RB',side:name==='offense'?'offense':'defense',sort:'rank'},
@@ -363,6 +368,7 @@ async function explorer(name,params,token) {
     for (const [k,v] of Object.entries(defaults[active.id] || {})) params.set(k,v);
   }
   const specialRank=active && ['sequence_rankings','period_rankings'].includes(active.pack);
+  if (active?.id==='pick_confirmation' && !params.has('week')) params.set('week','*');
   if (specialRank && !params.has('week')) params.set('week','0');
   const profileField=gsisProfile?'gsis_id':'player_id';
   const isProfile=name==='profiles' && !!params.get(profileField);
@@ -384,6 +390,7 @@ async function explorer(name,params,token) {
     '<dl class="metadata"><div><dt>Qualification</dt><dd>'+esc(prettyStatus(active.status))+'</dd></div><div><dt>Source timestamp</dt><dd>'+esc(asOfSelection || 'Unknown')+'</dd></div><div><dt>Release size</dt><dd>'+nf.format(rowsCount(active))+' records</dd></div></dl>'+
     '<div class="note-links">'+sourceLink(sourceForSelection,'Versioned source')+(active.complete_sources || []).map(s=>sourceLink(s.download_url,'Download '+s.name)).join('')+(active.manifestUrl?link(active.manifestUrl,'Release index (JSON)','text-link'):'')+'</div></div></details>';
   const leaderboardLinks=name==='leaderboard' ? '<nav class="note-links" aria-label="Leaderboard comparisons">'+[
+    ...pickLinks.filter(([,id])=>datasets.has(id)).map(([label,dataset])=>[label,{dataset}]),
     ['Mixed Top 6 by book',{dataset:'leader_selections',origin:'C v9, last-recorded lines by book and event',category:'all',book:'pinnacle',side:'mixed',capacity:6,sort:'rank'}],
     ['Original first-six Unders',{dataset:'leader_tickets',origin:'Session C frozen H1 retrospective replay',side:'under',capacity:6,view:'final',mask:'Same Website eligibility and side',sort:'rank'}],
     ['90% confidence calls',{dataset:'leader_confidence',origin:'Audit 5 fixed historical H1 replay',category:'all',view:'final',side:'chosen',minimum_probability:0.9}],
@@ -456,7 +463,7 @@ function initializeControls() {
       if (values.length) dims.set(key,dimField(key,values,params.get(key)||'*'));
     }
   }
-  const primaryFields=activeHistoryPack(ds.pack) ? windowPrimary(ds) : ds.id.startsWith('leader_') ? ['objective','origin','view','category','model','side','capacity','mask'] : ['sequence_rankings','period_rankings'].includes(ds.pack) ? ['side','position','period','threshold','team'] : commonFields;
+  const primaryFields=ds.pack==='section79' ? pickPrimary : activeHistoryPack(ds.pack) ? windowPrimary(ds) : ds.id.startsWith('leader_') ? ['objective','origin','view','category','model','side','capacity','mask'] : ['sequence_rankings','period_rankings'].includes(ds.pack) ? ['side','position','period','threshold','team'] : commonFields;
   const primary=[...periodControls,...primaryFields.filter(k=>dims.has(k)).map(k=>dims.get(k))];
   const secondary=[...dims].filter(([k])=>!primaryFields.includes(k)).map(([,v])=>v);
   const expanded=secondary.some(x=>x.includes(' selected')&&!x.includes('value="*" selected'));
@@ -481,6 +488,7 @@ function drawResults() {
   const start=(view.page-1)*size;
   const visible=rowsMatched.slice(start,start+size);
   const defaults={
+    ...pickColumns,
     ...windowColumns,
     players:['rank','player','position','team','opponent','category','factor','point'],
     integrity_game_groups:['team','position','category','production_rank','prior_production_rank','known','appearances','group_rank','complete','scheduled_games','efficiency_rank','opportunities'],
@@ -536,6 +544,7 @@ function drawStudyVisual() {
   const el=$('#study-visual');
   if (!el || !view) return;
   if (activeHistoryPack(view.ds.pack)) el.innerHTML=windowSummary(view.ds,view.filtered,view.matrixMetric);
+  if (view.ds.id==='pick_capacity') el.innerHTML=capacityChart(view.filtered,view.params.get('method'));
   if (view.ds.id==='accuracy') el.innerHTML=pilotChart(view.filtered);
   if (view.ds.id==='top_picks') el.innerHTML=ticketSummary(view.filtered,view.params.get('side'));
   if (['reliability','h1_confidence','workload_reliability'].includes(view.ds.id)) {
