@@ -9,9 +9,13 @@ from pathlib import Path
 from . import expanded_controls as model
 from . import expanded_controls_sources as src
 from .expanded_controls_rating import exact_rating
+from .origin_audit import git
 
 ROOT = model.ROOT
 BASE = "820ea95885c53cb35ffe8e3cce0bc2a408a37976"
+MATRIX_CHECKPOINT = "cfebd2e6b0df548346f48e648445218d82b8a72b"
+BINDING_MANIFEST = "reports/audit4/expanded-matrix-source-bindings-v1.json"
+BINDING_SHA256 = "dce4d8bb14636556bbfe61ac8277ae35f0de20729e4d11772e4ed29305419e80"
 REG = "registry/statistical-targets-v1.json"
 LOCK = "reports/audit4/expanded-inputs.json"
 RESULT = "reports/audit4/expanded-results.json"
@@ -145,19 +149,44 @@ def formula_checks(players, cat):
     return checked
 
 
+def checkpoint_bindings():
+    body = (ROOT / BINDING_MANIFEST).read_bytes()
+    if sha256(body).hexdigest() != BINDING_SHA256:
+        raise ValueError("Audit 4 matrix input manifest changed")
+    manifest = json.loads(body)
+    if manifest["checkpoint"] != MATRIX_CHECKPOINT:
+        raise ValueError("Audit 4 matrix input revision changed")
+    return manifest["source_bindings"]
+
+
+def checkpoint_bytes(rel, expected):
+    """Use a matching local edition or reopen the exact published Git object."""
+    path = ROOT / rel
+    if path.is_file():
+        body = path.read_bytes()
+        if sha256(body).hexdigest() == expected:
+            return body
+    body = git(ROOT, "show", f"{MATRIX_CHECKPOINT}:{rel}")
+    if sha256(body).hexdigest() != expected:
+        raise ValueError(f"Audit 4 input hash differs for {rel}")
+    return body
+
+
 def build(inputs):
     src.checked(inputs)
+    original = checkpoint_bindings()
     bindings = {}
 
     def read(rel):
-        data = (ROOT / rel).read_bytes()
+        data = checkpoint_bytes(rel, original[str(rel)])
         bindings[str(rel)] = sha256(data).hexdigest()
         return json.loads(data)
 
     def tab(path):
         allrows = []
-        for f in sorted((ROOT / "site/data" / path).glob("*.json")):
-            payload = read(f.relative_to(ROOT))
+        directory = Path("site/data") / path
+        for rel in sorted(name for name in original if Path(name).parent == directory):
+            payload = read(rel)
             allrows.extend(payload if isinstance(payload, list) else payload["rows"])
         return allrows
 

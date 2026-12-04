@@ -255,7 +255,8 @@ class ExpandedScientificChecks(unittest.TestCase):
             self.assertTrue(
                 all(q["evidence"] and all((root / p).exists() for p in q["refs"]) for q in v["stages"])
             )
+        self.assertEqual(matrix.checkpoint_bindings(), s["source_bindings"])
         for rel, digest in s["source_bindings"].items():
-            self.assertEqual(hashlib.sha256((root / rel).read_bytes()).hexdigest(), digest)
+            self.assertEqual(hashlib.sha256(matrix.checkpoint_bytes(rel, digest)).hexdigest(), digest)
         self.assertEqual(len(s["targets"]), 53)
         self.assertEqual(next(v for v in s["targets"] if v["id"] == "fpts")["stages"][1]["status"], "BLOCKED")

@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import subprocess
 import tempfile
+from time import sleep
 from urllib.parse import quote, urlencode
 
 from . import origin_audit as origin, sources
@@ -32,6 +33,113 @@ def require_run(run):
             or run['event'] not in ('schedule', 'workflow_dispatch')
             or (run['status'], run['conclusion']) != ('completed', 'success')):
         raise ValueError('The selected run is not a successful main-branch Lab refresh')
+
+
+def writer_step_index(job):
+    rows = job["steps"]
+    indexed = {step["number"]: step for step in rows}
+    require(
+        len(indexed) == len(rows) and all(type(n) is int and n > 0 for n in indexed),
+        "Duplicate or invalid writer step identity",
+    )
+    for name in STEPS:
+        matches = [s for s in rows if s["name"] == name]
+        require(len(matches) <= 1, "Duplicate required writer step")
+        if matches:
+            step = matches[0]
+            require(
+                step.get("conclusion") in (None, "success"),
+                "A required writer step ended unsuccessfully: " + name,
+            )
+            if (
+                step.get("status") == "completed"
+                and step.get("conclusion") == "success"
+            ):
+                require(
+                    step.get("started_at")
+                    and step.get("completed_at")
+                    and instant(job["started_at"])
+                    <= instant(step["started_at"])
+                    <= instant(step["completed_at"])
+                    <= instant(job["completed_at"]),
+                    "Required writer step falls outside the completed job",
+                )
+    return indexed
+
+
+def verified_writer_job(job, run, *, fetch=None, pause=sleep):
+    """The attempt index can finish before all job-step conclusions become available."""
+    fetch = fetch or get
+    rid, attempt, jid = run["id"], run["run_attempt"], job["id"]
+    expected = dict(
+        id=jid,
+        run_id=rid,
+        run_attempt=attempt,
+        head_sha=run["head_sha"],
+        head_branch="main",
+        name="build",
+        status="completed",
+        conclusion="success",
+        html_url=f"https://github.com/{REPO}/actions/runs/{rid}/job/{jid}",
+        check_run_url=f"{API}/check-runs/{jid}",
+    )
+    require(
+        type(jid) is int
+        and jid > 0
+        and all(job.get(k) == v for k, v in expected.items()),
+        "Build job identity, workflow attempt or conclusion differs",
+    )
+    require(
+        instant(run["run_started_at"])
+        <= instant(job["started_at"])
+        <= instant(job["completed_at"])
+        <= instant(run["updated_at"]),
+        "Completed build job falls outside its run",
+    )
+    expected.update(started_at=job["started_at"], completed_at=job["completed_at"])
+    steps = writer_step_index(job)
+    for readback in range(4):
+        completed = {
+            s["name"]
+            for s in steps.values()
+            if (s.get("status"), s.get("conclusion")) == ("completed", "success")
+        }
+        if set(STEPS) <= completed:
+            return job
+        if readback == 3:
+            break
+        if readback:
+            pause((5, 15)[readback - 1])
+        # A distinct read avoids reusing an incomplete cached attempt projection.
+        query = urlencode(
+            dict(audit_run=rid, audit_attempt=attempt, readback=readback + 1)
+        )
+        newer = fetch(f"{API}/actions/jobs/{jid}?{query}")
+        require(
+            all(newer.get(k) == v for k, v in expected.items()),
+            "Canonical writer job disagrees with the verified run, attempt, identity or clocks",
+        )
+        new_steps = writer_step_index(newer)
+        for n, step in steps.items():
+            updated = new_steps.get(n)
+            require(
+                updated
+                and updated["name"] == step["name"]
+                and all(
+                    updated.get(k) == step[k]
+                    for k in ("started_at", "completed_at", "conclusion")
+                    if step.get(k) is not None
+                )
+                and (
+                    step.get("status") != "completed"
+                    or updated.get("status") == "completed"
+                ),
+                "Canonical writer job changed an already observed step identity, conclusion or clock",
+            )
+        steps, job = new_steps, newer
+    raise ValueError(
+        "Source, test, persistence or deployment evidence is missing after bounded job readback"
+    )
 
 
 def git(root, *args):
@@ -149,9 +257,7 @@ def verify(run_id, *, root=ROOT, cache=None, require_live=False, require_audit1=
             and run['head_repository']['full_name']==REPO, 'Actions run identity differs')
     jobs = page_list(f"{API}/actions/runs/{run_id}/attempts/{run['run_attempt']}/jobs",field='jobs')
     job, = (j for j in jobs if j['name']=='build' and j['conclusion']=='success')
-    require(job['head_sha']==run['head_sha'] and job['run_id']==int(run_id),'Build job belongs to another run or Git revision')
-    completed = {s['name'] for s in job['steps'] if s['conclusion']=='success'}
-    require(set(STEPS) <= completed,'Source, test, persistence or deployment evidence is missing')
+    job = verified_writer_job(job,run)
     bindings = []
     for entry in run_window(run,'main','site/data/status.json'):
         revision = sources.immutable_revision(entry['sha'])

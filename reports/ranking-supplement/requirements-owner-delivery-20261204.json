@@ -1,0 +1,45 @@
+{
+  "schema": "lab-ranking-supplement-dated-acceptance-overlay/1",
+  "recorded_through_utc": "2026-12-04T00:35:31.876463+00:00",
+  "previous_overlay": {
+    "path": "requirements-publication-20261204T002555Z.json",
+    "sha256": "762b02578c08582a725fb2cdab483d69f3658dd5d22d91b215e2bcf739f371b4"
+  },
+  "master_unchanged_requirement_count": 264,
+  "original_supplemental_matrix_sha256": "c9b039c64a9c86efa770b41c986a78c2531db0a673d887c12f731a148da9d3c8",
+  "supplemental_facets": 19,
+  "counts_after_this_observation": {
+    "BLOCKED": 1,
+    "PARTIAL": 6,
+    "PASS": 12
+  },
+  "observations": [
+    {
+      "id": "owner_delivery",
+      "prior_status": "PARTIAL",
+      "status": "PASS",
+      "owner_package_sha256": "81d36f8ebea17e4e24e80cec4807b6b66afd6bb4a90c1961127bad9ace80986b",
+      "bytes": 31670379,
+      "manifest_payloads": 120,
+      "manifest_sha256": "1c1880d54ebf2d7d4c88302a1b28b4acd68f5f6e22c1ab88daea05b93143c52b",
+      "scientific_source": "5fdf9c84d27bd2da9af22e036c1a1e49f70cfab6",
+      "private_members_retrieved_and_rehashed": 7,
+      "archive_payloads_reopened_from_private_drive": 120,
+      "sole_owner_permissions_reverified": true,
+      "base_backup_objects_preserved": 12,
+      "cold_tests": 465,
+      "cold_scientific_commands": 28,
+      "cold_matching_outputs": 571,
+      "cold_replay_sha256": "44b4062c29957b28fb189f76a80fc44e2d4c803deded3d1c88c51e874b0c943d",
+      "sha256sums_sha256": "35a8b9684206330b5765ca85e84b7181ebd15acdb050045e2f05b2948df3e9ba",
+      "private_custody_receipt_sha256": "21cb03600292458734927e99fc3bd612d731484e50275c4224fe7eb5f87fecec",
+      "evidence": "The authenticated owner storage provider returned every supplemental object. All seven downloaded byte streams matched the source files, and the returned ZIP passed every manifest digest and CRC. The owner-only receipt retains the private object references."
+    },
+    {
+      "id": "auditor_consumer_readback",
+      "status": "BLOCKED",
+      "evidence": "Complete owner-private delivery and producer-side cold replay are verified. A separate dated receipt must establish named independent-auditor intake and any consumer model admission for this edition."
+    }
+  ],
+  "scope": "Owner custody of this release. The original 19 assessments retain their exact frozen bytes. A separate scientific effectiveness, operating or recipient receipt can update its corresponding row."
+}

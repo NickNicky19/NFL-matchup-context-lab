@@ -1,0 +1,42 @@
+{
+  "failed_check": "Source, test, persistence or deployment evidence is missing",
+  "failed_verifier": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47237075627",
+  "final_published_step": {
+    "completed_at": "2026-12-04T00:32:03Z",
+    "conclusion": "success",
+    "name": "Publish the site-only branch and verify GitHub Pages",
+    "number": 20,
+    "started_at": "2026-12-04T00:31:05Z",
+    "status": "completed"
+  },
+  "independent_job_readbacks": [
+    {
+      "endpoint": "https://api.github.com/repos/NickNicky19/NFL-matchup-context-lab/actions/jobs/144716870427?audit_run=47236474671&audit_attempt=1&readback=1",
+      "returned_step": {
+        "completed_at": "2026-12-04T00:32:03Z",
+        "conclusion": "success",
+        "name": "Publish the site-only branch and verify GitHub Pages",
+        "number": 20,
+        "started_at": "2026-12-04T00:31:05Z",
+        "status": "completed"
+      }
+    }
+  ],
+  "job_completed_at": "2026-12-04T00:32:27Z",
+  "job_id": 144716870427,
+  "original_projection": {
+    "completed_at": null,
+    "conclusion": null,
+    "name": "Publish the site-only branch and verify GitHub Pages",
+    "number": 20,
+    "started_at": "2026-12-04T00:31:05Z",
+    "status": "in_progress"
+  },
+  "run_attempt": 1,
+  "verifier_error_at": "2026-12-04T00:33:19.6320079Z",
+  "verifier_job": 144718813542,
+  "verifier_log_sha256": "9725dc9fb33f9c066abd2dc0b7eb82d2d6480437e12c993d7e6b4d68e5dc376c",
+  "writer_head": "5fdf9c84d27bd2da9af22e036c1a1e49f70cfab6",
+  "writer_log_sha256": "f41f91e424a2ece747b4b5e84748fe63caeecb8425d808aad7812e04f54f6f43",
+  "writer_run": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47236474671"
+}
