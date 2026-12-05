@@ -1,4 +1,5 @@
 const indices = [
+  ['section82','./data/section82/index.json'],
   ['section81a','./data/section81a/index.json'],
   ['section81','./data/section81/index.json'],
   ['section80','./data/section80/index.json'],

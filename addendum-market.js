@@ -1,5 +1,12 @@
 // Public aggregates only. Exact quotes and case-level capsules are owner evidence.
 export const additionalColumns = {
+  archive_coverage: ['archive','season','week','venue','category','period','stage','raw_rows','observations','distinct_terms','athletes','games','supported_sides'],
+  archive_contracts: ['category','role','period','contract','market_evidence','next_evidence'],
+  archive_scores: ['archive','venue','frame','category','role','method','mask','stage','eligible','issued','graded','known','unknown','binary_brier','log_loss','binary_auc','mae','rmse','bias','games','athletes','history_weeks'],
+  archive_selections: ['archive','venue','frame','category','comparison','method','side','requested','filled','wins','losses','push','dnp','unknown','unfilled','correct_per_slot','decided_accuracy','all_hit','completely_graded','games','history_weeks'],
+  archive_effects: ['archive','venue','frame','stage','category','side','challenger','reference','mask','matched','games','athletes','delta','game_low','game_high','week_low','week_high','history_weeks'],
+  archive_forward: ['season','week','method','stage','status','eligible','targets','issued','requested','graded','athletes','games','witnessed_weeks'],
+  archive_sports: ['sport','period','market_evidence','next_evidence'],
   additional_products: ['season','week','target','position','eligible','known','undefined','incomplete','missing','games','opportunities','value_sum','partial_signed_sum','zeros','negatives'],
   additional_personal_history: ['source_scope','cohort','target','period','status','grade_state','source_records','eligible','exact_terms','game_bound','supported_sides_verified','venue_settled','known','unknown','observed_at','prospective_issues_created'],
   additional_personal_scores: ['evidence_class','target','method','cohort','objective','n','over','under','push','unknown','brier','log_loss','log_loss_state','accuracy','distinct_players','games'],
@@ -23,12 +30,17 @@ export const additionalColumns = {
   additional_team_errors: ['season','target','method','n','games','weeks','mae','rmse','bias','supported_analog','mean_donors','difference','week_low','week_high'],
   additional_player_results: ['stage','target','category','mask','policy','method','side','eligible','matched','qualified','games','brier','mae','wins','losses','dnp','push','unknown','unfilled','filled','requested','correct_per_slot','difference'],
 };
-export const additionalFilters = ['season','week','target','category','position','product','team','role','source_scope',
+export const additionalFilters = ['archive','sport','mask','season','week','target','category','position','product','team','role','source_scope',
   'venue','period','frame','variant','comparison','stage','method','model','reference','side','rule_id','component','status'];
 
 export function addendumLinks(name, active, route, link) {
   if (name !== 'offers' && active.pack !== 'section81a') return '';
   const shortcuts = [
+    ['Archive coverage','offers','archive_coverage'],
+    ['NFL market contracts','offers','archive_contracts'],
+    ['More and Less results','offers','archive_selections'],
+    ['Matched archive scores','offers','archive_effects'],
+    ['Prospective evidence','offers','archive_forward'],
     ['Credited prop history','offers','additional_products'],
     ['Recovered PrizePicks lines','offers','additional_licensed'],
     ['Archived selection results','offers','additional_recovered_selection'],
@@ -54,6 +66,9 @@ const fixedThresholdViews = new Set([
 ]);
 
 export function offerEvidenceNote(dataset, route, link) {
+  if (dataset.pack === 'section82') {
+    return '<p class="scope-note" data-offer-evidence>Historical sportsbook, fantasy-platform and independent publisher records retain their original source. Prices, statistical grades and native settlement have separate evidence. <a href="https://prizepicksapi.com/?ref=attribution">Data by PrizePicks API</a> · <a href="https://theoddsgap.com/data">The Odds Gap</a> · <a href="https://huggingface.co/datasets/propline/graded-player-props-sample">PropLine archive</a> · <a href="https://endzoneapi.com/data/player-props">EndzoneAPI</a></p>';
+  }
   let text = '';
   if (fixedThresholdViews.has(dataset.id)) {
     text = 'These are statistical targets. Where a fixed threshold is used, an Over or Under counts production relative to that research threshold. A PrizePicks selection needs a separately observed offer for the same player, game and market.';
