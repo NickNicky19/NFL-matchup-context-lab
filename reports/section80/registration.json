@@ -1,0 +1,57 @@
+{
+  "id": "s80-balanced-first-six-confirmation-v1",
+  "schema": "s80-scientific-registration/1",
+  "recorded_utc": "2026-12-05T03:10:32+00:00",
+  "parent_commit": "a67104ed9e2255f53c11bbab75c05901b0cd090b",
+  "scope": "Selection of full-game external statistical Overs and Unders. New frozen complete-policy family. Keep both Section 79 primary endpoints and their original admission rules unchanged. A family-wide claim spanning Sections 79 and 80 additionally requires six-endpoint correction and unique games and weeks.",
+  "first_eligible": "First registered 2026 W14 or later regular-season weekly slate with original, same-horizon pregame board, private persistence and GitHub Contents + raw independent readback before the earliest included kickoff. W14–18 give at most five weeks. Later regular seasons require independently requalified source contracts before using forecasts; do not reset the family or reuse a week.",
+  "source": "Freeze the witnessed Section 78 offer packet, Section 79 residual packet, native producer board revision and engine hashes, original quote time at or before board generation, exact athlete, teams, opponent, position, kickoff, game, ordinary primary book, full-game period, half-point line and two offered sides. Verify full producer Top 12 reproduction against both original lists before intersecting support. Exclude unavailable sources. No line, book, model, term, or horizon substitution.",
+  "common_universe": "Each challenger sees exactly the same primary source-qualified offers as its paired Website reference before choosing side or order. Intersect common native pre-direction gates with supported literal provider point (raw pair) or supported exact contracted residual law (residual pair) and supported original full point. Native gates: unstarted; available source injury status; >=2 recent games, >=0.5 snap share; minimum native position-specific projected PPR, category, native minimum line, numerical source projection & its ratio to line within [0.4,2.5] inclusive. Bind versioned thresholds to reports/selections-registration-v1.json and lab/selection_policy.py at the parent. A missing externally comparable board/parent or missed pregame witness makes that slate unavailable to the registered comparison. A witnessed pair with zero supported candidates remains scheduled with six unfilled slots per side.",
+  "methods": {
+    "website": "Original full Classic point and native category lean margin and absolute scaled gap >=0.35. Reconstruct native order on the common board; preserve intact published lists separately.",
+    "raw": "Replace only the point by the verified literal provider forecast. Use identical side, scale, lean, gate and native ranking as Website. Do not use an unmatched model-derived base.",
+    "native_order": "Walk frozen producer player/property order. Per side compare absolute new unrounded scaled gap against the stored rounded incumbent of that athlete, replace only if strictly greater; stable sort athletes descending absolute stored two-decimal score. These two legacy arms preserve producer binary-float comparison and rounding.",
+    "residual": "s79-local-residual-half-v1 at its exact bound source origin. P(Over)>1/2 chooses Over; <1/2 Under; exactly 1/2 abstains. No native margin gate on this probability method. Rank descending exact rational P(requested side), then native producer order in each exact tie group (native full absolute gap), then retain a single athlete per list. No score cutoff/fallback.",
+    "ranking_only": "Freeze Website full native side eligibility, intersect paired availability before one-athlete consolidation, and keep every candidate on that side. Raw signed margin = side_sign*(raw-line)/native category scale with +1 Over, -1 Under; sort exact decimal-rational margin descending including negative values. Residual uses exact P(requested side), including <0.5. Native source order on exact ties. Report support, conflicting own direction and fixed-pool membership. Ranking-only is secondary in this new family."
+  },
+  "primary": [
+    {
+      "id": "raw-vs-website-over",
+      "comparison": "complete-policy",
+      "challenger": "raw",
+      "reference": "website",
+      "side": "over",
+      "capacity": 6
+    },
+    {
+      "id": "residual-vs-website-over",
+      "comparison": "complete-policy",
+      "challenger": "residual",
+      "reference": "website",
+      "side": "over",
+      "capacity": 6
+    },
+    {
+      "id": "raw-vs-website-under",
+      "comparison": "complete-policy",
+      "challenger": "raw",
+      "reference": "website",
+      "side": "under",
+      "capacity": 6
+    },
+    {
+      "id": "residual-vs-website-under",
+      "comparison": "complete-policy",
+      "challenger": "residual",
+      "reference": "website",
+      "side": "under",
+      "capacity": 6
+    }
+  ],
+  "endpoint": "For each comparison and witnessed slate, confirmed statistical wins divided by six requested slots in each arm. Paired difference is challenger minus Website. Keep unfilled, push, statistical DNP, unresolved, incorrect and correct distinct. Preserve original membership and selection order. Report decided accuracy and all-hit lists separately. One occurrence per athlete in a list. Same cases shared across arms or studies do not add independent observations.",
+  "coverage": "For each arm and witnessed pair, numerator = selected slots with authenticated final exact-line outcomes (Over, Under, statistical DNP or push). Denominator = all six requested slots in every eligible witnessed week, including unfilled slots and unknowns. Also report filled / requested and decided / filled. An unavailable slate has no paired slots; report all scheduled, unavailable and missed slates separately. A zero-fill available slate contributes six requested. A fully observed week requires authenticated final status for every game in its frozen offer universe; final games with unknown individual credit retain that unknown. All witnessed weeks remain in interim totals. Require every included slate to be fully observed before a single inferential admission look.",
+  "bounds": "For each arm, confirmed wins <= possible wins <= confirmed wins + unresolved filled slots. Push, DNP and unfilled contribute zero wins and zero upper increment. In paired bounds cancel identical same-side selections before assigning unresolved exclusive slots adverse endpoints. No superiority unless worst-case paired unknown resolution remains favorable.",
+  "inference": "Once all four comparisons simultaneously satisfy gates, one prespecified inferential look. Require >=8 distinct witnessed fully observed NFL weeks, >=40 distinct selected contributing games and >=48 requested slots for each arm/side comparison; >=90% final-qualified/requested in each arm. Whole-week and whole-game cluster bootstrap of paired signed win contributions, all common selections coupled, 20000 replicates, fixed deterministic seed 8001 per comparison. Game increments normalized by original requested exposure (six times weeks); sample same number of complete clusters with replacement, uniformly. Each of four two-sided percentile intervals uses confidence 98.75% (Bonferroni FWER 0.05). Both block axes must exclude zero favorably; additional six-endpoint Bonferroni 99.1667% per-axis intervals required for any consolidated S79–80 family claim. No retries, outcome-dependent policy updates or selection of favorable thresholds. Independent verification and separate owner production approval required.",
+  "secondary": "Exact same-side ordering; alternate point sources with frozen scale; existing Section 77/78 laws, prior-season receptions, Section 79 local and contracted laws, authenticated compatible A/B/C; always sides, earlier prevalence, outcome-blind random. Both sides and mixed capacities 1,2,3,4,5,6,10,12,20. Keep unqualified methods and unsupported TD/PPR visible. Report probability scores once per decisive binary offer. No joint probability, financial return or venue settlement from statistical lists.",
+  "editions": "Append-only issue, dual-service pregame witness, original source timestamps, hashes for private packets and exact lists. Grade from authenticated terminal statistics. A later official correction receives its own edition and must never erase a known label. Public outputs contain aggregates and commitments only."
+}

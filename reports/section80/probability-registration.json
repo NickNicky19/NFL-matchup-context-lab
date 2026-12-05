@@ -1,0 +1,13 @@
+{
+  "schema": "s80-complement-and-dependence/1",
+  "parent": "a67104ed9e2255f53c11bbab75c05901b0cd090b",
+  "status": "Secondary retrospective analysis of previously exposed Section 79 frozen predictions and original lists.",
+  "hypothesis": "A strictly increasing symmetric half contraction changes calibration while preserving exact order, preferred side and all-hit results. Assess how many games contribute to each saved list and whether selected legs share games.",
+  "cohort": "Original frozen cases graded on the Section 79 positive offensive participation and decisive half-point mask. Report common and available masks for population coverage. Distinguish the original S79 score/case-ID tie contract from S80 native-source ties.",
+  "method": "Compare the original local residual and its half contraction one-to-one over exact fractions, complement once per event. Report binary Brier, natural log loss, signed probability bias, reliability, mean confidence and observed selected-side accuracy separately by side and category. Neutral law separately. Read the saved first-six complete ordered lists for Over, Under and mixed, all and category. Record observed all-hit counts, grade completion, distinct games, within-list same-game pairs, unresolved bounds, ordered identity equality and sums across related selections. Never infer a joint win probability from marginal scores. No inference/admission or fitting.",
+  "inputs": {
+    "residual-forecasts.ndjson.gz": "229282e73b2a7452bf310da055ae2a28d4d9b3975857975088674079b17ca42e",
+    "residual-rank-members.ndjson.gz": "87e1f85076fafed7e5d2a378c29dc174d9596a52426913a74de94535ba61c35e"
+  },
+  "grade_sha256": "368e6f630500bc4877e2f18bd380a58cc91f0aa742755884ddc596217588f20d"
+}

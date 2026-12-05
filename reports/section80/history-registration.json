@@ -1,0 +1,20 @@
+{
+  "id": "s80-balanced-history-selection-readback-v1",
+  "parent": "s78-independent-history-grid-v1",
+  "purpose": "Secondary development-exposed selection readout of existing forecasts. The new four-test prospective first-six family is separate.",
+  "inputs": {
+    "grid_registration": "f376fa4e6c39db9029cc9a44839bd0076c7c8b734f65ab09969efd159193ee7c",
+    "features.npz": "04f609902b1369a23fc0f94bad6cc11c181f8725e330f2bb9c24042bb04a004c",
+    "index.ndjson.gz": "98a95d536f73283e739f46a17d60692e27af594fe87198d3f94a4531705cdd7c",
+    "offers.ndjson.gz": "984f69ed3cf8a1cff5bfd5449bd1b59c00cc768767f607827f497341b3d4974d",
+    "history.ndjson.gz": "703076bde1a0ba89dd95e99775a26220d0cce198153ea6fc3f0b15731252313a",
+    "schedule.ndjson.gz": "5e8a08e4f081471e8958a4a3b23665ae37003f7b93859185dc6a058a12e86059",
+    "labels.ndjson.gz": "657ce1e9e6cb17334de518a7ee4609002b361e25803155cec601da8563fa1ec8",
+    "s79_prior_season_selection_context": "23633dddc8664f10b230b4619c38438ea5a9a2cbe92c187b4ec682f225a4e8d0"
+  },
+  "population": "2026 W5–12 original_preslate retrospective retained exact half-point statistical threshold groups. Preserve supported threshold directions even when quoted tradeable sides lack independent clocks. Provide a separate source-both-side sensitivity on the 3854 original groups with both reported source multipliers. Keep later_week_archive and venue settlement outside these comparisons.",
+  "forecast": "Reuse existing diagonal 50% own-player and 50% equal-game expected-workload-comparable defense empirical laws. Reconstruct exact rational tail masses from original prior-week donor blocks and verify support and masses against the frozen Section 78 component cube within 1e-11. Use all earlier, and equal player/defense lengths 4 through 17 on each original clock. Calendar widths require complete preceding league weeks and appearance/game widths require the requested actual observations on both axes. Existing 459 designs retain their original identity and grading. Independently replay original Section 79 prior-season selection aggregates for comparison.",
+  "selection": "Own direction from exact rational over probability relative to one half. Exactly one half abstains. Order by decreasing chosen-side fraction then ascending frozen original offer ID. Keep at most one athlete per list, one per weekly all-category or within-category list. Produce Over, Under and mixed prefixes at 1,2,3,4,5,6,10,12,20. Rank before reading labels.",
+  "comparisons": "Own and source-both panels for every supported diagonal window. Adjacent widths (4 through 17) and each width versus all on the same pregrade jointly supported offers in the same week under statistical-threshold and source-both masks. Both arms then independently choose direction and rank. Pairwise panels cover the union of eligible actual weeks for that matched comparison, preserving unfilled requested slots in weeks with joint support. Unavailable origin windows explicitly reported separately. Reuse the historical Section 79 reception carryover fixed comparison on its independently reported intersection. No selection or pooling across overlapping editions.",
+  "metrics": "Report per-side requested, filled, confirmed wins/losses, DNPs, unknowns, pushes, unfilled, decided accuracy, wins/requested, unresolved-outcome upper bound, eligibility, support, neutral abstentions, distinct selected athletes/games, scheduled/supported/graded weeks, wholly graded and all-hit lists. Count a completely graded list only when full and all six (or respective capacity) have numerical grades. True decisions only in ordinary accuracy. Unsupported slates categorized separately. A statistical DNP cannot supply a confirmed win. For matched first-six pooled all-category comparisons provide exploratory 95% paired whole-game and whole-week bootstrap intervals using original differences in win counts per scheduled slot and fixed denominator per sampled week. These intervals are descriptive and unadjusted. Do not make superiority claims, promote a history length, fit models or count these tests in the prospective four-hypothesis family."
+}

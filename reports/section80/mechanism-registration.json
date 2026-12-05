@@ -1,0 +1,19 @@
+{
+  "id": "s80-both-side-selection-attribution-v1",
+  "parent": "a67104ed9e2255f53c11bbab75c05901b0cd090b",
+  "qualification": "Secondary historical, 2026 W5–12 development-exposed. No model fitting, confirmation or causal attribution. Keep the intact original source edition, broad Section 79 comparisons, and pairwise Section 80 replay distinct.",
+  "inputs": {
+    "offers": "b453d06dc6f08b8fb0a747aa6c09b52ee3cc6415772a7127f987572975783a8d",
+    "history": "703076bde1a0ba89dd95e99775a26220d0cce198153ea6fc3f0b15731252313a",
+    "labels": "368e6f630500bc4877e2f18bd380a58cc91f0aa742755884ddc596217588f20d",
+    "native_input": "06dbf99a010471b7051c12652bb0fc4bb360728675dd48ff53934e8853c031b7",
+    "native_order": "2c3fb62a0fce4017d8795e119beeefda53e641571fdd7e049721256774cb506b",
+    "native_meta": "bcf52e80d90780a0410241526a21070cec5dbb3584e6f15f0f7b1a0d5fc28e97",
+    "earlier_donors": "5b77e437eaf6034a2dbc9fa3974440d330ef606cf608e6b2d802696006ee63e3"
+  },
+  "sample": "Only original pre-slate exact external offers and the locked Section 80 pair-specific producer-qualified joint-availability list orders. Both sides; weekly and pooled first six and Top 12. Comparisons raw-provider, half-classic and contracted-residual against the same paired Website reference. Preserve original Website historical source orders and grades W5–12 and W9–12 separately. Broad W6–12 Section 79 supplement retains the earlier scientific identity.",
+  "bridge": "For identical weekly candidate universes, side and capacity, subtract confirmed Website wins from challenger wins in two fixed steps. First change from Website native ranking to challenger ranking on the fixed Website-side eligible candidates. Then change to the full challenger policy. The second difference can include native tie/order conventions, deduplication, side and gate changes. Verify the components sum exactly and shared same-side identities cancel in each transition. Record entrant/leaver/shared outcomes, athlete and category composition, and whether cases are same athlete, side-contrary or gate changes when identifiable. Report unresolved exclusive-outcome bounds and leave-one-game/week win differences. This order-dependent attribution is descriptive.",
+  "margins": "Among decided exact source rows, s=+1 for Over and -1 for Under. Compute s*(raw-line), s*(half-raw), s*(issued_full-half), s*(actual-issued_full), and s*(actual-line). Store the original unmodified literal raw point; handle unavailable intermediate forecasts separately. Verify exact additive identity. Report signed projection errors and mean absolute errors on the identical matched terms. Native units per category and original positive category scale for all-category means. Retain signed raw/full preferences, unknown/DNP/push, unfilled and original order.",
+  "context": "Stratify by archived role, category, week and exact identity-matched later offensive snaps / earlier expected snaps (<0.50, 0.50–<0.80, >=0.80, zero, DNP, missing and conflicting distinct). For each offer compute earlier same-season category provider residual mean and mean absolute deviation about its own earlier mean from the Section 79 category player-game donor bank (one term per player/game/category, >=20 donors and >=4 games). Compare raw signed actual error to earlier category mean and distance-to-line to prior category variability; flag raw cushion above one such mean absolute deviation. Show exact support and unavailable evidence. No realized workload or target-week grade enters selection. Medical attribution is unavailable.",
+  "publication": "All public outputs aggregate. Candidate-level trace and restricted archive memberships remain owner-only. No payout or venue settlement claims."
+}
