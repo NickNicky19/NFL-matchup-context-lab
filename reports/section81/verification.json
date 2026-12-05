@@ -1,0 +1,180 @@
+{
+  "schema": "s81-verified-checkpoint/1",
+  "observed_utc": "2026-12-05T11:52:40.938566+00:00",
+  "implementation": "9583a843871c0f74f0303e7c6575b71dd546d466",
+  "pages": "355f17800957bdf206925eb783b3bff35194665f",
+  "source_site_tree": "d53366354b29b198fbde38915b9937fc2fe7ffef",
+  "deployment_receipt_sha256": "d42129039a220b9fc9300444ed6fe745c41809a20c7a07c9d7ea942aa0a093de",
+  "matrix_sha256": "6a7b5e388608f33c914027408a504eafc3918f3cb85377662a1ac95131e0939b",
+  "predecessor_requirements": 333,
+  "total_requirements": 345,
+  "local_tests": 738,
+  "local_test_log_sha256": "235d76bda9282832430bb870530bcdbf5afbd02ad985e6100f6a8ab57bee2435",
+  "tracked_publication": {
+    "files": 4899,
+    "packs": 35,
+    "board_revision": "d4b0aa80acc2bf6e18baae929434bf7d23f01707",
+    "sha256": "ceebfa06e14263176f8f1dec57f85dcf321e5db5c879c1d605498cc62efcbce7"
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "sqlite": "3.53.1"
+  },
+  "aggregate_sha256": {
+    "saved-results.json": "5c5a12eadd8c7928c7743f1895f35959f40bd2a3c1c732a10e3da51128adbc1e",
+    "saved-inventory.json": "92e1141e33035b20bd70a6b424b277298c70c765285d55bd3c4682fbe1329d74",
+    "saved-source-verification.json": "f1fcd9268b1bfbd4355d7be6039387eec043022201e8265082619afc65a7d0ed",
+    "information-inputs.json": "184bcf48c83c1cddeee55783ab3baab545b499e25215cab6e7273430d551ccd0",
+    "information-results.json": "284d2f3a38afd892d5bc95cbc5eb1152bdf1bd335b5f8a3162572274cf52fe00",
+    "fit-preflight.json": "5370155b2f2a5a9ae04f6793d871c5ee4a837f3cf1b73b0c356eab78e55a3d72",
+    "fit-authority.json": "7807ff2f5371e1237ec7560ed06cc4a6b280bc82c549815dcfcd283e2ab9a98b",
+    "personnel-clocks.json": "28b65cf3767d0dee9afe41303f627847031cf4700bfccda53feee6b6b0b2df4a",
+    "prior-recipient-replay.json": "e2c0a8e89a9d43057ad4c6e0e1f7456b6291664c42b668c5f618d2a9d499c0ca",
+    "forward-status.json": "1fbca018bb905940355284f90f5667ac35c0c1b6a6b5d9310b24e409af1f7051",
+    "qa-results.json": "0d191981054e04bb71f87a111fed5910a6c714e6a382f6d1ab099524edd1b799",
+    "qa-crosscheck.json": "7ad8dfb836904da73c9e3d804df39a2f713e35c967855f4cbb88a4209e4a20ba",
+    "qa-information.json": "ed145db92745b58a9925b17a81ee1e375af1eef06523046fbcfadbd29559f74e",
+    "requirements.json": "785b72f5f48717884baf83a654945e6de6485bc740c57b8272f5733ab76a0f7f"
+  },
+  "registrations": [
+    {
+      "commit": "a83ba222cde1c7d6441c790b212e64286a04e0a4",
+      "readback_utc": "2026-12-05T11:30:51.244764+00:00",
+      "readback_america_chicago": "2026-12-05T05:30:51.244764-06:00",
+      "evidence": "GitHub Contents and raw bytes reopened independently by Codex. Scientific recipient acceptance is separate.",
+      "files": [
+        {
+          "path": "reports/section81/owner-authorization.json",
+          "raw_url": "https://raw.githubusercontent.com/NickNicky19/NFL-matchup-context-lab/a83ba222cde1c7d6441c790b212e64286a04e0a4/reports/section81/owner-authorization.json",
+          "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/a83ba222cde1c7d6441c790b212e64286a04e0a4/reports/section81/owner-authorization.json",
+          "sha256": "a01bac3b253b304cd661c0179026da3928571eaade1b183617c1330779c5b232",
+          "git_blob": "66c68165fcad110e847990c3ff2fd0fc0e40d530",
+          "bytes": 1433
+        },
+        {
+          "path": "reports/section81/saved-registration.json",
+          "raw_url": "https://raw.githubusercontent.com/NickNicky19/NFL-matchup-context-lab/a83ba222cde1c7d6441c790b212e64286a04e0a4/reports/section81/saved-registration.json",
+          "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/a83ba222cde1c7d6441c790b212e64286a04e0a4/reports/section81/saved-registration.json",
+          "sha256": "50d055b5198a5205eb551d37f4ad6ceaffa979f0aab302ec1b07575a882f80c4",
+          "git_blob": "344926fd9b9f93a1a2d8c45b08e0bb7ff80ba9df",
+          "bytes": 6798
+        },
+        {
+          "path": "reports/section81/information-registration.json",
+          "raw_url": "https://raw.githubusercontent.com/NickNicky19/NFL-matchup-context-lab/a83ba222cde1c7d6441c790b212e64286a04e0a4/reports/section81/information-registration.json",
+          "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/a83ba222cde1c7d6441c790b212e64286a04e0a4/reports/section81/information-registration.json",
+          "sha256": "a09156c2c3c35b2e4a23e1df53493708f21dc5a1fefd35efcc58393a0de0963b",
+          "git_blob": "abab76b590a530a7fa01bab3a28a2cea79d2971d",
+          "bytes": 8514
+        }
+      ]
+    },
+    {
+      "commit": "37b6602fc6e70af668d7dcd47cda3f84486ffd6b",
+      "readback_utc": "2026-12-05T11:31:22.239166+00:00",
+      "readback_america_chicago": "2026-12-05T05:31:22.239166-06:00",
+      "evidence": "GitHub Contents and raw bytes reopened independently by Codex. Scientific recipient acceptance is separate.",
+      "files": [
+        {
+          "path": "reports/section81/saved-direct-registration.json",
+          "raw_url": "https://raw.githubusercontent.com/NickNicky19/NFL-matchup-context-lab/37b6602fc6e70af668d7dcd47cda3f84486ffd6b/reports/section81/saved-direct-registration.json",
+          "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/37b6602fc6e70af668d7dcd47cda3f84486ffd6b/reports/section81/saved-direct-registration.json",
+          "sha256": "a57c8bb064f37441a3bd3ca39070cc5a814eb27b57093d8059ae239b213f5598",
+          "git_blob": "43bbaea55b11df658b557d244fdc41d0ecb0ccd7",
+          "bytes": 2154
+        },
+        {
+          "path": "reports/section81/qa-protocol.json",
+          "raw_url": "https://raw.githubusercontent.com/NickNicky19/NFL-matchup-context-lab/37b6602fc6e70af668d7dcd47cda3f84486ffd6b/reports/section81/qa-protocol.json",
+          "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/37b6602fc6e70af668d7dcd47cda3f84486ffd6b/reports/section81/qa-protocol.json",
+          "sha256": "539ee87cd378f166437c2b133c203c59e8b00fec3c15182065dabf9dd501b06f",
+          "git_blob": "3792997fc5eb473e313c8ddc96f552273a8b243e",
+          "bytes": 2230
+        }
+      ]
+    }
+  ],
+  "owner_resupplied_section80_attachments": {
+    "checked_utc": "2026-12-05T11:44:44.611163+00:00",
+    "files": [
+      {
+        "canonical_name": "NFL_LAB_SECTION80_RECIPIENT_REPLAY.json",
+        "bytes": 4946,
+        "sha256": "31b7946cbd0638f657b6bbe02a1bb39327cce68803d5b0eb433b7e100585203e"
+      },
+      {
+        "canonical_name": "NFL_LAB_SECTION80_RECIPIENT_REPLAY_EVIDENCE.zip",
+        "bytes": 53746,
+        "sha256": "492592e27a7bdd8100b115c9ac7d1efd4a9168ce1434ea6efc69f6d4c8df0977"
+      }
+    ],
+    "scope": "Subsequent owner-supplied attachments compared byte-for-byte with the earlier independently retrieved Section 80 receipt and evidence archive."
+  },
+  "writer": {
+    "id": 47515905309,
+    "event": "push",
+    "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47515905309"
+  },
+  "writer_verifier": {
+    "association": "Filtered workflow_run/verify-refresh.yml by main, exact writer head and creation after upstream initiation. This was the only follower returned at that revision.",
+    "checked_at": "2026-12-05T11:46:47.813573+00:00",
+    "eligibility": "The verify-refresh job runs for successful schedule and manual refresh writers. The matching follower of this push was skipped.",
+    "verification_artifacts": [],
+    "verifier": {
+      "conclusion": "skipped",
+      "created_at": "2026-12-05T11:46:33Z",
+      "event": "workflow_run",
+      "head_sha": "9583a843871c0f74f0303e7c6575b71dd546d466",
+      "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47516178888",
+      "id": 47516178888,
+      "name": "Verify completed refresh",
+      "path": ".github/workflows/verify-refresh.yml",
+      "run_attempt": 1,
+      "run_started_at": "2026-12-05T11:46:33Z",
+      "status": "completed",
+      "updated_at": "2026-12-05T11:46:34Z"
+    },
+    "verifier_jobs": [
+      {
+        "completed_at": "2026-12-05T11:46:33Z",
+        "conclusion": "skipped",
+        "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47516178888/job/145662151269",
+        "id": 145662151269,
+        "name": "verify",
+        "started_at": "2026-12-05T11:46:41Z",
+        "status": "completed",
+        "steps": []
+      }
+    ],
+    "writer": {
+      "conclusion": "success",
+      "created_at": "2026-12-05T11:43:18Z",
+      "event": "push",
+      "head_sha": "9583a843871c0f74f0303e7c6575b71dd546d466",
+      "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47515905309",
+      "id": 47515905309,
+      "name": "Research refresh and Pages",
+      "path": ".github/workflows/research.yml",
+      "run_attempt": 1,
+      "run_started_at": "2026-12-05T11:43:18Z",
+      "status": "completed",
+      "updated_at": "2026-12-05T11:46:30Z"
+    }
+  },
+  "served_files": {
+    "bytes": 540118161,
+    "datasets": 242,
+    "expected": 4899,
+    "ledger_sha256": "60d1f261a5b135129cc43f8dea56a509925815d99d75316884e2024be472443b",
+    "manifest_count": 35,
+    "partitions": 4842,
+    "verified": 4899
+  },
+  "section81": {
+    "rows": 29946,
+    "partitions": 56,
+    "tables": 12
+  },
+  "scope": "Producer calculations, source comparison and live release verification. Section 80 recipient replay is separate. Section 81 supplied-code recipient replay and future predictive validation are open."
+}
