@@ -1,0 +1,94 @@
+{
+  "id": "s81-same-board-qb-volume-spread-v1",
+  "parent": "be9fe69b170a3295e63f1890d75a8af311e6cb3e",
+  "status": "Fixed empirical development diagnostic. Zero fitted parameters, zero fits, no prospective issuance.",
+  "hypothesis": "At identical player projection, role, earlier donor bank, horizon and line, residual spread might change with upcoming projected quarterback attempts relative to earlier forecasts for that offense. Receptions primary, receiving yards secondary applicability. No workload multiplier on the mean.",
+  "information": "Extract literal positive pass_att from QB proj on the same original preslate board. For each event/offense choose one QB with uniquely greatest projected attempts, withhold ties. This is projected volume of that QB, not official team attempts or an independently collected lineup. Reference = median of the two or more prior available team-game leading-QB projections from same season archived W5\u201312 boards, each counted once. Ratio=target/reference. Team/event, revision, issued/commit clocks and same game kickoff must verify. Median includes successive starting QBs under actual team identity; count QB identity changes separately. Detail current QB/receiver injury and historical provider/source update clocks as coverage diagnostics only. No future workload or status enters forecast. No alternate thresholds.",
+  "law": "Use original s79-local-residual-half-v1 strictly earlier category donor bank, same role/snap/magnitude local sample, same 16-observation prior and pseudocounts, same 1/2 contraction. Current raw point is unchanged. Let m=(sum local errors+16*mean(category errors))/(n_local+16) as in S79. For each local and category donor use adjusted error m+sqrt(ratio)*(error-m). Compare against exact gap=offered half line minus raw forecast using sign-aware rational squared comparisons. Equality gets half credit. Both prior and local histories transform around the SAME center. Finite discrete donor center raw+m is preserved. Original smoothing, direction thresholds, and positive-use grading are retained. Ratio=1 must replay the saved law exactly for every supported case. Fall back exactly to saved law if volume or prior volume unavailable. If saved law absent, both abstain. Estimate no distribution parameters and do not fit a slope.",
+  "eligibility": "Separate same-origin original W5\u201312 rec and rec_yd offers, 1,951 and 1,908 before support. Historical source Git commit and board issuance must precede target kickoff. Exact original quote/update clocks not authenticated. Keep all 3,859 source terms for statistical sensitivity, and display pre-existing native 75 strict and 2,639 statistical source-mask intersections separately. Distinct from authentic venue settlement. Use only original positive-offensive-appearance decisive grade for proper scores, retain numerical known, DNP, missing, and unconfirmed-use separately; preserve original statistical class when scoring selected slots. Never derive probability from points.",
+  "measurements": "One score per binary offer, complementary p(Under)=1-p(Over); verify monotonicity in threshold on same player/game/forecast. Compute Brier, natural log loss, mean probability minus observed, reliability deciles, tied AUC. Compute point MAE, RMSE, bias unchanged. Show full-fallback and supported feature subsets; ratio unchanged, changed QB, missing prior and unavailable clocks distinct. Confirm Brier paired candidate minus unchanged with whole-game and whole-week block bootstrap, 10,000 replicates, fixed seed 8104 and 95% two-sided percentiles (one primary reception contrast). Secondary category/scope/side screens descriptive only. Report cohort games, athletes, weeks. Controls neutral, earlier category prevalence, saved law, plus Website and raw where they define points/selection.",
+  "selection": "First-six main capacity, O/U/mixed separately. Fixed-side pool = original full Website point sign versus exact threshold for each currently law-supported eligible term, ties abstain. Rank as probability of that side, keeping contrary preferences. Mixed fixed pool keeps same Website sign and scores p(that side). Complete policy chooses own direction from p(Over) vs 1/2; tie abstains. Exact Fraction descending, case identity ascending ties, one athlete per list. Pure order-only and complete selection separately on each eligible mask and category, six requested for each W5\u201312, including unsupported rows (eight historical weeks). No cross-category summing. Report first-six shared / replaced, unfilled/DNP/unknown/push, wins/slot, decided accuracy, all-hit fully graded lists, identity/order commitments and game/week intervals. No price/venue or joint probability.",
+  "admission": "Development only. Do not select new recipes from exposed scores. An additional fit is not required to answer this narrow expected-volume/spread question. Withhold future issue pending genuinely common source and separately qualified registration. No automatic promotion.",
+  "pins": {
+    "offers": "b453d06dc6f08b8fb0a747aa6c09b52ee3cc6415772a7127f987572975783a8d",
+    "forecasts": "229282e73b2a7452bf310da055ae2a28d4d9b3975857975088674079b17ca42e",
+    "donors": "5b77e437eaf6034a2dbc9fa3974440d330ef606cf608e6b2d802696006ee63e3",
+    "grades": "368e6f630500bc4877e2f18bd380a58cc91f0aa742755884ddc596217588f20d",
+    "strict": "cb2191a35288801cb169f35e93ee8b5f5a09ca250b8267150b572f82ea2bb051",
+    "statistical": "c8d4fc16e1c0f698b4c51e0828ef0166094d42ec404e35da6424bc695bef0f7f"
+  },
+  "board_locks": [
+    {
+      "week": 5,
+      "revision": "50c3852cf39ea8334893535d3b1568a85bf6990b",
+      "sha256": "c493015a72c804fde8dfd9bd52922588dfebcc439ee944dde034f30d0eb98e08",
+      "blob": "a9fbd72f27d71f1041abd6aad2ecf54633332a25",
+      "issued_at": "2026-10-06T19:05:35Z",
+      "source_commit_at": "2026-10-06T19:05:41Z",
+      "cutoff": "2026-10-08T23:45:00Z"
+    },
+    {
+      "week": 6,
+      "revision": "5a0d664e40dfce8626a581b3371ccd8d43e92cb4",
+      "sha256": "17e5dca0b067aad98ebe11ae7075347c06604bde3183d1fe5a99832d8cf3da8a",
+      "blob": "bfe31bab0f2a5689143624893c11f6b9bbd5b8ba",
+      "issued_at": "2026-10-15T23:44:07Z",
+      "source_commit_at": "2026-10-15T23:44:16Z",
+      "cutoff": "2026-10-15T23:45:00.000Z"
+    },
+    {
+      "week": 7,
+      "revision": "a57b529862a6ea84b57eae77758cf3a95714a3b9",
+      "sha256": "85c648c87526cab765205ed307f6964c775c273cb1271b90eb1db51455580527",
+      "blob": "4fca69746a485cbc6ad6001c58bac462fde9cc3c",
+      "issued_at": "2026-10-22T17:55:26Z",
+      "source_commit_at": "2026-10-22T17:55:34Z",
+      "cutoff": "2026-10-22T23:45:00.000Z"
+    },
+    {
+      "week": 8,
+      "revision": "911a81a31f822de58e0f9c04ded070f8c9752670",
+      "sha256": "12638b545ade73e91d2a6312731491e61c8225949546afb39eba71d5d908ae40",
+      "blob": "262e25024ae91d0586c3a2787c26397685e55172",
+      "issued_at": "2026-10-29T18:55:33Z",
+      "source_commit_at": "2026-10-29T18:55:43Z",
+      "cutoff": "2026-10-29T23:45:00.000Z"
+    },
+    {
+      "week": 9,
+      "revision": "a478db86e2702d9fa632a23bfaf9c575a67ea902",
+      "sha256": "6f24faded73f29e72a98f8eb13c419f7b79d76be2420cf075c14e0ba5ac1b5a5",
+      "blob": "4832dd1b999041759a085115532204c65e245715",
+      "issued_at": "2026-11-06T00:38:07Z",
+      "source_commit_at": "2026-11-06T00:38:13Z",
+      "cutoff": "2026-11-06T00:45:00.000Z"
+    },
+    {
+      "week": 10,
+      "revision": "b2dcc88604ccf925a2f0a144ffb8f3d57018fb3f",
+      "sha256": "d37acb08cd3a65158440816997f0f696edb3b6f83d68d8ec89d936808e1aea2a",
+      "blob": "3107a59631d932ba4bb55b77969948cf394717b2",
+      "issued_at": "2026-11-13T00:22:16Z",
+      "source_commit_at": "2026-11-13T00:22:25Z",
+      "cutoff": "2026-11-13T00:45:00.000Z"
+    },
+    {
+      "week": 11,
+      "revision": "04257ea7c21f59db6bb47d39b59f6ce72d60d77c",
+      "sha256": "2d96d44223014a8911f49e9069c42b56fb6e919b19848a62c8100233aca6a700",
+      "blob": "0597b90918f503c3807f4384c333c688dc9ff722",
+      "issued_at": "2026-11-19T22:05:09Z",
+      "source_commit_at": "2026-11-19T22:05:20Z",
+      "cutoff": "2026-11-20T00:45:00.000Z"
+    },
+    {
+      "week": 12,
+      "revision": "6815eaa3e3b57eacc4833f43a5710c7bc09d49a5",
+      "sha256": "2e2a0b478d9b9bf6a108765f5cb03b280ccf9caf396735a0439ee8b8a49e72bc",
+      "blob": "1620a68e8c8827eec33d3e237874fe672ec25529",
+      "issued_at": "2026-11-25T23:02:15Z",
+      "source_commit_at": "2026-11-25T23:02:24Z",
+      "cutoff": "2026-11-26T00:30:00.000Z"
+    }
+  ]
+}
