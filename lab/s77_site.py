@@ -2,8 +2,9 @@
 
 from collections import defaultdict
 from hashlib import sha1, sha256
-from io import BytesIO
+from io import BytesIO, TextIOWrapper
 import argparse
+import csv
 import gzip
 import json
 import math
@@ -169,6 +170,8 @@ def source(readme, name, *, section="section77"):
     return (
         (json.loads(line) for line in gzip.GzipFile(fileobj=BytesIO(raw)))
         if name.endswith(".ndjson.gz")
+        else csv.DictReader(TextIOWrapper(gzip.GzipFile(fileobj=BytesIO(raw)), encoding="utf-8"))
+        if name.endswith(".csv.gz")
         else json.loads(raw),
         {
             "name": name,

@@ -6,6 +6,7 @@ from collections import Counter, defaultdict
 import gzip
 from datetime import datetime, timedelta, timezone
 import re
+import subprocess
 from functools import lru_cache
 import hashlib
 import json
@@ -54,6 +55,16 @@ SEQUENCE_POINTER = "releases/ranking-supplement/sequence-w13-grades/current.json
 SHA256 = re.compile(r"[0-9a-f]{64}")
 PERIOD_ISSUE = "6ef26a1b8748a183bf5cf932958b868f1f57d1370da881904957a591cb65be0b"
 PERIOD_PUBLIC = "ecf614f2a0a3a4523a85c818fede5426cd956768441f9646dbf023c26a4f158a"
+
+
+# These three Git objects predate content-addressed Section 77 runner observations.
+# They report capsule availability only. No forecast, grade or future commit is exempt.
+LEGACY_RUNNER_STATUS = "releases/section77/forward-grades/runner/availability.json"
+LEGACY_RUNNER_VERSIONS = {
+    "f98194fe42541a20c2d1f7f558ad57a8470f1c5d": ("A", "8ef8dc7b1f44d270dd0d7481eb0ad5d41b25c239"),
+    "180f3fee847f7da2aa0b1437a8c108af72e86633": ("M", "880941f17e96555a397ec08ebd5c9bec95b4cbf7"),
+    "a67104ed9e2255f53c11bbab75c05901b0cd090b": ("M", "7b78e9a37e0bd2518745425d1bb8a70d8e146c28"),
+}
 
 
 def canonical(value):
@@ -444,12 +455,23 @@ def pointer_path(name):
 
 def release_file_evidence(root, changes):
     pointers = {key: first for key, first in changes.items() if pointer_path(key)}
-    result = dict(immutable_release_files=len(changes) - len(pointers))
+    legacy = LEGACY_RUNNER_STATUS in changes
+    result = dict(immutable_release_files=len(changes) - len(pointers) - int(legacy))
+    if legacy:
+        result["legacy_runner_availability"] = {
+            "path": LEGACY_RUNNER_STATUS,
+            "current_blob": sources.git_blob((root / LEGACY_RUNNER_STATUS).read_bytes()),
+            "versions": {
+                commit: blob for commit, (_, blob) in LEGACY_RUNNER_VERSIONS.items()
+                if subprocess.run(["git", "-C", str(root), "merge-base", "--is-ancestor", commit, "HEAD"],
+                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
+            },
+        }
     if pointers:
         members = {
             key: dict(first_git_commit=first, sha256=sha((root / key).read_bytes()))
             for key, first in sorted(changes.items())
-            if key not in pointers
+            if key not in pointers and key != LEGACY_RUNNER_STATUS
         }
         result.update(
             immutable_release_members=members,
@@ -493,11 +515,21 @@ def first_changes(root):
             commit = sources.immutable_revision(line)
             continue
         change, name = line.split("\t", 1)
-        if pointer_path(name):
+        if name == LEGACY_RUNNER_STATUS:
+            recorded = LEGACY_RUNNER_VERSIONS.get(commit)
+            require(recorded and change == recorded[0] and
+                    git(root, "rev-parse", commit + ":" + name).decode().strip() == recorded[1],
+                    "Unrecognized historical Section 77 runner availability record")
+        elif pointer_path(name):
             require(change in ("A", "M"), "Release pointer was deleted, moved or replaced: " + name)
             pointers[name].append((commit, change))
         else:
             require(change == "A" and name not in result, "Release history was amended or deleted: " + name)
+        runner = "releases/section77/forward-grades/runner/observations/"
+        if name.startswith(runner):
+            body = (root / name).read_bytes()
+            require(name == runner + sha(body) + ".json",
+                    "Runner availability receipt path does not match its bytes")
         if name.startswith("releases/outcomes/"):
             require(
                 re.fullmatch(r"releases/outcomes/\d{4}/w\d{2}/[0-9a-f]{64}\.json", name),

@@ -273,6 +273,40 @@ def check_selection_research(page, url, screenshot=None):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
 
 
+def check_balanced_selection(page, url, screenshot=None):
+    page.goto(url+'#/leaderboard?dataset=balanced_policy')
+    frame = page.get_by_role('group', name='Over and Under wins per requested slot')
+    expect(frame).to_be_visible()
+    over = frame.locator('section').filter(has=page.get_by_role('heading', name='Overs', exact=True))
+    under = frame.locator('section').filter(has=page.get_by_role('heading', name='Unders', exact=True))
+    expect(over).to_contain_text('9 / 48 slots won')
+    expect(over).to_contain_text('12 / 48 slots won')
+    expect(under).to_contain_text('7 / 48 slots won')
+    expect(under).to_contain_text('6 / 48 slots won')
+    if screenshot:
+        page.screenshot(path=screenshot)
+    set_filter(page,'scope','ranking-only')
+    expect(over).to_contain_text('9 / 48 slots won')
+    expect(over).not_to_contain_text('12 / 48 slots won')
+    set_filter(page,'side','under')
+    set_filter(page,'arm','challenger')
+    selected_records(page,1)
+    with page.expect_download() as dl:
+        page.get_by_role('button',name='Export results').click()
+    export=json.loads(Path(dl.value.path()).read_text())
+    row,=export['records']
+    assert (row['side'],row['scope'],row['mask'],row['wins'],row['requested']) == (
+        'under','ranking-only','Qualified side terms',7,48)
+    assert all(len(p['sha256'])==64 for p in export['partitions'])
+    page.locator('[data-period=week]').select_option('10')
+    expect(page.locator('#table-wrap tbody')).to_contain_text('W10')
+    page.get_by_role('link',name='Paired first-six comparisons',exact=True).click()
+    expect(page.locator('#table-wrap tbody')).to_contain_text('Statistical sensitivity')
+    page.get_by_role('link',name='Balanced prospective confirmation',exact=True).click()
+    expect(page.locator('#table-wrap tbody tr').first).to_be_visible()
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
+
 def check_extended_windows(page, url, screenshot=None):
     page.goto(url+'#/history-length?dataset=history_interactions')
     matrix=page.get_by_role('region',name='Window comparison matrix')
@@ -611,6 +645,7 @@ def run(args):
         check_audit_diagrams(page,url)
         check_scientific_leaderboard(page,url)
         check_selection_research(page,url,args.screenshots/'selection-desktop.png' if args.screenshots else None)
+        check_balanced_selection(page,url,args.screenshots/'balanced-desktop.png' if args.screenshots else None)
         check_history_length(page,url,args.screenshots/'windows-desktop.png' if args.screenshots else None)
         check_extended_windows(page,url,args.screenshots/'extended-history-desktop.png' if args.screenshots else None)
         check_sequence_rankings(page,url,args.screenshots/'rankings-desktop.png' if args.screenshots else None)
@@ -641,6 +676,7 @@ def run(args):
                 check_audit_diagrams(page,url)
                 check_scientific_leaderboard(page,url)
                 check_selection_research(page,url,args.screenshots/'selection-mobile.png' if args.screenshots else None)
+                check_balanced_selection(page,url,args.screenshots/'balanced-mobile.png' if args.screenshots else None)
                 check_history_length(page,url,args.screenshots/'windows-mobile.png' if args.screenshots else None)
                 check_extended_windows(page,url,args.screenshots/'extended-history-mobile.png' if args.screenshots else None)
                 check_sequence_rankings(page,url,args.screenshots/'rankings-mobile.png' if args.screenshots else None)

@@ -278,3 +278,9 @@ dialog::backdrop{background:#10242e99}
 .matrix-scroll th{background:#f3f7f5;color:#264c4a;font-weight:600}
 .matrix-scroll th:first-child{position:sticky;left:0;text-align:left;background:#eaf2ee}
 .matrix-scroll a{display:block;color:#176475;text-underline-offset:.14rem}
+
+.balanced-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin:16px 0}
+.balanced-summary section{padding:14px;border:1px solid var(--line,#d5dce1);border-radius:6px}
+.balanced-summary h3{margin:0 0 8px}.balanced-summary ul{padding:0;margin:0;list-style:none}
+.balanced-summary li{display:grid;grid-template-columns:1fr auto;gap:3px 8px;padding:6px 0}
+.balanced-summary small{grid-column:1/-1}.balanced-summary strong{overflow-wrap:anywhere}

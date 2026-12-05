@@ -1,0 +1,138 @@
+{
+  "schema": "s80-append-only-requirements/1",
+  "prior_requirements": 321,
+  "owner_prior_complete_sha256": "b50603ec16f705585ffe0e50809455ecad2ca2b3d773654a645f5e0de0da9356",
+  "total_requirements": 333,
+  "section80": [
+    {
+      "id": "80.1",
+      "status": "PARTIAL",
+      "requirement": "Preserve S79 and register independently witnessed prospective Overs and Unders",
+      "evidence": [
+        "reports/section80/registration.json",
+        "reports/section80/registration-readback.json",
+        "reports/section80/forward-current.json"
+      ],
+      "limitation": "The four hypotheses and immutable first receipt exist. The active source is W13. There is no W14-or-later pregame packet."
+    },
+    {
+      "id": "80.2",
+      "status": "PASS",
+      "requirement": "Compare fixed-side rankings separately from complete direction-and-selection policies",
+      "evidence": [
+        "reports/section80/policy-registration.json",
+        "reports/section80/policy-panels.json",
+        "reports/section80/mechanism-results.json"
+      ],
+      "limitation": "Matched pre-direction source panels, side-aligned unfavorable margins, disagreement counts, private orders, gates and weekly reported capacity."
+    },
+    {
+      "id": "80.3",
+      "status": "PASS",
+      "requirement": "Freeze four primary complete-policy contrasts with the endpoint and family correction",
+      "evidence": [
+        "reports/section80/registration.json",
+        "reports/section80/policy-primary.json",
+        "reports/section80/forward-confirmation.json"
+      ],
+      "limitation": "Historical analogues are reported separately. The family is registered before its first eligible issue. Prospective performance belongs to 80.9."
+    },
+    {
+      "id": "80.4",
+      "status": "PARTIAL",
+      "requirement": "Compare eligible fixed controls on Over, Under and mixed lists at nine capacities",
+      "evidence": [
+        "reports/section80/policy-panels.json",
+        "reports/section80/policy-probability.json",
+        "reports/section80/fit-review.json"
+      ],
+      "limitation": "Saved laws require exact source and horizon matches. Authenticated native A/B and C v2 forecasts on the entire study board remain unavailable."
+    },
+    {
+      "id": "80.5",
+      "status": "PASS",
+      "requirement": "Decompose both sides by adjustment, direction, rank, membership, workload and support",
+      "evidence": [
+        "reports/section80/mechanism-results.json",
+        "reports/section80/mechanism-findings.md",
+        "reports/section80/policy-statistical/policy-primary.json"
+      ],
+      "limitation": "Original orders and matched historical changes reproduced. Attribution describes observed differences. Causal effects of injuries and future performance remain unestablished."
+    },
+    {
+      "id": "80.6",
+      "status": "PARTIAL",
+      "requirement": "Publish source, slot, outcome and uncertainty denominators across twelve categories",
+      "evidence": [
+        "reports/section80/policy-panels.json",
+        "reports/section80/policy-weekly.csv.gz",
+        "reports/section80/policy-primary.json"
+      ],
+      "limitation": "Ten statistical categories have calculations. Anytime TD lacks a qualified ordinary two-sided contract. Exact chart-PPR lacks a compatible original offer and complete scoring contract on this board."
+    },
+    {
+      "id": "80.7",
+      "status": "PARTIAL",
+      "requirement": "Continue registered matched history comparisons with separately identified clocks",
+      "evidence": [
+        "reports/section80/history-registration.json",
+        "reports/section80/history-summary.json",
+        "reports/section80/history-matched.ndjson.gz"
+      ],
+      "limitation": "Calendar, appearance and game histories have explicit target-week coverage. Longer 12\u201317-week arms have no completed eligible 2026 target week through W12. Future continuation requires authentic inputs."
+    },
+    {
+      "id": "80.8",
+      "status": "PASS",
+      "requirement": "Keep probability, selection and joint-list evaluation distinct",
+      "evidence": [
+        "reports/section80/probability-results.json",
+        "reports/section80/policy-primary.json",
+        "reports/section80/mechanism-results.json"
+      ],
+      "limitation": "Binary complements verified once per offer. All-hit lists and dependence measured. Statistical outcomes only."
+    },
+    {
+      "id": "80.9",
+      "status": "PARTIAL",
+      "requirement": "Apply registration and familywise uncertainty to prospective admission",
+      "evidence": [
+        "reports/section80/registration.json",
+        "reports/section80/forward-confirmation.json"
+      ],
+      "limitation": "Gates and single look are implemented. No witnessed eligible Section 80 week, 0/48 requested slots per side to date."
+    },
+    {
+      "id": "80.10",
+      "status": "PARTIAL",
+      "requirement": "Compare the reception-calibration proposal to existing C assets and require disposition",
+      "evidence": [
+        "reports/section80/fit-review.json"
+      ],
+      "limitation": "Nine public methodology files rechecked. No subsequent C-owned acknowledgement of equivalence or nonduplication. Zero fits authorized or executed."
+    },
+    {
+      "id": "80.11",
+      "status": "PASS",
+      "requirement": "Publish a balanced, filterable aggregate view and distinguish acceptance scope",
+      "evidence": [
+        "reports/section80/verification.json",
+        "reports/section80/registration-readback.json",
+        "reports/section80/qa-protocol.json"
+      ],
+      "limitation": "Release checks concern the specified publication and calculations. Recipient scientific replay and prospective validation retain independent identities."
+    },
+    {
+      "id": "80.12",
+      "status": "PARTIAL",
+      "requirement": "Deliver an auditable implementation, scientific checkpoint and private replay",
+      "evidence": [
+        "reports/section80/verification.json",
+        "reports/section80/README.md",
+        "reports/section80/registration-readback.json"
+      ],
+      "limitation": "Local replay and delivery have separate receipts. Independent recipient scientific replay and future admission remain open."
+    }
+  ],
+  "prior_overlay": []
+}

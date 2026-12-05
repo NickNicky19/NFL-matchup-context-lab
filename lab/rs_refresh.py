@@ -209,9 +209,7 @@ def update_grades(root, data, assets, revision, clock):
             grade["included_finals_in_source"] = sorted(
                 set(data["events"]) & set(s77_grade.binding()["games"])
             )
-            put(s77_out / "runner" / "availability.json", grade)
-        else:
-            (s77_out / "runner" / "availability.json").unlink(missing_ok=True)
+            persist_runner_observation(s77_out, grade)
         if withheld:
             rel = Path("releases/sequence-grade-exclusions") / (revision + ".json")
             sources.immutable_write(
@@ -221,6 +219,12 @@ def update_grades(root, data, assets, revision, clock):
                 ),
             )
         safe_repo_update([(staging / rel, root / rel) for rel in stores], staging)
+
+
+def persist_runner_observation(out, observation):
+    body = rs_source.canonical(observation)
+    key = hashlib.sha256(body).hexdigest()
+    sources.immutable_write(out / "runner" / "observations" / (key + ".json"), body)
 
 
 def materialize(old_index, parent, dest):

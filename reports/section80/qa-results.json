@@ -1,0 +1,210 @@
+{
+  "attribution": {
+    "verified_both_side_attribution_bridges": 72
+  },
+  "history": {
+    "exact_mass_records": 69162,
+    "independently_regraded_w12_10_vs_11": {
+      "10-mixed": {
+        "all_hit": 0,
+        "filled": 6,
+        "fully_graded": 1,
+        "losses": 3,
+        "unfilled": 0,
+        "wins": 3
+      },
+      "10-over": {
+        "all_hit": 0,
+        "filled": 6,
+        "fully_graded": 0,
+        "losses": 2,
+        "unfilled": 0,
+        "unknown": 1,
+        "wins": 3
+      },
+      "10-under": {
+        "all_hit": 0,
+        "filled": 6,
+        "fully_graded": 1,
+        "losses": 3,
+        "unfilled": 0,
+        "wins": 3
+      },
+      "11-mixed": {
+        "all_hit": 0,
+        "filled": 6,
+        "fully_graded": 1,
+        "losses": 2,
+        "unfilled": 0,
+        "wins": 4
+      },
+      "11-over": {
+        "all_hit": 0,
+        "filled": 6,
+        "fully_graded": 0,
+        "losses": 1,
+        "unfilled": 0,
+        "unknown": 1,
+        "wins": 4
+      },
+      "11-under": {
+        "all_hit": 0,
+        "filled": 6,
+        "fully_graded": 1,
+        "losses": 2,
+        "unfilled": 0,
+        "wins": 4
+      }
+    },
+    "verified_own_weekly_capacity_rows": 58266
+  },
+  "primary_orders": {
+    "complete-policy": 1248,
+    "fixed_pool_abstaining_preferences": 10,
+    "fixed_pool_opposing_preferences": 5,
+    "paired_universes": 16,
+    "ranking-only": 1248,
+    "reconstructed_source_top12_lists": 16,
+    "selected_slots_across_prefixes_20": 1336,
+    "source_eligible": 75,
+    "weeks": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "protocol_sha256": "66d4908671b52294ba4781e130e495be11b6cd6ecb21041d3d6281608d2ef1a2",
+  "schema": "section80-codex-independent-reference/1",
+  "scope": "Historical source, fixed-side and own-policy rank and grading checks performed by Codex. Private recipient scientific replay and prospective validation require distinct receipts.",
+  "statistical_only_orders": {
+    "complete-policy": 1248,
+    "fixed_pool_abstaining_preferences": 492,
+    "fixed_pool_opposing_preferences": 270,
+    "paired_universes": 16,
+    "ranking-only": 1248,
+    "reconstructed_source_top12_lists": 16,
+    "selected_slots_across_prefixes_20": 23746,
+    "source_eligible": 2639,
+    "weeks": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "statistical_only_paired_statistics": [
+    {
+      "comparison": "contracted-residual",
+      "games": 52,
+      "net_confirmed_wins": 3,
+      "paired_unknown_bounds": [
+        3,
+        3
+      ],
+      "requested": 48,
+      "side": "over"
+    },
+    {
+      "comparison": "contracted-residual",
+      "games": 51,
+      "net_confirmed_wins": -4,
+      "paired_unknown_bounds": [
+        -5,
+        -4
+      ],
+      "requested": 48,
+      "side": "under"
+    },
+    {
+      "comparison": "raw-provider",
+      "games": 53,
+      "net_confirmed_wins": 3,
+      "paired_unknown_bounds": [
+        3,
+        6
+      ],
+      "requested": 48,
+      "side": "over"
+    },
+    {
+      "comparison": "raw-provider",
+      "games": 53,
+      "net_confirmed_wins": -3,
+      "paired_unknown_bounds": [
+        -3,
+        -3
+      ],
+      "requested": 48,
+      "side": "under"
+    }
+  ],
+  "statistical_only_term_grades": {
+    "checked_source_terms": 2639,
+    "dnp": 15,
+    "known_statistic_offensive_use_unconfirmed": 30,
+    "over": 1231,
+    "under": 1365,
+    "unknown": 28
+  },
+  "strict_paired_statistics": [
+    {
+      "comparison": "contracted-residual",
+      "games": 23,
+      "net_confirmed_wins": 0,
+      "paired_unknown_bounds": [
+        0,
+        2
+      ],
+      "requested": 48,
+      "side": "over"
+    },
+    {
+      "comparison": "contracted-residual",
+      "games": 16,
+      "net_confirmed_wins": 4,
+      "paired_unknown_bounds": [
+        4,
+        5
+      ],
+      "requested": 48,
+      "side": "under"
+    },
+    {
+      "comparison": "raw-provider",
+      "games": 22,
+      "net_confirmed_wins": 3,
+      "paired_unknown_bounds": [
+        3,
+        4
+      ],
+      "requested": 48,
+      "side": "over"
+    },
+    {
+      "comparison": "raw-provider",
+      "games": 12,
+      "net_confirmed_wins": -1,
+      "paired_unknown_bounds": [
+        -2,
+        -1
+      ],
+      "requested": 48,
+      "side": "under"
+    }
+  ],
+  "strict_term_grades": {
+    "checked_source_terms": 75,
+    "over": 33,
+    "under": 35,
+    "unknown": 7
+  }
+}

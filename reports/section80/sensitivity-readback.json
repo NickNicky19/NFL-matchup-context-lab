@@ -1,0 +1,16 @@
+{
+  "commit": "1750796218139c1a9cda370761015d7bcd484a15",
+  "readback_utc": "2026-12-05T03:15:32.553750+00:00",
+  "readback_america_chicago": "2026-12-04T21:15:32.553750-06:00",
+  "evidence": "GitHub Contents and raw bytes reopened independently by Codex. Scientific recipient acceptance is separate.",
+  "files": [
+    {
+      "path": "reports/section80/policy-statistical-sensitivity-registration.json",
+      "raw_url": "https://raw.githubusercontent.com/NickNicky19/NFL-matchup-context-lab/1750796218139c1a9cda370761015d7bcd484a15/reports/section80/policy-statistical-sensitivity-registration.json",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/1750796218139c1a9cda370761015d7bcd484a15/reports/section80/policy-statistical-sensitivity-registration.json",
+      "sha256": "2c532e0e5fb73f2f6092f099c97ad299866535fa309d1e645ec3c707d7823d30",
+      "git_blob": "6b8eb261b02af33fc9f909c9c3a6d617c948d090",
+      "bytes": 2070
+    }
+  ]
+}

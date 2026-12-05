@@ -60,6 +60,16 @@ STATISTICAL_PROJECTIONS = {
         '2fc3bf34df0d8c9c5d46c51c47db58cde5974deaf5747bc4481af6ff64554ecc',
     ROOT/'reports/section78/mixtures-ranked.ndjson.gz':
         '7c0ad7665d3bb5dd525b5f457b371d2cd367162d36a7817dd4caa5dc09409f3a',
+    ROOT/'reports/section80/history-matched.ndjson.gz':
+        'd920c7dab3275a4ccf3f750a6cbb7f49c530b9a361ec5ef6ecf9a19d9306b8fd',
+    ROOT/'reports/section80/history-panels.ndjson.gz':
+        '47ecb8ee2a39e614bf4af229279fb66465356440c403aed5dcd8c5f73829186e',
+    ROOT/'reports/section80/history-weekly.ndjson.gz':
+        'e16ac4a9524d92aad67d83e9624e49f1656141ba610872cebcb1dd9d7417d282',
+    ROOT/'reports/section80/policy-statistical/policy-weekly.csv.gz':
+        '1a69693954f968caf95a1fcca323d8379904cda9c0cc09ba74da87b3c9e90127',
+    ROOT/'reports/section80/policy-weekly.csv.gz':
+        '089a2631af41a2a9dd5354d3622a92fa323f19ab03d1e091287306519c0248d4',
     ROOT/'reports/section79/selection-capacity.ndjson.gz':
         '25eed65264961110610f0f717c746113f9799a48a70db3a5fb144a7f631ccc90',
     ROOT/'reports/section78/mixtures-reliability.ndjson.gz':
