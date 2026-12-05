@@ -1,0 +1,47 @@
+{
+  "id": "s80-historical-balanced-selection-v1",
+  "parent": "s80-balanced-first-six-confirmation-v1",
+  "scope": "Development-exposed 2026 W5–12 retrospective exact half-point statistical outcomes. Pair-specific matched native source-qualified boards, fixed before opening this study’s grades. Earlier archives may lack independent original offer clocks.",
+  "inputs": {
+    "offers": "b453d06dc6f08b8fb0a747aa6c09b52ee3cc6415772a7127f987572975783a8d",
+    "inputs": "06dbf99a010471b7051c12652bb0fc4bb360728675dd48ff53934e8853c031b7",
+    "meta": "bcf52e80d90780a0410241526a21070cec5dbb3584e6f15f0f7b1a0d5fc28e97",
+    "candidates": "b9b0eca16e3be77c92df643691de62a122163929004cdb3411371c9cffd2b289",
+    "residual": "229282e73b2a7452bf310da055ae2a28d4d9b3975857975088674079b17ca42e",
+    "mixtures": "e938f34eef4c144c09efa208d3a08ab6db03ec7477be95254c5c3a94570e6f77",
+    "exact": "8de7f9688cdb3a3347e881a49bcc36a6c892d4b7d9cf442b4f824239c8d92c83",
+    "grades": "368e6f630500bc4877e2f18bd380a58cc91f0aa742755884ddc596217588f20d"
+  },
+  "comparisons": [
+    "raw-provider",
+    "contracted-residual",
+    "half-classic",
+    "local-residual",
+    "player-only",
+    "defense-only",
+    "player75",
+    "player50",
+    "player25",
+    "league",
+    "earlier-prevalence",
+    "receptions-current",
+    "receptions-prior",
+    "session-C-raw-calibrated",
+    "session-C-full-calibrated",
+    "support-aware",
+    "always-over",
+    "always-under",
+    "random-side-order"
+  ],
+  "universe": "Original preslate, primary native DK/Sleeper full-game term, both contemporaneous multiplier fields attested by Section 78 price-free source membership, half-point threshold. Require native player-status, two games, snap-share >=.5, position PPR floor, min line, source raw-to-line ratio 0.4–2.5, available full point and jointly supported challenger before any side determination. Replay intact original native Top12 both sides each week before intersection. No late substitutions.",
+  "scopes": {
+    "complete-policy": "Each arm chooses its own side on this shared source/forecast universe. Website, literal raw, half Classic and support-aware alternate point use the same category-specific lean threshold and minimum absolute signed scaled gap .35 and source historical comparator. Probability laws choose their own side of 1/2 with exact ties abstaining. In mixed lists retain the independently chosen direction.",
+    "ranking-only": "Freeze all eligible native full-Website side candidates before one-athlete-per-list compression. Every challenger ranks every jointly supported fixed-side candidate, including disagreement and own-policy abstention. Side-aligned exact rational signed scaled margin (Over positive, Under negative) for points and exact P(requested side) for probabilistic arms. Mixed preserves Website side per offer."
+  },
+  "ordering": "Native Website and raw/half/supported point rotations in complete-policy walk archived producer rows, comparing new unrounded binary scaled gap magnitude to athlete’s two-decimal stored incumbent. Then stable decreasing absolute two-decimal scores. All other orders compare exact primary score descending; each tied score block runs the native full-gap comparator in frozen source order and lists then deduplicate by stable athlete identity. Mixed extensions apply the same per-athlete consolidation across both sides. Random control sorts descending SHA256(s80-random-side-order-v1/ + ASCII case_id) with low bit selecting its complete-policy side, 0 Over. Always-Over/Under issue only that side and use the same frozen order. Fixed-side controls use it to randomize ordering within each fixed pool.",
+  "contraction": "Use saved S79 local or exact affine .25+.5*local. Same direction and rank. Probability quality remains a separate once-per-case objective.",
+  "controls": "Section 78 exact fixed player/defense mixtures 100/75/50/25/0 percent; league, prior category prevalence; current and prior-one-season controls restricted to receptions; saved C 0_cal and 1_cal subject to case identity/horizon; support-aware partial-identified point from S79. Unauthenticated A/B unavailable. Always-Over/Under and hash control. Frozen published native original orders remain separately identified. Neutral .50 is probability control and abstains on directions.",
+  "panels": "Ten supported category-specific scopes plus unsupported anytime TD and chart-PPR. Publish all-category separately. Requested capacities 1,2,3,4,5,6,10,12,20 by both sides and mixed, weekly and across W5–12. Missing pair support is distinct from arm abstention or unfilled slots. Report shared-source, matched-support and side-pool counts. Statistical DNP or unknown never counts a confirmed win. Do not conflate with venue settlement.",
+  "inference": "Historical descriptive estimates only. Four prospective primary analogues complete-policy raw/residual versus Website first six Over and Under. 20000 paired bootstrap replicates seed 8001, both week and game. 98.75% percentile intervals. Sample complete clusters with replacement and normalize by original 6 x weekly slates. Game domain = distinct contributed selected games across the two arms, including their zero contributions. Count common identical same-side unresolved selections once and cancel in paired unknown bounds. Include secondary six-endpoint family intervals. All other screens secondary; no admission test.",
+  "immutable": "Preserve earlier registrations, original L1 identity, all dated history and outcome-edition clocks. No fit, venue result, prospective claim, or production policy change."
+}

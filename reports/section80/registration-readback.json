@@ -1,0 +1,48 @@
+{
+  "commit": "01a4e0dd5a838d546c16f40b3b85c9296505cdba",
+  "readback_utc": "2026-12-05T03:12:34.086371+00:00",
+  "readback_america_chicago": "2026-12-04T21:12:34.086371-06:00",
+  "evidence": "GitHub Contents and raw bytes reopened independently by Codex. Scientific recipient acceptance is separate.",
+  "files": [
+    {
+      "path": "reports/section80/registration.json",
+      "raw_url": "https://raw.githubusercontent.com/NickNicky19/NFL-matchup-context-lab/01a4e0dd5a838d546c16f40b3b85c9296505cdba/reports/section80/registration.json",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/01a4e0dd5a838d546c16f40b3b85c9296505cdba/reports/section80/registration.json",
+      "sha256": "8949fd5cb5e60aaab9adc6e0ae7705167d32d80bfef153a9553b29de19a3d41e",
+      "git_blob": "7f82f38db170b8c84b70effa45a251cb7c951aec",
+      "bytes": 8373
+    },
+    {
+      "path": "reports/section80/history-registration.json",
+      "raw_url": "https://raw.githubusercontent.com/NickNicky19/NFL-matchup-context-lab/01a4e0dd5a838d546c16f40b3b85c9296505cdba/reports/section80/history-registration.json",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/01a4e0dd5a838d546c16f40b3b85c9296505cdba/reports/section80/history-registration.json",
+      "sha256": "6b668b2a37dfae94ea077630bd75e6262cf738fe8a2c868ad00da391e9796d79",
+      "git_blob": "c46eba0d7a6c03594a2b214d3b996d45acf1ed00",
+      "bytes": 4140
+    },
+    {
+      "path": "reports/section80/mechanism-registration.json",
+      "raw_url": "https://raw.githubusercontent.com/NickNicky19/NFL-matchup-context-lab/01a4e0dd5a838d546c16f40b3b85c9296505cdba/reports/section80/mechanism-registration.json",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/01a4e0dd5a838d546c16f40b3b85c9296505cdba/reports/section80/mechanism-registration.json",
+      "sha256": "ee4758fff6b380109912a47c9023666d0d35e859d7fe11e2e6354dd4a3a9729f",
+      "git_blob": "f31be2ad28a5311310d62c810e738d17813e6341",
+      "bytes": 3743
+    },
+    {
+      "path": "reports/section80/probability-registration.json",
+      "raw_url": "https://raw.githubusercontent.com/NickNicky19/NFL-matchup-context-lab/01a4e0dd5a838d546c16f40b3b85c9296505cdba/reports/section80/probability-registration.json",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/01a4e0dd5a838d546c16f40b3b85c9296505cdba/reports/section80/probability-registration.json",
+      "sha256": "84ebd7a06b55f4e5369402fed40045cb58f6304aa18038c5f523b6a04bafc20d",
+      "git_blob": "da0d8403c986b87c5ac434453659933fadcf792c",
+      "bytes": 1739
+    },
+    {
+      "path": "reports/section80/qa-protocol.json",
+      "raw_url": "https://raw.githubusercontent.com/NickNicky19/NFL-matchup-context-lab/01a4e0dd5a838d546c16f40b3b85c9296505cdba/reports/section80/qa-protocol.json",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/01a4e0dd5a838d546c16f40b3b85c9296505cdba/reports/section80/qa-protocol.json",
+      "sha256": "66d4908671b52294ba4781e130e495be11b6cd6ecb21041d3d6281608d2ef1a2",
+      "git_blob": "cafa4b727465fcfab434719077135ebdbd677aea",
+      "bytes": 2251
+    }
+  ]
+}
