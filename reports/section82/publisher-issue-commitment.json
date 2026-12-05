@@ -1,0 +1,29 @@
+{
+  "athletes": 1,
+  "attribution": "Data by PrizePicks API",
+  "attribution_url": "https://prizepicksapi.com/?ref=attribution",
+  "first_kickoff": "2026-12-06T18:00:00+00:00",
+  "games": 1,
+  "issued_utc": "2026-12-05T21:15:43.208717+00:00",
+  "model_target_forecasts": 10,
+  "observed_source": "Independent publisher public NFL athlete pages",
+  "private_bytes": 5403,
+  "private_issue_sha256": "eb6923dfa280a45674b8bb48e8da3be178a9cd4dd07f87111fe7af462756982f",
+  "registered_sha256": "4148b83cf84b219427a3798129ce0db65335edf9e65df4fd569e826012d883ee",
+  "registration": "s82-w13-displayed-threshold-statistical-shadow-v1",
+  "season": 2026,
+  "source_observed_utc": [
+    "2026-12-05T21:08:18.778780+00:00",
+    "2026-12-05T21:08:18.847174+00:00"
+  ],
+  "source_projection_sha256": "da9f0d1a916dd75a614e94694d56f13b54830c59d98f2212842d98e2a0725644",
+  "source_sha256": [
+    "f86695c7066062d70c333bbef08577b0577190b9b2c9b014654fa9675ec21e87",
+    "fa9f88243ff3b7fdebf4cf97c11e627e7a7d78db5677365e5c309ffbd21ce375"
+  ],
+  "statistical_targets": 3,
+  "status": "Pregame statistical forecasts at displayed thresholds. Native period, selectable sides and venue settlement are unresolved. No Section 79/80 slots.",
+  "venue_selection_slots": 0,
+  "venue_settlements": 0,
+  "week": 13
+}
