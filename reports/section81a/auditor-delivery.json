@@ -1,0 +1,15 @@
+{
+  "schema": "nfl-lab-private-handoff-readback/1",
+  "observed_utc": "2026-12-05T12:30:49.072236+00:00",
+  "destination": "Audit GitHub Website Progress in the NFL github project",
+  "channel": "Owner-designated private ChatGPT conversation",
+  "files": {
+    "NFL_LAB_SECTION81_COMPLETE_HANDOFF.zip": "c2fa95fe61b6aa852c2572fbc6fa91d3876bbfabaf996bbd9dbc67694de8260d",
+    "NFL_LAB_SECTION81_OWNER_20261205.zip": "7d6ee1a3e439629557f398842d6d7025501b0c9ad73b6d4e4009813e53f01aee",
+    "NFL_LAB_SECTION81A_OWNER_20261205.zip": "995860200e31479bf02bc56d44e04cf199968f16d90e27b206c74c5c020ab9d2"
+  },
+  "bytes": 224592658,
+  "source_verification": "590f20bf1d58819ce51075c9a3bdb51715c9c9c1",
+  "receipt_scope": "The recipient replied \u201cSection 81 & Addendum A \u2014 Independent intake receipt\u201d and \u201cPASS \u2014 All three archive hashes match.\u201d It reported opening the actual 224,592,658-byte transfer file, computing its SHA-256 and streaming both inner ZIPs to compute their hashes. This receipt records those three byte-level checks.",
+  "external_replay": "An external full scientific replay requires a separate recipient-produced receipt."
+}
