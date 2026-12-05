@@ -1,0 +1,501 @@
+{
+  "input_sha256": {
+    "local_laws_gzip": "229282e73b2a7452bf310da055ae2a28d4d9b3975857975088674079b17ca42e",
+    "reception_grade_gzip": "368e6f630500bc4877e2f18bd380a58cc91f0aa742755884ddc596217588f20d",
+    "ridge_canonical_labels": "88005d8399a93a0bd66bd0f4b5e26c838ef8a0a212efed4146be7c895c6a73e0",
+    "ridge_canonical_predictors": "53b7fdae6a06115b3d63457cfe23a335c357e4b871caeaf3282c7b2f6e8fba43"
+  },
+  "procedure": "Four frozen inputs verified, duplicate and split checks, training-only design/weight checks and unchanged control scoring. No optimizer, coefficient calculation or fitted candidate inference.",
+  "proposal_sha256": {
+    "reception_calibration": "1e369e1cd3bc3cd163cefcc7b6fd5fd382f08256bb109f13e6752e3b5b166659",
+    "ridge": "7f9fdc27030a941216230d619a683204fde47cf811668ae6d22947a96627b9e5"
+  },
+  "reception_calibration": {
+    "diagnostic": {
+      "abstentions_without_local_law": 2,
+      "all_offer_grade_states": {
+        "known statistical outcome; offensive use unconfirmed": 4,
+        "qualified offensive appearance": 271,
+        "statistical DNP": 2,
+        "unresolved": 7
+      },
+      "athlete_game_weight_units": 141,
+      "distinct_games": 15,
+      "distinct_player_game_thresholds": 150,
+      "distinct_players": 141,
+      "distinct_weeks": [
+        9
+      ],
+      "earliest_offer_week": 9,
+      "latest_offer_week": 9,
+      "matched_saved_controls": {
+        "earlier-category-prevalence": {
+          "auc": 0.5,
+          "bias_over": 0.033646343926125845,
+          "binary_over_brier": 0.24865049260316618,
+          "cases": 271,
+          "log_loss": 0.6904473155412376,
+          "multiclass_sum_no_push_brier": 0.49730098520633237
+        },
+        "neutral-050": {
+          "auc": 0.5,
+          "bias_over": 0.04981549815498155,
+          "binary_over_brier": 0.25,
+          "cases": 271,
+          "log_loss": 0.6931471805599453,
+          "multiclass_sum_no_push_brier": 0.5
+        },
+        "s79-local-residual-half-v1": {
+          "auc": 0.5180988007481571,
+          "bias_over": 0.04823909382628542,
+          "binary_over_brier": 0.2501726148903199,
+          "cases": 271,
+          "log_loss": 0.6934561921036235,
+          "multiclass_sum_no_push_brier": 0.5003452297806398
+        },
+        "s79-local-residual-v1": {
+          "auc": 0.5180988007481571,
+          "bias_over": 0.046662689497589296,
+          "binary_over_brier": 0.2571049771434143,
+          "cases": 271,
+          "log_loss": 0.7081067616906753,
+          "multiclass_sum_no_push_brier": 0.5142099542868286
+        }
+      },
+      "original_offers": 284,
+      "positive_use_decisive": 271,
+      "qualified_predictions": 282
+    },
+    "historical_replication": {
+      "abstentions_without_local_law": 0,
+      "all_offer_grade_states": {
+        "known statistical outcome; offensive use unconfirmed": 8,
+        "qualified offensive appearance": 823,
+        "statistical DNP": 6,
+        "unresolved": 20
+      },
+      "athlete_game_weight_units": 417,
+      "distinct_games": 41,
+      "distinct_player_game_thresholds": 441,
+      "distinct_players": 207,
+      "distinct_weeks": [
+        10,
+        11,
+        12
+      ],
+      "earliest_offer_week": 10,
+      "latest_offer_week": 12,
+      "matched_saved_controls": {
+        "earlier-category-prevalence": {
+          "auc": 0.49513798348544114,
+          "bias_over": 0.040806542454119646,
+          "binary_over_brier": 0.24639628039026132,
+          "cases": 823,
+          "log_loss": 0.6859307361965912,
+          "multiclass_sum_no_push_brier": 0.49279256078052264
+        },
+        "neutral-050": {
+          "auc": 0.5,
+          "bias_over": 0.07351154313487242,
+          "binary_over_brier": 0.25,
+          "cases": 823,
+          "log_loss": 0.6931471805599453,
+          "multiclass_sum_no_push_brier": 0.5
+        },
+        "s79-local-residual-half-v1": {
+          "auc": 0.5775327152445796,
+          "bias_over": 0.06099180231219443,
+          "binary_over_brier": 0.24462008476326305,
+          "cases": 823,
+          "log_loss": 0.6823911436302124,
+          "multiclass_sum_no_push_brier": 0.4892401695265261
+        },
+        "s79-local-residual-v1": {
+          "auc": 0.5775327152445796,
+          "bias_over": 0.04847206148951644,
+          "binary_over_brier": 0.24654418717888973,
+          "cases": 823,
+          "log_loss": 0.6879800132602677,
+          "multiclass_sum_no_push_brier": 0.49308837435777947
+        }
+      },
+      "original_offers": 857,
+      "positive_use_decisive": 823,
+      "qualified_predictions": 857
+    },
+    "train": {
+      "abstentions_without_local_law": 75,
+      "all_offer_grade_states": {
+        "known statistical outcome; offensive use unconfirmed": 9,
+        "qualified offensive appearance": 783,
+        "unresolved": 18
+      },
+      "athlete_game_weight_units": 360,
+      "distinct_games": 42,
+      "distinct_player_game_thresholds": 375,
+      "distinct_players": 190,
+      "distinct_weeks": [
+        6,
+        7,
+        8
+      ],
+      "earliest_offer_week": 5,
+      "latest_offer_week": 8,
+      "matched_saved_controls": {
+        "earlier-category-prevalence": {
+          "auc": 0.5080941074897475,
+          "bias_over": 0.02569121012278349,
+          "binary_over_brier": 0.2504328507084488,
+          "cases": 708,
+          "log_loss": 0.6940132587151302,
+          "multiclass_sum_no_push_brier": 0.5008657014168976
+        },
+        "neutral-050": {
+          "auc": 0.5,
+          "bias_over": 0.0211864406779661,
+          "binary_over_brier": 0.25,
+          "cases": 708,
+          "log_loss": 0.6931471805599453,
+          "multiclass_sum_no_push_brier": 0.5
+        },
+        "s79-local-residual-half-v1": {
+          "auc": 0.5924087264471465,
+          "bias_over": 0.014037584388652106,
+          "binary_over_brier": 0.2436065592834965,
+          "cases": 708,
+          "log_loss": 0.6803137294201298,
+          "multiclass_sum_no_push_brier": 0.487213118566993
+        },
+        "s79-local-residual-v1": {
+          "auc": 0.5924087264471465,
+          "bias_over": 0.0068887280993381065,
+          "binary_over_brier": 0.24426081069725616,
+          "cases": 708,
+          "log_loss": 0.682331090802648,
+          "multiclass_sum_no_push_brier": 0.48852162139451233
+        }
+      },
+      "original_offers": 810,
+      "positive_use_decisive": 708,
+      "qualified_predictions": 735
+    }
+  },
+  "ridge": {
+    "diagnostic": {
+      "dnp": 27,
+      "eligible": 345,
+      "full_fallback_controls": {
+        "equal_game": {
+          "bias": -0.6420655737704919,
+          "mae": 14.633803278688525,
+          "raw_fallbacks": 54,
+          "rmse": 22.830235567456892,
+          "rows": 305
+        },
+        "full": {
+          "bias": -0.8725245901639345,
+          "mae": 14.909311475409837,
+          "raw_fallbacks": 0,
+          "rmse": 22.79910232630324,
+          "rows": 305
+        },
+        "half": {
+          "bias": -0.7130163934426229,
+          "mae": 14.647704918032787,
+          "raw_fallbacks": 0,
+          "rmse": 22.592791226624392,
+          "rows": 305
+        },
+        "median": {
+          "bias": -0.5412131147540985,
+          "mae": 14.566327868852458,
+          "raw_fallbacks": 137,
+          "rmse": 22.609139940574014,
+          "rows": 305
+        },
+        "none": {
+          "bias": -0.5537377049180329,
+          "mae": 14.474655737704916,
+          "raw_fallbacks": 0,
+          "rmse": 22.53442241927873,
+          "rows": 305
+        },
+        "tactical": {
+          "bias": -0.45534426229508196,
+          "mae": 14.60360655737705,
+          "raw_fallbacks": 135,
+          "rmse": 22.536808565719078,
+          "rows": 305
+        }
+      },
+      "joint_known": 168,
+      "jointly_supported": 179,
+      "known_numeric": 305,
+      "matched_athletes": 168,
+      "matched_games": 15,
+      "source_clock_present": 0,
+      "supported_controls": {
+        "equal_game": {
+          "bias": -0.28083333333333343,
+          "mae": 20.615238095238094,
+          "raw_fallbacks": 0,
+          "rmse": 27.937162696376483,
+          "rows": 168
+        },
+        "full": {
+          "bias": -0.7791071428571428,
+          "mae": 21.01029761904762,
+          "raw_fallbacks": 0,
+          "rmse": 27.94455238034947,
+          "rows": 168
+        },
+        "half": {
+          "bias": -0.44267857142857137,
+          "mae": 20.58529761904762,
+          "raw_fallbacks": 0,
+          "rmse": 27.629632050787517,
+          "rows": 168
+        },
+        "median": {
+          "bias": -0.08351190476190497,
+          "mae": 20.486964285714286,
+          "raw_fallbacks": 0,
+          "rmse": 27.62853805182157,
+          "rows": 168
+        },
+        "none": {
+          "bias": -0.10625000000000011,
+          "mae": 20.320535714285715,
+          "raw_fallbacks": 0,
+          "rmse": 27.517494186599254,
+          "rows": 168
+        },
+        "tactical": {
+          "bias": 0.07922619047619057,
+          "mae": 20.561488095238094,
+          "raw_fallbacks": 0,
+          "rmse": 27.52270100904585,
+          "rows": 168
+        }
+      },
+      "unknown": 13,
+      "weeks": [
+        9
+      ]
+    },
+    "historical_replication": {
+      "dnp": 75,
+      "eligible": 1042,
+      "full_fallback_controls": {
+        "equal_game": {
+          "bias": -0.6461399787910923,
+          "mae": 14.559416755037116,
+          "raw_fallbacks": 172,
+          "rmse": 22.425948638181964,
+          "rows": 943
+        },
+        "full": {
+          "bias": -0.7614103923647932,
+          "mae": 14.773987274655356,
+          "raw_fallbacks": 0,
+          "rmse": 22.880180402461967,
+          "rows": 943
+        },
+        "half": {
+          "bias": -0.7183881230116649,
+          "mae": 14.571707317073171,
+          "raw_fallbacks": 0,
+          "rmse": 22.511196007880084,
+          "rows": 943
+        },
+        "median": {
+          "bias": -0.6490562036055143,
+          "mae": 14.461484623541887,
+          "raw_fallbacks": 399,
+          "rmse": 22.30367697431886,
+          "rows": 943
+        },
+        "none": {
+          "bias": -0.6758218451749735,
+          "mae": 14.425641569459172,
+          "raw_fallbacks": 0,
+          "rmse": 22.265947003671492,
+          "rows": 943
+        },
+        "tactical": {
+          "bias": -0.5620784729586425,
+          "mae": 14.452810180275716,
+          "raw_fallbacks": 392,
+          "rmse": 22.30110473322735,
+          "rows": 943
+        }
+      },
+      "joint_known": 544,
+      "jointly_supported": 579,
+      "known_numeric": 943,
+      "matched_athletes": 227,
+      "matched_games": 43,
+      "source_clock_present": 0,
+      "supported_controls": {
+        "equal_game": {
+          "bias": -0.29237132352941186,
+          "mae": 20.139503676470586,
+          "raw_fallbacks": 0,
+          "rmse": 27.707509510456887,
+          "rows": 544
+        },
+        "full": {
+          "bias": -0.6259007352941176,
+          "mae": 20.48049632352941,
+          "raw_fallbacks": 0,
+          "rmse": 28.371356953878884,
+          "rows": 544
+        },
+        "half": {
+          "bias": -0.46722426470588235,
+          "mae": 20.151783088235295,
+          "raw_fallbacks": 0,
+          "rmse": 27.853582754156548,
+          "rows": 544
+        },
+        "median": {
+          "bias": -0.2628492647058823,
+          "mae": 19.96825367647059,
+          "raw_fallbacks": 0,
+          "rmse": 27.55287479996683,
+          "rows": 544
+        },
+        "none": {
+          "bias": -0.3092463235294117,
+          "mae": 19.906121323529412,
+          "raw_fallbacks": 0,
+          "rmse": 27.499925671690995,
+          "rows": 544
+        },
+        "tactical": {
+          "bias": -0.11582720588235294,
+          "mae": 19.9459375,
+          "raw_fallbacks": 0,
+          "rmse": 27.544199049650448,
+          "rows": 544
+        }
+      },
+      "unknown": 24,
+      "weeks": [
+        10,
+        11,
+        12
+      ]
+    },
+    "train": {
+      "dnp": 77,
+      "eligible": 963,
+      "full_fallback_controls": {
+        "equal_game": {
+          "bias": -1.149679633867277,
+          "mae": 14.988672768878718,
+          "raw_fallbacks": 235,
+          "rmse": 22.821439907481754,
+          "rows": 874
+        },
+        "full": {
+          "bias": -1.416842105263158,
+          "mae": 14.9437528604119,
+          "raw_fallbacks": 0,
+          "rmse": 22.80111302434031,
+          "rows": 874
+        },
+        "half": {
+          "bias": -1.2307093821510298,
+          "mae": 14.887437070938216,
+          "raw_fallbacks": 0,
+          "rmse": 22.669670496323924,
+          "rows": 874
+        },
+        "median": {
+          "bias": -1.0401716247139587,
+          "mae": 14.95078947368421,
+          "raw_fallbacks": 461,
+          "rmse": 22.74474889230288,
+          "rows": 874
+        },
+        "none": {
+          "bias": -1.0446910755148742,
+          "mae": 14.872311212814646,
+          "raw_fallbacks": 0,
+          "rmse": 22.67669168478044,
+          "rows": 874
+        },
+        "tactical": {
+          "bias": -1.0019221967963385,
+          "mae": 14.932448512585811,
+          "raw_fallbacks": 428,
+          "rmse": 22.715076350139732,
+          "rows": 874
+        }
+      },
+      "joint_known": 413,
+      "jointly_supported": 436,
+      "known_numeric": 874,
+      "matched_athletes": 194,
+      "matched_games": 42,
+      "source_clock_present": 0,
+      "supported_controls": {
+        "equal_game": {
+          "bias": -1.476222760290557,
+          "mae": 22.210266343825666,
+          "raw_fallbacks": 0,
+          "rmse": 29.772913897316904,
+          "rows": 413
+        },
+        "full": {
+          "bias": -2.222663438256659,
+          "mae": 21.92121065375303,
+          "raw_fallbacks": 0,
+          "rmse": 29.581712980440177,
+          "rows": 413
+        },
+        "half": {
+          "bias": -1.7493462469733656,
+          "mae": 21.909782082324455,
+          "raw_fallbacks": 0,
+          "rmse": 29.464604439394325,
+          "rows": 413
+        },
+        "median": {
+          "bias": -1.2662711864406777,
+          "mae": 22.127820823244555,
+          "raw_fallbacks": 0,
+          "rmse": 29.654417458759866,
+          "rows": 413
+        },
+        "none": {
+          "bias": -1.2758353510895883,
+          "mae": 21.96174334140436,
+          "raw_fallbacks": 0,
+          "rmse": 29.543911177285445,
+          "rows": 413
+        },
+        "tactical": {
+          "bias": -1.1741646489104114,
+          "mae": 22.104479418886196,
+          "raw_fallbacks": 0,
+          "rmse": 29.60762291003056,
+          "rows": 413
+        }
+      },
+      "training_design": {
+        "design_rank": 2,
+        "rows": 413,
+        "training_rms_sha256": "9e72a8573967df5d5019b0a1802544c572fb0f11b663da3e680de71595f83cd2"
+      },
+      "unknown": 12,
+      "weeks": [
+        6,
+        7,
+        8
+      ]
+    }
+  },
+  "schema": "s81-original-fit-input-readiness/1"
+}

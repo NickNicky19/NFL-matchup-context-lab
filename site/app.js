@@ -1,3 +1,4 @@
+import {incrementalColumns, incrementalFilters} from './incremental-research.js';
 import {balancedColumns, balancedLinks, balancedFilters, sideResults} from './balanced-selection.js';
 import {pickColumns, pickLinks, pickPrimary, capacityChart} from './selection-research.js';
 import {activeHistoryPack} from './history-grid.js';
@@ -12,9 +13,9 @@ import {
 const $ = selector => document.querySelector(selector);
 const page = $('#page');
 const size = 30;
-const fields = ['season','week','position','category','team','opponent','player','event','model','context_type','status','side','arm','strength','cohort','period','book','group','capacity','source_dataset','view','stage_name','objective','origin','mask','window','minimum_probability','threshold','scope','support_status','clock',...windowFields];
+const fields = ['season','week','position','category','team','opponent','player','event','model','context_type','status','side','arm','strength','cohort','period','book','group','capacity','source_dataset','view','stage_name','objective','origin','mask','window','minimum_probability','threshold','scope','support_status','clock','frame','feature_group','policy',...windowFields];
 const commonFields = ['position','category','team'];
-const labels = {...windowLabels,scope:'Study comparison',support_status:'Forecast support',clock:'History unit',threshold:'Minimum receiving yards',player_id:'Player ID', status:'Qualification', event:'Event', model:'Model version', context_type:'Context type',group:'Tendency group',capacity:'Selection capacity',source_dataset:'Source dataset',stage_name:'Scientific stage',origin:'Forecast origin',mask:'Eligibility and comparison',view:'Grade edition',minimum_probability:'Minimum probability',window:'Evaluation window'};
+const labels = {...windowLabels,frame:"Offer population",policy:"Support and fallback",feature_group:"Information group",scope:'Study comparison',support_status:'Forecast support',clock:'History unit',threshold:'Minimum receiving yards',player_id:'Player ID', status:'Qualification', event:'Event', model:'Model version', context_type:'Context type',group:'Tendency group',capacity:'Selection capacity',source_dataset:'Source dataset',stage_name:'Scientific stage',origin:'Forecast origin',mask:'Eligibility and comparison',view:'Grade edition',minimum_probability:'Minimum probability',window:'Evaluation window'};
 const plural = {threshold:'thresholds',position:'positions', category:'categories', team:'teams', opponent:'opponents', player:'players', event:'events', model:'models', context_type:'context types', status:'statuses', season:'seasons', week:'weeks', side:'sides',arm:'arms',strength:'strengths',cohort:'cohorts',period:'periods',book:'books',group:'groups',capacity:'capacities',source_dataset:'source datasets',view:'grade editions',stage_name:'scientific stages',objective:'objectives',origin:'forecast origins',mask:'eligibility rules',window:'evaluation windows',minimum_probability:'thresholds'};
 const repo = 'https://github.com/NickNicky19/NFL-matchup-context-lab';
 let seq = 0;
@@ -30,9 +31,14 @@ const categoryNames = {
   rush_rec_yds:'Rushing + receiving yards', anytime_td:'Anytime touchdown', fpts:'Fantasy points',
 };
 function display(key,value) {
+  if (view?.ds.pack==='section81' && key==='frame') {
+    return ({strict:'Both offer sides evidenced',broad:'Broader statistical board',
+             'native-strict-both':'Native both-side terms','native-broader-statistical':'Native broader statistical terms',
+             'all-original-statistical':'All original statistical terms'})[value] || words(value);
+  }
   if (view?.ds.pack==='section79' && key==='mask' && value==='source-multipliers') return 'Common offers with both source-side multipliers';
   if (view?.ds.id==='pick_confidence' && ['gap','game_low','game_high','week_low','week_high'].includes(key) && typeof value==='number') return nf.format(100*value)+' pp';
-  if (view?.ds.pack==='section80' && ['correct_per_slot','accuracy','forecast_coverage','outcome_coverage','qualified_per_requested','possible_correct_per_slot','mean_confidence','observed','observed_over','mean_p_over','challenger_final_coverage','website_final_coverage'].includes(key) && typeof value==='number') return new Intl.NumberFormat('en-US',{style:'percent',maximumFractionDigits:1}).format(value);
+  if (['section80','section81'].includes(view?.ds.pack) && ['correct_per_slot','accuracy','forecast_coverage','outcome_coverage','qualified_per_requested','possible_correct_per_slot','mean_confidence','observed','observed_over','mean_p_over','challenger_final_coverage','website_final_coverage'].includes(key) && typeof value==='number') return new Intl.NumberFormat('en-US',{style:'percent',maximumFractionDigits:1}).format(value);
   if (view?.ds.pack==='section79' && ['accuracy','mean_confidence','coverage','wins_per_slot','observed_over','mean_p_over'].includes(key) && typeof value==='number') return new Intl.NumberFormat('en-US',{style:'percent',maximumFractionDigits:1}).format(value);
   if (key==='season' && Number.isInteger(value)) return String(value);
   if (activeHistoryPack(view?.ds.pack) && ['coverage','observed_hit'].includes(key) && typeof value==='number') return new Intl.NumberFormat('en-US',{style:'percent',maximumFractionDigits:1}).format(value);
@@ -304,7 +310,7 @@ function seasonEdition(ds,season) {
 function releaseStamp(ds,season) {
   const m=manifests.get(ds.pack);
   if (!m) return '';
-  const name={section80:'Balanced Over and Under research',section79:'Section 79 selection and forecast-error research',section78:'Extended player and defensive history comparisons',section77:'Registered historical window comparisons',sequence_rankings:'Credited final-game sequences',period_rankings:'Credited quarter and half rankings',ranking_updates:'Official rank-source checks',audit5_leader:'Objective-specific research comparisons',research:'Producer board',studies:'Pinned research study',reviewed:'Pinned reviewed evidence',
+  const name={section81:'Incremental predictive information',section80:'Balanced Over and Under research',section79:'Section 79 selection and forecast-error research',section78:'Extended player and defensive history comparisons',section77:'Registered historical window comparisons',sequence_rankings:'Credited final-game sequences',period_rankings:'Credited quarter and half rankings',ranking_updates:'Official rank-source checks',audit5_leader:'Objective-specific research comparisons',research:'Producer board',studies:'Pinned research study',reviewed:'Pinned reviewed evidence',
     monitoring:'Issued-board monitoring',environment:'Pinned environmental research',laws:'Pinned probability study',
     stability:'Exposed week-block sensitivity',weather_live:'Operational weather',
     tactical:'Fixed defensive and play-by-play research edition',selections:'Prospective Lab-observed selection origin',probability_audit:'Development-exposed probability replay',
@@ -335,7 +341,7 @@ async function explorer(name,params,token) {
   if (active && [...params.keys()].every(k=>['dataset','season','week'].includes(k))) {
     const defaults = {
       ...windowDefaults(active),
-      ...(['section79','section80'].includes(active.pack)?{[active.id]:active.default_filters}:{}),
+      ...(['section79','section80','section81'].includes(active.pack)?{[active.id]:active.default_filters}:{}),
       period_qb_player_yards:{period:'H1',sort:'production_rank'},
       period_rb_player_yards:{period:'H1',sort:'production_rank'},
       rush_five_teams:{position:'RB',side:name==='offense'?'offense':'defense',sort:'rank'},
@@ -390,8 +396,13 @@ async function explorer(name,params,token) {
   const asOfSelection=activeEdition?.as_of || active.as_of;
   const notes='<details class="source-details"><summary>'+icon('source')+'Source &amp; denominator</summary><div><p>'+esc(active.denominator || 'See the row fields and linked source for the measurement definition.')+'</p>'+
     '<dl class="metadata"><div><dt>Qualification</dt><dd>'+esc(prettyStatus(active.status))+'</dd></div><div><dt>Source timestamp</dt><dd>'+esc(asOfSelection || 'Unknown')+'</dd></div><div><dt>Release size</dt><dd>'+nf.format(rowsCount(active))+' records</dd></div></dl>'+
-    '<div class="note-links">'+sourceLink(sourceForSelection,'Versioned source')+(active.complete_sources || []).map(s=>sourceLink(s.download_url,'Download '+s.name)).join('')+(active.manifestUrl?link(active.manifestUrl,'Release index (JSON)','text-link'):'')+'</div></div></details>';
+    '<div class="note-links">'+(active.pack==='section81' ?
+      sourceLink(repo+'/blob/main/reports/section81/saved-findings.md','Historical method comparisons')+
+      sourceLink(repo+'/blob/main/reports/section81/information-findings.md','Opportunity and role results')+
+      sourceLink(repo+'/blob/main/reports/section81/saved-inventory.json','Model identities and source qualifications') : '')+
+    sourceLink(sourceForSelection,'Versioned source')+(active.complete_sources || []).map(s=>sourceLink(s.download_url,'Download '+s.name)).join('')+(active.manifestUrl?link(active.manifestUrl,'Release index (JSON)','text-link'):'')+'</div></div></details>';
   const leaderboardLinks=name==='leaderboard' ? '<nav class="note-links" aria-label="Leaderboard comparisons">'+[
+    ...([['Saved exact-line probabilities','incremental_probability'],['Saved fixed-side rankings','incremental_ranking'],['Complete selection policies','incremental_policy']]).filter(([,id])=>datasets.has(id)).map(([label,dataset])=>[label,{dataset}]),
     ...balancedLinks.filter(([,id])=>datasets.has(id)).map(([label,dataset])=>[label,{dataset}]),
     ...pickLinks.filter(([,id])=>datasets.has(id)).map(([label,dataset])=>[label,{dataset}]),
     ['Mixed Top 6 by book',{dataset:'leader_selections',origin:'C v9, last-recorded lines by book and event',category:'all',book:'pinnacle',side:'mixed',capacity:6,sort:'rank'}],
@@ -466,7 +477,7 @@ function initializeControls() {
       if (values.length) dims.set(key,dimField(key,values,params.get(key)||'*'));
     }
   }
-  const primaryFields=ds.pack==='section80' ? balancedFilters : ds.pack==='section79' ? pickPrimary : activeHistoryPack(ds.pack) ? windowPrimary(ds) : ds.id.startsWith('leader_') ? ['objective','origin','view','category','model','side','capacity','mask'] : ['sequence_rankings','period_rankings'].includes(ds.pack) ? ['side','position','period','threshold','team'] : commonFields;
+  const primaryFields=ds.pack==='section81' ? incrementalFilters : ds.pack==='section80' ? balancedFilters : ds.pack==='section79' ? pickPrimary : activeHistoryPack(ds.pack) ? windowPrimary(ds) : ds.id.startsWith('leader_') ? ['objective','origin','view','category','model','side','capacity','mask'] : ['sequence_rankings','period_rankings'].includes(ds.pack) ? ['side','position','period','threshold','team'] : commonFields;
   const primary=[...periodControls,...primaryFields.filter(k=>dims.has(k)).map(k=>dims.get(k))];
   const secondary=[...dims].filter(([k])=>!primaryFields.includes(k)).map(([,v])=>v);
   const expanded=secondary.some(x=>x.includes(' selected')&&!x.includes('value="*" selected'));
@@ -492,6 +503,7 @@ function drawResults() {
   const visible=rowsMatched.slice(start,start+size);
   const defaults={
     ...pickColumns,
+    ...incrementalColumns,
     ...balancedColumns,
     ...windowColumns,
     players:['rank','player','position','team','opponent','category','factor','point'],

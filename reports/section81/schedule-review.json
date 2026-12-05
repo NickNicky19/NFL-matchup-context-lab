@@ -1,0 +1,417 @@
+{
+  "checked_utc": "2026-12-05T11:31:48.966799+00:00",
+  "earlier_verifier_failure": {
+    "diagnosis": "Mutable legacy capsule-availability record. Its three exact prior objects were pinned and later records made content-addressed in Section 80.",
+    "step": "Compare the exact completed run, frozen origin and published tree",
+    "verifier": {
+      "completed_america_chicago": "2026-12-04T15:13:32-06:00",
+      "conclusion": "failure",
+      "created_at": "2026-12-04T21:12:58Z",
+      "event": "workflow_run",
+      "head_branch": "main",
+      "head_sha": "a67104ed9e2255f53c11bbab75c05901b0cd090b",
+      "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47426379042",
+      "id": 47426379042,
+      "run_attempt": 1,
+      "run_started_at": "2026-12-04T21:12:58Z",
+      "started_america_chicago": "2026-12-04T15:12:58-06:00",
+      "updated_at": "2026-12-04T21:13:32Z"
+    },
+    "writer": {
+      "completed_america_chicago": "2026-12-04T15:12:54-06:00",
+      "conclusion": "success",
+      "created_at": "2026-12-04T21:08:22Z",
+      "event": "schedule",
+      "head_branch": "main",
+      "head_sha": "f3fbb17bd38e3e75aea07a6c041be64f74782205",
+      "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47425608936",
+      "id": 47425608936,
+      "run_attempt": 1,
+      "run_started_at": "2026-12-04T21:08:22Z",
+      "started_america_chicago": "2026-12-04T15:08:22-06:00",
+      "updated_at": "2026-12-04T21:12:54Z"
+    }
+  },
+  "expanded_schedule_acceptance": {
+    "artifact_id": 15825788527,
+    "artifact_json_sha256": "f3d9444a000bebf408f3ef8ddf6fdfafd690ed3b9a733b4f6af6829309230d32",
+    "artifact_name": "verified-refresh-47303965464-audit-attempt-1",
+    "artifact_sha256": "df72b2f1b8c1d61db03f726072e31cec4674d5968f835d858375916a66632c50",
+    "forecast_revision": "8534e47038645f9deb832c01528f2f48de4c3546",
+    "origin_sha256": "6629ed4e0f4cb37ad88f3230445e4657a06ecb1dbb70f9543c297853947ba4b9",
+    "outcome_revision": {
+      "2026-w13": "df6fc456ead0ef44d1c3b6dba13f3a75c2241ab186ac139491307d2653e76905"
+    },
+    "pages_commit": "f6a1d406d911e732ea77ee9f2154b724984c10c1",
+    "parent_receipt_sha256": "373896016c24e5cea7b949cc45eb01c8781cedcfd1c77c86159e814886abf37d",
+    "retrieval": "A fresh read of the archive redirect failed. Original retained GitHub verifier ZIP bytes independently match current GitHub artifact metadata.",
+    "selection_manifest": "7b354881f2fc24c40157ea1dd992b1933428b1224a6dc7cb23e7d11707e06c54",
+    "verifier": {
+      "completed_america_chicago": "2026-12-04T03:15:09-06:00",
+      "conclusion": "success",
+      "created_at": "2026-12-04T09:14:32Z",
+      "event": "workflow_run",
+      "head_branch": "main",
+      "head_sha": "f98194fe42541a20c2d1f7f558ad57a8470f1c5d",
+      "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47304677956",
+      "id": 47304677956,
+      "run_attempt": 1,
+      "run_started_at": "2026-12-04T09:14:32Z",
+      "started_america_chicago": "2026-12-04T03:14:32-06:00",
+      "updated_at": "2026-12-04T09:15:09Z"
+    },
+    "writer": {
+      "completed_america_chicago": "2026-12-04T03:14:28-06:00",
+      "conclusion": "success",
+      "created_at": "2026-12-04T09:09:59Z",
+      "event": "schedule",
+      "head_branch": "main",
+      "head_sha": "3ac159e8edb196b46dc1014512e96e6db99dc8fc",
+      "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47303965464",
+      "id": 47303965464,
+      "run_attempt": 1,
+      "run_started_at": "2026-12-04T09:09:59Z",
+      "started_america_chicago": "2026-12-04T03:09:59-06:00",
+      "updated_at": "2026-12-04T09:14:28Z"
+    }
+  },
+  "filter": "https://api.github.com/repos/NickNicky19/NFL-matchup-context-lab/actions/workflows/research.yml/runs?branch=main&event=schedule",
+  "later_scheduled_writer": {
+    "failed_step": "Surface degraded upstream health after publishing retained research",
+    "grade_revisions": {
+      "2026-w13": "df6fc456ead0ef44d1c3b6dba13f3a75c2241ab186ac139491307d2653e76905"
+    },
+    "live_https_sha256": {
+      "data/ranking_updates/current.json": "7bb04de3f04f5db45f0f37cfaf9798f5c95b9888673eab7aadf86eabd890dd2c",
+      "data/section80/index.json": "a4952eb8eca96776e2b76ba9009da2d6e787b0026b1faf2e5de9ecf58c34a4cb",
+      "data/status.json": "8a889c240bf9c1274c801ce7014a85f9105b058889a10a1648c25cbbdec72047"
+    },
+    "logs_archive_sha256": "a672b743d515600675c7e957013632da56caaa0c7e80b2641598eeb6c034161a",
+    "native_pages_build": {
+      "commit": "d62fba6484822db7df6fbb7ed54331d7762cd0bf",
+      "created_at": "2026-12-05T03:50:26Z",
+      "status": "built",
+      "updated_at": "2026-12-05T03:51:00Z"
+    },
+    "outcome_checked_head": "d4b0aa80acc2bf6e18baae929434bf7d23f01707",
+    "pages_commit": "d62fba6484822db7df6fbb7ed54331d7762cd0bf",
+    "persisted_commit": "be9fe69b170a3295e63f1890d75a8af311e6cb3e",
+    "point_origins": {
+      "6894e30222fd6523c31a4bcc726deadd91375fb3": "1e0dc2fcc71030579526e84e962d4f892ea7c73ad90d79201a8cecf1c5eca9fb",
+      "8534e47038645f9deb832c01528f2f48de4c3546": "6629ed4e0f4cb37ad88f3230445e4657a06ecb1dbb70f9543c297853947ba4b9",
+      "c218236cc3a5ddeeb449828f11ea382caa35db1e": "a26d82c78781bdc7ad371a1be61d62c43aa90160b2ec2bd69a7f52b0b016d1ae",
+      "d4b0aa80acc2bf6e18baae929434bf7d23f01707": "f6581b472aeaf488c38939a86c8985c72bae118c3822791c9c1d225838e524ba",
+      "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f": "580d4659b4f7f63b5d33255aeedcabcfcad72c8ad910607a7af5a048d25760de"
+    },
+    "ranking_revisions": [
+      {
+        "completed_games": 272,
+        "last_qualified_utc": "2026-12-03T23:24:08.446570+00:00",
+        "reason": "Completed games and both independently defined rank families verified",
+        "revision": "c32d2a4d88909df57e7a8b70b3f531f7fb6dd1c4083a62427607cff74e9a9c28",
+        "season": 2025,
+        "state": "Qualified"
+      },
+      {
+        "completed_games": 180,
+        "last_qualified_utc": "2026-12-04T21:09:26.843896+00:00",
+        "reason": "HTTPError during official final-game qualification; last qualified data retained",
+        "revision": "65698f9f69c12535222c5a8fd78c03edc93e74930168bc3aab1ad80c3c193e2b",
+        "season": 2026,
+        "state": "Degraded"
+      }
+    ],
+    "retained_cause": "2026-12-05T03:48:26.6664668Z Ranking release retained for 2026: HTTPError: HTTP Error 403: rate limit exceeded",
+    "schedule_expression": "37 6,8,10,13,16,19,22 * * *",
+    "selection_manifest_sha256": "bbb3433a01bc67a22d814f00a629f9b34ffeff26dca7e62467e44c18d34ca525",
+    "source_revision": "d4b0aa80acc2bf6e18baae929434bf7d23f01707",
+    "steps": [
+      {
+        "completed_at": "2026-12-05T03:47:38Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "number": 1,
+        "started_at": "2026-12-05T03:47:36Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-05T03:47:48Z",
+        "conclusion": "success",
+        "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "number": 2,
+        "started_at": "2026-12-05T03:47:38Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-05T03:47:48Z",
+        "conclusion": "success",
+        "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+        "number": 3,
+        "started_at": "2026-12-05T03:47:48Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-05T03:47:55Z",
+        "conclusion": "success",
+        "name": "Install pinned workbook and scientific test dependencies",
+        "number": 4,
+        "started_at": "2026-12-05T03:47:48Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-05T03:48:06Z",
+        "conclusion": "success",
+        "name": "Offline contracts",
+        "number": 5,
+        "started_at": "2026-12-05T03:47:55Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-05T03:48:16Z",
+        "conclusion": "success",
+        "name": "Refresh from the verified producer and preserve the first capture",
+        "number": 6,
+        "started_at": "2026-12-05T03:48:06Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-05T03:48:20Z",
+        "conclusion": "success",
+        "name": "Capture upcoming venue weather at its own observation time",
+        "number": 7,
+        "started_at": "2026-12-05T03:48:16Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-05T03:48:20Z",
+        "conclusion": "success",
+        "name": "Check registered current-season roster, snap and participation sources",
+        "number": 8,
+        "started_at": "2026-12-05T03:48:20Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-05T03:48:20Z",
+        "conclusion": "success",
+        "name": "Grade the frozen statistical threshold cohort after authenticated finals",
+        "number": 9,
+        "started_at": "2026-12-05T03:48:20Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-05T03:48:26Z",
+        "conclusion": "success",
+        "name": "Install official credited-play reader",
+        "number": 10,
+        "started_at": "2026-12-05T03:48:20Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-05T03:48:26Z",
+        "conclusion": "success",
+        "name": "Update official first-five, receiving maxima and period rankings",
+        "number": 11,
+        "started_at": "2026-12-05T03:48:26Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-05T03:48:29Z",
+        "conclusion": "success",
+        "name": "Grade the frozen team play distribution from independent final revisions",
+        "number": 12,
+        "started_at": "2026-12-05T03:48:26Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-05T03:48:29Z",
+        "conclusion": "success",
+        "name": "Prepare the first qualified successor week using the verified producer",
+        "number": 13,
+        "started_at": "2026-12-05T03:48:29Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-05T03:48:29Z",
+        "conclusion": "skipped",
+        "name": "Independently timestamp the complete weekly research issue on GitHub",
+        "number": 14,
+        "started_at": "2026-12-05T03:48:29Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-05T03:48:29Z",
+        "conclusion": "skipped",
+        "name": "Read back the independent artifact hash, scope, deadline and exact forecast contents",
+        "number": 15,
+        "started_at": "2026-12-05T03:48:29Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-05T03:48:29Z",
+        "conclusion": "success",
+        "name": "Grade and publish only original, witnessed weekly play products",
+        "number": 16,
+        "started_at": "2026-12-05T03:48:29Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-05T03:48:29Z",
+        "conclusion": "success",
+        "name": "Update source-specific operational clocks",
+        "number": 17,
+        "started_at": "2026-12-05T03:48:29Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-05T03:48:38Z",
+        "conclusion": "success",
+        "name": "Publish extended history comparisons and witnessed grade coverage",
+        "number": 18,
+        "started_at": "2026-12-05T03:48:29Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-05T03:48:43Z",
+        "conclusion": "success",
+        "name": "Publish Website selection and probability research",
+        "number": 19,
+        "started_at": "2026-12-05T03:48:38Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-05T03:48:51Z",
+        "conclusion": "success",
+        "name": "Publish registered Over and Under comparisons",
+        "number": 20,
+        "started_at": "2026-12-05T03:48:43Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-05T03:49:40Z",
+        "conclusion": "success",
+        "name": "Check each dataset, Pages subpath, mobile widths and browser interactions",
+        "number": 21,
+        "started_at": "2026-12-05T03:48:51Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-05T03:50:13Z",
+        "conclusion": "success",
+        "name": "Verify publication and persist only research outputs",
+        "number": 22,
+        "started_at": "2026-12-05T03:49:40Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-05T03:51:05Z",
+        "conclusion": "success",
+        "name": "Publish the site-only branch and verify GitHub Pages",
+        "number": 23,
+        "started_at": "2026-12-05T03:50:13Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-05T03:51:05Z",
+        "conclusion": "failure",
+        "name": "Surface degraded upstream health after publishing retained research",
+        "number": 24,
+        "started_at": "2026-12-05T03:51:05Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-05T03:51:05Z",
+        "conclusion": "skipped",
+        "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+        "number": 47,
+        "started_at": "2026-12-05T03:51:05Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-05T03:51:05Z",
+        "conclusion": "success",
+        "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "number": 48,
+        "started_at": "2026-12-05T03:51:05Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-05T03:51:05Z",
+        "conclusion": "success",
+        "name": "Complete job",
+        "number": 49,
+        "started_at": "2026-12-05T03:51:05Z",
+        "status": "completed"
+      }
+    ],
+    "verifier": {
+      "completed_america_chicago": "2026-12-04T21:51:11-06:00",
+      "conclusion": "skipped",
+      "created_at": "2026-12-05T03:51:10Z",
+      "event": "workflow_run",
+      "head_branch": "main",
+      "head_sha": "be9fe69b170a3295e63f1890d75a8af311e6cb3e",
+      "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47475498419",
+      "id": 47475498419,
+      "run_attempt": 1,
+      "run_started_at": "2026-12-05T03:51:10Z",
+      "started_america_chicago": "2026-12-04T21:51:10-06:00",
+      "updated_at": "2026-12-05T03:51:11Z"
+    },
+    "verifier_artifacts": 0,
+    "writer": {
+      "completed_america_chicago": "2026-12-04T21:51:07-06:00",
+      "conclusion": "failure",
+      "created_at": "2026-12-05T03:47:33Z",
+      "event": "schedule",
+      "head_branch": "main",
+      "head_sha": "27b799687938560173c8af6a37e193f162c6c9b1",
+      "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47475181290",
+      "id": 47475181290,
+      "run_attempt": 1,
+      "run_started_at": "2026-12-05T03:47:33Z",
+      "started_america_chicago": "2026-12-04T21:47:33-06:00",
+      "updated_at": "2026-12-05T03:51:07Z"
+    }
+  },
+  "remediation": "The ranking intake was the only qualified source step fetching GitHub Release metadata without its existing workflow token. Section 81 passes the same job token into that step. The existing reader sends it only as an unredirected header to HTTPS api.github.com. Source validation and degraded-status behavior remain enforced. A successful scheduled run of the correction requires a future run and successful verifier.",
+  "scheduled_count": 5,
+  "scheduled_ids_newest_first": [
+    47475181290,
+    47425608936,
+    47323287802,
+    47303965464,
+    47210183897
+  ],
+  "schema": "section81-operational-qualification/1",
+  "section80_publication": {
+    "reason": "Push falls outside verifier trigger contract.",
+    "verifier": {
+      "completed_america_chicago": "2026-12-04T21:26:16-06:00",
+      "conclusion": "skipped",
+      "created_at": "2026-12-05T03:26:15Z",
+      "event": "workflow_run",
+      "head_branch": "main",
+      "head_sha": "34077f038d560d0d56b718e663065aa5203936ef",
+      "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47473237999",
+      "id": 47473237999,
+      "run_attempt": 1,
+      "run_started_at": "2026-12-05T03:26:15Z",
+      "started_america_chicago": "2026-12-04T21:26:15-06:00",
+      "updated_at": "2026-12-05T03:26:16Z"
+    },
+    "writer": {
+      "completed_america_chicago": "2026-12-04T21:26:13-06:00",
+      "conclusion": "success",
+      "created_at": "2026-12-05T03:22:32Z",
+      "event": "push",
+      "head_branch": "main",
+      "head_sha": "34077f038d560d0d56b718e663065aa5203936ef",
+      "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47472892814",
+      "id": 47472892814,
+      "run_attempt": 1,
+      "run_started_at": "2026-12-05T03:22:32Z",
+      "started_america_chicago": "2026-12-04T21:22:32-06:00",
+      "updated_at": "2026-12-05T03:26:13Z"
+    }
+  }
+}

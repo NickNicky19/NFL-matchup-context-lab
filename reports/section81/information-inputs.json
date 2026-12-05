@@ -1,0 +1,30 @@
+{
+  "registration_sha256": "a09156c2c3c35b2e4a23e1df53493708f21dc5a1fefd35efcc58393a0de0963b",
+  "source_pins": {
+    "offers": "b453d06dc6f08b8fb0a747aa6c09b52ee3cc6415772a7127f987572975783a8d",
+    "forecasts": "229282e73b2a7452bf310da055ae2a28d4d9b3975857975088674079b17ca42e",
+    "donors": "5b77e437eaf6034a2dbc9fa3974440d330ef606cf608e6b2d802696006ee63e3",
+    "grades": "368e6f630500bc4877e2f18bd380a58cc91f0aa742755884ddc596217588f20d",
+    "strict": "cb2191a35288801cb169f35e93ee8b5f5a09ca250b8267150b572f82ea2bb051",
+    "statistical": "c8d4fc16e1c0f698b4c51e0828ef0166094d42ec404e35da6424bc695bef0f7f"
+  },
+  "minimized": {
+    "boards": {
+      "sha256": "9366d4a2429528094bd8cf736dfc464c5c833c4407a30cc86888a64cb844b031",
+      "rows": 230
+    },
+    "offers": {
+      "sha256": "58f93f8dfab90ea233f30fedd76aa362ce1ce4009d1efc936af9a3587b2689d3",
+      "rows": 3859
+    },
+    "donors": {
+      "sha256": "7fcd3fb28250b3b8b7f29bd10b3d48b0a13e9f1f18eedc324693a9e0df60824c",
+      "rows": 1920
+    },
+    "grades": {
+      "sha256": "b9e749c33a9f77ada7d12ba72481b46dd86596d4f13772ee6e46a5a34e6cbab1",
+      "rows": 3859
+    }
+  },
+  "qualification": "Owner-minimized exact research inputs. No price payload, prose injury body or raw provider board is redistributed."
+}

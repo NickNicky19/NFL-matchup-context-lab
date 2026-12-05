@@ -1,0 +1,153 @@
+{
+  "schema": "s81-append-only-requirements/1",
+  "prior_requirements": 333,
+  "owner_prior_complete_sha256": "9686c54471855056f48c3f20a81b443a9955afe9916c32e2b475338d8aa2bc02",
+  "total_requirements": 345,
+  "section81": [
+    {
+      "id": "81.1",
+      "status": "PASS",
+      "requirement": "Record bounded owner authority and coordinate with C",
+      "evidence": [
+        "reports/section81/owner-authorization.json",
+        "reports/section81/fit-authority.json",
+        "reports/section81/registration-readback.json"
+      ],
+      "limitation": "Both original one-fit proposals are owner-authorized. C received a separately identified relay request on the existing tracker. No response on either private inventory has qualified."
+    },
+    {
+      "id": "81.2",
+      "status": "PASS",
+      "requirement": "Preserve original research commitments and reconcile the actual Section 80 recipient replay",
+      "evidence": [
+        "reports/section81/prior-recipient-replay.json",
+        "reports/section81/forward-status.json"
+      ],
+      "limitation": "Reopened both supplied receipt files, checked their physical digests and log scope. Prior intake and all earlier issue identities are retained. Upstream authentication and new Section 81 recipient replay require separate evidence."
+    },
+    {
+      "id": "81.3",
+      "status": "PARTIAL",
+      "requirement": "Compare qualified existing models at identical origins and record the inventory",
+      "evidence": [
+        "reports/section81/saved-inventory.json",
+        "reports/section81/saved-results.json",
+        "reports/section81/saved-findings.md"
+      ],
+      "limitation": "Saved C v1 retrospective H1 laws matched exact terms. C private v2, authentic native A/B offer ties, missing historical first-capture clocks and mismatched H2 horizons restrict external comparisons."
+    },
+    {
+      "id": "81.4",
+      "status": "PARTIAL",
+      "requirement": "Test genuinely earlier opportunity and role information",
+      "evidence": [
+        "reports/section81/personnel-clocks.json",
+        "reports/section81/information-inputs.json",
+        "reports/section81/information-results.json"
+      ],
+      "limitation": "Same-board expected quarterback volume was available. Personnel designations and provider points moved between editions, but original row-level update order is unknown. No independent news effect can be estimated."
+    },
+    {
+      "id": "81.5",
+      "status": "PASS",
+      "requirement": "Test one isolated fixed conditional-uncertainty mechanism and assess the need for a new fit",
+      "evidence": [
+        "reports/section81/information-registration.json",
+        "reports/section81/information-results.json",
+        "reports/section81/information-findings.md",
+        "reports/section81/saved-results.json"
+      ],
+      "limitation": "Held points and all other law components fixed. Case-dependent differences and threshold coherence checked on observed thresholds. Failed the registered practical reception criterion. Zero new candidates advanced."
+    },
+    {
+      "id": "81.6",
+      "status": "BLOCKED",
+      "requirement": "Execute the two original bounded fits after proposal-specific nonduplication clearance",
+      "evidence": [
+        "reports/section81/fit-authority.json",
+        "reports/section81/fit-preflight.json",
+        "reports/section81/fit-readiness.md"
+      ],
+      "limitation": "Owner authority, source reconciliation, executable one-use entry points and independent fixture checks exist. C-owned equivalence or nonduplication dispositions pending separately for both. Zero data fits."
+    },
+    {
+      "id": "81.7",
+      "status": "PASS",
+      "requirement": "Compare probability, fixed-side order and complete-policy performance with coverage and dependence",
+      "evidence": [
+        "reports/section81/saved-results.json",
+        "reports/section81/saved-findings.md",
+        "reports/section81/information-results.json",
+        "reports/section81/qa-results.json"
+      ],
+      "limitation": "W9\u201312 H1 broad/strict comparisons retain fallback populations, cases, both sides, game/week intervals and shared selections. All-hit is recorded as a statistical list outcome."
+    },
+    {
+      "id": "81.8",
+      "status": "PARTIAL",
+      "requirement": "Preserve twelve categories and qualify their statistical and offer contracts",
+      "evidence": [
+        "reports/section81/saved-inventory.json",
+        "reports/section81/saved-results.json",
+        "reports/section81/forward-status.json"
+      ],
+      "limitation": "Ten ordinary categories have research support. Exact ordinary anytime-TD and chart-PPR contracts are still unavailable on these boards. New information study targeted receptions and receiving yards."
+    },
+    {
+      "id": "81.9",
+      "status": "PARTIAL",
+      "requirement": "Continue prior prospective confirmations and genuine grading without changing origin",
+      "evidence": [
+        "reports/section81/forward-status.json",
+        "reports/section81/forward.md",
+        "reports/section81/supplemental-readback.json"
+      ],
+      "limitation": "W14 source returned W13. No witnessed W14-or-later slate. In the five S77\u201378 issues, 486 shared offers remain unresolved."
+    },
+    {
+      "id": "81.10",
+      "status": "PASS",
+      "requirement": "Apply source, coverage and admission gates before adding future tests",
+      "evidence": [
+        "reports/section81/forward-status.json",
+        "reports/section81/information-findings.md",
+        "reports/section81/fit-readiness.md"
+      ],
+      "limitation": "Only seven W13 terms met joint literal source, timing and eligibility. No new candidate was admitted or issued. Original Section 79\u201380 methods stay fixed."
+    },
+    {
+      "id": "81.11",
+      "status": "PARTIAL",
+      "requirement": "Continue single-writer capture, release, website and scheduled verification",
+      "evidence": [
+        "reports/section81/schedule-review.json",
+        "reports/section81/operational-readback.json",
+        "reports/section81/verification.json"
+      ],
+      "limitation": "Expanded schedule acceptance remains recorded. The later scheduled writer failed upstream health after publishing retained results. A post-correction genuine scheduled success still needs its own successful verifier and artifact."
+    },
+    {
+      "id": "81.12",
+      "status": "PARTIAL",
+      "requirement": "Provide adversarial checks, producer offline replay and owner-private delivery",
+      "evidence": [
+        "reports/section81/qa-results.json",
+        "reports/section81/verification.json",
+        "reports/section81/README.md"
+      ],
+      "limitation": "Source, publication and case-level audits cover specified calculations. New recipient verification and prospective validation retain independent status. See detached cold replay and SHA-256 ledger."
+    }
+  ],
+  "prior_overlay": [
+    {
+      "requirement": "80.10",
+      "scope": "owner authorization now received on 2026-12-05 for reception fit; C disposition pending",
+      "evidence": "reports/section81/fit-authority.json"
+    },
+    {
+      "requirement": "80.12",
+      "scope": "Section 80 recipient supplied-code scientific replay verified, including 540 outputs and 704 passing tests; predictive admission separate",
+      "evidence": "reports/section81/prior-recipient-replay.json"
+    }
+  ]
+}

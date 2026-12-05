@@ -1,0 +1,152 @@
+{
+  "clock_limit": "Git and board clocks order the snapshots. They do not date the first availability of a given designation relative to the provider's own row update. No independently timed incremental-news feature or predictive grade qualified.",
+  "policy": "Continue the canonical Website board capture. Additional fits, issues and production changes: zero.",
+  "projection_sha256": "7c2e55fe221ed88e6c11179057b46c133bd3bb14941c95e224ec98f36aa881be",
+  "schema": "s81-week13-pregame-designation-and-provider-revision/1",
+  "scope": "Source capture on three retained pregame board editions. Null means unflagged on this board. Counts use immutable player, event, team, opponent and position. Removed or newly listed rows stay separate.",
+  "sources": [
+    {
+      "board_generated_at": "2026-12-02T12:24:12.954391+00:00",
+      "git_committed": "2026-12-02T12:24:38Z",
+      "git_tree": "6f6c9a49d399914446b1753aff59e76fbbfceb43",
+      "path": "output/data/week.json",
+      "revision": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+      "roster_rows": 740,
+      "sha256": "37e907a800133ccdb52f3a0794023746aea91eb28bef9dfda257e63f3301c133"
+    },
+    {
+      "board_generated_at": "2026-12-02T23:47:46.350613+00:00",
+      "git_committed": "2026-12-02T23:48:10Z",
+      "git_tree": "f5ad6d916ac253154a0711eca43e96ed6274a3ce",
+      "path": "output/data/week.json",
+      "revision": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f",
+      "roster_rows": 742,
+      "sha256": "d53e6a9ac763bfe3f956aa591222e6daab50abbc529104194d3918bdd1c55527"
+    },
+    {
+      "board_generated_at": "2026-12-04T21:56:42.628575+00:00",
+      "git_committed": "2026-12-04T21:57:12Z",
+      "git_tree": "30f179537fe489be0ee5e73a72cb5470220d2717",
+      "path": "output/data/week.json",
+      "revision": "d4b0aa80acc2bf6e18baae929434bf7d23f01707",
+      "roster_rows": 740,
+      "sha256": "cff596b07115998892bf4afd5c562d0223376cdabeb17c13b4d6fefeeeb87ec2"
+    }
+  ],
+  "transitions": [
+    {
+      "changed_designations": 35,
+      "changed_flag_to_another": 4,
+      "common": 734,
+      "earlier": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+      "earlier_only": 6,
+      "flagged_to_unflagged": 6,
+      "later": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f",
+      "later_only": 8,
+      "receiving_positions_by_own_or_teammate_change": {
+        "no_matched_designation_change": {
+          "rec": {
+            "both_missing": 75,
+            "changed": 29,
+            "newly_available": 2,
+            "newly_missing": 2,
+            "unchanged": 65
+          },
+          "rec_yd": {
+            "both_missing": 75,
+            "changed": 59,
+            "newly_available": 2,
+            "newly_missing": 2,
+            "unchanged": 35
+          }
+        },
+        "own_designation_changed": {
+          "rec": {
+            "both_missing": 4,
+            "changed": 13,
+            "newly_missing": 3,
+            "unchanged": 12
+          },
+          "rec_yd": {
+            "both_missing": 4,
+            "changed": 20,
+            "newly_missing": 3,
+            "unchanged": 5
+          }
+        },
+        "teammate_designation_changed": {
+          "rec": {
+            "both_missing": 202,
+            "changed": 92,
+            "newly_available": 1,
+            "unchanged": 124
+          },
+          "rec_yd": {
+            "both_missing": 202,
+            "changed": 154,
+            "newly_available": 1,
+            "unchanged": 62
+          }
+        }
+      },
+      "still_pregame_games": 14,
+      "unflagged_to_flagged": 25
+    },
+    {
+      "changed_designations": 40,
+      "changed_flag_to_another": 15,
+      "common": 682,
+      "earlier": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f",
+      "earlier_only": 2,
+      "flagged_to_unflagged": 15,
+      "later": "d4b0aa80acc2bf6e18baae929434bf7d23f01707",
+      "later_only": 1,
+      "receiving_positions_by_own_or_teammate_change": {
+        "no_matched_designation_change": {
+          "rec": {
+            "both_missing": 76,
+            "changed": 69,
+            "unchanged": 26
+          },
+          "rec_yd": {
+            "both_missing": 76,
+            "changed": 88,
+            "unchanged": 7
+          }
+        },
+        "own_designation_changed": {
+          "rec": {
+            "both_missing": 6,
+            "changed": 15,
+            "newly_missing": 12,
+            "unchanged": 5
+          },
+          "rec_yd": {
+            "both_missing": 6,
+            "changed": 19,
+            "newly_missing": 12,
+            "unchanged": 1
+          }
+        },
+        "teammate_designation_changed": {
+          "rec": {
+            "both_missing": 183,
+            "changed": 109,
+            "newly_available": 1,
+            "newly_missing": 1,
+            "unchanged": 78
+          },
+          "rec_yd": {
+            "both_missing": 183,
+            "changed": 158,
+            "newly_available": 1,
+            "newly_missing": 1,
+            "unchanged": 29
+          }
+        }
+      },
+      "still_pregame_games": 13,
+      "unflagged_to_flagged": 10
+    }
+  ]
+}

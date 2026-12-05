@@ -1,0 +1,10 @@
+{
+  "categories": [
+    "rec",
+    "rec_yd"
+  ],
+  "original_case_grade_joins": 3859,
+  "schema": "s81-independent-opportunity-score-check/1",
+  "scope": "Recomputed binary Brier, log loss, AUC, signed probability bias and support for all supplied opportunity probability cells from frozen case probabilities and separate grades. Inputs are development-exposed.",
+  "score_cells": 48
+}

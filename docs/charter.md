@@ -119,3 +119,7 @@ Preserve separately witnessed Week 13 issues, their exact ordered lists and the 
 ### Website selection and balanced first-six confirmation, Sections 79–80
 
 Preserve the Section 79 probability and fixed-side Under registrations. Section 80 compares literal provider and fixed contracted residual against Website, independently on Over and Under complete policies. Each pair shares a source-qualified board before either arm chooses its side. The separate ranking study keeps the Website side fixed. Count confirmed statistical wins per six requested slots, retain unfilled and unresolved slots, and couple common selections in the uncertainty calculation. A change in calibration, ordering, direction, or filled capacity has its own evidence. Private offer terms and case memberships stay in the owner archive. [Section 79 evidence](../reports/section79/README.md) · [Section 80 registration](../reports/section80/registration.json)
+
+## Section 81 incremental information and confirmation
+
+Compare saved preslate forecast laws on identical terms and participation definitions. Score probability quality once per offer. Keep fixed-side ordering and complete policy results separate for Overs and Unders. The owner authorized one fit for each of the two existing receiving-yard and reception proposals. Each retains its C-owned nonduplication gate, source locks and fit budget. The existing Section 79 and 80 confirmations retain their original registrations. [Section 81 evidence](../reports/section81/README.md)

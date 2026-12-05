@@ -1,0 +1,13 @@
+{
+  "exact_ordered_first_six_by_method_week": 64,
+  "primary_endpoints": 10,
+  "probability_cells": 18,
+  "probability_metrics": [
+    "binary Brier",
+    "mean probability minus observed proportion",
+    "natural log loss",
+    "AUC with half-credit ties"
+  ],
+  "schema": "s81-separate-reference-crosscheck/1",
+  "scope": "Compared independent source-capsule reconstruction to producer scores and weekly order bytes. The week interval bounds check uses the exhaustive support of four-week resampling. It does not reproduce bootstrap draws or authenticate provider clocks."
+}

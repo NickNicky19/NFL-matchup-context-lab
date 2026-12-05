@@ -273,6 +273,36 @@ def check_selection_research(page, url, screenshot=None):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
 
 
+def check_incremental_research(page, url, screenshot=None):
+    common = dict(frame="broad", category="all", policy="common-supported", method="C-0_cal")
+    page.goto(url + "#/leaderboard?" + urlencode(dict(common, dataset="incremental_probability")))
+    selected_records(page, 1)
+    expect(page.locator('#table-wrap tbody')).to_contain_text('1,414')
+    page.locator('[data-sort="brier"]').click()
+    expect(page.locator('th[aria-sort="ascending"]')).to_contain_text('Brier')
+    if screenshot:
+        page.screenshot(path=screenshot)
+    for dataset, link, side, expected in [
+        ("incremental_ranking", "Saved fixed-side rankings", "over", 14),
+        ("incremental_policy", "Complete selection policies", "under", 17),
+    ]:
+        page.get_by_role("link", name=link, exact=True).click()
+        expect(page.locator("#dataset-select")).to_have_value(dataset)
+        expect(page.locator("#table-wrap tbody tr").first).to_be_visible()
+        set_filter(page, "method", "C-0_cal")
+        set_filter(page, "side", side)
+        selected_records(page, 1)
+        with page.expect_download() as download:
+            page.get_by_role("button", name="Export results").click()
+        export = json.loads(Path(download.value.path()).read_bytes())
+        row, = export["records"]
+        assert (row["wins"], row["requested"], row["side"]) == (expected, 24, side)
+        assert all(len(part["sha256"]) == 64 for part in export["partitions"])
+    page.goto(url + "#/leaderboard?dataset=incremental_original&side=under&capacity=12")
+    expect(page.locator("#table-wrap tbody")).to_contain_text("37")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
 def check_balanced_selection(page, url, screenshot=None):
     page.goto(url+'#/leaderboard?dataset=balanced_policy')
     frame = page.get_by_role('group', name='Over and Under wins per requested slot')
@@ -646,6 +676,7 @@ def run(args):
         check_scientific_leaderboard(page,url)
         check_selection_research(page,url,args.screenshots/'selection-desktop.png' if args.screenshots else None)
         check_balanced_selection(page,url,args.screenshots/'balanced-desktop.png' if args.screenshots else None)
+        check_incremental_research(page,url,args.screenshots/'incremental-desktop.png' if args.screenshots else None)
         check_history_length(page,url,args.screenshots/'windows-desktop.png' if args.screenshots else None)
         check_extended_windows(page,url,args.screenshots/'extended-history-desktop.png' if args.screenshots else None)
         check_sequence_rankings(page,url,args.screenshots/'rankings-desktop.png' if args.screenshots else None)
@@ -677,6 +708,7 @@ def run(args):
                 check_scientific_leaderboard(page,url)
                 check_selection_research(page,url,args.screenshots/'selection-mobile.png' if args.screenshots else None)
                 check_balanced_selection(page,url,args.screenshots/'balanced-mobile.png' if args.screenshots else None)
+                check_incremental_research(page,url,args.screenshots/'incremental-mobile.png' if args.screenshots else None)
                 check_history_length(page,url,args.screenshots/'windows-mobile.png' if args.screenshots else None)
                 check_extended_windows(page,url,args.screenshots/'extended-history-mobile.png' if args.screenshots else None)
                 check_sequence_rankings(page,url,args.screenshots/'rankings-mobile.png' if args.screenshots else None)

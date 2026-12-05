@@ -1,0 +1,34 @@
+{
+  "schema": "section81-prior-recipient-replay/1",
+  "source": "34077f038d560d0d56b718e663065aa5203936ef",
+  "pages": "c54eedd850f9b639bc9a6549d85bf45bc85908b7",
+  "release_receipt": "50f7066f53abc7e23c5b3fb46ac9fb19f9aa561a",
+  "earlier_intake": "27b799687938560173c8af6a37e193f162c6c9b1",
+  "files_sha256": {
+    "NFL_LAB_SECTION80_RECIPIENT_REPLAY.json": "31b7946cbd0638f657b6bbe02a1bb39327cce68803d5b0eb433b7e100585203e",
+    "NFL_LAB_SECTION80_RECIPIENT_REPLAY_EVIDENCE.zip": "492592e27a7bdd8100b115c9ac7d1efd4a9168ce1434ea6efc69f6d4c8df0977"
+  },
+  "evidence_manifest_members": 28,
+  "rerun_logs_verified": 20,
+  "original_archive_sha256": "09fe0603da3f557967aab64317b13af844a44ae5476dbf7ba046964f80f328fb",
+  "original_payloads": 171,
+  "matching_scientific_site_outputs": 540,
+  "tests": 704,
+  "git_files": {
+    "pages": 4841,
+    "source": 6282
+  },
+  "separate_recipient_checks": {
+    "statistical_classifications_checked": 7653,
+    "primary_comparisons_checked": 8,
+    "ranking_only_comparisons_checked": 12,
+    "grade_classes": {
+      "dnp": 32,
+      "over": 3543,
+      "under": 3953,
+      "unknown": 125
+    },
+    "status": "PASS"
+  },
+  "qualification": "The recipient executed the supplied offline code and wrote separate classification and capacity checks. Original upstream data and clocks, a comprehensive adversarial review and prospective validation remain outside that scope."
+}

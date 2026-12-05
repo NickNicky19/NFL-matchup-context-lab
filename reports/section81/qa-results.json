@@ -1,0 +1,679 @@
+{
+  "all_original_grade_joins": 7653,
+  "frames": {
+    "broad": {
+      "common_states": {
+        "dnp": 15,
+        "over": 649,
+        "unconfirmed": 20,
+        "under": 765,
+        "unknown": 14
+      },
+      "decided_positive_use": 1414,
+      "delta_brier": 0.023116804270410934,
+      "direct_reception": {
+        "s79-local-residual-half-v1": {
+          "auc": 0.5870110500982985,
+          "bias": 0.05522670993635216,
+          "brier": 0.2430472755402612,
+          "decided": 347,
+          "log_loss": 0.6791275456475554,
+          "zero_mass": 0
+        },
+        "saved-c-direct": {
+          "auc": 0.5258965493864822,
+          "bias": 0.13259497103399226,
+          "brier": 0.2754231647500244,
+          "decided": 347,
+          "log_loss": 0.7535301355368232,
+          "zero_mass": 0
+        }
+      },
+      "distinct_graded_athletes": 168,
+      "distinct_graded_games": 56,
+      "joint_available": 1463,
+      "order_checks": [
+        {
+          "challenger": {
+            "dnp": 0,
+            "loss": 10,
+            "push": 0,
+            "unconfirmed": 0,
+            "unknown": 0,
+            "win": 14
+          },
+          "challenger_unfilled": 0,
+          "common_selections": 4,
+          "delta_per_requested_slot": 0.125,
+          "difference": 3,
+          "distinct_games": 29,
+          "exact_week_bootstrap_support": [
+            -0.16666666666666666,
+            0.5
+          ],
+          "membership_sha256": "e148a82f6354a9c9a43467c97aeb82e0ac97c4d95a264bef14f3f0cd6bb0595a",
+          "requested": 24,
+          "scope": "ranking-only",
+          "shared_wins": 3,
+          "side": "over",
+          "unresolved_win_count_bounds": [
+            2,
+            3
+          ],
+          "website": {
+            "dnp": 1,
+            "loss": 11,
+            "push": 0,
+            "unconfirmed": 1,
+            "unknown": 0,
+            "win": 11
+          },
+          "website_unfilled": 0,
+          "week_win_differences": [
+            1,
+            0,
+            -1,
+            3
+          ],
+          "weeks": [
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "challenger": {
+            "dnp": 0,
+            "loss": 6,
+            "push": 0,
+            "unconfirmed": 0,
+            "unknown": 0,
+            "win": 18
+          },
+          "challenger_unfilled": 0,
+          "common_selections": 11,
+          "delta_per_requested_slot": -0.041666666666666664,
+          "difference": -1,
+          "distinct_games": 29,
+          "exact_week_bootstrap_support": [
+            -0.16666666666666666,
+            0.0
+          ],
+          "membership_sha256": "7ceb899ed97f7a3c8bfd32a7b723e0cd69150ee96a3ff90e79e730242a31d90e",
+          "requested": 24,
+          "scope": "ranking-only",
+          "shared_wins": 9,
+          "side": "under",
+          "unresolved_win_count_bounds": [
+            -1,
+            -1
+          ],
+          "website": {
+            "dnp": 0,
+            "loss": 5,
+            "push": 0,
+            "unconfirmed": 0,
+            "unknown": 0,
+            "win": 19
+          },
+          "website_unfilled": 0,
+          "week_win_differences": [
+            0,
+            -1,
+            0,
+            0
+          ],
+          "weeks": [
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "challenger": {
+            "dnp": 0,
+            "loss": 10,
+            "push": 0,
+            "unconfirmed": 0,
+            "unknown": 0,
+            "win": 14
+          },
+          "challenger_unfilled": 0,
+          "common_selections": 4,
+          "delta_per_requested_slot": 0.125,
+          "difference": 3,
+          "distinct_games": 30,
+          "exact_week_bootstrap_support": [
+            -0.16666666666666666,
+            0.5
+          ],
+          "membership_sha256": "4626b32b798093383a90be65c0df0c6852446ca8c6e31524c27ea7ff5063ac2f",
+          "requested": 24,
+          "scope": "complete-policy",
+          "shared_wins": 3,
+          "side": "over",
+          "unresolved_win_count_bounds": [
+            2,
+            3
+          ],
+          "website": {
+            "dnp": 1,
+            "loss": 11,
+            "push": 0,
+            "unconfirmed": 1,
+            "unknown": 0,
+            "win": 11
+          },
+          "website_unfilled": 0,
+          "week_win_differences": [
+            1,
+            0,
+            -1,
+            3
+          ],
+          "weeks": [
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "challenger": {
+            "dnp": 0,
+            "loss": 7,
+            "push": 0,
+            "unconfirmed": 0,
+            "unknown": 0,
+            "win": 17
+          },
+          "challenger_unfilled": 0,
+          "common_selections": 11,
+          "delta_per_requested_slot": -0.08333333333333333,
+          "difference": -2,
+          "distinct_games": 31,
+          "exact_week_bootstrap_support": [
+            -0.16666666666666666,
+            0.0
+          ],
+          "membership_sha256": "1a92573a4e6d6cfb714c3c11b035b32a8dbf0403ee3f918e6d04f97fad742fe3",
+          "requested": 24,
+          "scope": "complete-policy",
+          "shared_wins": 9,
+          "side": "under",
+          "unresolved_win_count_bounds": [
+            -2,
+            -2
+          ],
+          "website": {
+            "dnp": 0,
+            "loss": 5,
+            "push": 0,
+            "unconfirmed": 0,
+            "unknown": 0,
+            "win": 19
+          },
+          "website_unfilled": 0,
+          "week_win_differences": [
+            0,
+            -1,
+            -1,
+            0
+          ],
+          "weeks": [
+            9,
+            10,
+            11,
+            12
+          ]
+        }
+      ],
+      "protected_original_top12": 16,
+      "scores": {
+        "earlier-category-prevalence": {
+          "auc": 0.5265446085984471,
+          "bias": 0.026833730920177015,
+          "brier": 0.2482024375845521,
+          "decided": 1414,
+          "log_loss": 0.6895437767404072,
+          "zero_mass": 0
+        },
+        "earlier-prevalence": {
+          "auc": 0.5322950340896503,
+          "bias": 0.027363669704932078,
+          "brier": 0.2484842065171524,
+          "decided": 1414,
+          "log_loss": 0.6901093592209272,
+          "zero_mass": 0
+        },
+        "s79-local-residual-half-v1": {
+          "auc": 0.5614943049638962,
+          "bias": 0.03834695720509847,
+          "brier": 0.24679885698550266,
+          "decided": 1414,
+          "log_loss": 0.6866881613751069,
+          "zero_mass": 0
+        },
+        "s79-local-residual-v1": {
+          "auc": 0.5614943049638962,
+          "bias": 0.03567552685715592,
+          "brier": 0.24973246697764181,
+          "decided": 1414,
+          "log_loss": 0.6932544364391188,
+          "zero_mass": 0
+        },
+        "saved-c-0.5_cal": {
+          "auc": 0.5538374774665902,
+          "bias": 0.12064289071323682,
+          "brier": 0.2714697933318639,
+          "decided": 1414,
+          "log_loss": 0.7452420406494715,
+          "zero_mass": 0
+        },
+        "saved-c-0.5_raw": {
+          "auc": 0.5491867830850882,
+          "bias": 0.15316268432130406,
+          "brier": 0.27993718777058874,
+          "decided": 1414,
+          "log_loss": 0.7662710880302512,
+          "zero_mass": 0
+        },
+        "saved-c-0_cal": {
+          "auc": 0.5567650583602727,
+          "bias": 0.12123548777814201,
+          "brier": 0.2699156612559136,
+          "decided": 1414,
+          "log_loss": 0.7396993223324541,
+          "zero_mass": 0
+        },
+        "saved-c-0_raw": {
+          "auc": 0.5507568204477477,
+          "bias": 0.15723047630361198,
+          "brier": 0.2799035058733117,
+          "decided": 1414,
+          "log_loss": 0.7640630555532402,
+          "zero_mass": 0
+        },
+        "saved-c-1_cal": {
+          "auc": 0.5437163257701643,
+          "bias": 0.11957186530780817,
+          "brier": 0.2776199516970994,
+          "decided": 1414,
+          "log_loss": 0.7640493761401408,
+          "zero_mass": 0
+        },
+        "saved-c-1_raw": {
+          "auc": 0.5404956846631822,
+          "bias": 0.14795190107407286,
+          "brier": 0.2840977794597917,
+          "decided": 1414,
+          "log_loss": 0.7811140621640379,
+          "zero_mass": 0
+        }
+      },
+      "source_structural": 1463
+    },
+    "strict": {
+      "common_states": {
+        "over": 10,
+        "under": 20,
+        "unknown": 2
+      },
+      "decided_positive_use": 30,
+      "delta_brier": 0.039571683528822926,
+      "direct_reception": {
+        "s79-local-residual-half-v1": {
+          "auc": 0.5,
+          "bias": 0.06308169075704377,
+          "brier": 0.2528901751361897,
+          "decided": 7,
+          "log_loss": 0.6990141406223664,
+          "zero_mass": 0
+        },
+        "saved-c-direct": {
+          "auc": 0.5,
+          "bias": 0.15099222641607804,
+          "brier": 0.2939198500577173,
+          "decided": 7,
+          "log_loss": 0.7932527894122202,
+          "zero_mass": 0
+        }
+      },
+      "distinct_graded_athletes": 19,
+      "distinct_graded_games": 15,
+      "joint_available": 32,
+      "order_checks": [
+        {
+          "challenger": {
+            "dnp": 0,
+            "loss": 9,
+            "push": 0,
+            "unconfirmed": 0,
+            "unknown": 0,
+            "win": 5
+          },
+          "challenger_unfilled": 10,
+          "common_selections": 14,
+          "delta_per_requested_slot": 0.0,
+          "difference": 0,
+          "distinct_games": 10,
+          "exact_week_bootstrap_support": [
+            0.0,
+            0.0
+          ],
+          "membership_sha256": "7b8b9a583924d7ca81aeb8e4d316847a69489f2d2f4a56c34007e0f20786ca14",
+          "requested": 24,
+          "scope": "ranking-only",
+          "shared_wins": 5,
+          "side": "over",
+          "unresolved_win_count_bounds": [
+            0,
+            0
+          ],
+          "website": {
+            "dnp": 0,
+            "loss": 9,
+            "push": 0,
+            "unconfirmed": 0,
+            "unknown": 0,
+            "win": 5
+          },
+          "website_unfilled": 10,
+          "week_win_differences": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "weeks": [
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "challenger": {
+            "dnp": 0,
+            "loss": 2,
+            "push": 0,
+            "unconfirmed": 0,
+            "unknown": 0,
+            "win": 4
+          },
+          "challenger_unfilled": 18,
+          "common_selections": 6,
+          "delta_per_requested_slot": 0.0,
+          "difference": 0,
+          "distinct_games": 5,
+          "exact_week_bootstrap_support": [
+            0.0,
+            0.0
+          ],
+          "membership_sha256": "d94facf32bd05e34f5da7002eefb53cc7d75f1834cbc33cdc4797d728f41abef",
+          "requested": 24,
+          "scope": "ranking-only",
+          "shared_wins": 4,
+          "side": "under",
+          "unresolved_win_count_bounds": [
+            0,
+            0
+          ],
+          "website": {
+            "dnp": 0,
+            "loss": 2,
+            "push": 0,
+            "unconfirmed": 0,
+            "unknown": 0,
+            "win": 4
+          },
+          "website_unfilled": 18,
+          "week_win_differences": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "weeks": [
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "challenger": {
+            "dnp": 0,
+            "loss": 9,
+            "push": 0,
+            "unconfirmed": 0,
+            "unknown": 1,
+            "win": 6
+          },
+          "challenger_unfilled": 8,
+          "common_selections": 11,
+          "delta_per_requested_slot": 0.041666666666666664,
+          "difference": 1,
+          "distinct_games": 14,
+          "exact_week_bootstrap_support": [
+            0.0,
+            0.16666666666666666
+          ],
+          "membership_sha256": "737abbb504308e65005251e6bf557642e333ecdebbfe4260c4756bce9dc6d71c",
+          "requested": 24,
+          "scope": "complete-policy",
+          "shared_wins": 5,
+          "side": "over",
+          "unresolved_win_count_bounds": [
+            1,
+            2
+          ],
+          "website": {
+            "dnp": 0,
+            "loss": 9,
+            "push": 0,
+            "unconfirmed": 0,
+            "unknown": 0,
+            "win": 5
+          },
+          "website_unfilled": 10,
+          "week_win_differences": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "weeks": [
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "challenger": {
+            "dnp": 0,
+            "loss": 2,
+            "push": 0,
+            "unconfirmed": 0,
+            "unknown": 1,
+            "win": 4
+          },
+          "challenger_unfilled": 17,
+          "common_selections": 5,
+          "delta_per_requested_slot": 0.0,
+          "difference": 0,
+          "distinct_games": 5,
+          "exact_week_bootstrap_support": [
+            0.0,
+            0.0
+          ],
+          "membership_sha256": "59144f894284db108a16cf11334a17578e25edc4af751caa2c778edc0a706608",
+          "requested": 24,
+          "scope": "complete-policy",
+          "shared_wins": 3,
+          "side": "under",
+          "unresolved_win_count_bounds": [
+            0,
+            1
+          ],
+          "website": {
+            "dnp": 0,
+            "loss": 2,
+            "push": 0,
+            "unconfirmed": 0,
+            "unknown": 0,
+            "win": 4
+          },
+          "website_unfilled": 18,
+          "week_win_differences": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "weeks": [
+            9,
+            10,
+            11,
+            12
+          ]
+        }
+      ],
+      "protected_original_top12": 16,
+      "scores": {
+        "earlier-category-prevalence": {
+          "auc": 0.435,
+          "bias": 0.15128690647086512,
+          "brier": 0.24781933066716247,
+          "decided": 30,
+          "log_loss": 0.688773571263463,
+          "zero_mass": 0
+        },
+        "earlier-prevalence": {
+          "auc": 0.4325,
+          "bias": 0.1502530440388167,
+          "brier": 0.2476269906417742,
+          "decided": 30,
+          "log_loss": 0.688382563352577,
+          "zero_mass": 0
+        },
+        "s79-local-residual-half-v1": {
+          "auc": 0.58,
+          "bias": 0.16358300817729918,
+          "brier": 0.24382132614348254,
+          "decided": 30,
+          "log_loss": 0.6802508706808992,
+          "zero_mass": 0
+        },
+        "s79-local-residual-v1": {
+          "auc": 0.58,
+          "bias": 0.16049934968793164,
+          "brier": 0.2463574122598545,
+          "decided": 30,
+          "log_loss": 0.6831821060671258,
+          "zero_mass": 0
+        },
+        "saved-c-0.5_cal": {
+          "auc": 0.61,
+          "bias": 0.2681865283411094,
+          "brier": 0.30122958487445434,
+          "decided": 30,
+          "log_loss": 0.8214801815224088,
+          "zero_mass": 0
+        },
+        "saved-c-0.5_raw": {
+          "auc": 0.605,
+          "bias": 0.3056311179985398,
+          "brier": 0.3161271298440988,
+          "decided": 30,
+          "log_loss": 0.8583860071602059,
+          "zero_mass": 0
+        },
+        "saved-c-0_cal": {
+          "auc": 0.585,
+          "bias": 0.24547392984122304,
+          "brier": 0.28339300967230546,
+          "decided": 30,
+          "log_loss": 0.7741240889049757,
+          "zero_mass": 0
+        },
+        "saved-c-0_raw": {
+          "auc": 0.6,
+          "bias": 0.2874804606843714,
+          "brier": 0.2976670203510872,
+          "decided": 30,
+          "log_loss": 0.8093903714523177,
+          "zero_mass": 0
+        },
+        "saved-c-1_cal": {
+          "auc": 0.5475,
+          "bias": 0.2854226308806373,
+          "brier": 0.31865596935632906,
+          "decided": 30,
+          "log_loss": 0.8837835848286123,
+          "zero_mass": 0
+        },
+        "saved-c-1_raw": {
+          "auc": 0.5725,
+          "bias": 0.317837455965123,
+          "brier": 0.33295964619648066,
+          "decided": 30,
+          "log_loss": 0.9209755440470114,
+          "zero_mass": 0
+        }
+      },
+      "source_structural": 32
+    }
+  },
+  "native_c_validation": {
+    "class_triples_checked": {
+      "0.5_cal": 2301,
+      "0.5_raw": 2301,
+      "0.5_smooth": 2301,
+      "0_cal": 2301,
+      "0_raw": 2301,
+      "0_smooth": 2301,
+      "1_cal": 2301,
+      "1_raw": 2301,
+      "1_smooth": 2301,
+      "direct": 583
+    },
+    "joined": 2303,
+    "screened": {
+      "without_native_gsis": 1431,
+      "without_second_feature_clock": 1431
+    },
+    "source_rows": 2303
+  },
+  "pre_fit_masks": {
+    "fits_called": 0,
+    "reception": {
+      "diagnostic": {
+        "athlete_game_weight": 141,
+        "decisions": 271,
+        "unique_game_count": 15
+      },
+      "replication": {
+        "athlete_game_weight": 417,
+        "decisions": 823,
+        "unique_game_count": 41
+      },
+      "train": {
+        "athlete_game_weight": 360,
+        "decisions": 708,
+        "unique_game_count": 42
+      }
+    },
+    "ridge_matched": {
+      "diagnostic": 168,
+      "replication": 544,
+      "train": 413
+    },
+    "training_scale_sha256": "9e72a8573967df5d5019b0a1802544c572fb0f11b663da3e680de71595f83cd2"
+  },
+  "schema": "s81-independent-saved-reference/1",
+  "scope": "Independent reconstruction using a previously separate native comparator. C H1 v1 is a retained scenario; private v2, future performance, medical causes and venue settlement are outside these checks."
+}
