@@ -1,0 +1,55 @@
+{
+  "schema": "section80-recipient-intake/1",
+  "observed_at_utc": "2026-12-05T03:37:56.880100+00:00",
+  "recipient": {
+    "project": "NFL github",
+    "conversation": "Audit GitHub Website Progress"
+  },
+  "disposition": "Accepted for delivery, archive and Git contents, historical preservation and registration bindings. Recipient scientific replay and prospective validation remain open.",
+  "intake_blockers": [],
+  "attachments_opened_and_hashed": 6,
+  "attachments": {
+    "NFL_LAB_SECTION80_CHECKPOINT.md": {
+      "bytes": 23738,
+      "sha256": "522e796eab74cae2d93581116855b7f18c1ab8b3af463f68300a2d1058400e2d"
+    },
+    "NFL_LAB_SECTION80_DEPLOYMENT_RECEIPT.json": {
+      "bytes": 39002,
+      "sha256": "14ecd56f5fba0c9fab21f893b0f138ac1e3bdf73302512d374885b03b3742857"
+    },
+    "NFL_LAB_SECTION80_OWNER_20261205.zip": {
+      "bytes": 229680174,
+      "sha256": "09fe0603da3f557967aab64317b13af844a44ae5476dbf7ba046964f80f328fb"
+    },
+    "NFL_LAB_SECTION80_PHYSICAL_REPLAY.json": {
+      "bytes": 186040,
+      "sha256": "601b177212245421edcc8e3228fbe3d053e3d4738b0a5914df1ddde807756e12"
+    },
+    "NFL_LAB_SECTION80_REQUIREMENT_MATRIX.json": {
+      "bytes": 312789,
+      "sha256": "9686c54471855056f48c3f20a81b443a9955afe9916c32e2b475338d8aa2bc02"
+    },
+    "NFL_LAB_SECTION80_SHA256SUMS.txt": {
+      "bytes": 522,
+      "sha256": "d1205e15ef352b562c92f1efb5c3e1f67973494674b7a85ae2f7eb5cf356625c"
+    }
+  },
+  "manifest_payloads": 171,
+  "total_zip_members": 172,
+  "payload_bytes": 236522811,
+  "source_files_verified_from_git_bundles": 6282,
+  "pages_files_verified_from_git_bundles": 4841,
+  "pages_file_bytes": 536153934,
+  "content_mismatches": 0,
+  "requirements_preserved": 321,
+  "requirements_appended": 12,
+  "current_requirements": 333,
+  "section80_pass": 5,
+  "section80_partial": 7,
+  "primary_registration": "01a4e0dd5a838d546c16f40b3b85c9296505cdba",
+  "implementation": "34077f038d560d0d56b718e663065aa5203936ef",
+  "pages": "c54eedd850f9b639bc9a6549d85bf45bc85908b7",
+  "verification": "50f7066f53abc7e23c5b3fb46ac9fb19f9aa561a",
+  "recipient_executed": "Independent hashes of all six files, every payload and complete offline Git-tree contents, including restored source, Pages and release identities. Preserved historical requirements and registrations checked.",
+  "remaining": "Recipient did not independently regenerate the 540 outputs, execute the 704 regression tests or perform a fresh live crawl. No prospective superiority claim."
+}
