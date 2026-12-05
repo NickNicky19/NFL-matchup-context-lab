@@ -1,0 +1,9 @@
+{
+  "counts": {
+    "adjacent_survival_checks": 1118,
+    "checked_integer_vectors": 18,
+    "unchanged_half_line_vectors": 2558
+  },
+  "schema": "s81a-independent-integer-sensitivity/1",
+  "scope": "Every supplied noninteger class vector matches its original strings. Integer probabilities were reconstructed from the original 2025 donor census at both neighboring half points. The original scores and their two exceptions remain in the original edition."
+}

@@ -1,0 +1,16 @@
+{
+  "commit": "4fb91b0acb37f33c29ff55cf9184a40454301770",
+  "readback_utc": "2026-12-05T12:12:58.943130+00:00",
+  "readback_america_chicago": "2026-12-05T06:12:58.943130-06:00",
+  "evidence": "GitHub Contents and raw bytes reopened independently by Codex. Scientific recipient acceptance is separate.",
+  "files": [
+    {
+      "path": "reports/section81a/recovered-coherence-amendment.json",
+      "raw_url": "https://raw.githubusercontent.com/NickNicky19/NFL-matchup-context-lab/4fb91b0acb37f33c29ff55cf9184a40454301770/reports/section81a/recovered-coherence-amendment.json",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/4fb91b0acb37f33c29ff55cf9184a40454301770/reports/section81a/recovered-coherence-amendment.json",
+      "sha256": "c3a931a8cac6632136e3fccadcf51a53720d1e09a17b3bba1daa5be1af4ea916",
+      "git_blob": "ac033ef7ef5261181d48f5a3034ad805a1c9ddd7",
+      "bytes": 2584
+    }
+  ]
+}

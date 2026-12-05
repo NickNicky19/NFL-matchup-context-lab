@@ -123,3 +123,7 @@ Preserve the Section 79 probability and fixed-side Under registrations. Section 
 ## Section 81 incremental information and confirmation
 
 Compare saved preslate forecast laws on identical terms and participation definitions. Score probability quality once per offer. Keep fixed-side ordering and complete policy results separate for Overs and Unders. The owner authorized one fit for each of the two existing receiving-yard and reception proposals. Each retains its C-owned nonduplication gate, source locks and fit budget. The existing Section 79 and 80 confirmations retain their original registrations. [Section 81 evidence](../reports/section81/README.md)
+
+## Section 81 Addendum A · venue-specific markets
+
+Evaluate an actual PrizePicks term at its player, game, period, threshold, available side, variant and decision time. Keep publisher quotations with conflicting clocks, other venues, the internal House and fixed research thresholds in their own populations. Preserve separate append-only statistical and native settlement editions and all original prospective forecasts. [Addendum evidence](../reports/section81a/README.md)

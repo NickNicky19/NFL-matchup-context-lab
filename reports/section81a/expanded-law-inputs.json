@@ -1,0 +1,10 @@
+{
+  "minimized": {
+    "credits.ndjson.gz": "62b79ceac19d06defd6ba58111ab3d4cb4f50cbc666ef1b652d96150c9af46dd",
+    "laws.ndjson.gz": "fb07a90b5f66b34e527181cdf32b97b55a084cb21c1cebee18efa4d5553f4326",
+    "terms.ndjson.gz": "2c6ca4a524f09b82f3dd3114c801851021a5d8483df963865a565971078343b6"
+  },
+  "official_credit_source_sha256": "988607f685645d2eef9d70b4d75bd28b7c78382429b9a8535237f0e3fff329ce",
+  "registration_sha256": "bcdb136abb53c83d7bf4ee6cef2bd8d2bd221c08b6e44ec4f34cc2188dd2b6c0",
+  "source_projection_sha256": "3bc36d062d5dce9e64269328d5f831923f92f48d8749435e7ceb5027b5ecff2a"
+}

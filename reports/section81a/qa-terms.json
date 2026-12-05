@@ -1,0 +1,33 @@
+{
+  "both_standard_same_instant_threshold": 1140,
+  "counts": {
+    "excluded_at_or_after_official_kickoff": 84,
+    "missing_vendor_player_id": 32,
+    "no_exact_same_week_roster_id": 32,
+    "no_pair_of_clocks": 190,
+    "pregame_closing_observations": 19966,
+    "pregame_opening_observations": 19974,
+    "side_Over": 13154,
+    "side_Under": 7048,
+    "source_rows": 20202,
+    "tier_demon": 11139,
+    "tier_goblin": 7622,
+    "tier_standard": 1441,
+    "two_phase_same_quote": 19000
+  },
+  "game_bindings": 32,
+  "identity_time_side_tier_threshold_groups": 20876,
+  "numerically_confirmed_with_weekly_credits": 19114,
+  "official_observed_stat_consensus_groups": 729,
+  "original_phase_order_and_ids_compared": 20876,
+  "positive_statistical_credits": 20296,
+  "scope": "Counts use nonmissing vendor ESPN identity joined to either team\u2019s same-week roster, the NFL scheduled kickoff and timed point fields. Vendor undated marks, native price columns and vendor outcome resolutions are excluded. No later quote can qualify a pregame observation.",
+  "source_blobs": {
+    "games": "1563df29815013e192eb67536440be2b799da9c610945afd72b82b6ee70e3f4e",
+    "roster_weekly_2026": "e75a1ec73bb9aaf13d9f63ebce203a3115513326a6bd1129e53f25522b5177b0",
+    "stats_player_week_2026": "9965441e498f196037fba1493bd58739d9f8df87364f2db717a2ccfe21d3914e"
+  },
+  "source_sha256": "e6694d240553b221806c6f9c8cd655997699017a3b4a8c0b3a91f07ea77396c2",
+  "standard_pair_player_game_categories": 711,
+  "vendor_final_disagreement_groups": 2
+}

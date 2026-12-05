@@ -1,0 +1,47 @@
+{
+  "minimized": {
+    "players": {
+      "rows": 4209,
+      "sha256": "bc0e6cf3d277a3e1f53e6f95de7a1d9b9d0bbbc595af080734f06fe2cf6b0317"
+    },
+    "situations": {
+      "rows": 178,
+      "sha256": "3661130a7f24e8c10ff6f10e560bcdb06058c913533fcc0ba04bfb87ff3068a6"
+    },
+    "teams": {
+      "rows": 902,
+      "sha256": "38e03c850f7d7a9163ccb8f0bd375ef854655b82cd27a91a2d6b3e3fa03182f4"
+    }
+  },
+  "registration_sha256": "c103e9bfcb85aeaa14aa01e95a88505bee31ea8fa1392fe3d47a837773e1ac35",
+  "seasons": {
+    "2025": {
+      "assets": {
+        "games.csv.gz": "52c86b8b9a1f6046afe6448c8028c739f2644375f841cf639a543875c4c9d61a",
+        "play_by_play_2025.csv.gz": "c5d8ea60b5b9163a6db133a0a7a868fb4a325cda03a22e9e1cf620a6868ac280",
+        "play_stats_2025.rds": "102324d19880f43230b1c3fb10b10eb25b63e8675b0b9517e26d68e54d52b210",
+        "players.csv.gz": "b9769e24682296eee80c8309b61540c851003246e82e161c354e250ab2cd588b",
+        "roster_weekly_2025.csv.gz": "f3fbe6bb1b56a0f51c4b6d5793f8bc3b46da2d54c070572144b8771912eeaaec",
+        "snap_counts_2025.csv.gz": "66e3e0ff4c61856101718c770a6378112ad0788b10587d25cb574a6bfa17d6a8",
+        "stats_player_week_2025.csv.gz": "ad847cdaa9bccb89b70116ab0174bf57c6f75abc1268885009e106ca98955b76",
+        "stats_team_week_2025.csv.gz": "a2f0b0f3d30f601a050d8c06efa6f7591795ec8db00719467258f27b8cc6e746"
+      },
+      "observation": "2026-12-03T23:24:08.446570+00:00",
+      "revision": "ca09c35cad7ac747b05bae644dc017f720f1275dc61e3e8284e8ce57a62ff1dd"
+    },
+    "2026": {
+      "assets": {
+        "games.csv.gz": "a5807eb81a4dc8fcf740cf1c23bdee73b8a214f5b1a96fd691b5e3bd992ab548",
+        "play_by_play_2026.csv.gz": "c0693dbdc1d1fa0b3a0f723361918afaf778b295594fa377517cf7f94bcdffa2",
+        "play_stats_2026.rds": "6985d265e6e67d546c24d4f5ce8c135a07aceae5795080a1f149e911ee10c5b0",
+        "players.csv.gz": "79a4d09229d71887a50fd92c450620e39ac6fb306837937afbdc1457d122ddc7",
+        "roster_weekly_2026.csv.gz": "829906fbb5d4e4ccf0254571258545e2b497f2c445a7f56e12d531acfd5f1ccf",
+        "snap_counts_2026.csv.gz": "0430d1ab75ff536bb6b793a4ef932a2dcd5eaf16f02f6ff0aa88718724410b57",
+        "stats_player_week_2026.csv.gz": "82efd6799566f99c0e8e6c85ebe7e594d6cddb9f63e2f5d622e72b1ee969dd3d",
+        "stats_team_week_2026.csv.gz": "770d115e449c7a94020cee6f155cb08988fd219d317b3b0a639e26a4f78f02f0"
+      },
+      "observation": "2026-12-03T23:24:08.446570+00:00",
+      "revision": "cebca12003449a5f042535078c3f6145f8b16e0687610e9ecb8a0b8614ccd87a"
+    }
+  }
+}

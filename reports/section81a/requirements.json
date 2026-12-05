@@ -1,0 +1,95 @@
+{
+  "schema": "s81a-append-only-requirements/1",
+  "prior_requirements": 345,
+  "owner_prior_complete_sha256": "6a7b5e388608f33c914027408a504eafc3918f3cb85377662a1ac95131e0939b",
+  "total_requirements": 352,
+  "section81a": [
+    {
+      "id": "81A.A",
+      "status": "PASS",
+      "requirement": "Reconcile prior statistical and market evaluations",
+      "evidence": [
+        "reports/section81a/market-findings.md",
+        "reports/section81a/market-coverage.json"
+      ],
+      "limitation": "Prior registrations, source editions, offer provenance, alternate/internal thresholds, original issues and existing adverse results retained."
+    },
+    {
+      "id": "81A.B",
+      "status": "PASS",
+      "requirement": "Test one earlier-only opponent-conditioned tendency rule at the team, player and individual-line stages",
+      "evidence": [
+        "reports/section81a/tactical-registration.json",
+        "reports/section81a/tactical-results.json",
+        "reports/section81a/tactical-reference.json"
+      ],
+      "limitation": "Developmental pregame reconstruction for actual DK/Sleeper lines. Both first-six sides worsened. The matched tactical forecast and licensed PrizePicks venue sample have incompatible source weeks."
+    },
+    {
+      "id": "81A.C",
+      "status": "PARTIAL",
+      "requirement": "Track named player/team maxima, punts, first-five sequences and fantasy markets",
+      "evidence": [
+        "reports/section81a/expanded-results.json",
+        "reports/section81a/scoring.json",
+        "reports/section81a/market-coverage.json",
+        "reports/section81a/qa.json"
+      ],
+      "limitation": "451-game statistical cohorts and separate player/role cases are available. No exact offer coverage for most expanded PrizePicks markets, and some scores remain partial."
+    },
+    {
+      "id": "81A.D",
+      "status": "PARTIAL",
+      "requirement": "Transcribe and apply exact offensive and kicker chart coefficients",
+      "evidence": [
+        "reports/section81a/scoring.json",
+        "reports/section81a/scoring-check.json",
+        "reports/section81a/scoring-reference.json"
+      ],
+      "limitation": "All 18 weights matched images. 179 bounded partials remain due to rare credit or venue interpretation gaps. Historical applicability to actual past entries requires a dated rule."
+    },
+    {
+      "id": "81A.E",
+      "status": "PARTIAL",
+      "requirement": "Evaluate historical actual PrizePicks offers across the requested categories",
+      "evidence": [
+        "reports/section81a/market-coverage.json",
+        "reports/section81a/licensed-archive.json",
+        "reports/section81a/recovered-results.json",
+        "reports/section81a/expanded-law-results.json",
+        "reports/section81a/source-status.json"
+      ],
+      "limitation": "20,202 PrizePicks vendor side/version rows across four ordinary categories, 189 qualified weekly paired offers and 1,099 game-origin terms. Partial expanded quotations are separately graded. Original full-market boards, most expanded exact offers, prospective first-six superiority and native settlement remain unavailable."
+    },
+    {
+      "id": "81A.F",
+      "status": "PARTIAL",
+      "requirement": "Capture original eligible terms and preserve separate statistical and settlement ledgers",
+      "evidence": [
+        "reports/section81a/capture-registration.json",
+        "reports/section81a/capture-current.json",
+        "reports/section81a/capture-and-ledgers.md",
+        "reports/section81a/source-status.json"
+      ],
+      "limitation": "Canonical venue-tag capture and two-time readback of an incomplete W13 expanded quotation. No authenticated full native PrizePicks feed or settled entry. Scheduled post-release execution still requires its own event receipt."
+    },
+    {
+      "id": "81A.G",
+      "status": "PARTIAL",
+      "requirement": "Publish scoped scientific and website findings with reproducible audit evidence",
+      "evidence": [
+        "reports/section81a/README.md",
+        "reports/section81a/qa.json",
+        "reports/section81a/verification.json"
+      ],
+      "limitation": "Producer-side scientific and release checks have defined coverage. Venue-specific predictive validation and external recipient replay remain independent."
+    }
+  ],
+  "prior_overlay": [
+    {
+      "requirement": "81.8",
+      "scope": "Owner identified current PrizePicks offensive and kicker weight charts. Historical scoring and partial-offer evidence now quantified, The licensed W2\u20133 exact-line sample covers four ordinary categories. Venue settlements and fully qualified expanded original boards remain unavailable.",
+      "evidence": "reports/section81a/scoring.json"
+    }
+  ]
+}

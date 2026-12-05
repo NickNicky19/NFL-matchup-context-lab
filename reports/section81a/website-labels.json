@@ -1,0 +1,51 @@
+{
+  "affected_views": 20,
+  "book_display_labels": {
+    "Fixed research threshold": "Fixed research threshold (statistical target)",
+    "House": "Website House (internal reference)"
+  },
+  "earlier_implementation": "9583a843871c0f74f0303e7c6575b71dd546d466",
+  "earlier_packs": {
+    "site/data/audit4": "747f50df8ced81384c5dfbb59005c04d4e322798",
+    "site/data/monitoring": "683534a33b35405f29c90365b16c45f75548ec17",
+    "site/data/probability_audit": "bee4a3be96cc7fd01d44668682042185483dc1b4",
+    "site/data/research": "b41b48505aa6bda03181f732565b963740f52874",
+    "site/data/review35": "5cb38cd75b67fca579ed2b9ad1224c68122a4605",
+    "site/data/section77": "164daad44c9cf2c52f26dd494e560549cc34cbca",
+    "site/data/section78": "cdddeac402e6f679017958e0ae4827640522de7a",
+    "site/data/sequence_rankings": "2e9e353847009048aef17d28f399a8b3fb7514c6",
+    "site/data/statistical_results": "a76cb94143a37c4d3874cac57e5f428b6c03fd5b",
+    "site/data/statistical_shadow": "e0ed09e831a81fab101e6ca6080c4fd19a86b4ee",
+    "site/data/workload_audit": "f68734f644ad819b4e6c02e7b7a9d7e82efdc071"
+  },
+  "public_display_module_sha256": "301a2430149096620cdbd56d20042407f1de490af8c94f7c3356babf03df33b7",
+  "scope": {
+    "external_offer_admission_views": [
+      "offers",
+      "probability_research"
+    ],
+    "fixed_statistical_threshold_and_expanded_views": [
+      "window_expanded",
+      "window_expanded_scores",
+      "history_football_grid",
+      "workload_thresholds",
+      "prospective_statistical_controls",
+      "prospective_threshold_grades",
+      "reception_threshold_players",
+      "reception_threshold_teams",
+      "expanded_fixed_results",
+      "expanded_matched_effects",
+      "expanded_frozen_controls"
+    ],
+    "original_statistical_H1_views": [
+      "reviewed_h1_panels",
+      "reviewed_h1_reliability",
+      "h1_scores",
+      "h1_strata",
+      "h1_confidence",
+      "h1_paired",
+      "h1_calibration"
+    ]
+  },
+  "verification": "Scope-specific notes appear next to each affected dataset. Browser checks followed the legacy expanded-history and Offers routes to distinct historical PrizePicks rows, archived selections and later editorial evidence."
+}

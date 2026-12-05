@@ -1,0 +1,38 @@
+# PrizePicks offensive and kicker fantasy scores
+
+Both charts supplied December 5 match the photographed coefficients and the public table. The charts define 12 offensive and six kicker contributions. We compared the actual image bytes, all rows and boundary labels. The current publication also says an offensive player must take an offensive snap or score a return touchdown, and a kicker must be active. Its published table omits explicit treatment of blocked attempts and the allocation of a passing conversion between passer and scorer. The photographs show asterisks without the complete footnotes. Historical rule editions, original offers, settlement and statistical scoring each need their own evidence. [Current PrizePicks scoring table](https://www.prizepicks.com/playbook-article/how-to-play-prizepicks-nfl-fantasy-scoring-system) · [Image hashes, input revisions and counts](scoring.json)
+
+## Statistical scores
+
+| Season and games | Product | Player-games | Complete scores | Partial scores | Verified zero scores | Positive-snap zero rows recovered without a weekly box |
+|---|---|---:|---:|---:|---:|---:|
+| 2025, 272 | Offensive | 7,074 | 7,001 | 73 | 2,040 | 908 |
+| 2025, 272 | Kicker | 544 | 510 | 34 | 14 | 0 |
+| 2026 W1–12, 179 | Offensive | 4,732 | 4,677 | 55 | 1,471 | 642 |
+| 2026 W1–12, 179 | Kicker | 363 | 346 | 17 | 9 | 0 |
+
+All 179 partial records retain their established contributions, unresolved components and separate minimum/maximum scores. A complete score applies the supplied chart to a historical statistical appearance. This cohort includes players with zero offensive snaps, along with other-position athletes who have a relevant official credit. The physical presence or a completed statistical calculation does not establish a PrizePicks offer, active status, action or settlement. There are 25 and 21 unjoined snap identities in the skill/kicker role group for 2025 and 2026 respectively. These are snap-row identity exceptions and cannot be added as unique missing athletes or presumed nonappearances. Anonymous weekly credit rows numbered 18 and 12. No tracked scoring credit in the locked official individual-play files lacked player/team attribution. [Statistical scope](scoring.json)
+
+The calculator reconciles weekly fields with the exact same athlete, team and game in NFL individual-play credits. The two representations share an underlying publisher. Two sources of the same credits do not establish independent upstream authentication. Positive PFR snaps joined through the same-week roster prove additional appearances; complete official scoring-credit absence for those players proves statistical zero. The score uses signed integer hundredths and records all overtime credits in the game. A separate venue display/rounding, period or correction ruling needs its original evidence. [Source projection and scoring](../../lab/s81a_scoring_inputs.py)
+
+- Official weekly passing, rushing and receiving fields agree with additive credits, including lateral yardage, in this edition. Catch attribution uses only official reception codes. A quarterback's interception penalty is one point and receiving yards can be negative.
+- Ordinary offensive lost fumbles use individual lost-fumble credit once. Sack, rushing and receiving subtotals do not add penalties on top of the same event. An ordinary lost fumble attributed to the defense on a possession change is excluded. Unresolved special-team or unusual fumble scope affects 28 offensive rows in 2025 and 27 in 2026.
+- The historical receiving and rushing two-point scorers can be identified. Whether the pictured chart also scores a credited conversion passer remains unresolved for 39 and 25 player-games. The statistical ledger keeps the two candidate values.
+- Standard kick/punt return scorers and ordinary offensive recovery scorers are credited from play-level identities. Defensive recovery scores do not receive the offensive recovery bonus. Blocked-kick returns and unusual recoveries have separate uncertainty. The calculation never adds the broad special-teams TD or generic fantasy-points column on top of the individual credit.
+- Kicker scores reconcile made FGs at their precise distances, ordinary missed FGs/PATs, and separately identified blocked attempts. The lower and upper statistical bounds model whether the blocked attempt also draws the missed-kick penalty. A 60-yard FG earns the same five points as a 50-yard FG.
+- The independent decimal calculation matched every final offensive score, every kicker score interval and all 179 partial intervals. The source contains 723 final offensive scores on an exact half-point and 93 below zero. A fractional line can produce a statistical tie. The calculator preserves greater/equal/less separately; there is no qualified total-score probability law or measured accuracy against authentic fantasy-score offers in this evaluation. [Verification](scoring-check.json)
+
+## Fixed forecasts on earlier observations
+
+We registered a same-season personal mean against the leave-athlete-out position mean. Both use the same historical score edition, position definitions, earlier-week cutoff and target-week denominator. Athletes qualified before a target week with at least three previous scores and at least 30 earlier scores from other players in the same position. Target-game participation did not determine forecast generation. A missing player-week remains absent, potentially through injury, bye, a role change or lack of evidence. It was not graded as zero. The term “issued pairs” in the aggregate means paired retrospective calculations; none was externally witnessed before kickoff. [Registration](scoring-reference-registration.json) · [Immutable readback](scoring-readback.json)
+
+| Cohort | Pairs | Complete / partial / absent | Players / games / weeks graded | Personal MAE | Position MAE | Paired difference, game / week intervals |
+|---|---:|---:|---:|---:|---:|---|
+| 2025 offense W5–18 | 6,888 | 4,799 / 44 / 2,045 | 538 / 208 / 14 | 4.0448 | 5.6180 | −1.5732 [−1.7459, −1.3910] / [−1.7421, −1.4161] |
+| 2026 offense W5–12 | 3,697 | 2,592 / 26 / 1,079 | 491 / 115 / 8 | 4.0512 | 5.5981 | −1.5468 [−1.8067, −1.2898] / [−1.7442, −1.3187] |
+| 2025 kickers W5–18 | 505 | 362 / 21 / 122 | 40 / 206 / 14 | 4.0257 | 3.9281 | +0.0977 [−0.1037, +0.2971] / [−0.1455, +0.3943] |
+| 2026 kickers W5–12 | 264 | 209 / 8 / 47 | 35 / 115 / 8 | 3.9552 | 3.8877 | +0.0675 [−0.2596, +0.4056] / [−0.2964, +0.3861] |
+
+Player history reduced offensive score error against the position control in both exposed seasons. The kicker position control had slightly smaller errors, with both uncertainty intervals spanning zero in each season. The intervals resample whole games and whole weeks with 4,000 draws and a four-comparison Bonferroni correction. Persistent players and a small number of evaluation weeks limit the inference. Neither an original same-clock provider fantasy projection nor an original fantasy-score offer was qualified for this comparison. No ranking, probability, venue-settlement or production decision follows from the MAE result. [MAE, RMSE, bias, coverage and intervals](scoring-reference.json)
+
+The owner-private replay contains the compact source projection, 12,713 product records, the separate empty settlement edition, reference forecasts and matched grades. It reconstructs statistical scores, reference comparisons and the independent numerical checks without a live service. An upstream rebuild separately requires the ranking supplement's exact games, rosters, snaps, weekly player statistics, individual RDS play credits and play-by-play bodies at the hashes in the scoring report. The owner photographs and raw athlete/market records stay private.

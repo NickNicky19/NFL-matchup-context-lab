@@ -1,0 +1,16 @@
+{
+  "commit": "4e366cde0f200a1c777b3694b7f45670c29fa86a",
+  "readback_utc": "2026-12-05T12:08:09.012986+00:00",
+  "readback_america_chicago": "2026-12-05T06:08:09.012986-06:00",
+  "evidence": "GitHub Contents and raw bytes reopened independently by Codex. Scientific recipient acceptance is separate.",
+  "files": [
+    {
+      "path": "reports/section81a/expanded-law-protocol.json",
+      "raw_url": "https://raw.githubusercontent.com/NickNicky19/NFL-matchup-context-lab/4e366cde0f200a1c777b3694b7f45670c29fa86a/reports/section81a/expanded-law-protocol.json",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/4e366cde0f200a1c777b3694b7f45670c29fa86a/reports/section81a/expanded-law-protocol.json",
+      "sha256": "bcdb136abb53c83d7bf4ee6cef2bd8d2bd221c08b6e44ec4f34cc2188dd2b6c0",
+      "git_blob": "31dc479a60a74afbac6c5c5660ae5c1d74561e32",
+      "bytes": 3038
+    }
+  ]
+}

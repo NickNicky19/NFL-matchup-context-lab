@@ -273,6 +273,43 @@ def check_selection_research(page, url, screenshot=None):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
 
 
+def check_addendum_market(page, url, screenshot=None):
+    page.goto(url + "#/offers?dataset=additional_lines")
+    selected_records(page, 2)
+    expect(page.locator("#table-wrap tbody")).to_contain_text("Longest Reception")
+    page.locator("[data-sort=statistical_more]").click()
+    expect(page.locator("th[aria-sort=ascending]")).to_contain_text("Above line")
+    set_filter(page, "target", "Longest Reception")
+    selected_records(page, 1)
+    with page.expect_download() as download:
+        page.get_by_role("button", name="Export results").click()
+    export = json.loads(Path(download.value.path()).read_bytes())
+    row, = export["records"]
+    assert (row["source_records"], row["statistical_more"], row["statistical_less"],
+            row["statistical_tie"], row["witnessed_terms"], row["venue_settled"]) == (4, 3, 1, 0, 0, 0)
+    assert all(len(part["sha256"]) == 64 for part in export["partitions"])
+    if screenshot:
+        page.screenshot(path=screenshot)
+    for title, dataset in [
+        ("Fantasy scoring", "additional_scoring"), ("Credited prop history", "additional_products"),
+        ("Frozen statistical forecasts", "additional_frozen"), ("Offensive tendencies", "additional_style"),
+        ("Per-play efficiency", "team_play_efficiency"),
+    ]:
+        page.get_by_role("link", name=title, exact=True).click()
+        expect(page.locator("#dataset-select")).to_have_value(dataset)
+        expect(page.locator("#table-wrap tbody tr").first).to_be_visible()
+    page.goto(url + "#/history-length?dataset=history_football_grid")
+    expect(page.locator("[data-offer-evidence]")).to_contain_text("fixed threshold")
+    page.goto(url + "#/offers?dataset=offers")
+    expect(page.locator("[data-offer-evidence]")).to_contain_text("Website House is an internal reference")
+    page.get_by_role("link", name="Inspect historical offer evidence", exact=True).click()
+    expect(page.locator("#dataset-select")).to_have_value("additional_licensed")
+    expect(page.locator("#table-wrap tbody")).to_contain_text("20,202")
+    page.get_by_role("link", name="Archived selection results", exact=True).click()
+    expect(page.locator("#table-wrap tbody tr").first).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
 def check_incremental_research(page, url, screenshot=None):
     common = dict(frame="broad", category="all", policy="common-supported", method="C-0_cal")
     page.goto(url + "#/leaderboard?" + urlencode(dict(common, dataset="incremental_probability")))
@@ -677,6 +714,7 @@ def run(args):
         check_selection_research(page,url,args.screenshots/'selection-desktop.png' if args.screenshots else None)
         check_balanced_selection(page,url,args.screenshots/'balanced-desktop.png' if args.screenshots else None)
         check_incremental_research(page,url,args.screenshots/'incremental-desktop.png' if args.screenshots else None)
+        check_addendum_market(page,url,args.screenshots/'market-desktop.png' if args.screenshots else None)
         check_history_length(page,url,args.screenshots/'windows-desktop.png' if args.screenshots else None)
         check_extended_windows(page,url,args.screenshots/'extended-history-desktop.png' if args.screenshots else None)
         check_sequence_rankings(page,url,args.screenshots/'rankings-desktop.png' if args.screenshots else None)
@@ -709,6 +747,7 @@ def run(args):
                 check_selection_research(page,url,args.screenshots/'selection-mobile.png' if args.screenshots else None)
                 check_balanced_selection(page,url,args.screenshots/'balanced-mobile.png' if args.screenshots else None)
                 check_incremental_research(page,url,args.screenshots/'incremental-mobile.png' if args.screenshots else None)
+                check_addendum_market(page,url,args.screenshots/'market-mobile.png' if args.screenshots else None)
                 check_history_length(page,url,args.screenshots/'windows-mobile.png' if args.screenshots else None)
                 check_extended_windows(page,url,args.screenshots/'extended-history-mobile.png' if args.screenshots else None)
                 check_sequence_rankings(page,url,args.screenshots/'rankings-mobile.png' if args.screenshots else None)

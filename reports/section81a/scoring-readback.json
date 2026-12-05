@@ -1,0 +1,24 @@
+{
+  "commit": "68b230db687ce7b4b22cedaff8c2609a6c1dc025",
+  "readback_utc": "2026-12-05T11:54:19.140086+00:00",
+  "readback_america_chicago": "2026-12-05T05:54:19.140086-06:00",
+  "evidence": "GitHub Contents and raw bytes reopened independently by Codex. Scientific recipient acceptance is separate.",
+  "files": [
+    {
+      "path": "reports/section81a/scoring-reference-registration.json",
+      "raw_url": "https://raw.githubusercontent.com/NickNicky19/NFL-matchup-context-lab/68b230db687ce7b4b22cedaff8c2609a6c1dc025/reports/section81a/scoring-reference-registration.json",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/68b230db687ce7b4b22cedaff8c2609a6c1dc025/reports/section81a/scoring-reference-registration.json",
+      "sha256": "3355fcd0d1e85d9fc8be53f412749e0965ba5efa9834650172ef5a663034cef5",
+      "git_blob": "8f0453aa11f462c2ff9e54186bba683a6d6a6bf0",
+      "bytes": 2843
+    },
+    {
+      "path": "reports/section81a/market-contract.json",
+      "raw_url": "https://raw.githubusercontent.com/NickNicky19/NFL-matchup-context-lab/68b230db687ce7b4b22cedaff8c2609a6c1dc025/reports/section81a/market-contract.json",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/68b230db687ce7b4b22cedaff8c2609a6c1dc025/reports/section81a/market-contract.json",
+      "sha256": "3cc6e75902da6273f6d7b3d94258ae27cfca6a0d901a078529798efbd0ef6229",
+      "git_blob": "8d1445a25dba09d46e9d7930d416bd68068ec825",
+      "bytes": 2542
+    }
+  ]
+}

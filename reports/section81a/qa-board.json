@@ -1,0 +1,317 @@
+{
+  "adjacent_law_checks": 1118,
+  "all_category_method_week_selection_lists": 24,
+  "covered_views": 1288,
+  "independent_primary_weekly_metrics": [
+    {
+      "binary_brier": 0.2573502547260858,
+      "board": 84,
+      "halfpoint_decisions": 79,
+      "laws": 84,
+      "method": "league",
+      "week": 2
+    },
+    {
+      "binary_brier": 0.23922124740480036,
+      "board": 84,
+      "halfpoint_decisions": 79,
+      "laws": 84,
+      "method": "player",
+      "week": 2
+    },
+    {
+      "binary_brier": 0.28107967336784345,
+      "board": 105,
+      "halfpoint_decisions": 94,
+      "laws": 105,
+      "method": "league",
+      "week": 3
+    },
+    {
+      "binary_brier": 0.2622531530345005,
+      "board": 105,
+      "halfpoint_decisions": 94,
+      "laws": 105,
+      "method": "player",
+      "week": 3
+    }
+  ],
+  "ordered_primary_summary": [
+    {
+      "correct": 3,
+      "incorrect": 2,
+      "method": "league",
+      "push": 0,
+      "scope": "fixed",
+      "side": "over",
+      "unfilled": 0,
+      "unknown": 1,
+      "week": 2
+    },
+    {
+      "correct": 3,
+      "incorrect": 3,
+      "method": "league",
+      "push": 0,
+      "scope": "fixed",
+      "side": "under",
+      "unfilled": 0,
+      "unknown": 0,
+      "week": 2
+    },
+    {
+      "correct": 3,
+      "incorrect": 3,
+      "method": "league",
+      "push": 0,
+      "scope": "fixed",
+      "side": "mixed",
+      "unfilled": 0,
+      "unknown": 0,
+      "week": 2
+    },
+    {
+      "correct": 3,
+      "incorrect": 2,
+      "method": "league",
+      "push": 0,
+      "scope": "complete",
+      "side": "over",
+      "unfilled": 0,
+      "unknown": 1,
+      "week": 2
+    },
+    {
+      "correct": 3,
+      "incorrect": 3,
+      "method": "league",
+      "push": 0,
+      "scope": "complete",
+      "side": "under",
+      "unfilled": 0,
+      "unknown": 0,
+      "week": 2
+    },
+    {
+      "correct": 3,
+      "incorrect": 3,
+      "method": "league",
+      "push": 0,
+      "scope": "complete",
+      "side": "mixed",
+      "unfilled": 0,
+      "unknown": 0,
+      "week": 2
+    },
+    {
+      "correct": 2,
+      "incorrect": 4,
+      "method": "player",
+      "push": 0,
+      "scope": "fixed",
+      "side": "over",
+      "unfilled": 0,
+      "unknown": 0,
+      "week": 2
+    },
+    {
+      "correct": 4,
+      "incorrect": 2,
+      "method": "player",
+      "push": 0,
+      "scope": "fixed",
+      "side": "under",
+      "unfilled": 0,
+      "unknown": 0,
+      "week": 2
+    },
+    {
+      "correct": 4,
+      "incorrect": 2,
+      "method": "player",
+      "push": 0,
+      "scope": "fixed",
+      "side": "mixed",
+      "unfilled": 0,
+      "unknown": 0,
+      "week": 2
+    },
+    {
+      "correct": 3,
+      "incorrect": 3,
+      "method": "player",
+      "push": 0,
+      "scope": "complete",
+      "side": "over",
+      "unfilled": 0,
+      "unknown": 0,
+      "week": 2
+    },
+    {
+      "correct": 4,
+      "incorrect": 2,
+      "method": "player",
+      "push": 0,
+      "scope": "complete",
+      "side": "under",
+      "unfilled": 0,
+      "unknown": 0,
+      "week": 2
+    },
+    {
+      "correct": 4,
+      "incorrect": 2,
+      "method": "player",
+      "push": 0,
+      "scope": "complete",
+      "side": "mixed",
+      "unfilled": 0,
+      "unknown": 0,
+      "week": 2
+    },
+    {
+      "correct": 2,
+      "incorrect": 2,
+      "method": "league",
+      "push": 0,
+      "scope": "fixed",
+      "side": "over",
+      "unfilled": 0,
+      "unknown": 2,
+      "week": 3
+    },
+    {
+      "correct": 3,
+      "incorrect": 3,
+      "method": "league",
+      "push": 0,
+      "scope": "fixed",
+      "side": "under",
+      "unfilled": 0,
+      "unknown": 0,
+      "week": 3
+    },
+    {
+      "correct": 2,
+      "incorrect": 4,
+      "method": "league",
+      "push": 0,
+      "scope": "fixed",
+      "side": "mixed",
+      "unfilled": 0,
+      "unknown": 0,
+      "week": 3
+    },
+    {
+      "correct": 2,
+      "incorrect": 2,
+      "method": "league",
+      "push": 0,
+      "scope": "complete",
+      "side": "over",
+      "unfilled": 0,
+      "unknown": 2,
+      "week": 3
+    },
+    {
+      "correct": 3,
+      "incorrect": 3,
+      "method": "league",
+      "push": 0,
+      "scope": "complete",
+      "side": "under",
+      "unfilled": 0,
+      "unknown": 0,
+      "week": 3
+    },
+    {
+      "correct": 2,
+      "incorrect": 4,
+      "method": "league",
+      "push": 0,
+      "scope": "complete",
+      "side": "mixed",
+      "unfilled": 0,
+      "unknown": 0,
+      "week": 3
+    },
+    {
+      "correct": 2,
+      "incorrect": 4,
+      "method": "player",
+      "push": 0,
+      "scope": "fixed",
+      "side": "over",
+      "unfilled": 0,
+      "unknown": 0,
+      "week": 3
+    },
+    {
+      "correct": 4,
+      "incorrect": 2,
+      "method": "player",
+      "push": 0,
+      "scope": "fixed",
+      "side": "under",
+      "unfilled": 0,
+      "unknown": 0,
+      "week": 3
+    },
+    {
+      "correct": 4,
+      "incorrect": 2,
+      "method": "player",
+      "push": 0,
+      "scope": "fixed",
+      "side": "mixed",
+      "unfilled": 0,
+      "unknown": 0,
+      "week": 3
+    },
+    {
+      "correct": 2,
+      "incorrect": 4,
+      "method": "player",
+      "push": 0,
+      "scope": "complete",
+      "side": "over",
+      "unfilled": 0,
+      "unknown": 0,
+      "week": 3
+    },
+    {
+      "correct": 4,
+      "incorrect": 2,
+      "method": "player",
+      "push": 0,
+      "scope": "complete",
+      "side": "under",
+      "unfilled": 0,
+      "unknown": 0,
+      "week": 3
+    },
+    {
+      "correct": 4,
+      "incorrect": 2,
+      "method": "player",
+      "push": 0,
+      "scope": "complete",
+      "side": "mixed",
+      "unfilled": 0,
+      "unknown": 0,
+      "week": 3
+    }
+  ],
+  "original_statistical_classifications": {
+    "over": 483,
+    "push": 2,
+    "under": 760,
+    "unknown": 43
+  },
+  "over_mass_increased_at_higher_threshold": 2,
+  "primary_endpoint_checks": 3,
+  "primary_weekly_sources_checked": 189,
+  "recovered_registration_sha256": "38336c08eedf3a74aa876233f2a15238f85a5c42a496319a252763cab0dc696a",
+  "scope": "Independent Codex reconstruction on the disclosed licensed archive. Source clocks and statistical grades were cross-checked. The hypothetical cutoffs were not witnessed at the time, and venue settlement was unavailable.",
+  "verified_two_method_laws": 2576
+}

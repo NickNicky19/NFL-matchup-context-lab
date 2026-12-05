@@ -1,0 +1,28 @@
+{
+  "earlier_only_fantasy_pairs": 11354,
+  "expanded": {
+    "cases": 18179,
+    "counts": {
+      "first_five": 2343,
+      "first_five_with_negative_credit": 638,
+      "longest_completion": 1104,
+      "longest_reception": 9479,
+      "longest_rush": 3447,
+      "named_punts": 904,
+      "team_punts": 902
+    },
+    "seasons": {
+      "2025": "c571a394d5d234ff1795ec1199aea29bdfa28fc787b36176f7348a76a29c37ab",
+      "2026": "2a0fb4fa6eb29c5d28bb57df8c83ab612d3518763ec099da9981e8a1bc5b70c8"
+    },
+    "source_credit_observations": 61633,
+    "team_game_punt_reconciliations": 902
+  },
+  "fantasy_chart": {
+    "complete": 12534,
+    "partial": 179
+  },
+  "rare_recovery_uncertain": 1,
+  "schema": "s81a-independent-producer-reference/1",
+  "scope": "Independent original credited-play projection and chart arithmetic. Named punts reconcile to team ledgers. The fantasy control check independently rebuilds prior-only means excluding the focal player from the position reference. No claim about venue settlement or source availability at historical issuance."
+}

@@ -1,0 +1,14 @@
+{
+  "all_passed": true,
+  "counts": {
+    "all_eligible_donor_memberships": 4502,
+    "conserved_team_budgets": 201,
+    "independent_analog_numeric_checks": 4522,
+    "individual_propagation_checks": 1910,
+    "monotone_distinct_thresholds": 49,
+    "ordered_rank_lists_reconstructed": 576
+  },
+  "forecast_sha256": "cf57f1a5cc45047425bc81c0ba771e988b8db3c37eb773898ed72dcbdaa5b03d",
+  "scope": "Producer independent implementation of team analog point estimates, donor membership, individual propagation, rank lists, monotonicity and budget arithmetic; no independent upstream or external-recipient verification.",
+  "team_forecasts": 646
+}

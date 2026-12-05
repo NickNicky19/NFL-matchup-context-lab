@@ -1,0 +1,18 @@
+# Expanded-market source recovery
+
+Two public athlete pages from an independent historical-data publisher supplied 24 expanded-market display rows in retained HTTP editions. The owner audit contains the permitted term projections and their hashes. The publisher allows analysis and derived displays while restricting redistribution of the raw feed or bulk archive. The public report therefore contains aggregate counts and commitments. [Publisher coverage](https://prizepicksapi.com/history-coverage) · [Publisher terms](https://prizepicksapi.com/terms) · [Readback counts and source hashes](expanded-recovery.json)
+
+| Direct edition evidence | Rows | What the source supports |
+|---|---:|---|
+| Completed Week 9 game | 10 | Three offensive fantasy-score thresholds, four longest-reception thresholds, three longest-rush thresholds. All share one athlete and game. |
+| Recently removed terms | 10 | Athlete, market, tier, numeric initial/last terms and a last-seen clock. The table supplies no event identifier. |
+| Upcoming Week 13 game, public numeric threshold | 1 | Expanded market, athlete, opponent, kickoff, standard tier, displayed term and publisher observation. |
+| Upcoming game, numeric threshold withheld | 3 | Market and tier were visible. The amounts required account access. |
+
+The ten Week 9 statistical results matched official individual-play credits and exact chart arithmetic. Two outcomes finished greater than the quoted term and eight finished less. These are ten threshold classifications of three statistics from one game. The displayed historical grading table lacks original quote clocks, available sides, variants and the native offer IDs. It cannot establish ten selectable decisions, first-six accuracy or venue settlement. A separate earlier search-rendered edition showed one Week 12 term for this athlete. The page rolled forward before the older HTTP bytes could be sealed. Its single statistical result is kept outside the ten direct-edition checks. [Numerical readback](expanded-recovery.json)
+
+The one numeric Week 13 term was accessible before kickoff. The independent publisher reported observing the board at 11:52:55.827 UTC on December 5. The Lab fetched its page at 12:06:45.235110 UTC. The scheduled kickoff was 18:00 UTC on December 6. The public commitment records both source and minimized-term hashes. The page did not establish a native projection ID, per-term selectable sides, native period or action edition. No new model issue or pregame selection resulted. [Public source commitment](w13-partial-capture.json)
+
+The publisher also displayed market-wide averages and hit frequencies. Those supply neither individual lines nor additional observations. Last-seen times on removed terms can fall after kickoff and cannot recover the event or decision origin by calendar proximity. The two publisher pages supplied no directly identified first-five, longest completion, team or individual punt, or kicker fantasy-score historical term. Coverage of the venue's entire board remains unknown.
+
+The separate archive checks found a public multi-sport mirror without an identified repository license and a backtest repository whose committed materials contain code and results while its original market responses are excluded from Git. Neither supplied additional admitted expanded terms. The publisher's coverage catalogue describes further line history; an archive count does not authenticate individual offers. [Mirror](https://github.com/enkday/prizepicks-data-mirror) · [Backtest documentation and license scope](https://github.com/sports-data-hq/nfl-props-backtest)
