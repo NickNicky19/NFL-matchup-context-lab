@@ -1,0 +1,115 @@
+{
+  "schema": "s80-verified-checkpoint/1",
+  "observed_utc": "2026-12-05T03:30:18.510513+00:00",
+  "implementation": "34077f038d560d0d56b718e663065aa5203936ef",
+  "pages": "c54eedd850f9b639bc9a6549d85bf45bc85908b7",
+  "source_site_tree": "6c99608981e66cd560ab3e7a152e6ca9f410fcb8",
+  "deployment_receipt_sha256": "14ecd56f5fba0c9fab21f893b0f138ac1e3bdf73302512d374885b03b3742857",
+  "registration": "01a4e0dd5a838d546c16f40b3b85c9296505cdba",
+  "registration_sha256": "8949fd5cb5e60aaab9adc6e0ae7705167d32d80bfef153a9553b29de19a3d41e",
+  "local_tests": 704,
+  "local_test_log_sha256": "abb8ef2535b8b118ef2bc12f5bef1575cb121b6d9d428cf30e4a0ff0b8e3177f",
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "sqlite": "3.53.1"
+  },
+  "writer": {
+    "id": 47472892814,
+    "event": "push",
+    "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47472892814"
+  },
+  "writer_verifier": {
+    "association": "Filtered workflow_run/verify-refresh.yml by main, exact writer head and creation after upstream initiation. This was the only follower returned at that revision.",
+    "checked_at": "2026-12-05T03:26:23.061926+00:00",
+    "eligibility": "The verify-refresh job runs for successful schedule and manual refresh writers. The matching follower of this push was skipped.",
+    "verification_artifacts": [],
+    "verifier": {
+      "conclusion": "skipped",
+      "created_at": "2026-12-05T03:26:15Z",
+      "event": "workflow_run",
+      "head_sha": "34077f038d560d0d56b718e663065aa5203936ef",
+      "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47473237999",
+      "id": 47473237999,
+      "name": "Verify completed refresh",
+      "path": ".github/workflows/verify-refresh.yml",
+      "run_attempt": 1,
+      "run_started_at": "2026-12-05T03:26:15Z",
+      "status": "completed",
+      "updated_at": "2026-12-05T03:26:16Z"
+    },
+    "verifier_jobs": [
+      {
+        "completed_at": "2026-12-05T03:26:16Z",
+        "conclusion": "skipped",
+        "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47473237999/job/145526554484",
+        "id": 145526554484,
+        "name": "verify",
+        "started_at": "2026-12-05T03:26:16Z",
+        "status": "completed",
+        "steps": []
+      }
+    ],
+    "writer": {
+      "conclusion": "success",
+      "created_at": "2026-12-05T03:22:32Z",
+      "event": "push",
+      "head_sha": "34077f038d560d0d56b718e663065aa5203936ef",
+      "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47472892814",
+      "id": 47472892814,
+      "name": "Research refresh and Pages",
+      "path": ".github/workflows/research.yml",
+      "run_attempt": 1,
+      "run_started_at": "2026-12-05T03:22:32Z",
+      "status": "completed",
+      "updated_at": "2026-12-05T03:26:13Z"
+    }
+  },
+  "accepted_expanded_schedule": {
+    "writer": 47303965464,
+    "verifier": 47304677956
+  },
+  "subsequent_scheduled_run": {
+    "writer": 47425608936,
+    "verifier": 47426379042,
+    "qualifies": false
+  },
+  "served_files": {
+    "bytes": 536153934,
+    "datasets": 230,
+    "expected": 4841,
+    "ledger_sha256": "f3b6cb7b712a838415bea1944ef750f22e5b8678db4ac2bfe750a76174ec6cdb",
+    "manifest_count": 34,
+    "partitions": 4786,
+    "verified": 4841
+  },
+  "balanced_tables": 9,
+  "balanced_rows": 303518,
+  "balanced_partitions": 512,
+  "matrix_sha256": "9686c54471855056f48c3f20a81b443a9955afe9916c32e2b475338d8aa2bc02",
+  "predecessor_requirements": 321,
+  "total_requirements": 333,
+  "source_locks": {
+    "offers": "b453d06dc6f08b8fb0a747aa6c09b52ee3cc6415772a7127f987572975783a8d",
+    "inputs": "06dbf99a010471b7051c12652bb0fc4bb360728675dd48ff53934e8853c031b7",
+    "meta": "bcf52e80d90780a0410241526a21070cec5dbb3584e6f15f0f7b1a0d5fc28e97",
+    "candidates": "b9b0eca16e3be77c92df643691de62a122163929004cdb3411371c9cffd2b289",
+    "residual": "229282e73b2a7452bf310da055ae2a28d4d9b3975857975088674079b17ca42e",
+    "mixtures": "e938f34eef4c144c09efa208d3a08ab6db03ec7477be95254c5c3a94570e6f77",
+    "exact": "8de7f9688cdb3a3347e881a49bcc36a6c892d4b7d9cf442b4f824239c8d92c83",
+    "grades": "368e6f630500bc4877e2f18bd380a58cc91f0aa742755884ddc596217588f20d"
+  },
+  "aggregate_sha256": {
+    "policy-primary.json": "9777a9dd632f5345569411f7778cde3ee48393910ce101ce84fd53999b6a30e0",
+    "policy-statistical/policy-primary.json": "25b001cba3e6af08c00a1a904861bb585d043c141c7550f9b23aa2a90e5e1244",
+    "mechanism-results.json": "f0c99968c16902e5b9baaf01eb18cfe4663eade0b985c0ba123141c7e2851293",
+    "history-summary.json": "fb62a952dce81cabc7f16b1cee7bf20d2b862736adee071597fd637fbd3342c0",
+    "probability-results.json": "68dd7a5ca7a56435a2ba5f7daf0c01a565c61227f0714bc3677a5fac34888593",
+    "qa-results.json": "01314a769ae419c8e82d9902d97a29759d3ef98b4fc09508eee5a6c5a87efd79",
+    "forward-current.json": "ee5ac495b17af41d72be183f0fd522b644878739aadd6c17627df9edb8a9c94a",
+    "forward-w13.json": "7eb513f3aa601620d16952b6fd6f5c6b3b1438af1e52149872f0f709a55584e9",
+    "fit-review.json": "a15c5a479a73eaa788eb55e0001045020fa6a6899c6c7db5469e9cbb05368c33",
+    "requirements.json": "8b1e3431f7443c7669b2b6fb09dab0b71c915dbe037fb80254b54b8838888981"
+  },
+  "scientific_disposition": "Development evidence and independent Codex reference checks. No prospective Section 80 issue or admissions. External intake and independent scientific replay have separate receipts."
+}

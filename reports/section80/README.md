@@ -31,6 +31,10 @@ On the broad statistical lines, raw reranking alone changed first-six Over wins 
 
 On the strict raw-pair Website Over list, the mean raw projection was 0.7373 original category-scale units above the line. Full adjustment added 0.2488. The 25 decided performances averaged 0.7497 below the full projection, and only nine cleared their lines. The Website went 0–4 on QBs, 3–8 on RBs, 1–2 on TEs and 5–2 with an unknown on WRs. Even players reaching at least 80% of earlier expected snaps went 6–12. This evidence cannot assign a medical cause, and realized workload was excluded from pregame predictors. [Attribution and error decomposition](mechanism-findings.md)
 
+### What simple controls achieved
+
+With six requested slots on each of eight weeks, always-Over earned 18 wins, 20 losses and five unknowns from 43 filled slots on the strict board. Always-Under earned 20 wins, 18 losses and five unknowns from 43 filled. The league-history Under control earned 21 wins, 17 losses and five unknowns from 43 filled, with one all-hit list. Random side and order earned 15 Over wins in 36 filled slots and 12 Under wins in 28. On its own eligible intersection the support-aware Under control went 3–0 and left 45 of 48 slots empty. These findings show why confirmed wins per requested slot, decided accuracy and source coverage must travel together. The strong-looking challengers in the four primary comparisons have yet to beat these simple controls prospectively. Saved C-calibrated laws also had limited coverage here. C's full-strength variant produced six Over wins in 17 filled and five Under wins in seven filled. Its raw calibrated variant produced six Over wins in 16 filled and four Under wins in seven filled. [All secondary control results](policy-panels.json)
+
 ## Category-specific first six
 
 These are **confirmed wins / filled slots** from the broader retrospective statistical lines. Every method and side had 48 requested slots in each category. DNPs and unresolved slots are retained in filled counts. Rankings are within category, so these rows cannot be summed to recover the all-category list. The linked panels expose each class of outcome and all challengers.
@@ -78,8 +82,8 @@ Six bounded specialist agents covered historical policies, window comparisons, a
 
 ## Six scientific answers
 
-1. **Overs.** The literal provider's scaled-gap ranking is the most consistent first-six challenger on these boards. It earned three more confirmed Over wins than the Website on each. Both adjusted intervals still include zero.
-2. **Unders.** The original Website is the stronger broad-board reference. Contracted residuals added four confirmed Under wins on the narrow board and lost four on the broad board. Coverage and ordering both matter.
+1. **Overs.** Among the registered primary challengers, the literal provider showed the most consistent first-six Over gain. The always-Over secondary control accumulated more confirmed wins on the strict board by filling more slots. It earned three more confirmed Over wins than the Website on each. Both adjusted intervals still include zero.
+2. **Unders.** The original Website is the stronger broad-board reference. On the strict board, the secondary league-history control earned 21 confirmed Under wins in 43 filled slots. Contracted residuals added four confirmed Under wins on the narrow board and lost four on the broad board. Coverage and ordering both matter.
 3. **Categories.** Yes. Raw gained passing-yard Over wins, while the Website led on passing-yard Unders. The two tied on reception Over wins. The sparse category panels have no independently established winners.
 4. **Kind of improvement.** Fixed contraction improved historical probability scores and preserved every tested order. Raw's narrow-board Over gain came from complete-policy membership changes. Its broader gain included a change in ranking. Observed all-hit lists are a separate endpoint.
 5. **Historical scope.** Every comparative result above uses exposed games. Original archived memberships are verified. Statistical lines with unknown side availability, exact clocks or venue rules retain those limitations.
