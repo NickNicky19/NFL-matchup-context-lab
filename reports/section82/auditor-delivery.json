@@ -1,0 +1,43 @@
+{
+  "schema": "nfl-lab-private-handoff-readback/2",
+  "observed_utc": "2026-12-05T21:52:09.640919+00:00",
+  "destination": "Audit GitHub Website Progress in the NFL github project",
+  "channel": "Owner-designated private ChatGPT conversation",
+  "source": "f13a15410d02c79e92b6bfeaa79930c61adcdc6b",
+  "publication": "323fd3c760692acda744ce8ccae344d75bc90714",
+  "verification": "7f5a93a27f72ae5728b0798953e9f5977aa0390e",
+  "receipt_title": "Section 82 \u2014 Independent recipient intake receipt",
+  "files": {
+    "NFL_LAB_SECTION82_COMPLETE_HANDOFF.zip": {
+      "bytes": 35801176,
+      "sha256": "30366eb775a64b59ae32919eafdce2abbdcefcf981a3885984c7b32172bf105e"
+    },
+    "NFL_LAB_SECTION82_OWNER_20261205.zip": {
+      "bytes": 35190705,
+      "sha256": "ec8428ca8fc5a70540dc2588384209eee9f14d9f9568a81bb4d0730091c5e24a"
+    },
+    "NFL_LAB_SECTION81_OWNER_20261205.zip": {
+      "bytes": 208308707,
+      "sha256": "7d6ee1a3e439629557f398842d6d7025501b0c9ad73b6d4e4009813e53f01aee"
+    }
+  },
+  "recipient_reported_checks": {
+    "carrier_files": 7,
+    "inner_manifest_payloads": 170,
+    "detached_checksums": 5,
+    "embedded_replay_log_hashes": 33,
+    "missing_payloads": 0,
+    "unexpected_payloads": 0,
+    "hash_or_size_mismatches": 0,
+    "crc_errors": 0,
+    "earlier_requirement_comparison": "Section 81 and Addendum A matched the embedded historical records",
+    "preserved_requirements": 352,
+    "section82_requirements": 12,
+    "cumulative_requirements": 364
+  },
+  "scope": "The named recipient reported opening the uploaded carrier, reopening the earlier sealed base, independently checking the stated hashes, and comparing the requirement records. It also read the release identity declarations and the source-rights limitations.",
+  "producer_scope": "The physical cold replay, Git file verification, scientific regeneration, 842 tests and hosted crawl remain producer evidence.",
+  "recipient_scientific_replay": "Pending",
+  "recipient_independent_upstream_authentication": "Pending",
+  "prospective_superiority": "No admission criterion passed."
+}
