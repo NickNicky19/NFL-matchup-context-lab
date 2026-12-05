@@ -273,6 +273,29 @@ def check_selection_research(page, url, screenshot=None):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
 
 
+def check_market_archive(page, url, screenshot=None):
+    page.goto(url + "#/offers?dataset=archive_selections")
+    expect(page.locator("#dataset-select")).to_have_value("archive_selections")
+    expect(page.locator("#table-wrap tbody tr").first).to_be_visible()
+    set_filter(page, "method", "player-shrink8")
+    set_filter(page, "side", "under")
+    selected_records(page, 1)
+    with page.expect_download() as download:
+        page.get_by_role("button", name="Export results").click()
+    record, = json.loads(Path(download.value.path()).read_bytes())["records"]
+    assert record["category"] == "all" and record["venue"] == "draftkings"
+    assert record["requested"] == 12 and record["side"] == "under"
+    assert sum(record.get(key, 0) for key in ("wins","losses","dnp","push","unknown","unfilled")) == 12
+    expect(page.get_by_role("link",name="Data by PrizePicks API")).to_have_attribute("href","https://prizepicksapi.com/?ref=attribution")
+    if screenshot:
+        page.screenshot(path=screenshot)
+    page.get_by_role("link",name="NFL market contracts",exact=True).click()
+    expect(page.locator("#table-wrap tbody")).to_contain_text("Named punter")
+    page.get_by_role("link",name="Prospective evidence",exact=True).click()
+    expect(page.locator("#table-wrap tbody")).to_contain_text("Week 14")
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+
+
 def check_addendum_market(page, url, screenshot=None):
     page.goto(url + "#/offers?dataset=additional_lines")
     selected_records(page, 2)
@@ -714,6 +737,7 @@ def run(args):
         check_selection_research(page,url,args.screenshots/'selection-desktop.png' if args.screenshots else None)
         check_balanced_selection(page,url,args.screenshots/'balanced-desktop.png' if args.screenshots else None)
         check_incremental_research(page,url,args.screenshots/'incremental-desktop.png' if args.screenshots else None)
+        check_market_archive(page,url,args.screenshots/'archive-desktop.png' if args.screenshots else None)
         check_addendum_market(page,url,args.screenshots/'market-desktop.png' if args.screenshots else None)
         check_history_length(page,url,args.screenshots/'windows-desktop.png' if args.screenshots else None)
         check_extended_windows(page,url,args.screenshots/'extended-history-desktop.png' if args.screenshots else None)

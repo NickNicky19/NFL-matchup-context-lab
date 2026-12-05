@@ -1,0 +1,1547 @@
+{
+  "connected_projects": {
+    "connected_public_owner_repositories_listed": 14,
+    "dec04_record_branch": "17db89dc79200f33ca71e2eea9b4eb4ba2bcd6f7",
+    "mlb_branches_listed": 83,
+    "mlb_default": "c0afd68b48baa583d4595f2801d6abcdc41f7c7d",
+    "mlb_trees_read": 83,
+    "multisport_branch_listing_sha256": "c89303d34ee97ffb29a4d49624ad1349272cbfca509c37cc30670bf805718054",
+    "multisport_branches_listed": 108,
+    "multisport_default": "6609cea5bb55b2f85a0b4c2df2bf504ca7440c94",
+    "multisport_trees_read": 100,
+    "owner_repository_index_sha256": "2b64a375b05c4875c348c7e12361efe0a26dac4ee25ee70498439f03e5dfbf82",
+    "pregame_research_branch": "713716a17465c93d32795aabba9e0a8c9c3a5e8c",
+    "scope_note": "Connected multi-sport work exists on separate research branches despite the two empty simulator repositories. Google Drive exact name searches located no additional matched files. This is a bounded observation, not a complete owner-store inventory.",
+    "tree_scope": "Branch-tree filenames and SHAs were inventoried at 100 initial multisport branches and all 83 baseball branches. The additional December 4 multisport read at 17db89dc79200f33ca71e2eea9b4eb4ba2bcd6f7 inspected records for forecasts, grades and outcomes. File bodies sampled deliberately; this is not a scan of every private holding.",
+    "zero_branches_returned": [
+      "NBA-prediction-simulator",
+      "NHL-prediction-simulator",
+      "New-baseball-predictor"
+    ]
+  },
+  "mlb": {
+    "decision_horizon": "No weekly cutoff or executable board asserted. Observed opening/closing sides only.",
+    "deduplication_key": [
+      "supplier_event_id",
+      "supplier_player_id",
+      "market",
+      "book",
+      "variant",
+      "point",
+      "physical_observation_utc",
+      "side"
+    ],
+    "distinct_first_pitch_utc_dates": 13,
+    "distinct_pregame_side_observations": 566664,
+    "events": 176,
+    "files": [
+      {
+        "bytes": 5018732,
+        "name": "mlb_graded_props_14d_part1.csv.gz",
+        "rows": 199248,
+        "sha256": "a0791c1659bf4efd0425fd7000a39803c401a5f061772e3ba3d0f18e3c39775e",
+        "url": "https://huggingface.co/datasets/propline/graded-player-props-sample/resolve/f37857bfdc67ac4e3ecb2851eb274aee7601057d/mlb_graded_props_14d_part1.csv.gz"
+      },
+      {
+        "bytes": 5027969,
+        "name": "mlb_graded_props_14d_part2.csv.gz",
+        "rows": 199249,
+        "sha256": "caf4648845938367ad6a8e80b67af32fe9794b25ba4dbacb25bc1420f33a4d4a",
+        "url": "https://huggingface.co/datasets/propline/graded-player-props-sample/resolve/f37857bfdc67ac4e3ecb2851eb274aee7601057d/mlb_graded_props_14d_part2.csv.gz"
+      }
+    ],
+    "first_pitch_utc_date_first": "2026-09-15",
+    "first_pitch_utc_date_last": "2026-09-27",
+    "native_entry_settlement_receipts": 0,
+    "native_player_ids": 638,
+    "phase_funnel": {
+      "closing_missing_identity": 3353,
+      "closing_missing_or_nonpregame_clock_threshold_or_side": 76525,
+      "closing_qualified": 318619,
+      "opening_missing_identity": 3353,
+      "opening_missing_or_nonpregame_clock_threshold_or_side": 76525,
+      "opening_qualified": 318619
+    },
+    "price_scope": "Opening and closing price fields belong to their own phase. Terminal displayed odds and supplier resolution do not authenticate fill, entry eligibility, payout, settlement or account-specific terms.",
+    "prizepicks_distinct_pregame_side_observations": 45626,
+    "prizepicks_exact_clock_standard_pairs": 2196,
+    "prizepicks_pregame_distinct_events": 175,
+    "prizepicks_pregame_native_athletes": 631,
+    "prizepicks_raw_by_market": {
+      "batter_hits": 19541,
+      "batter_total_bases": 21563,
+      "pitcher_strikeouts": 4716
+    },
+    "prizepicks_raw_rows_with_supplier_multiplier_field": 0,
+    "raw_by_book": {
+      "betmgm": 11666,
+      "betonlineag": 218,
+      "betrivers": 5239,
+      "bovada": 4714,
+      "courtside": 6828,
+      "dabble": 10492,
+      "draftkings": 20611,
+      "fanatics": 29948,
+      "fanduel": 11120,
+      "fliff": 1390,
+      "hardrock": 57648,
+      "kalshi": 37871,
+      "lowvig": 218,
+      "novig": 10710,
+      "onexbet": 29616,
+      "parlayplay": 11448,
+      "pinnacle": 4463,
+      "polymarket_us": 36932,
+      "prizepicks": 45820,
+      "prophetx": 14529,
+      "rebet": 9254,
+      "sleeper": 12416,
+      "smarkets": 13378,
+      "underdog": 11968
+    },
+    "raw_by_market": {
+      "batter_hits": 164856,
+      "batter_total_bases": 186507,
+      "pitcher_strikeouts": 47134
+    },
+    "raw_missing_player_id": 3353,
+    "raw_side_version_rows": 398497,
+    "source": "PropLine MLB/NFL graded sample, CC BY 4.0; two MLB shards of one edition",
+    "source_outcome_ids": 398497
+  },
+  "pilots": [
+    {
+      "controls": "Freeze unchanged MLB owner distributions only if compatible, neutral and earlier league prevalence, and one fixed player-history control shrinking preceding hit distribution toward prior league history. All methods must share source, term, clock and eligibility.",
+      "cost": "Maximum $0, zero fits, existing owner resources, no account changes. Stop if rights or affordable authenticated future capture remain unresolved.",
+      "disposition": "Recommended source-qualification pilot in the existing MLB owner's workflow. No new fit, standing collection, or entry authorized by this inventory.",
+      "evaluation": "Primary paired binary Brier versus unchanged compatible MLB probability; if unavailable, retain a development-only comparison with neutral and earlier prevalence. Secondary same-mask More and Less first-six wins per requested slot and unfilled slots; descriptive only when capacity is sparse. Game/week blocks and a predeclared simultaneous comparison family. Do not infer returns or joint probabilities.",
+      "evidence_gate": "Preflight eight prospective slates with at least 40 eligible batter-games across 12 distinct MLB games and no identity conflicts. Then freeze a separate confirmation protocol before reading test outcomes. Proposed one look after 12 future regular-season weeks and at least 200 distinct batter-games across 60 MLB games. Report all unmatched and zero-fill slates.",
+      "market": "full-game individual batter hits, standard two-sided half-point PrizePicks terms only",
+      "preflight": "Check both sides from one permitted capture at a fixed 60 minutes before scheduled first pitch, with no more than 5 minutes of observation age. Require current season, starter-listed batter, verified same MLBAM ID, teams and gamePk, and written capture permission. Missed and absent slates remain visible.",
+      "reason": "Two immutable licensed MLB shards, named native player IDs, complete source fields on many offers and an official game/athlete sample check. Historical NBA sportsbook samples also exist, but verified continuing permitted capture, compatible source horizon and precise period contracts remain pending with the NBA owner.",
+      "sample_evidence": [
+        "MLB-release",
+        "mlbofficial",
+        "MLB-product"
+      ],
+      "sport": "MLB",
+      "study": "If source and MLB owner approve, retain one term per player/game, first observed paired standard half-point closest to the existing frozen MLB hit projection (ties by lower line then stable ID). Prespecify conditional-on-official-appearance probabilities. Raw incumbent without a compatible saved probability contributes points only."
+    }
+  ],
+  "schema": "s82-sports-inventory-v1",
+  "scope": "Inventory and source qualification; no cross-sport model trained, no original forecast issued, no native entry or financial return verified. Coverage outside retained editions is unknown.",
+  "source_readbacks": {
+    "CFB": {
+      "bytes": 793073,
+      "detail": {
+        "boxscore_players_groups": 2,
+        "keys": [
+          "againstTheSpread",
+          "article",
+          "boxscore",
+          "broadcasts",
+          "drives",
+          "format",
+          "gameInfo",
+          "header",
+          "leaders",
+          "meta",
+          "news",
+          "odds",
+          "pickcenter",
+          "scoringPlays",
+          "standings",
+          "videos",
+          "wallclockAvailable",
+          "winprobability"
+        ],
+        "periods_in_plays": [],
+        "plays_observed": 0
+      },
+      "detail_bytes": 546341,
+      "detail_sha256": "78a57925f80b0201b4f856c47823df87f2f45932f4402c7c60f5141230885ba1",
+      "detail_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401856719",
+      "label": "CFB",
+      "read_utc": "2026-12-05T21:11:26.420902+00:00",
+      "sha256": "05498169aa2c7a6e9b9e67dd3a0c3355d713c1f286d6b7c24dca517e0322aac8",
+      "summary": {
+        "competitions": 1,
+        "events": 52,
+        "sample": "401856719",
+        "sample_status": "STATUS_FINAL",
+        "start": "2026-10-17T19:30Z"
+      },
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261017"
+    },
+    "CS2": {
+      "bytes": 200,
+      "label": "CS2",
+      "read_utc": "2026-12-05T21:13:21.660447+00:00",
+      "sha256": "b98589df5b03d761c30e2b003022a95d8ca666bea0a0bf21971db9225ab387ea",
+      "summary": {
+        "header_prefix": "504244454d5332001ab69c03",
+        "sample_scope": "leading bytes only"
+      },
+      "url": "https://raw.githubusercontent.com/LaihoE/demoparser/0f587c692e781d9aa4244660025c62d70e86d045/src/parser/test_demo.dem"
+    },
+    "CoD2": {
+      "bytes": 3319,
+      "label": "CoD2",
+      "read_utc": "2026-12-05T21:16:37.731318+00:00",
+      "sha256": "9f9bf663007ded9541db1cd984e433c68706297bbe938fa957a015222455fef5",
+      "summary": {
+        "date": "2025-01-26",
+        "maps": 4,
+        "per_map_player_rows": 32,
+        "player_fields": [
+          "name",
+          "kills",
+          "deaths",
+          "damage"
+        ],
+        "reported_total_maps": 4,
+        "sample_map_fields": [
+          "mapName",
+          "gameMode",
+          "team1Score",
+          "team2Score",
+          "team1Players",
+          "team2Players"
+        ],
+        "series_count": 1
+      },
+      "url": "https://raw.githubusercontent.com/tylerbellsrc/CDLStats/6a56d2203deaa41dea9ff7ebab78dabe5c5dbddd/matches.json"
+    },
+    "Dota2": {
+      "bytes": 32301,
+      "detail": {
+        "lobby_type": 1,
+        "patch": 61,
+        "players": 10,
+        "series_id": 1176355,
+        "series_type": 1
+      },
+      "detail_bytes": 291168,
+      "detail_sha256": "3d3c40679f4cbe67fd0c599bafae4018dc0d4721c1874f7dd7f4dbefc977311e",
+      "detail_url": "https://api.opendota.com/api/matches/9122108137",
+      "label": "Dota2",
+      "read_utc": "2026-12-05T21:11:26.447234+00:00",
+      "sha256": "439c118598d1bcb4a6f372efe608858831bd605738357175355004ffa7652fec",
+      "summary": {
+        "events": 100,
+        "league_id": 20635,
+        "match_id": 9122108137,
+        "start": 1796499000
+      },
+      "url": "https://api.opendota.com/api/proMatches"
+    },
+    "LoL": {
+      "bytes": 1050915,
+      "label": "LoL",
+      "read_utc": "2026-12-05T21:13:20.502236+00:00",
+      "sha256": "36acf6f52b704279c7165d32b94ba67a1abc7e7f0ddc880b0776db88064e5622",
+      "summary": {
+        "cells": 177,
+        "source_lines": [
+          "df = pd.read_csv('./2020_LoL_esports_match_data_from_OraclesElixir_20201103.csv')"
+        ]
+      },
+      "url": "https://raw.githubusercontent.com/nkashyap14/League-of-Legends-2020-Summer-Data-Analysis/fcc2e503e0fec2497d6033a5ca8554b6a83c49d4/Competitive%20League%20of%20Legends%20Summer%202020%20Data%20Analysis%20%281%29.ipynb"
+    },
+    "MLB-DK": {
+      "bytes": 1415,
+      "path": "config/shadow_draftkings_hits_reference_settlement.json",
+      "repo": "baseball-predictor",
+      "revision": "c0afd68b48baa583d4595f2801d6abcdc41f7c7d",
+      "sha256": "eaa51805a8bf702b1255734c30a2f767706a9a7404bab922b1e5685e182ac491",
+      "url": "https://raw.githubusercontent.com/NickNicky19/baseball-predictor/c0afd68b48baa583d4595f2801d6abcdc41f7c7d/config/shadow_draftkings_hits_reference_settlement.json"
+    },
+    "MLB-PP-contract": {
+      "bytes": 3228,
+      "label": "MLB-PP-contract",
+      "read_utc": "2026-12-05T21:13:20.461458+00:00",
+      "sha256": "a249e3e6ff3d3edda438f80a2793ba24f06df6cf597a211b597fe5ca79a9109d",
+      "summary": {
+        "keys": [
+          "automation_restriction",
+          "betting_authorized",
+          "cross_product_inheritance_permitted",
+          "jurisdiction_context",
+          "not_proven",
+          "observation_method",
+          "observed_at_utc",
+          "observed_public_facts",
+          "official_sources",
+          "product",
+          "schema_version",
+          "status",
+          "user_supplied_evidence_hashes"
+        ],
+        "sample_fields": {
+          "status": "PARTIAL_PUBLIC_RULES_ONLY"
+        }
+      },
+      "url": "https://raw.githubusercontent.com/NickNicky19/baseball-predictor/c0afd68b48baa583d4595f2801d6abcdc41f7c7d/data/evidence/execution_products/prizepicks_public_rules_observation_2026-07-17.json"
+    },
+    "MLB-product": {
+      "bytes": 6428,
+      "path": "config/hits_execution_product_contracts.json",
+      "repo": "baseball-predictor",
+      "revision": "c0afd68b48baa583d4595f2801d6abcdc41f7c7d",
+      "sha256": "2176655f236649852de70f2ac7bad639876db64b8a3a5f612aae8ced34aea3fd",
+      "url": "https://raw.githubusercontent.com/NickNicky19/baseball-predictor/c0afd68b48baa583d4595f2801d6abcdc41f7c7d/config/hits_execution_product_contracts.json"
+    },
+    "MLB-sample-license": {
+      "sha256": "9956a329af31d0e52379b6ca62ac5ae8bf1819d5ff0e99d5c336afb29f522c91",
+      "url": "https://huggingface.co/datasets/propline/graded-player-props-sample/blob/f37857bfdc67ac4e3ecb2851eb274aee7601057d/README.md"
+    },
+    "MMA": {
+      "bytes": 48904,
+      "detail_error": "HTTP Error 404: Not Found",
+      "label": "MMA",
+      "read_utc": "2026-12-05T21:11:26.492789+00:00",
+      "sha256": "d7d96d64a27ad5e0c1ac954075df920c48945a653bc61137e81c57b8afae404c",
+      "summary": {
+        "competitions": 14,
+        "events": 1,
+        "sample": "600061267",
+        "sample_status": "STATUS_FINAL",
+        "start": "2026-10-24T14:00Z"
+      },
+      "url": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261024"
+    },
+    "MMA-extra": {
+      "bytes": 48904,
+      "label": "MMA",
+      "read_utc": "2026-12-05T21:15:21.169027+00:00",
+      "sha256": "d7d96d64a27ad5e0c1ac954075df920c48945a653bc61137e81c57b8afae404c",
+      "summary": {
+        "entry_ids_present": 28,
+        "sample_athlete_keys": [
+          "fullName",
+          "displayName",
+          "shortName",
+          "flag"
+        ],
+        "sample_competitor_uid": "s:3301~a:4239113",
+        "sample_entry_id": "4239113"
+      },
+      "url": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261024"
+    },
+    "MMA-extrasummary": {
+      "bytes": 48904,
+      "label": "MMA",
+      "read_utc": "2026-12-05T21:14:15.507410+00:00",
+      "sha256": "d7d96d64a27ad5e0c1ac954075df920c48945a653bc61137e81c57b8afae404c",
+      "summary": {
+        "bouts": 14,
+        "competitors_with_athlete_id": 0,
+        "distinct_bout_ids": 14,
+        "fields": [
+          "athlete",
+          "id",
+          "linescores",
+          "order",
+          "records",
+          "statistics",
+          "type",
+          "uid",
+          "winner"
+        ]
+      },
+      "url": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261024"
+    },
+    "NBA": {
+      "bytes": 51255,
+      "detail": {
+        "boxscore_players_groups": 2,
+        "keys": [
+          "againstTheSpread",
+          "article",
+          "boxscore",
+          "broadcasts",
+          "format",
+          "gameInfo",
+          "header",
+          "injuries",
+          "leaders",
+          "meta",
+          "news",
+          "odds",
+          "pickcenter",
+          "plays",
+          "seasonseries",
+          "standings",
+          "videos",
+          "wallclockAvailable",
+          "winprobability"
+        ],
+        "periods_in_plays": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "plays_observed": 444
+      },
+      "detail_bytes": 448627,
+      "detail_sha256": "ca4f625e69d07b3810f61998699517c21042cc191738bf5c087881d090fc7129",
+      "detail_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909450",
+      "label": "NBA",
+      "read_utc": "2026-12-05T21:11:26.458780+00:00",
+      "sha256": "8b35df5de4c5a1fc07b3343b8625db12c444de041bac8a29179ff4f980e9654e",
+      "summary": {
+        "competitions": 1,
+        "events": 2,
+        "sample": "401909450",
+        "sample_status": "STATUS_FINAL",
+        "start": "2026-12-05T00:00Z"
+      },
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261204"
+    },
+    "NBA-DEV": {
+      "bytes": 8361,
+      "path": "evidence/research/dev002-inventory.json",
+      "repo": "Nicks-multisport-lab-project",
+      "revision": "6609cea5bb55b2f85a0b4c2df2bf504ca7440c94",
+      "sha256": "e0938cde67ba488946911267d1988537e2edb7d8e02873d0b7d56db2170ab38f",
+      "url": "https://raw.githubusercontent.com/NickNicky19/Nicks-multisport-lab-project/6609cea5bb55b2f85a0b4c2df2bf504ca7440c94/evidence/research/dev002-inventory.json"
+    },
+    "NBA-Owls": {
+      "owls-close": {
+        "both_price_rows": 807,
+        "bytes": 269318,
+        "captured": "2026-12-05T21:10:42.687285+00:00",
+        "distinct_player_names": 61,
+        "distinct_publisher_event_keys": 5,
+        "flags": {
+          "[capture_clock_unknown]": 230,
+          "[capture_time_unknown]": 500,
+          "[captured_after_start, single_price_no_side]": 148,
+          "[captured_after_start]": 122
+        },
+        "game_dates": [
+          "2024-01-01",
+          "2026-04-01"
+        ],
+        "http": 200,
+        "market_groups": {
+          "assists": 153,
+          "blocks": 74,
+          "points": 177,
+          "pts_asts": 25,
+          "pts_rebs": 31,
+          "pts_rebs_asts": 24,
+          "rebounds": 204,
+          "rebs_asts": 24,
+          "steals": 80,
+          "threes": 68,
+          "threes_made": 63,
+          "turnovers": 77
+        },
+        "sample_rows": 1000,
+        "sha256": "9ccf45c2474fab15c8c70d7a5e1e5e037ea2d2443d9da313dd3c5e68a41fd30c",
+        "source_books": {
+          "betmgm": 176,
+          "caesars": 421,
+          "draftkings": 403
+        },
+        "url": "https://owlsinsight.com/api/historical-data/sample/player_props_closing?format=csv"
+      },
+      "owls-sample": {
+        "both_price_rows": 707,
+        "bytes": 817422,
+        "captured": "2026-12-05T21:10:42.774116+00:00",
+        "distinct_player_names": 131,
+        "distinct_publisher_event_keys": 10,
+        "flags": {
+          "[]": 980,
+          "[prop_two_markets_in_play]": 20
+        },
+        "game_dates": [
+          "2026-12-03"
+        ],
+        "http": 200,
+        "market_groups": {
+          "assists": 159,
+          "blocks": 8,
+          "combos": 31,
+          "double_double": 67,
+          "first_basket_scorer": 22,
+          "points": 109,
+          "pts_asts": 97,
+          "pts_rebs": 104,
+          "pts_rebs_asts": 90,
+          "rebounds": 100,
+          "rebs_asts": 100,
+          "steals": 25,
+          "threes_made": 77,
+          "triple_double": 11
+        },
+        "sample_rows": 1000,
+        "sha256": "4db17a493ccc898aacc826be428fb135ff1c714fa4285ab334db043b314228c6",
+        "source_books": {
+          "draftkings": 254,
+          "fanduel": 746
+        },
+        "url": "https://owlsinsight.com/api/historical-data/sample/props_snapshots?format=csv"
+      },
+      "schedule_check": {
+        "ambiguous_source_events": 0,
+        "by_category": {
+          "assists": 51,
+          "blocks": 4,
+          "points": 59,
+          "pts_asts": 53,
+          "pts_rebs": 57,
+          "pts_rebs_asts": 56,
+          "rebounds": 56,
+          "rebs_asts": 52,
+          "steals": 9,
+          "threes_made": 36
+        },
+        "counts": {
+          "at_or_after_scheduled_start": 227,
+          "before_start": 691,
+          "before_start_both_prices_clear_flags": 446,
+          "before_start_both_prices_clear_flags_unique_box_player": 433,
+          "matched_event_rows": 918
+        },
+        "distinct_qualified_events": 5,
+        "matched_source_events": 9,
+        "method": "Unique exact normalized home/away teams across the three ESPN date slates. Distinct athlete ID by exact normalized full/public name in the matched official-event ESPN box. No fuzzy name join. This check covers historical postgame identity and order of archived quote versus start; no release-time availability or complete offered action/period asserted.",
+        "scoreboard_and_box_receipts": [
+          {
+            "bytes": 261085,
+            "read_utc": "2026-12-05T21:22:24.564936+00:00",
+            "sha256": "d49a51335fa041d36803bcd5729414b109fa8b734fc87016a1b8025ccee6d26d",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261202"
+          },
+          {
+            "bytes": 74772,
+            "read_utc": "2026-12-05T21:22:24.536092+00:00",
+            "sha256": "5bb69220d3bf5b68fdfcda903b575cc511fcdaa4233794e08f0280f40684f9e8",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261203"
+          },
+          {
+            "bytes": 51255,
+            "read_utc": "2026-12-05T21:22:24.542801+00:00",
+            "sha256": "8b35df5de4c5a1fc07b3343b8625db12c444de041bac8a29179ff4f980e9654e",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261204"
+          },
+          {
+            "bytes": 458437,
+            "read_utc": "2026-12-05T21:22:24.886695+00:00",
+            "sha256": "460048d94d16a2dbac91dd41e92b3605647c5fcf9eb2be713b05a49889b7f3d4",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910076"
+          },
+          {
+            "bytes": 450428,
+            "read_utc": "2026-12-05T21:22:24.972434+00:00",
+            "sha256": "7862955b14ff64e97cd236b4f1930d95f3b5c8b788f524536bd67efa5833c933",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910077"
+          },
+          {
+            "bytes": 442886,
+            "read_utc": "2026-12-05T21:22:24.878182+00:00",
+            "sha256": "ff28765a78db73e296e8c4e9a093a7c319c7f4aa4e9606720a7fd4a60357e302",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910078"
+          },
+          {
+            "bytes": 436360,
+            "read_utc": "2026-12-05T21:22:24.822069+00:00",
+            "sha256": "7a41a2be470d05aaace908474c111ce97a62bdaf16e2b78adbb354d57e83c055",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910079"
+          },
+          {
+            "bytes": 425780,
+            "read_utc": "2026-12-05T21:22:24.917575+00:00",
+            "sha256": "ff6afc8542724fd957644d5127c342663dc4395c73f66cf653f12de78ca5e13e",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910080"
+          },
+          {
+            "bytes": 516721,
+            "read_utc": "2026-12-05T21:22:24.960918+00:00",
+            "sha256": "545dd11a15be64679e29e6a2e66c160d28e401d4ffb0919c74478bd5711ae0a4",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910081"
+          },
+          {
+            "bytes": 476289,
+            "read_utc": "2026-12-05T21:22:25.091894+00:00",
+            "sha256": "6a4994b378595c85c902c7a46fa5aef867285d329ab5107e8a340f09340ceaaa",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910082"
+          },
+          {
+            "bytes": 420018,
+            "read_utc": "2026-12-05T21:22:25.130545+00:00",
+            "sha256": "fd3586cfce378ff0bb6b86b5a75eb3c78de0482cfd37f307bf3b7a0a87a118e7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910083"
+          },
+          {
+            "bytes": 483328,
+            "read_utc": "2026-12-05T21:22:25.080753+00:00",
+            "sha256": "97f1a301ed8d836f76fd904109333b48d7365b1d7241bf2ea1f2beba8587f707",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910088"
+          }
+        ],
+        "total_source_events": 10,
+        "unique_athlete_games": 58,
+        "unique_players": 58
+      }
+    },
+    "NBA-branch-forecasts": {
+      "bytes": 22838,
+      "label": "NBA-branch-forecasts",
+      "read_utc": "2026-12-05T21:16:37.683281+00:00",
+      "sha256": "499b358129adde25134d5ba6243b372b1937915f7a0f2245750a057d40c4b8c6",
+      "summary": {
+        "availability_basis": "RECONSTRUCTED_BOUND",
+        "cutoff_at": "2025-11-23T23:30:00.000000Z",
+        "event_starts_at": "2025-11-24T01:00:00.000000Z",
+        "evidence_lane": "RECONSTRUCTED_RESEARCH",
+        "extra_time_policy": "includes_overtime",
+        "issued_at": "2026-10-20T00:21:46.411304Z",
+        "model_version": "nba_joint_empirical_r0_v1",
+        "period": "full_game",
+        "qualification": "UNAVAILABLE"
+      },
+      "url": "https://raw.githubusercontent.com/NickNicky19/Nicks-multisport-lab-project/17db89dc79200f33ca71e2eea9b4eb4ba2bcd6f7/records/forecasts/33f6890848f4d1a30a2edf7ee182a7108e5f985b72086ef9b87f4a6c97e3f118.json"
+    },
+    "NBA-branch-grades": {
+      "bytes": 4375,
+      "label": "NBA-branch-grades",
+      "read_utc": "2026-12-05T21:14:15.450746+00:00",
+      "sha256": "cf519c4238f641724d81040f8cdee82b693aa3f98e4ae8db772fbadc480fd6a0",
+      "summary": {
+        "financial": "UNSETTLED_FINANCIAL_NOT_IMPLEMENTED",
+        "grade_keys": [
+          "categories",
+          "event_id",
+          "evidence_lane",
+          "financial_settlement",
+          "forecast_id",
+          "grade_id",
+          "graded_at",
+          "id_namespace",
+          "league",
+          "outcome_id",
+          "player_id",
+          "schema_version",
+          "status"
+        ],
+        "identity": {
+          "event_id": "401810135",
+          "event_starts_at": "2025-11-24T00:00:00.000000Z",
+          "id_namespace": "espn",
+          "league": "NBA",
+          "player_id": "2991070"
+        },
+        "record_kind": "grades",
+        "record_received": "2026-10-20T00:21:43.907710Z",
+        "status": "LOCAL_RECEIPT_ONLY"
+      },
+      "url": "https://raw.githubusercontent.com/NickNicky19/Nicks-multisport-lab-project/17db89dc79200f33ca71e2eea9b4eb4ba2bcd6f7/records/grades/636c43437b0c26404c6daa0836e68ceae90bf4fc4bee64fe2e9dbec1e52f4fc7.json"
+    },
+    "NBA-branch-outcomes": {
+      "bytes": 2023,
+      "label": "NBA-branch-outcomes",
+      "read_utc": "2026-12-05T21:14:15.266242+00:00",
+      "sha256": "a9474a89403e3aa87f44adb014eee6e10b09761002e5a4deabc198022ea88ce3",
+      "summary": {
+        "identity": {
+          "event_id": "401810135",
+          "event_starts_at": "2025-11-24T00:00:00.000000Z",
+          "id_namespace": "espn",
+          "league": "NBA",
+          "player_id": "2991070"
+        },
+        "outcome_keys": [
+          "categories",
+          "event_id",
+          "event_starts_at",
+          "extra_time_policy",
+          "id_namespace",
+          "league",
+          "observed_at",
+          "opponent_id",
+          "outcome_id",
+          "period",
+          "player_id",
+          "primitives",
+          "schema_version",
+          "source_evidence_sha256",
+          "status",
+          "team_id"
+        ],
+        "record_kind": "outcomes",
+        "record_received": "2026-10-20T00:21:43.886371Z",
+        "status": "LOCAL_RECEIPT_ONLY"
+      },
+      "url": "https://raw.githubusercontent.com/NickNicky19/Nicks-multisport-lab-project/17db89dc79200f33ca71e2eea9b4eb4ba2bcd6f7/records/outcomes/31a4b6d58002cf54fea99ca12a6019c2fc626debaf8cc8a7e1fee8d3d3997b60.json"
+    },
+    "NBA-offers": {
+      "bytes": 24051,
+      "path": "evidence/offers/2026-10-21-keyless-retained-inventory.json",
+      "repo": "Nicks-multisport-lab-project",
+      "revision": "6609cea5bb55b2f85a0b4c2df2bf504ca7440c94",
+      "sha256": "bbf8b91d43310202eab9b249301650d466aeac7bc94b44dab8f955ae9f4aefe1",
+      "url": "https://raw.githubusercontent.com/NickNicky19/Nicks-multisport-lab-project/6609cea5bb55b2f85a0b4c2df2bf504ca7440c94/evidence/offers/2026-10-21-keyless-retained-inventory.json"
+    },
+    "NBA-record-tree": {
+      "bytes": 167777,
+      "label": "NBA-record-tree",
+      "read_utc": "2026-12-05T21:16:38.336384+00:00",
+      "sha256": "0c7c9cbc418575d5ccad86b923fe209aab6ab21f5930a92a4b70bcd7eeb19535",
+      "summary": {
+        "blob_count": 580,
+        "decoded_record_files": {
+          "forecasts": 6,
+          "grades": 6,
+          "outcomes": 6,
+          "sdv_forecasts": 0
+        },
+        "other_record_roots": [
+          "README.md",
+          "forecasts",
+          "grades",
+          "outcomes",
+          "research_inputs"
+        ],
+        "sample_delivery_paths": [],
+        "tree_truncated": false
+      },
+      "url": "https://api.github.com/repos/NickNicky19/Nicks-multisport-lab-project/git/trees/17db89dc79200f33ca71e2eea9b4eb4ba2bcd6f7?recursive=1"
+    },
+    "NBA-semantic": {
+      "bytes": 7335,
+      "path": "docs/OFFER_SEMANTIC_V2.md",
+      "repo": "Nicks-multisport-lab-project",
+      "revision": "6609cea5bb55b2f85a0b4c2df2bf504ca7440c94",
+      "sha256": "293c33ca97b82848262d6ccb981aa48f22f04bb60c676715c0fc92a5173bad52",
+      "url": "https://raw.githubusercontent.com/NickNicky19/Nicks-multisport-lab-project/6609cea5bb55b2f85a0b4c2df2bf504ca7440c94/docs/OFFER_SEMANTIC_V2.md"
+    },
+    "NBA-use": {
+      "bytes": 21532,
+      "path": "evidence/offers/2026-10-21-keyless-source-use-review.json",
+      "repo": "Nicks-multisport-lab-project",
+      "revision": "6609cea5bb55b2f85a0b4c2df2bf504ca7440c94",
+      "sha256": "37f4317046d59bfcf488318c6629ef07ff4393d3c0674de2cfc414cd7d9f84c2",
+      "url": "https://raw.githubusercontent.com/NickNicky19/Nicks-multisport-lab-project/6609cea5bb55b2f85a0b4c2df2bf504ca7440c94/evidence/offers/2026-10-21-keyless-source-use-review.json"
+    },
+    "NFL-81A": {
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/590f20bf1d58819ce51075c9a3bdb51715c9c9c1/reports/section81a/README.md"
+    },
+    "NFL-82": {
+      "path": "reports/section82/propline.json",
+      "scope": "current NFL checkpoint; separate coverage study"
+    },
+    "NFL-periods": {
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/167256f8b78b7af4e736a30f0e949db4900cc760/reports/ranking-supplement/README.md"
+    },
+    "NHL": {
+      "bytes": 100349,
+      "detail": {
+        "periods": [
+          1,
+          2,
+          3
+        ],
+        "plays": 273,
+        "rosterSpots": 40
+      },
+      "detail_bytes": 113577,
+      "detail_sha256": "f9118eb3a707978f49c1cda326dc347dc8c0467e8d1f5a6871d74323b76b8065",
+      "detail_url": "https://api-web.nhle.com/v1/gamecenter/2026020386/play-by-play",
+      "label": "NHL",
+      "read_utc": "2026-12-05T21:11:26.339376+00:00",
+      "sha256": "0b5c12cc0da7a775155411919749daf24ce2200e4457800efbe2d780aeba4afe",
+      "summary": {
+        "events": 14,
+        "sample": 2026020386,
+        "start": "2026-11-26T00:00:00Z",
+        "state": "OFF"
+      },
+      "url": "https://api-web.nhle.com/v1/score/2026-11-25"
+    },
+    "PGA": {
+      "bytes": 2464099,
+      "detail_error": "HTTP Error 404: Not Found",
+      "label": "PGA",
+      "read_utc": "2026-12-05T21:11:26.709545+00:00",
+      "sha256": "adb3bb365eb1e8fa97cafee005357a523f05e28228b9e78a46d904c1624879fa",
+      "summary": {
+        "competitions": 1,
+        "events": 3,
+        "sample": "401811954",
+        "sample_status": "STATUS_FINAL",
+        "start": "2026-07-02T04:00Z"
+      },
+      "url": "https://site.api.espn.com/apis/site/v2/sports/golf/pga/scoreboard?dates=20260706-20260713"
+    },
+    "PGA-extra": {
+      "bytes": 2464099,
+      "label": "PGA",
+      "read_utc": "2026-12-05T21:15:21.333609+00:00",
+      "sha256": "adb3bb365eb1e8fa97cafee005357a523f05e28228b9e78a46d904c1624879fa",
+      "summary": {
+        "entry_ids_present": 144,
+        "sample_athlete_keys": [
+          "fullName",
+          "displayName",
+          "shortName",
+          "flag"
+        ],
+        "sample_competitor_uid": "s:1100~l:1106~a:4690755",
+        "sample_entry_id": "4690755"
+      },
+      "url": "https://site.api.espn.com/apis/site/v2/sports/golf/pga/scoreboard?dates=20260706-20260713"
+    },
+    "PGA-extrasummary": {
+      "bytes": 2464099,
+      "label": "PGA",
+      "read_utc": "2026-12-05T21:14:15.598724+00:00",
+      "sha256": "adb3bb365eb1e8fa97cafee005357a523f05e28228b9e78a46d904c1624879fa",
+      "summary": {
+        "athlete_ids": 0,
+        "example_date": "2026-07-02T04:00Z",
+        "finish_date": "2026-07-05T04:00Z",
+        "four_rounds": 79,
+        "sample_competitors": 144,
+        "status_types": [
+          "unknown"
+        ],
+        "with_rounds": 144
+      },
+      "url": "https://site.api.espn.com/apis/site/v2/sports/golf/pga/scoreboard?dates=20260706-20260713"
+    },
+    "Valorant": {
+      "bytes": 2864,
+      "label": "Valorant",
+      "read_utc": "2026-12-05T21:13:20.290398+00:00",
+      "sha256": "a33f27a3615f7b13741da289ea5b8576f7dbf389fd011a9e94ccc3f2204c4305",
+      "summary": {
+        "columns": [
+          "map",
+          "t1_team_name",
+          "t2_team_name",
+          "Won"
+        ],
+        "rows": 104
+      },
+      "url": "https://raw.githubusercontent.com/wyndollin/Valorant-pro-match-predictor/5b1c94c121bf11570c72967643c64c3d137c55a4/Data/AMERICAS_test1.csv"
+    },
+    "WNBA": {
+      "bytes": 29895,
+      "detail": {
+        "boxscore_players_groups": 2,
+        "keys": [
+          "againstTheSpread",
+          "article",
+          "boxscore",
+          "broadcasts",
+          "format",
+          "gameInfo",
+          "header",
+          "injuries",
+          "leaders",
+          "meta",
+          "news",
+          "odds",
+          "pickcenter",
+          "plays",
+          "seasonseries",
+          "standings",
+          "videos",
+          "wallclockAvailable",
+          "winprobability"
+        ],
+        "periods_in_plays": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "plays_observed": 386
+      },
+      "detail_bytes": 385827,
+      "detail_sha256": "5da081c2f4f9a8ecc69307d805653c9eaae1b15a5a89370d3d229af2c2caa128",
+      "detail_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/summary?event=401857046",
+      "label": "WNBA",
+      "read_utc": "2026-12-05T21:11:26.449536+00:00",
+      "sha256": "aa797978c10094815e7fa2a87047b0746b578075b34b7e0b548003bb4f76ca3a",
+      "summary": {
+        "competitions": 1,
+        "events": 2,
+        "sample": "401857046",
+        "sample_status": "STATUS_FINAL",
+        "start": "2026-07-08T00:00Z"
+      },
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20260707"
+    },
+    "cricket": {
+      "bytes": 271092,
+      "label": "cricket",
+      "read_utc": "2026-12-05T21:12:41.780294+00:00",
+      "sha256": "b931127f436557f4be7f0e6c1f9887f76245362578a9f4d182b656c4edc64f79",
+      "summary": {
+        "innings": 2,
+        "match_files": 44,
+        "match_type": "ODI",
+        "people": 27,
+        "sample": "1525664.json",
+        "start": "2026-12-01"
+      },
+      "url": "https://cricsheet.org/downloads/recently_played_7_json.zip"
+    },
+    "cricket-data-license": {
+      "bytes": 271092,
+      "label": "cricket-data-license",
+      "read_utc": "2026-12-05T21:16:39.061027+00:00",
+      "sha256": "b931127f436557f4be7f0e6c1f9887f76245362578a9f4d182b656c4edc64f79",
+      "summary": {
+        "license_heading": [
+          "# ODC Attribution License (ODC-By)",
+          "",
+          "### Preamble"
+        ],
+        "license_sha256": "11a6d83734845ad09d809667aa219857a5b985b28c258a2eebf5677668a6bd3b",
+        "readme_lines": [
+          "Match data is licensed for use under the Open Data Commons Attribution"
+        ]
+      },
+      "url": "https://cricsheet.org/downloads/recently_played_7_json.zip"
+    },
+    "mlbofficial": {
+      "bytes": 20411,
+      "detail": {
+        "official_hits": 2,
+        "official_id_690976_present": true,
+        "official_player": "Alex Freeland",
+        "teams": [
+          "Cincinnati Reds",
+          "Los Angeles Dodgers"
+        ]
+      },
+      "detail_bytes": 180867,
+      "detail_sha256": "e6f6240558ac30607b543ffdf2fda78abcc735c50e72216c6cca356f35a52bb8",
+      "detail_url": "https://statsapi.mlb.com/api/v1/game/824466/boxscore",
+      "label": "mlbofficial",
+      "read_utc": "2026-12-05T21:11:26.543211+00:00",
+      "sha256": "2ba5b2f9b771d546be0e67cd8931c0417359e6e4acc1e3dd04e2e4495e9fbcce",
+      "summary": {
+        "events": 15,
+        "official_game_start": "2026-09-15T22:40:00Z",
+        "sample": 824466
+      },
+      "url": "https://statsapi.mlb.com/api/v1/schedule?sportId=1&date=2026-09-15"
+    },
+    "multi-capability": {
+      "bytes": 12496,
+      "path": "docs/SOURCE_CAPABILITY_MATRIX.md",
+      "repo": "Nicks-multisport-lab-project",
+      "revision": "6609cea5bb55b2f85a0b4c2df2bf504ca7440c94",
+      "sha256": "646790f31b4c2b6bb2dfd0618ae69ccfed0f18adf3d72016c733c21c644421c5",
+      "url": "https://raw.githubusercontent.com/NickNicky19/Nicks-multisport-lab-project/6609cea5bb55b2f85a0b4c2df2bf504ca7440c94/docs/SOURCE_CAPABILITY_MATRIX.md"
+    },
+    "other-sport-anchors": {
+      "q1": {
+        "anchor_game_id_fields": 0,
+        "athlete_slugs": 159,
+        "book_and_price_fields": 1414,
+        "rows": 1431,
+        "supplier_final_results_join": {
+          "error": "HTTP Error 403: Forbidden",
+          "url": "https://theoddsgap.com/api/prop-results-export.csv?league=nba&start=2026-10-19&end=2026-10-25"
+        }
+      },
+      "qualification": "One-sided best observed Over anchor per supplier definition. Source game IDs absent in anchor format; multi-sport filtering is by publisher player-ID prefix. Cross-link to the supplier result resource is metadata reconciliation only. It cannot establish a historical full two-sided decision board or a matched native side/clock payout.",
+      "readback": {
+        "bytes": 7063850,
+        "captured": "2026-12-05T21:08:59.360785+00:00",
+        "http": 200,
+        "sha256": "e55e0d547e318a7614311abc6cd50f2f9a6ae5604255056a39ddccc26c3e07e7",
+        "url": "https://theoddsgap.com/api/props-export?sport=nfl&anchor=all&start=2026-10-19&end=2026-10-25&format=csv"
+      },
+      "sports": {
+        "mlb": {
+          "anchor_types": {
+            "close": 556,
+            "first_seen": 618,
+            "t1": 555,
+            "t6": 550
+          },
+          "game_dates": [
+            "2026-10-20",
+            "2026-10-24",
+            "2026-10-25"
+          ],
+          "game_ids_present": 0,
+          "market_groups": {
+            "batter_doubles": 217,
+            "batter_hits": 217,
+            "batter_hits_runs_rbis": 222,
+            "batter_home_runs": 215,
+            "batter_rbis": 217,
+            "batter_runs_scored": 217,
+            "batter_singles": 217,
+            "batter_stolen_bases": 145,
+            "batter_total_bases": 258,
+            "batter_walks": 217,
+            "pitcher_earned_runs": 27,
+            "pitcher_hits_allowed": 24,
+            "pitcher_outs": 26,
+            "pitcher_record_a_win": 16,
+            "pitcher_strikeouts": 22,
+            "pitcher_walks": 22
+          },
+          "raw_anchor_rows": 2279,
+          "recorded_price_and_book": 2108,
+          "slug_ids": 34
+        },
+        "nba": {
+          "anchor_types": {
+            "close": 4937,
+            "first_seen": 6376,
+            "t1": 4567,
+            "t6": 4235
+          },
+          "game_dates": [
+            "2026-10-20",
+            "2026-10-21",
+            "2026-10-22",
+            "2026-10-23",
+            "2026-10-24",
+            "2026-10-25"
+          ],
+          "game_ids_present": 0,
+          "market_groups": {
+            "player_assists": 2012,
+            "player_blocks": 692,
+            "player_blocks_steals": 461,
+            "player_double_double": 487,
+            "player_points": 2685,
+            "player_points_q1": 1431,
+            "player_points_rebounds": 2584,
+            "player_points_rebounds_assists": 2340,
+            "player_rebounds": 2340,
+            "player_rebounds_assists": 1867,
+            "player_steals": 1095,
+            "player_threes": 1982,
+            "player_triple_double": 139
+          },
+          "raw_anchor_rows": 20115,
+          "recorded_price_and_book": 17671,
+          "slug_ids": 234
+        },
+        "ncaaf": {
+          "anchor_types": {
+            "close": 1942,
+            "first_seen": 2337,
+            "t1": 1929,
+            "t6": 1476
+          },
+          "game_dates": [
+            "2026-10-20",
+            "2026-10-22",
+            "2026-10-23",
+            "2026-10-24",
+            "2026-10-25"
+          ],
+          "game_ids_present": 0,
+          "market_groups": {
+            "player_1st_td": 1097,
+            "player_anytime_td": 3909,
+            "player_pass_tds": 263,
+            "player_pass_yds": 301,
+            "player_reception_longest": 118,
+            "player_reception_yds": 895,
+            "player_receptions": 627,
+            "player_rush_yds": 474
+          },
+          "raw_anchor_rows": 7684,
+          "recorded_price_and_book": 6345,
+          "slug_ids": 1044
+        },
+        "nfl": {
+          "anchor_types": {
+            "close": 2626,
+            "first_seen": 3262,
+            "t1": 2549,
+            "t6": 2238
+          },
+          "game_dates": [
+            "2026-10-19",
+            "2026-10-20",
+            "2026-10-23",
+            "2026-10-25"
+          ],
+          "game_ids_present": 0,
+          "market_groups": {
+            "player_1st_td": 1602,
+            "player_anytime_td": 1613,
+            "player_field_goals": 91,
+            "player_kicking_points": 90,
+            "player_last_td": 1475,
+            "player_pass_attempts": 121,
+            "player_pass_completions": 117,
+            "player_pass_interceptions": 110,
+            "player_pass_longest_completion": 115,
+            "player_pass_rush_yds": 100,
+            "player_pass_tds": 110,
+            "player_pass_yds": 194,
+            "player_pats": 95,
+            "player_reception_longest": 681,
+            "player_reception_yds": 988,
+            "player_receptions": 745,
+            "player_rush_attempts": 209,
+            "player_rush_longest": 284,
+            "player_rush_reception_yds": 191,
+            "player_rush_yds": 463,
+            "player_sacks": 305,
+            "player_solo_tackles": 459,
+            "player_tackles_assists": 517
+          },
+          "raw_anchor_rows": 10675,
+          "recorded_price_and_book": 9533,
+          "slug_ids": 604
+        },
+        "nhl": {
+          "anchor_types": {
+            "close": 3657,
+            "first_seen": 3819,
+            "t1": 3567,
+            "t6": 3324
+          },
+          "game_dates": [
+            "2026-10-19",
+            "2026-10-20",
+            "2026-10-21",
+            "2026-10-22",
+            "2026-10-23",
+            "2026-10-24",
+            "2026-10-25"
+          ],
+          "game_ids_present": 0,
+          "market_groups": {
+            "player_assists": 3918,
+            "player_goals": 948,
+            "player_points": 4127,
+            "player_power_play_points": 1734,
+            "player_shots_on_goal": 3283,
+            "player_total_saves": 357
+          },
+          "raw_anchor_rows": 14367,
+          "recorded_price_and_book": 12768,
+          "slug_ids": 492
+        },
+        "wnba": {
+          "anchor_types": {
+            "close": 226,
+            "first_seen": 277,
+            "t1": 224,
+            "t6": 228
+          },
+          "game_dates": [
+            "2026-10-20",
+            "2026-10-22",
+            "2026-10-24"
+          ],
+          "game_ids_present": 0,
+          "market_groups": {
+            "player_assists": 121,
+            "player_points": 174,
+            "player_points_assists": 62,
+            "player_points_rebounds": 102,
+            "player_points_rebounds_assists": 135,
+            "player_rebounds": 150,
+            "player_rebounds_assists": 83,
+            "player_threes": 128
+          },
+          "raw_anchor_rows": 955,
+          "recorded_price_and_book": 779,
+          "slug_ids": 15
+        }
+      }
+    },
+    "soccer": {
+      "assembly_commit_checked": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+      "bytes": 119132,
+      "detail": {
+        "events": 3388,
+        "first_id": "1f60fe1e-0340-49e2-975e-f16f54c5da1a",
+        "periods": [
+          1,
+          2
+        ],
+        "players": 32
+      },
+      "detail_bytes": 2811450,
+      "detail_sha256": "8320cf567b912bac1ff9f5a49deb1263ba5aa2610cf6f3dcf6db60f065bf1e99",
+      "detail_url": "https://raw.githubusercontent.com/statsbomb/open-data/master/data/events/3857276.json",
+      "label": "soccer",
+      "read_utc": "2026-12-05T21:11:26.352831+00:00",
+      "sha256": "b9d7516dc9919a825f04c204ca85487958c8a2431e84140a48e944934661efc7",
+      "summary": {
+        "competition": "FIFA World Cup",
+        "date": "2022-12-01",
+        "events": 64,
+        "sample": 3857276,
+        "season": "2022"
+      },
+      "url": "https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/43/106.json"
+    },
+    "soccer-license": {
+      "bytes": 1753,
+      "label": "soccer-license",
+      "read_utc": "2026-12-05T21:13:20.539727+00:00",
+      "sha256": "98a757466c4d931dba4b6c4290c55c2fe74e4550d7455bbe05fd884dc831aff3",
+      "summary": {
+        "mentions": {
+          "BY-SA": false,
+          "CC0": false,
+          "Open Data": true,
+          "StatsBomb": true,
+          "attribut": false,
+          "creativecommons.org/licenses/by/4.0": false
+        }
+      },
+      "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/README.md"
+    },
+    "soccer-research-terms": {
+      "bytes": 165130,
+      "label": "soccer-research-terms",
+      "read_utc": "2026-12-05T21:14:15.684254+00:00",
+      "sha256": "a5462e69aeb71a39268b760b110c5c2190a2e0cee3015ba976f66bd71f6c2bb4",
+      "summary": {
+        "document_pdf": true
+      },
+      "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/LICENSE.pdf"
+    }
+  },
+  "sport_periods": [
+    {
+      "access": "Use existing authorized private source rights.",
+      "clock_and_capture": "NFL single writer and original pregame witness.",
+      "existing_owner_holding": "Existing NFL Website, Lab and A/B/C research retain ownership.",
+      "identity_and_period": "Native player and source event IDs, exact player/game and platform contracts.",
+      "market_evidence": "20,202 raw PrizePicks rows in inherited archive. Week-cutoff 189 standard terms came from a specific earlier study. Current Section 82 additions have their own sources and clocks.",
+      "next_evidence": "Follow separate NFL market inventory and new-source readbacks.",
+      "participation_and_settlement": "Twelve inherited categories retain prior definitions. Appearance, numerical grade, platform action and entry settlement remain separate.",
+      "period": "full game",
+      "readback_ids": [
+        "NFL-81A",
+        "NFL-82"
+      ],
+      "sport": "NFL",
+      "statistical_sample": "Section 81A W2–3 licensed PrizePicks archive and existing reconciled NFL outcomes; see current NFL coverage funnel in this checkpoint."
+    },
+    {
+      "access": "Existing restricted exact offers stay in owner scope.",
+      "clock_and_capture": "Exact native period and capture time required at issuance.",
+      "existing_owner_holding": "Existing NFL credited period research and registered prospective products.",
+      "identity_and_period": "NFL game, player and official period, thresholds and game period bound separately from issue horizon.",
+      "market_evidence": "No qualified original quotes in inspected holdings for this sport/period. Historical total unknown.",
+      "next_evidence": "Collect an authorized Q1 or H1 source edition explicitly indicating its period, available side and clock.",
+      "participation_and_settlement": "Require exact period play-credit contract, DNP/tie rule and authenticated version; game totals cannot supply a period quote.",
+      "period": "Q1",
+      "readback_ids": [
+        "NFL-periods",
+        "NFL-82"
+      ],
+      "sport": "NFL",
+      "statistical_sample": "Credited first quarter statistical outcomes exist in the NFL Lab. No new period quote supplied by this multi-sport scan."
+    },
+    {
+      "access": "Existing restricted exact offers stay in owner scope.",
+      "clock_and_capture": "Exact native period and capture time required at issuance.",
+      "existing_owner_holding": "Existing NFL credited period research and registered prospective products.",
+      "identity_and_period": "NFL game, player and official period, thresholds and game period bound separately from issue horizon.",
+      "market_evidence": "No qualified original quotes in inspected holdings for this sport/period. Historical total unknown.",
+      "next_evidence": "Collect an authorized Q1 or H1 source edition explicitly indicating its period, available side and clock.",
+      "participation_and_settlement": "Require exact period play-credit contract, DNP/tie rule and authenticated version; game totals cannot supply a period quote.",
+      "period": "H1",
+      "readback_ids": [
+        "NFL-periods",
+        "NFL-82"
+      ],
+      "sport": "NFL",
+      "statistical_sample": "Credited first half statistical outcomes exist in the NFL Lab. No new period quote supplied by this multi-sport scan."
+    },
+    {
+      "access": "PropLine CC BY 4.0 with attribution. Official box used for a sampled check. No paid spend.",
+      "clock_and_capture": "Original provider opening/closing clocks. Recovered past aggregates; future permitted source archives required at the registered cutoff. No original forecast asserted.",
+      "existing_owner_holding": "NickNicky19/baseball-predictor, 83 branches. July rules and reference DraftKings settlement outputs inspected.",
+      "identity_and_period": "Supplier event/player/outcome IDs; sampled mlb:690976 matched MLBAM 690976. UTC first pitch, phase observation. Full-game market family; house-specific extra innings/action rules need validation.",
+      "market_evidence": "Two licensed files of one edition. MLB counts, phase availability and exact-instant PrizePicks standard pairs are computed below. Indicative DFS odds do not establish a payout. Odds Gap returned 2,279 source Over-anchor rows across 34 source player slugs, including 2,108 with a best price and book. Source anchor rows have no event ID. Their original game joins, clock coverage and action rules remain to be established.",
+      "next_evidence": "Qualify a continuous future feed, local-day/event mapping, starter role, outgoing forecast provenance and native entry contract separately.",
+      "participation_and_settlement": "Lineup, starter/pinch hitter, plate appearance, postponed or suspended games, doubleheaders, extra innings and book-specific cancellation matter. July public rules are partial; no authenticated MLB entry receipt.",
+      "period": "full game",
+      "readback_ids": [
+        "mlbofficial",
+        "MLB-PP-contract",
+        "MLB-product",
+        "MLB-DK",
+        "MLB-sample-license",
+        "other-sport-anchors"
+      ],
+      "sport": "MLB",
+      "statistical_sample": "Licensed PropLine 2026-09-15 to 2026-09-27, batter hits, batter total bases and pitcher strikeouts. Separate official MLB gamePk 824466 box matched one athlete's date, teams, native ID and hits."
+    },
+    {
+      "access": "Source summaries public. Raw ESPN/Sleeper/Polymarket rehosting and recurring access depend on use terms. Owls Insight free samples used under its historical-data license; raw data or substantial extracts excluded.",
+      "clock_and_capture": "Older branch sample has reconstructed research flag and local receipt. Current pregame distribution cannot be inferred from that backtest. Use existing owner and approved readbacks.",
+      "existing_owner_holding": "NickNicky19/Nicks-multisport-lab-project DEV002 and branch forecast/outcome/grade records. NBA-prediction-simulator branch API returned zero branches.",
+      "identity_and_period": "ESPN event and athlete IDs. Inspected joint empirical bundle covers full game including OT. Its actual issue timestamp follows the historical game. Owls snapshot has a composite event and player name, and no explicit period or native athlete ID. The scoreboard/box join is a retrospective source check, not an as-of qualification of active roster or full-game settlement.",
+      "market_evidence": "Retained project inventories report 675 Sleeper records and 1,350 options across nine categories. Historical summary only, 0 complete priced player contracts at the opened dated inventory. ESPN market families and the local Polymarket semantic contract do not establish recoverable decision-time quotes. Odds Gap returned 20,115 source Over-anchor rows across 234 source player slugs, including 17,671 with a best price and book. Source anchor rows have no event ID. Their original game joins, clock coverage and action rules remain to be established. A separate Owls Insight edition supplied 1,000 sportsbook snapshots on December 3. Of 707 with both prices, 433 also had unflagged source quality, a pre-start clock, an exact paired-team game match and a unique normalized player match in its ESPN box. There were 58 players across 5 games and 56 rebound rows. The other 1,000-row closing edition had 0 clear-clock rows.",
+      "next_evidence": "Authenticate full-game semantics, continuing permitted board access, and the NBA owner's compatible original model timing before a prospective test.",
+      "participation_and_settlement": "Prior joint empirical conditional research, source-specific minutes and action. Demonstration price arrays and synthetic fixtures provide no executable quotes. No authenticated entry, payout or venue settlement.",
+      "period": "full game",
+      "readback_ids": [
+        "NBA",
+        "NBA-DEV",
+        "NBA-offers",
+        "NBA-use",
+        "NBA-semantic",
+        "NBA-branch-forecasts",
+        "NBA-branch-outcomes",
+        "NBA-branch-grades",
+        "NBA-record-tree",
+        "other-sport-anchors",
+        "NBA-Owls"
+      ],
+      "sport": "NBA",
+      "statistical_sample": "DEV002 26,645 normalized 2025–26 NBA player-games; 338 appearances in 16 selected games. ESPN December 4 scoreboard 2 completed games; one final included 444 play records."
+    },
+    {
+      "access": "Public metadata or sampled public sports records. No paid acquisition. Rights for raw redistribution or automated ongoing collection have not been established.",
+      "clock_and_capture": "Only postgame play sample observed. Require an actual Q1/H1 quote captured prior to its specified pregame origin; live in-period offers are separate.",
+      "existing_owner_holding": "Existing NBA owner, full-game baseline only in sampled DEV002 and forecast bundle.",
+      "identity_and_period": "ESPN event/athlete ID, credited plays and regulation periods. H1 excludes periods 3, 4 and OT.",
+      "market_evidence": "The Odds Gap mixed-sport export contained 1,431 NBA first-quarter points Over anchor rows across 159 publisher player slugs, October 20–25, 2026. Of those, 1,414 carried a best price and book, and zero carried a game ID. The sampled NBA result-crosswalk request returned HTTP 403. The period quote family is observed. Same-game market qualifications and original decisions remain unresolved.",
+      "next_evidence": "Bind the offer anchor to a unique event and athlete with independent schedule/lineup evidence, verify the quote clock and period, and preserve one-sided availability.",
+      "participation_and_settlement": "Quarter presence and game appearance are different. Player nonparticipation, overtime exclusion, late stat revisions and book rules require term-specific validation.",
+      "period": "Q1",
+      "readback_ids": [
+        "NBA",
+        "NBA-offers",
+        "NBA-branch-forecasts",
+        "other-sport-anchors"
+      ],
+      "sport": "NBA",
+      "statistical_sample": "December 4 sample event 401909450 has 444 play records, periods 1–4. Period 1 is observable; independent totals by player and exact prop term remain to be checked."
+    },
+    {
+      "access": "Public metadata or sampled public sports records. No paid acquisition. Rights for raw redistribution or automated ongoing collection have not been established.",
+      "clock_and_capture": "Only postgame play sample observed. Require an actual Q1/H1 quote captured prior to its specified pregame origin; live in-period offers are separate.",
+      "existing_owner_holding": "Existing NBA owner, full-game baseline only in sampled DEV002 and forecast bundle.",
+      "identity_and_period": "ESPN event/athlete ID, credited plays and regulation periods. H1 excludes periods 3, 4 and OT.",
+      "market_evidence": "No NBA first-half term in the October Odds Gap export or the December Owls samples. Underlying historical market size unknown.",
+      "next_evidence": "Recover a permitted pregame market edition with explicit period. Reconcile who played and complete player-box totals before prospective study.",
+      "participation_and_settlement": "Quarter presence and game appearance are different. Player nonparticipation, overtime exclusion, late stat revisions and book rules require term-specific validation.",
+      "period": "H1",
+      "readback_ids": [
+        "NBA",
+        "NBA-offers",
+        "NBA-branch-forecasts",
+        "other-sport-anchors",
+        "NBA-Owls"
+      ],
+      "sport": "NBA",
+      "statistical_sample": "December 4 sample event 401909450 has 444 play records, periods 1–4. Periods 1 and 2 is observable; independent totals by player and exact prop term remain to be checked."
+    },
+    {
+      "access": "Public metadata or sampled public sports records. No paid acquisition. Rights for raw redistribution or automated ongoing collection have not been established.",
+      "clock_and_capture": "Outcome sample postgame. No decision-time market witness.",
+      "existing_owner_holding": "Multi-sport matrix lists CFB research and cfbfastR/CFBD leads.",
+      "identity_and_period": "Event, team and athlete identities; competition, division and historical transfer/roster controls needed.",
+      "market_evidence": "Odds Gap returned 7,684 source Over-anchor rows across 1044 source player slugs, including 6,345 with a best price and book. Source anchor rows have no event ID. Their original game joins, clock coverage and action rules remain to be established.",
+      "next_evidence": "Licensed historical player quotes and permitted future capture; establish a competition/season ID crosswalk.",
+      "participation_and_settlement": "College overtime, DNP, substitutions and book-specific action. No authenticated entry, payout or venue settlement.",
+      "period": "full game",
+      "readback_ids": [
+        "CFB",
+        "multi-capability",
+        "other-sport-anchors"
+      ],
+      "sport": "College football",
+      "statistical_sample": "ESPN 2026-10-17 scoreboard returned 52 events. Sample final 401856719 had two player-box groups and drives."
+    },
+    {
+      "access": "Public metadata or sampled public sports records. No paid acquisition. Rights for raw redistribution or automated ongoing collection have not been established.",
+      "clock_and_capture": "Postgame scoreboard read; future authentic venue edition needed.",
+      "existing_owner_holding": "Multi-sport WNBA queue; wehoop/ESPN statistical sources are identified.",
+      "identity_and_period": "ESPN event, athlete and team by season; regulation and OT distinguishable.",
+      "market_evidence": "Odds Gap returned 955 source Over-anchor rows across 15 source player slugs, including 779 with a best price and book. Source anchor rows have no event ID. Their original game joins, clock coverage and action rules remain to be established.",
+      "next_evidence": "Recover actual WNBA player offers and independent outcomes with source-specific clocks.",
+      "participation_and_settlement": "Minutes, participation, roster changes and game/period boundaries; venue action unqualified.",
+      "period": "full game",
+      "readback_ids": [
+        "WNBA",
+        "multi-capability",
+        "other-sport-anchors"
+      ],
+      "sport": "WNBA",
+      "statistical_sample": "2026-07-07 scoreboard returned two events. Sample 401857046 had 386 plays, periods 1–4 and two player-box groups."
+    },
+    {
+      "access": "StatsBomb Open Data README and license file; credit StatsBomb and follow competition and publication terms. Source sample only, no redistribution of source bodies in this edition.",
+      "clock_and_capture": "Historical provider release, publication clock cannot establish pre-match information.",
+      "existing_owner_holding": "Connected research inventory points to StatsBomb open competitions.",
+      "identity_and_period": "StatsBomb competition, season, match, event UUID and player ID; retained event time and period.",
+      "market_evidence": "No qualified original quotes in inspected holdings for this sport/period. Historical total unknown.",
+      "next_evidence": "Actual observed player offers plus competition-specific stat mapping and as-of rosters.",
+      "participation_and_settlement": "Regulation plus stoppage, extra time, shootouts, substitute appearance and minutes require explicit competition/offer contract.",
+      "period": "match",
+      "readback_ids": [
+        "soccer",
+        "soccer-license",
+        "soccer-research-terms",
+        "multi-capability"
+      ],
+      "sport": "Soccer",
+      "statistical_sample": "2022 men's World Cup sample 64 matches. Match 3857276 has 3,388 event records, 32 credited player IDs and two periods."
+    },
+    {
+      "access": "Public metadata or sampled public sports records. No paid acquisition. Rights for raw redistribution or automated ongoing collection have not been established.",
+      "clock_and_capture": "Official postgame data, pregame offer clocks outstanding.",
+      "existing_owner_holding": "Multi-sport NHL queue; NHL-prediction-simulator listed zero branches.",
+      "identity_and_period": "NHL game ID, player ID, roster slot, team, period, event ID.",
+      "market_evidence": "Odds Gap returned 14,367 source Over-anchor rows across 492 source player slugs, including 12,768 with a best price and book. Source anchor rows have no event ID. Their original game joins, clock coverage and action rules remain to be established.",
+      "next_evidence": "Capture player-specific same-venue offers, authenticated final/skater role and settlement rules.",
+      "participation_and_settlement": "Skater/goalie, starting or replacement goalie, OT, shootout, scratches and amended scoring; No authenticated entry, payout or venue settlement.",
+      "period": "full game",
+      "readback_ids": [
+        "NHL",
+        "multi-capability",
+        "other-sport-anchors"
+      ],
+      "sport": "Ice hockey",
+      "statistical_sample": "Official NHL 2026-11-25 slate returned 14 games. One completed sample 2026020386 had 273 plays, 40 roster spots and three periods."
+    },
+    {
+      "access": "Source notebook repo has no verified data redistribution license. No source body in owner package.",
+      "clock_and_capture": "Notebook date/edition provides no pre-match offer or verified release time.",
+      "existing_owner_holding": "No connected sport-specific decision board located.",
+      "identity_and_period": "Native game, map, participant, patch, roster and series IDs unqualified from inspected holdings.",
+      "market_evidence": "No qualified original quotes in inspected holdings for this sport/period. Historical total unknown.",
+      "next_evidence": "Obtain permitted tournament result files and term history with patch, roster, map scope and quote clocks.",
+      "participation_and_settlement": "Series, substitution and remake definitions must agree with published stat credit; No authenticated entry, payout or venue settlement.",
+      "period": "map/series",
+      "readback_ids": [
+        "LoL"
+      ],
+      "sport": "League of Legends",
+      "statistical_sample": "2020 Summer analysis contains an executed analysis notebook referencing a dated Oracle's Elixir CSV. The CSV was absent from that pinned repository."
+    },
+    {
+      "access": "Parser and demonstration fixture rights do not establish market-data rights.",
+      "clock_and_capture": "Fixture bytes sampled by range; match clock, future quote route and event identity unresolved.",
+      "existing_owner_holding": "No connected qualified professional offer board located.",
+      "identity_and_period": "Map rounds, player Steam IDs, MR format, side, OT, series and roster needed. A demo header identifies format only.",
+      "market_evidence": "No qualified original quotes in inspected holdings for this sport/period. Historical total unknown.",
+      "next_evidence": "Require a dated competition-authorized demo/event result and a separately permitted authentic quote.",
+      "participation_and_settlement": "Remakes, map walkovers, substitutions and rounds covered by the offer need source-specific rules.",
+      "period": "map/series",
+      "readback_ids": [
+        "CS2"
+      ],
+      "sport": "Counter-Strike",
+      "statistical_sample": "Pinned demoparser CS2 binary fixture returned a PBDEMS2 header. Its competition, roster, patch and betting-market origin were not authenticated."
+    },
+    {
+      "access": "Public metadata or sampled public sports records. No paid acquisition. Rights for raw redistribution or automated ongoing collection have not been established.",
+      "clock_and_capture": "Observed completed-game API response, not a prospective quote or as-of saved forecast.",
+      "existing_owner_holding": "No connected independently clocked offer feed located.",
+      "identity_and_period": "Match, league, patch, series, map ordinal, participant, roster and lobby type; verify publisher and series definitions.",
+      "market_evidence": "No qualified original quotes in inspected holdings for this sport/period. Historical total unknown.",
+      "next_evidence": "Bind official or corroborated results and permitted same-period pre-match player offers.",
+      "participation_and_settlement": "Completed map, walkover/remake, stand-ins, role and series scope must match venue terms.",
+      "period": "map/series",
+      "readback_ids": [
+        "Dota2"
+      ],
+      "sport": "Dota 2",
+      "statistical_sample": "OpenDota pro matches returned 100 entries; sampled match 9122108137 had ten players, patch 61, league 20635 and series 1176355."
+    },
+    {
+      "access": "Public metadata or sampled public sports records. No paid acquisition. Rights for raw redistribution or automated ongoing collection have not been established.",
+      "clock_and_capture": "Terminal card listing only; no participant offer during preflight.",
+      "existing_owner_holding": "No connected prop archive qualified.",
+      "identity_and_period": "Card, bout and competitor IDs, fight start, rounds, scheduled duration and weight class.",
+      "market_evidence": "No qualified original quotes in inspected holdings for this sport/period. Historical total unknown.",
+      "next_evidence": "Obtain round-specific credited stats and source-specific final, original offer and payout evidence.",
+      "participation_and_settlement": "No-contest, cancellation, overturn, stoppage and significant-strike versus total-strike definitions require exact action.",
+      "period": "bout",
+      "readback_ids": [
+        "MMA",
+        "MMA-extra",
+        "MMA-extrasummary"
+      ],
+      "sport": "UFC",
+      "statistical_sample": "ESPN Oct 24 2026 card 600061267 had 14 distinct bout IDs and 28 competitor-ID entries. The event-level summary request returned HTTP 404."
+    },
+    {
+      "access": "Public metadata or sampled public sports records. No paid acquisition. Rights for raw redistribution or automated ongoing collection have not been established.",
+      "clock_and_capture": "Final-round records observed after tournament; no pre-tee quote clock.",
+      "existing_owner_holding": "No connected qualified priced player archive located.",
+      "identity_and_period": "Tour, tournament, player and round; tee times, cuts, withdrawals, alternate formats and scoring basis.",
+      "market_evidence": "No qualified original quotes in inspected holdings for this sport/period. Historical total unknown.",
+      "next_evidence": "Dated original round or tournament player lines, official finish/status and settlement.",
+      "participation_and_settlement": "A missing fourth round does not by itself classify a cut or withdrawal. A wager's round/withdrawal rules need their own evidence.",
+      "period": "tournament/round",
+      "readback_ids": [
+        "PGA",
+        "PGA-extra",
+        "PGA-extrasummary"
+      ],
+      "sport": "PGA/golf",
+      "statistical_sample": "Opened ESPN 2026-07-02–05 tournament 401811954; 144 competitor IDs and round-line entries, 79 represented with four rounds. Event summary returned HTTP 404."
+    },
+    {
+      "access": "Public community repository has no data license identified. Only aggregate evidence retained.",
+      "clock_and_capture": "No event-time or offer-time field in the sampled table.",
+      "existing_owner_holding": "No connected qualified player-market archive located.",
+      "identity_and_period": "Only team-name and map data in the inspected CSV. Player IDs, roster era, patch, map ordinal, match timing and format unresolved.",
+      "market_evidence": "No qualified original quotes in inspected holdings for this sport/period. Historical total unknown.",
+      "next_evidence": "Obtain licensed tournament map/player credits and timestamped player-line samples.",
+      "participation_and_settlement": "Regulation and OT rounds, map and series scopes, substitutes and forfeits require explicit contracts.",
+      "period": "map/series",
+      "readback_ids": [
+        "Valorant"
+      ],
+      "sport": "Valorant",
+      "statistical_sample": "Pinned Americas CSV had 104 rows and four fields: map, teams and winning team. EMEA and Pacific files were listed separately."
+    },
+    {
+      "access": "Repository data rights for redistribution unestablished. Only aggregate counts and source digest retained.",
+      "clock_and_capture": "Retrospective community file only.",
+      "existing_owner_holding": "No connected verified player board located.",
+      "identity_and_period": "Player handles, map name and mode present. Stable athlete IDs, title, patch, tournament crosswalk and original capture clock missing.",
+      "market_evidence": "No qualified original quotes in inspected holdings for this sport/period. Historical total unknown.",
+      "next_evidence": "Official or independently corroborated identities, rules and authenticated same-map or series offers.",
+      "participation_and_settlement": "Hardpoint, search-and-destroy and control use different scoring; forfeits/maps not played and player substitutions require explicit action.",
+      "period": "map/series",
+      "readback_ids": [
+        "CoD2"
+      ],
+      "sport": "Call of Duty",
+      "statistical_sample": "Pinned community file records one series on 2025-01-26, four maps, 32 map/player stat rows with kills, deaths and damage."
+    },
+    {
+      "access": "Match archive includes Open Data Commons Attribution License, distinct from website icon licenses.",
+      "clock_and_capture": "Retrospective rolling result archive changes. Locked digest and sample observation clock do not provide pre-toss offers.",
+      "existing_owner_holding": "No connected historical offers qualified.",
+      "identity_and_period": "File match ID, player-registry person IDs, competition, format, innings, overs/balls and revisions.",
+      "market_evidence": "No qualified original quotes in inspected holdings for this sport/period. Historical total unknown.",
+      "next_evidence": "Obtain pre-toss or explicitly post-toss quote editions with toss, lineup and venue-specific terms.",
+      "participation_and_settlement": "ODI, T20, Tests, no-result, DLS, super overs, did-not-bat and retired hurt need separately frozen contracts.",
+      "period": "match/innings",
+      "readback_ids": [
+        "cricket",
+        "cricket-data-license"
+      ],
+      "sport": "Cricket",
+      "statistical_sample": "Cricsheet rolling seven-day release contained 44 match JSON files. Sample 1525664 is a 2026-12-01 ODI with two innings and 27 registered people."
+    }
+  ]
+}

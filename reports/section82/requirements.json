@@ -1,0 +1,155 @@
+{
+  "schema": "section82-append-only-requirements/1",
+  "prior_requirements": 352,
+  "owner_prior_complete_sha256": "089b0389f513daa34a9630eabf7b268e1d9c6431c53fde2241734347f8d4639e",
+  "total_requirements": 364,
+  "historical_revisions": {
+    "section81a_implementation": "0680e2efd2a4dc6a708b513c673013eac7189213",
+    "prior_audit_scope_commit": "3d0d8461e65999acb1c1bc652879c6e81196dc3a"
+  },
+  "section82": [
+    {
+      "id": "82.1",
+      "status": "PASS",
+      "requirement": "Continue from the accepted source and preserve earlier scientific and audit identities",
+      "evidence": [
+        "reports/section82/registration.json",
+        "reports/section82/operations.json"
+      ],
+      "limitation": "Section 81A and its 352-record cumulative matrix retain their original editions. The recipient checked archive integrity for 81/81A. Its Section 80 scientific replay has its own scope."
+    },
+    {
+      "id": "82.2",
+      "status": "PARTIAL",
+      "requirement": "Extend authentic historical offer coverage and quantify the net change",
+      "evidence": [
+        "reports/section82/propline.json",
+        "reports/section82/sources-gap.json",
+        "reports/section82/sources-prior-results.json",
+        "reports/section82/sources-publisher.json",
+        "reports/section82/sources-editorial.json"
+      ],
+      "limitation": "September non-PrizePicks holdings, an independent October Over source and two prior-season sportsbook samples now have distinct case populations. Whole-market and multiseason PrizePicks coverage remain unknown."
+    },
+    {
+      "id": "82.3",
+      "status": "PARTIAL",
+      "requirement": "Qualify all mandatory and owner-requested ordinary, expanded and period markets",
+      "evidence": [
+        "reports/section82/market-contracts.json",
+        "reports/section82/sources-publisher.json",
+        "reports/section82/publisher-history.json"
+      ],
+      "limitation": "All 12 original categories and the requested roles and periods are visible. Named punts, fantasy, first-five, longest plays and partial-game coverage vary by source. Most native PrizePicks contracts remain incomplete."
+    },
+    {
+      "id": "82.4",
+      "status": "PARTIAL",
+      "requirement": "Qualify athlete/event identity, preserve competing source outcomes and trace corrections",
+      "evidence": [
+        "reports/section82/propline-outcomes.json",
+        "reports/section82/propline-participation.json",
+        "reports/section82/propline-amendment-impact.json",
+        "reports/section82/qa-amendment.json",
+        "reports/section82/sources-gap-finals.json",
+        "reports/section82/eval-october-amendment.json"
+      ],
+      "limitation": "Each September observation and frozen forecast has an independently reconstructed reference. Twenty-seven September athlete-game-category labels still lack a usable statistical disposition."
+    },
+    {
+      "id": "82.5",
+      "status": "PARTIAL",
+      "requirement": "Recover price and payout evidence for actual quote editions",
+      "evidence": [
+        "reports/section82/propline.json",
+        "reports/section82/propline-outcomes.json",
+        "reports/section82/eval-probability.json",
+        "reports/section82/sources-prior-results.json"
+      ],
+      "limitation": "Matched sportsbook price pairs supply empirical benchmarks. Platform entry terms, actionable PrizePicks paytables and native settlements remain unavailable. No financial returns qualify."
+    },
+    {
+      "id": "82.6",
+      "status": "PARTIAL",
+      "requirement": "Run a finite source search, preserve rights, and improve permitted future capture",
+      "evidence": [
+        "reports/section82/sources-gap.json",
+        "reports/section82/sources-prior-results.json",
+        "reports/section82/sources-publisher.json",
+        "reports/section82/publisher-issue-commitment.json",
+        "reports/section82/operations.json"
+      ],
+      "limitation": "New source bodies were checked at the source. The existing writer can reproduce each labeled producer row. Several native historical period, side and decision-time terms remain inaccessible. No paid access was acquired."
+    },
+    {
+      "id": "82.7",
+      "status": "BLOCKED",
+      "requirement": "Execute the two already authorized, pinned fits after independent C review",
+      "evidence": [
+        "reports/section82/operations.json"
+      ],
+      "limitation": "No per-proposal C private-equivalence disposition or authenticated equivalent was delivered. Each proposal still has one unused fit and owner authorization."
+    },
+    {
+      "id": "82.8",
+      "status": "PASS",
+      "requirement": "Execute prespecified fixed comparisons on newly qualified historical offers",
+      "evidence": [
+        "reports/section82/registration.json",
+        "reports/section82/eval-october-registration.json",
+        "reports/section82/sources-prior-registration.json",
+        "reports/section82/eval-probability.json",
+        "reports/section82/eval-selection.json",
+        "reports/section82/eval-october.json",
+        "reports/section82/sources-prior-results.json"
+      ],
+      "limitation": "Completed comparisons on eligible masks and preserved exclusions, weaker outcomes and missing source-horizon matches. Statistical development evidence only."
+    },
+    {
+      "id": "82.9",
+      "status": "PARTIAL",
+      "requirement": "Continue the original prospective studies and collect new source-specific evidence",
+      "evidence": [
+        "reports/section82/operations.json",
+        "reports/section82/publisher-issue-commitment.json",
+        "reports/section82/publisher-issue-readback.json",
+        "reports/section82/publisher-grade.json",
+        "reports/section82/editorial-shadow-commitment.json",
+        "reports/section82/editorial-issue-readback.json"
+      ],
+      "limitation": "W14 returned W13; no new 79/80 issue or final in the shared 13-game cohort. Two separately witnessed pregame statistical issues cover three third-party targets and twenty supported official editorial targets. Native sides remain unverified."
+    },
+    {
+      "id": "82.10",
+      "status": "PASS",
+      "requirement": "Inventory non-NFL sources and recommend at most two bounded pilots",
+      "evidence": [
+        "reports/section82/sports-inventory.json",
+        "reports/section82/sports-findings.md"
+      ],
+      "limitation": "The inventory covers 15 sports and 19 sport/period scopes. MLB full-game batter hits is the sole proposed qualification pilot. No cross-sport model was fitted."
+    },
+    {
+      "id": "82.11",
+      "status": "PARTIAL",
+      "requirement": "Repair the scheduled release, publish verified aggregates and preserve the single writer",
+      "evidence": [
+        "reports/section82/operations.json",
+        "reports/section82/publisher-grade.json",
+        "reports/section82/operational-readback.json"
+      ],
+      "limitation": "The real scheduled writer failure is reproduced and repaired. The push and later scheduled execution have distinct receipts; a genuine scheduled run on the fix still requires observation."
+    },
+    {
+      "id": "82.12",
+      "status": "PASS",
+      "requirement": "Deliver a reproducible producer checkpoint with distinct audit scopes",
+      "evidence": [
+        "reports/section82/README.md",
+        "reports/section82/verification.json",
+        "reports/section82/requirements.json"
+      ],
+      "limitation": "Producer physical replay, permitted upstream checks and external recipient review are independently scoped. The detached archive manifest and replay receipt specify the recoverable calculation boundaries."
+    }
+  ]
+}

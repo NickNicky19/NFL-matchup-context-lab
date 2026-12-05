@@ -1,0 +1,219 @@
+{
+  "schema": "s82-market-contracts/1",
+  "original_categories": 12,
+  "contracts": [
+    {
+      "category": "pass_yd",
+      "role": "QB",
+      "period": "Full game",
+      "contract": "Official passing yards, signed",
+      "market_evidence": "Weeks 2\u20133 licensed PrizePicks and other platforms; weeks 6\u20137 independent sportsbook Over archive.",
+      "next_evidence": "Authenticated new paired PrizePicks quotes, full original forecast terms and terminal action."
+    },
+    {
+      "category": "pass_td",
+      "role": "QB",
+      "period": "Full game",
+      "contract": "Official passing TD credits",
+      "market_evidence": "Weeks 6\u20137 independent sportsbook Over archive. Qualify separate venues and data clocks.",
+      "next_evidence": "Authenticated new paired PrizePicks quotes, full original forecast terms and terminal action."
+    },
+    {
+      "category": "pass_cmp",
+      "role": "QB",
+      "period": "Full game",
+      "contract": "Official credited completions",
+      "market_evidence": "Weeks 6\u20137 independent sportsbook Over archive. Qualify separate venues and data clocks.",
+      "next_evidence": "Authenticated new paired PrizePicks quotes, full original forecast terms and terminal action."
+    },
+    {
+      "category": "pass_att",
+      "role": "QB",
+      "period": "Full game",
+      "contract": "Official pass attempts",
+      "market_evidence": "Weeks 6\u20137 independent sportsbook Over archive. Qualify separate venues and data clocks.",
+      "next_evidence": "Authenticated new paired PrizePicks quotes, full original forecast terms and terminal action."
+    },
+    {
+      "category": "pass_int",
+      "role": "QB",
+      "period": "Full game",
+      "contract": "Official interceptions thrown",
+      "market_evidence": "Weeks 6\u20137 independent sportsbook Over archive. Qualify separate venues and data clocks.",
+      "next_evidence": "Authenticated new paired PrizePicks quotes, full original forecast terms and terminal action."
+    },
+    {
+      "category": "rush_yd",
+      "role": "QB/RB",
+      "period": "Full game",
+      "contract": "Official rushing yards including negative gains",
+      "market_evidence": "Weeks 2\u20133 licensed PrizePicks and other platforms; weeks 6\u20137 independent sportsbook Over archive.",
+      "next_evidence": "Authenticated new paired PrizePicks quotes, full original forecast terms and terminal action."
+    },
+    {
+      "category": "rush_att",
+      "role": "QB/RB",
+      "period": "Full game",
+      "contract": "Official individual rushing attempts",
+      "market_evidence": "Weeks 6\u20137 independent sportsbook Over archive. Qualify separate venues and data clocks.",
+      "next_evidence": "Authenticated new paired PrizePicks quotes, full original forecast terms and terminal action."
+    },
+    {
+      "category": "rec",
+      "role": "RB/WR/TE",
+      "period": "Full game",
+      "contract": "Official receptions",
+      "market_evidence": "Weeks 2\u20133 licensed PrizePicks and other platforms; weeks 6\u20137 independent sportsbook Over archive.",
+      "next_evidence": "Authenticated new paired PrizePicks quotes, full original forecast terms and terminal action."
+    },
+    {
+      "category": "rec_yd",
+      "role": "RB/WR/TE",
+      "period": "Full game",
+      "contract": "Official receiving yards, including signed credited yards",
+      "market_evidence": "Weeks 2\u20133 licensed PrizePicks and other platforms; weeks 6\u20137 independent sportsbook Over archive.",
+      "next_evidence": "Authenticated new paired PrizePicks quotes, full original forecast terms and terminal action."
+    },
+    {
+      "category": "rush_rec_yd",
+      "role": "RB/WR/TE",
+      "period": "Full game",
+      "contract": "Sum of qualified credited rushing and receiving yards for one athlete",
+      "market_evidence": "Weeks 6\u20137 independent sportsbook Over archive. Qualify separate venues and data clocks.",
+      "next_evidence": "Authenticated new paired PrizePicks quotes, full original forecast terms and terminal action."
+    },
+    {
+      "category": "anytime_td",
+      "role": "individual",
+      "period": "Full game",
+      "contract": "The exact types of touchdowns and player action require a venue-specific rule edition. A passing TD need not be a scoring TD.",
+      "market_evidence": "October book Yes quotes and partial third-party personal displays; unqualified as comparable native outcomes.",
+      "next_evidence": "Original market/rule and settlement with exact athlete touchdown credits."
+    },
+    {
+      "category": "inherited_chart_ppr",
+      "role": "eligible chart roles",
+      "period": "Full game",
+      "contract": "Preserve the existing Website scoring contract and unresolved components.",
+      "market_evidence": "No qualified equivalent PrizePicks chart-PPR offer.",
+      "next_evidence": "Dated chart component mapping and native market equivalence."
+    },
+    {
+      "category": "first_five_rush_yd",
+      "role": "RB",
+      "period": "Full game",
+      "contract": "Signed gains on the player\u2019s first five official carries. Preserve partial sequence and actual attempt count.",
+      "market_evidence": "Official credited sequences and earlier publisher market references. No newly qualified player-specific timed pair or entry settlement.",
+      "next_evidence": "Original individual quote and venue rule for fewer than five attempts."
+    },
+    {
+      "category": "longest_completion",
+      "role": "QB",
+      "period": "Full game",
+      "contract": "Maximum credited yards per completed pass. No qualifying play leaves the statistical maximum undefined.",
+      "market_evidence": "October full-game sportsbook Over lines and official outcomes. Personal publisher displays carry separate temporal and side qualifications.",
+      "next_evidence": "Authentic same-origin Less quotes, native maximum/action treatment and more independent games."
+    },
+    {
+      "category": "longest_reception",
+      "role": "WR",
+      "period": "Full game",
+      "contract": "Maximum credited yards per catch. No qualifying play leaves the statistical maximum undefined.",
+      "market_evidence": "October full-game sportsbook Over lines and official outcomes. Personal publisher displays carry separate temporal and side qualifications.",
+      "next_evidence": "Authentic same-origin Less quotes, native maximum/action treatment and more independent games."
+    },
+    {
+      "category": "longest_reception",
+      "role": "RB",
+      "period": "Full game",
+      "contract": "Maximum credited yards per catch. No qualifying play leaves the statistical maximum undefined.",
+      "market_evidence": "October full-game sportsbook Over lines and official outcomes. Personal publisher displays carry separate temporal and side qualifications.",
+      "next_evidence": "Authentic same-origin Less quotes, native maximum/action treatment and more independent games."
+    },
+    {
+      "category": "longest_reception",
+      "role": "TE",
+      "period": "Full game",
+      "contract": "Maximum credited yards per catch. No qualifying play leaves the statistical maximum undefined.",
+      "market_evidence": "October full-game sportsbook Over lines and official outcomes. Personal publisher displays carry separate temporal and side qualifications.",
+      "next_evidence": "Authentic same-origin Less quotes, native maximum/action treatment and more independent games."
+    },
+    {
+      "category": "longest_rush",
+      "role": "RB",
+      "period": "Full game",
+      "contract": "Maximum credited yards per rush. No qualifying play leaves the statistical maximum undefined.",
+      "market_evidence": "October full-game sportsbook Over lines and official outcomes. Personal publisher displays carry separate temporal and side qualifications.",
+      "next_evidence": "Authentic same-origin Less quotes, native maximum/action treatment and more independent games."
+    },
+    {
+      "category": "longest_rush",
+      "role": "QB",
+      "period": "Full game",
+      "contract": "Maximum credited yards per rush. No qualifying play leaves the statistical maximum undefined.",
+      "market_evidence": "October full-game sportsbook Over lines and official outcomes. Personal publisher displays carry separate temporal and side qualifications.",
+      "next_evidence": "Authentic same-origin Less quotes, native maximum/action treatment and more independent games."
+    },
+    {
+      "category": "team_punts",
+      "role": "Team",
+      "period": "Full game",
+      "contract": "Count the named entity\u2019s official punts. Retain blocked and aborted attempts under their actual credited definition.",
+      "market_evidence": "Historical statistical credits; no matched source-qualified original line in the new comparison.",
+      "next_evidence": "Timed named offer, blocked-punt rule, participation and settlement."
+    },
+    {
+      "category": "individual_punts",
+      "role": "Named punter",
+      "period": "Full game",
+      "contract": "Count the named entity\u2019s official punts. Retain blocked and aborted attempts under their actual credited definition.",
+      "market_evidence": "Independent publisher displayed two historical named-punter lines and a visible current number. Native selection, period and action clocks are incomplete.",
+      "next_evidence": "Timed named offer, blocked-punt rule, participation and settlement."
+    },
+    {
+      "category": "offensive_fantasy_score",
+      "role": "Offense",
+      "period": "Full game",
+      "contract": "Owner-confirmed PrizePicks chart, observed 2026-12-05. Keep component missingness, half-point ties and eligibility.",
+      "market_evidence": "Third-party personal historical and current numbers, including two newly visible numeric current terms on the eight-page audit. No qualified original decision-time pair or native settlement.",
+      "next_evidence": "Effective-dated chart, native square, sides, participation and final entry outcome."
+    },
+    {
+      "category": "kicker_fantasy_score",
+      "role": "Kicker",
+      "period": "Full game",
+      "contract": "Owner-confirmed PrizePicks chart, observed 2026-12-05. Keep component missingness, half-point ties and eligibility.",
+      "market_evidence": "A current numeric kicker-fantasy display from the independent publisher. Historical chart calculations qualify separately; native sides and historical rule applicability remain open.",
+      "next_evidence": "Effective-dated chart, native square, sides, participation and final entry outcome."
+    },
+    {
+      "category": "period_player_props",
+      "role": "Player",
+      "period": "1Q",
+      "contract": "Use exact credited plays within the named regulation period and preserve nonparticipation.",
+      "market_evidence": "Publisher listed 1,552 first-quarter and 1,579 first-half entries. Twenty-four visible Q1 move records lacked exact events. No independently qualified decision-time period pair.",
+      "next_evidence": "Original period ID, exact market and observed selectable side at the forecast cutoff."
+    },
+    {
+      "category": "period_player_props",
+      "role": "Player",
+      "period": "1H",
+      "contract": "Use exact credited plays within the named regulation period and preserve nonparticipation.",
+      "market_evidence": "Publisher listed 1,552 first-quarter and 1,579 first-half entries. Twenty-four visible Q1 move records lacked exact events. No independently qualified decision-time period pair.",
+      "next_evidence": "Original period ID, exact market and observed selectable side at the forecast cutoff."
+    }
+  ],
+  "fantasy_rule": {
+    "id": "owner-prizepicks-nfl-fantasy-20261205-v1",
+    "observed": "2026-12-05",
+    "chart_sha256": "633a31d8ceb34bc96a2b9535f8012a0cdeda5c69e6a61a43045876b159c51ca5",
+    "image_hashes": [
+      "f66922ba111a644ea2bfcab56e548cb47d3f0dab3a2aa9f8eeee9988974a6142",
+      "4598c7740925619afd0611f2a911f0f17cccee80714dbae37d3345dee44d940b"
+    ],
+    "effective_start": null,
+    "effective_end": null,
+    "scoring_reference": "reports/section81a/scoring-reference.json",
+    "required_for_venue_grade": "An applicable dated version, native entry and settlement remain required. Historical application is statistical."
+  }
+}

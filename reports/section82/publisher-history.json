@@ -1,0 +1,75 @@
+{
+  "aggregate": {
+    "over": 2,
+    "supplier_direction_agrees": 20,
+    "supplier_value_agrees": 20,
+    "under": 18,
+    "unknown": 4
+  },
+  "attribution_url": "https://prizepicksapi.com/?ref=attribution",
+  "decision_time_eligible": 0,
+  "edition": "s82-partial-public-page-statistical-crosscheck-v1",
+  "historical_offer_clocks": 0,
+  "inputs": {
+    "expanded-publisher-terms.json": "3bc36d062d5dce9e64269328d5f831923f92f48d8749435e7ceb5027b5ecff2a",
+    "positive-use-census.ndjson.gz": "65e5ab96ae38791528ad5f4d52ce31a3f526e60c5d14283bf83e37bfddd6cc38",
+    "statistical-edition-1.ndjson.gz": "e8a516a3884126202e621e884100fc6ae2f2c995d21791ad7fe3e62772155ffd"
+  },
+  "known_market_size": null,
+  "markets": [
+    {
+      "category": "anytime_td",
+      "displayed": 4,
+      "newly_examined": 4,
+      "unknown": 4
+    },
+    {
+      "already_examined": 4,
+      "category": "longest_reception",
+      "displayed": 4,
+      "under": 4
+    },
+    {
+      "already_examined": 3,
+      "category": "longest_rush",
+      "displayed": 3,
+      "over": 2,
+      "under": 1
+    },
+    {
+      "already_examined": 3,
+      "category": "offensive_fantasy_score",
+      "displayed": 3,
+      "under": 3
+    },
+    {
+      "category": "rush_att",
+      "displayed": 4,
+      "newly_examined": 4,
+      "under": 4
+    },
+    {
+      "category": "rush_td",
+      "displayed": 1,
+      "newly_examined": 1,
+      "under": 1
+    },
+    {
+      "category": "rush_yd",
+      "displayed": 5,
+      "newly_examined": 5,
+      "under": 5
+    }
+  ],
+  "observed_utc": [
+    "2026-12-05T21:08:18.778780+00:00",
+    "2026-12-05T21:08:18.847174+00:00"
+  ],
+  "scope": "Two public athlete pages, original quote time, term period, tier and selectable sides unverified. Two underlying player-games. Full-game statistical comparisons only. Exact anytime-TD and native payout remain unresolved.",
+  "selectable_sides_verified": 0,
+  "snapshots": [
+    "f86695c7066062d70c333bbef08577b0577190b9b2c9b014654fa9675ec21e87",
+    "fa9f88243ff3b7fdebf4cf97c11e627e7a7d78db5677365e5c309ffbd21ce375"
+  ],
+  "venue_settled": 0
+}

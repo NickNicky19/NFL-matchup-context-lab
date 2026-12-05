@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 
 from .rs_refresh import safe_repo_update
 from .s77_site import ROOT, selected, source, write_study_pack
+from .s81a_capture import coverage_signature, timestamp
 from .s81a_site_rows import collect
 
 TABLES = {
@@ -129,11 +130,12 @@ def make_pack(reports, out):
     for path in sorted((root / "releases/section81a/venue-coverage").glob("*/*.json")):
         name = path.relative_to(root).as_posix()
         row = read(name)
-        if path.parent.name != row["origin"] or path.stem != references[name]["sha256"]:
+        if (path.parent.name != row["origin"] or path.stem != coverage_signature(row)
+                or timestamp(row["inspected_at"]) < timestamp(row["board_generated_at"])):
             raise ValueError("Unbound source observation in the venue coverage ledger")
         observations.append((name, row))
     latest = {}
-    for name, row in sorted(observations, key=lambda item: item[1]["inspected_at"]):
+    for name, row in sorted(observations, key=lambda item: timestamp(item[1]["inspected_at"])):
         latest[row["origin"]] = name, row
     for name, row in sorted(latest.values()):
         for venue, count in row["board_terms"].items():

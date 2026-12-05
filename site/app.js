@@ -313,7 +313,7 @@ function seasonEdition(ds,season) {
 function releaseStamp(ds,season) {
   const m=manifests.get(ds.pack);
   if (!m) return '';
-  const name={section81a:'Historical market terms and playcalling',section81:'Incremental predictive information',section80:'Balanced Over and Under research',section79:'Section 79 selection and forecast-error research',section78:'Extended player and defensive history comparisons',section77:'Registered historical window comparisons',sequence_rankings:'Credited final-game sequences',period_rankings:'Credited quarter and half rankings',ranking_updates:'Official rank-source checks',audit5_leader:'Objective-specific research comparisons',research:'Producer board',studies:'Pinned research study',reviewed:'Pinned reviewed evidence',
+  const name={section82:'Recovered market comparisons',section81a:'Historical market terms and playcalling',section81:'Incremental predictive information',section80:'Balanced Over and Under research',section79:'Section 79 selection and forecast-error research',section78:'Extended player and defensive history comparisons',section77:'Registered historical window comparisons',sequence_rankings:'Credited final-game sequences',period_rankings:'Credited quarter and half rankings',ranking_updates:'Official rank-source checks',audit5_leader:'Objective-specific research comparisons',research:'Producer board',studies:'Pinned research study',reviewed:'Pinned reviewed evidence',
     monitoring:'Issued-board monitoring',environment:'Pinned environmental research',laws:'Pinned probability study',
     stability:'Exposed week-block sensitivity',weather_live:'Operational weather',
     tactical:'Fixed defensive and play-by-play research edition',selections:'Prospective Lab-observed selection origin',probability_audit:'Development-exposed probability replay',
@@ -344,7 +344,7 @@ async function explorer(name,params,token) {
   if (active && [...params.keys()].every(k=>['dataset','season','week'].includes(k))) {
     const defaults = {
       ...windowDefaults(active),
-      ...(['section79','section80','section81','section81a'].includes(active.pack)?{[active.id]:active.default_filters}:{}),
+      ...(['section79','section80','section81','section81a','section82'].includes(active.pack)?{[active.id]:active.default_filters}:{}),
       period_qb_player_yards:{period:'H1',sort:'production_rank'},
       period_rb_player_yards:{period:'H1',sort:'production_rank'},
       rush_five_teams:{position:'RB',side:name==='offense'?'offense':'defense',sort:'rank'},
@@ -480,7 +480,7 @@ function initializeControls() {
       if (values.length) dims.set(key,dimField(key,values,params.get(key)||'*'));
     }
   }
-  const primaryFields=ds.pack==='section81a' ? additionalFilters : ds.pack==='section81' ? incrementalFilters : ds.pack==='section80' ? balancedFilters : ds.pack==='section79' ? pickPrimary : activeHistoryPack(ds.pack) ? windowPrimary(ds) : ds.id.startsWith('leader_') ? ['objective','origin','view','category','model','side','capacity','mask'] : ['sequence_rankings','period_rankings'].includes(ds.pack) ? ['side','position','period','threshold','team'] : commonFields;
+  const primaryFields=['section81a','section82'].includes(ds.pack) ? additionalFilters : ds.pack==='section81' ? incrementalFilters : ds.pack==='section80' ? balancedFilters : ds.pack==='section79' ? pickPrimary : activeHistoryPack(ds.pack) ? windowPrimary(ds) : ds.id.startsWith('leader_') ? ['objective','origin','view','category','model','side','capacity','mask'] : ['sequence_rankings','period_rankings'].includes(ds.pack) ? ['side','position','period','threshold','team'] : commonFields;
   const primary=[...periodControls,...primaryFields.filter(k=>dims.has(k)).map(k=>dims.get(k))];
   const secondary=[...dims].filter(([k])=>!primaryFields.includes(k)).map(([,v])=>v);
   const expanded=secondary.some(x=>x.includes(' selected')&&!x.includes('value="*" selected'));

@@ -1,0 +1,54 @@
+{
+  "counts": {
+    "forecast_grade_attained": 732,
+    "forecast_grade_dnp": 220,
+    "forecast_grade_missed": 1603,
+    "forecast_grade_over": 7320,
+    "forecast_grade_push": 1,
+    "forecast_grade_under": 9439,
+    "forecast_grade_unknown": 92,
+    "new_source_dnp": 37,
+    "new_source_known": 12,
+    "revised_forecast_presentations": 464,
+    "unchanged_source_rows": 1202
+  },
+  "draftkings_complete_policy": {
+    "mixed/league-2025/dnp": 1,
+    "mixed/league-2025/losses": 4,
+    "mixed/league-2025/requested": 12,
+    "mixed/league-2025/wins": 7,
+    "mixed/player-shrink8/losses": 4,
+    "mixed/player-shrink8/requested": 12,
+    "mixed/player-shrink8/wins": 8,
+    "over/league-2025/dnp": 1,
+    "over/league-2025/losses": 3,
+    "over/league-2025/requested": 12,
+    "over/league-2025/unknown": 1,
+    "over/league-2025/wins": 7,
+    "over/player-shrink8/losses": 8,
+    "over/player-shrink8/requested": 12,
+    "over/player-shrink8/wins": 4,
+    "under/league-2025/dnp": 1,
+    "under/league-2025/losses": 4,
+    "under/league-2025/requested": 12,
+    "under/league-2025/wins": 7,
+    "under/player-shrink8/losses": 4,
+    "under/player-shrink8/requested": 12,
+    "under/player-shrink8/wins": 8
+  },
+  "draftkings_weekly_noninteger_brier": {
+    "league-2025": {
+      "brier": 0.26732001880845685,
+      "n": 464
+    },
+    "paired-book-no-vig": {
+      "brier": 0.24994564896519425,
+      "n": 463
+    },
+    "player-shrink8": {
+      "brier": 0.25896072868103276,
+      "n": 464
+    }
+  },
+  "schema": "section82-amended-grade-reference/1"
+}

@@ -1,0 +1,66 @@
+{
+  "evaluation": {
+    "counts": {
+      "cross_platform_forecasts_matching_81a_same_player_event_stat_threshold": 2296,
+      "forecast_cases": 19407,
+      "independent_official_statistical_grades": 18851,
+      "independently_calculated_empirical_laws_and_means": 38814,
+      "independently_reconstructed_ranked_lists": 3300,
+      "ordered_selections": 15261,
+      "same_instant_de_vigged_laws": 8245,
+      "verified_zero_at_qualified_positive_use": 2093,
+      "withheld_missing_finals": 556
+    },
+    "draftkings_complete_policy": {
+      "mixed/league-2025/losses": 4,
+      "mixed/league-2025/requested": 12,
+      "mixed/league-2025/unknown": 1,
+      "mixed/league-2025/wins": 7,
+      "mixed/player-shrink8/losses": 4,
+      "mixed/player-shrink8/requested": 12,
+      "mixed/player-shrink8/unknown": 1,
+      "mixed/player-shrink8/wins": 7,
+      "over/league-2025/losses": 3,
+      "over/league-2025/requested": 12,
+      "over/league-2025/unknown": 2,
+      "over/league-2025/wins": 7,
+      "over/player-shrink8/losses": 8,
+      "over/player-shrink8/requested": 12,
+      "over/player-shrink8/wins": 4,
+      "under/league-2025/losses": 4,
+      "under/league-2025/requested": 12,
+      "under/league-2025/unknown": 1,
+      "under/league-2025/wins": 7,
+      "under/player-shrink8/losses": 4,
+      "under/player-shrink8/requested": 12,
+      "under/player-shrink8/unknown": 1,
+      "under/player-shrink8/wins": 7
+    },
+    "draftkings_weekly_noninteger_brier": {
+      "league-2025": {
+        "brier": 0.2686853337814968,
+        "n": 454
+      },
+      "paired-book-no-vig": {
+        "brier": 0.2502077613347709,
+        "n": 453
+      },
+      "player-shrink8": {
+        "brier": 0.2601419183208695,
+        "n": 454
+      }
+    }
+  },
+  "offer_readback": {
+    "existing_prizepicks_rows": 20202,
+    "independently_excluded_native_rows": 42207,
+    "native_ids_resolved_at_exact_quote": 265734,
+    "normalized_observations": 265063,
+    "observation_prices_independently_rebuilt": 144506,
+    "raw_other_platform_rows": 192988,
+    "raw_source_rows": 213190,
+    "represented_native_ids": 150781
+  },
+  "schema": "section82-independent-evidence/1",
+  "scope": "Every supplied normalized non-PrizePicks source link, dated price, registered forecast class, ordered list and known official grade. Independently computed prior-only probability laws and points. The preceding coherent Section 81A forecasts are compared where identities and statistical thresholds coincide; platform terms and actual issuance remain separate. Source completeness and native venue settlement require separate evidence."
+}

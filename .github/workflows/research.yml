@@ -53,7 +53,9 @@ jobs:
           fi
       - name: Inspect the retained producer board for exact PrizePicks source coverage
         if: github.event_name != 'push' && steps.refresh.outputs.degraded != 'true'
-        run: python -m lab.s81a_capture canonical --cache "$RUNNER_TEMP/qualified-inputs"
+        run: |
+          python -m lab.s81a_capture canonical --cache "$RUNNER_TEMP/qualified-inputs"
+          python -m lab.s82_board_capture --cache "$RUNNER_TEMP/qualified-inputs"
       - name: Capture upcoming venue weather at its own observation time
         id: weather
         env:
@@ -170,6 +172,8 @@ jobs:
         run: python -m lab.s81_site
       - name: Publish historical market terms, credited targets and playcalling comparisons
         run: python -m lab.s81a_site
+      - name: Publish source-qualified market comparisons and prospective evidence
+        run: python -m lab.s82_site
       - name: Check each dataset, Pages subpath, mobile widths and browser interactions
         run: |
           python -m pip install playwright==1.62.0

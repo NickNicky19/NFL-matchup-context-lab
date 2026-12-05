@@ -65,14 +65,18 @@ def canonical(cache,root,observed,expected_week=None):
     return scan(data,o,observed)
 
 
+def coverage_signature(receipt):
+    """Identify the observed state across polls, independently of its first capture time."""
+    return sha256(encode({k: v for k, v in receipt.items() if k != "inspected_at"})).hexdigest()
+
+
 def publish_coverage(root, receipt):
     """Preserve the first observation of each distinct board and availability state."""
-    key = {k: v for k, v in receipt.items() if k != "inspected_at"}
-    signature = sha256(encode(key)).hexdigest()
+    signature = coverage_signature(receipt)
     path = root / "releases" / "section81a" / "venue-coverage" / receipt["origin"] / (signature + ".json")
     if path.exists():
         earlier = json.loads(path.read_bytes())
-        if {k: v for k, v in earlier.items() if k != "inspected_at"} != key:
+        if coverage_signature(earlier) != signature:
             raise ValueError("conflicting coverage commitment")
         return earlier
     immutable_write(path, encode(receipt))

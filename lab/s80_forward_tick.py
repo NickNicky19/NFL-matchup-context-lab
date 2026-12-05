@@ -90,6 +90,28 @@ def tick(evidence, season, week):
         )
         github.write_pointer(f.REPORT / "forward-current.json", status)
         immutable_write(out / "checks" / (digest(status) + ".json"), encoded(status))
+        # The separate publisher issue has no Section 79/80 slots. The same owner
+        # can grade its private packet after preserving the registered weekly status.
+        from . import s82_editorial_grade, s82_shadow_grade
+        sources = (
+            (evidence / "section82/capture", "publisher-issue.json", "publisher-grade.json", s82_shadow_grade),
+            (evidence / "section82/editorial-shadow", "issue.json", "editorial-grade.json", s82_editorial_grade),
+        )
+        available = [source for source in sources if (source[0] / source[1]).is_file()]
+        if available:
+            # Share only common source work. Each issue keeps its own labels, grades and eligibility.
+            resolved = github.resolve(github.fetch)
+            prepared = {}
+            grading_errors = []
+            for folder, _, output_name, module in available:
+                try:
+                    record = module.observe(folder, evidence / "section77/forward/grading-assets",
+                                            resolved=resolved, prepared=prepared)
+                    github.write_pointer(module.REPORT / output_name, record)
+                except (OSError, ValueError) as error:
+                    grading_errors.append(error)
+            if grading_errors:
+                raise ExceptionGroup("Separate statistical shadow grading issues", grading_errors)
         return status
 
 

@@ -1,0 +1,22 @@
+{
+  "scope": "Same frozen 1,100 October observations and original Over-only orders. The second independent official grade equates the LA and LAR NFL team abbreviations. Earlier classifications retained. Known finals cannot regress.",
+  "freeze_sha256": "6848b7d3128645b6beeef32e580781c9bef3ac17a5e8e1a8dd11f568cd5897c3",
+  "earlier_official_sha256": "5ca390eec85a558e313e26c78ad8b9f42684ce766df027e3280c7bb176e3c965",
+  "current_official_sha256": "98a609797187aa7372b998d728f492d41dc2587ae5eafe73d51877c6ce4549db",
+  "prior_case_grade_sha256": "d0fb005f0611e4b45264b6be1b34c21e577a5b6d3f01a366971cae1062ce6d6c",
+  "current_case_grade_sha256": "9fd6d37c95e3dd80b2bb319499f3c82f81ac44375ced958ba7a9385930994715",
+  "earlier_aggregate_sha256": "15fbf8390d5a110fcaecc82e884cee8bdaa14085b28b28f6d7c1f5217e961d86",
+  "remaining_unknown": 28,
+  "transition_counts": [
+    {
+      "previous": "unknown",
+      "current": "over",
+      "terms": 49
+    },
+    {
+      "previous": "unknown",
+      "current": "under",
+      "terms": 32
+    }
+  ]
+}

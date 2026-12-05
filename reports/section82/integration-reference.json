@@ -1,0 +1,92 @@
+{
+  "scope": "Independent integration spot check on primary weekly platform only. Original fractions, case IDs and fixed orders on the amended outcomes.",
+  "states": {
+    "over": 203,
+    "under": 261,
+    "dnp": 10,
+    "unknown": 6
+  },
+  "laws": {
+    "league-2025": {
+      "n": 464,
+      "brier": 0.26732001880845685
+    },
+    "paired-book-no-vig": {
+      "n": 463,
+      "brier": 0.24994564896519425
+    },
+    "player-shrink8": {
+      "n": 464,
+      "brier": 0.25896072868103276
+    }
+  },
+  "lists": [
+    {
+      "method": "league-2025",
+      "side": "over",
+      "state": "dnp",
+      "count": 1
+    },
+    {
+      "method": "league-2025",
+      "side": "over",
+      "state": "under",
+      "count": 3
+    },
+    {
+      "method": "league-2025",
+      "side": "over",
+      "state": "unknown",
+      "count": 1
+    },
+    {
+      "method": "league-2025",
+      "side": "over",
+      "state": "wins",
+      "count": 7
+    },
+    {
+      "method": "league-2025",
+      "side": "under",
+      "state": "dnp",
+      "count": 1
+    },
+    {
+      "method": "league-2025",
+      "side": "under",
+      "state": "over",
+      "count": 4
+    },
+    {
+      "method": "league-2025",
+      "side": "under",
+      "state": "wins",
+      "count": 7
+    },
+    {
+      "method": "player-shrink8",
+      "side": "over",
+      "state": "under",
+      "count": 8
+    },
+    {
+      "method": "player-shrink8",
+      "side": "over",
+      "state": "wins",
+      "count": 4
+    },
+    {
+      "method": "player-shrink8",
+      "side": "under",
+      "state": "over",
+      "count": 4
+    },
+    {
+      "method": "player-shrink8",
+      "side": "under",
+      "state": "wins",
+      "count": 8
+    }
+  ],
+  "prediction_sha256": "a63c478f739da3ab060c20dafe165e69329571c327e69740a8c902de92e78342"
+}
