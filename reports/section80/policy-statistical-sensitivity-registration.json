@@ -1,0 +1,17 @@
+{
+  "id": "s80-balanced-unattested-side-sensitivity-v1",
+  "parent": "s80-historical-balanced-selection-v1",
+  "source_locks": {
+    "offers": "b453d06dc6f08b8fb0a747aa6c09b52ee3cc6415772a7127f987572975783a8d",
+    "inputs": "06dbf99a010471b7051c12652bb0fc4bb360728675dd48ff53934e8853c031b7",
+    "meta": "bcf52e80d90780a0410241526a21070cec5dbb3584e6f15f0f7b1a0d5fc28e97",
+    "candidates": "b9b0eca16e3be77c92df643691de62a122163929004cdb3411371c9cffd2b289",
+    "residual": "229282e73b2a7452bf310da055ae2a28d4d9b3975857975088674079b17ca42e",
+    "mixtures": "e938f34eef4c144c09efa208d3a08ab6db03ec7477be95254c5c3a94570e6f77",
+    "exact": "8de7f9688cdb3a3347e881a49bcc36a6c892d4b7d9cf442b4f824239c8d92c83",
+    "grades": "368e6f630500bc4877e2f18bd380a58cc91f0aa742755884ddc596217588f20d"
+  },
+  "change": "Retrospective statistical exact-threshold sensitivity only. Remove exactly the both-multiplier evidence gate, retaining original primary native full-game W5\u201312 half-point terms, historical source identity, source gates, paired availability, side decision and deterministic procedures. Unknown side availability is not proof of availability or of absence. No qualification for execution, historical tradability, venue settlement or prospective grades. All probabilities and rankings here are observed statistical-target development evidence. Do not pool with strict primary evidence.",
+  "methods": "Unchanged exact Section 80 parent primary analogue (raw-provider and contracted-residual versus Website on separately paired common boards); include symmetrical ranking-only controls, historical point rotations and exact local-vs-contracted membership identity. Use the same nine capacities and twelve categories, retaining structural blockers. No new model or fitting.",
+  "inference": "Parent four primary test CIs included for orientation with identical seeded algorithm. This sensitivity is an exploratory additional frame and does not alter the four registered prospective endpoints. Link prior Section 79 native original orders as distinct editions."
+}
