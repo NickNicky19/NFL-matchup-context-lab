@@ -1,0 +1,40 @@
+{
+  "browser_log_sha256": "11fc3c67fa3be9524d06424d80fda5b17a886bb01704b3734d1dc7878910badf",
+  "browser_readback": "Desktop and 320/390/768-pixel widths using hosted HTTPS responses.",
+  "browser_tables": 265,
+  "detached_deployment_receipt_sha256": "52727c493d86cb924af78fce62a1ebe9811351755c142bef41ea08e79b5a7b6b",
+  "file_count": 5001,
+  "focused_browser_log_sha256": "0864b7cc710ac6aefb5ea8d1ec0e712c4f036b439dafecbe9c3f1ec2b1eeb099",
+  "follower": {
+    "conclusion": "skipped",
+    "created_at": "2026-12-05T12:20:33Z",
+    "event": "workflow_run",
+    "head_sha": "0680e2efd2a4dc6a708b513c673013eac7189213",
+    "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47519127302",
+    "id": 47519127302,
+    "name": "Verify completed refresh",
+    "path": ".github/workflows/verify-refresh.yml",
+    "run_attempt": 1,
+    "run_started_at": "2026-12-05T12:20:33Z",
+    "status": "completed",
+    "updated_at": "2026-12-05T12:20:34Z"
+  },
+  "hosted_workflow_log_sha256": "917a501fd239feb1c7a14889ca8b46c45fafd00d008fce559129fe68882b86b2",
+  "implementation": "0680e2efd2a4dc6a708b513c673013eac7189213",
+  "pages_commit": "40db7b284309897444f79b3d95bb8d15417a3aee",
+  "per_file_ledger_sha256": "e9ea5bdf05db8f103db8859441f250e55f20c101cb78a2236ee5eb7d513a1501",
+  "research_manifest_sha256": "a79da581f97ec629187f12dbf7a44e88a4c38d4dbcc04202582b5ca5b007c73f",
+  "schema": "section81a-native-pages-readback/1",
+  "scope": "Codex live verification of this push-triggered integration. Earlier genuine scheduled writer 47475181290 failed after the upstream ranking source hit an unauthenticated API quota; verifier 47475498419 skipped. The original Section 78 scheduled acceptance remains binding. Recipient archive review, scientific replay and prospective superiority are separate.",
+  "section81a_rows": 9499,
+  "section81a_tables": 22,
+  "site_sha256": "a25e08d4f09e3ab3d89b3dceadeb91fcf4733c8a02c3b9102ddd62f5d79b4a7a",
+  "source_site_tree": "9a83eed547e3632600f20b94b0597a65b4a69b00",
+  "verified_at": "2026-12-05T12:26:15.130268+00:00",
+  "whole_site_sections": 22,
+  "writer": {
+    "conclusion": "success",
+    "event": "push",
+    "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47518818790"
+  }
+}
