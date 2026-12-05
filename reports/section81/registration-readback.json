@@ -1,0 +1,32 @@
+{
+  "commit": "a83ba222cde1c7d6441c790b212e64286a04e0a4",
+  "readback_utc": "2026-12-05T11:30:51.244764+00:00",
+  "readback_america_chicago": "2026-12-05T05:30:51.244764-06:00",
+  "evidence": "GitHub Contents and raw bytes reopened independently by Codex. Scientific recipient acceptance is separate.",
+  "files": [
+    {
+      "path": "reports/section81/owner-authorization.json",
+      "raw_url": "https://raw.githubusercontent.com/NickNicky19/NFL-matchup-context-lab/a83ba222cde1c7d6441c790b212e64286a04e0a4/reports/section81/owner-authorization.json",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/a83ba222cde1c7d6441c790b212e64286a04e0a4/reports/section81/owner-authorization.json",
+      "sha256": "a01bac3b253b304cd661c0179026da3928571eaade1b183617c1330779c5b232",
+      "git_blob": "66c68165fcad110e847990c3ff2fd0fc0e40d530",
+      "bytes": 1433
+    },
+    {
+      "path": "reports/section81/saved-registration.json",
+      "raw_url": "https://raw.githubusercontent.com/NickNicky19/NFL-matchup-context-lab/a83ba222cde1c7d6441c790b212e64286a04e0a4/reports/section81/saved-registration.json",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/a83ba222cde1c7d6441c790b212e64286a04e0a4/reports/section81/saved-registration.json",
+      "sha256": "50d055b5198a5205eb551d37f4ad6ceaffa979f0aab302ec1b07575a882f80c4",
+      "git_blob": "344926fd9b9f93a1a2d8c45b08e0bb7ff80ba9df",
+      "bytes": 6798
+    },
+    {
+      "path": "reports/section81/information-registration.json",
+      "raw_url": "https://raw.githubusercontent.com/NickNicky19/NFL-matchup-context-lab/a83ba222cde1c7d6441c790b212e64286a04e0a4/reports/section81/information-registration.json",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/a83ba222cde1c7d6441c790b212e64286a04e0a4/reports/section81/information-registration.json",
+      "sha256": "a09156c2c3c35b2e4a23e1df53493708f21dc5a1fefd35efcc58393a0de0963b",
+      "git_blob": "abab76b590a530a7fa01bab3a28a2cea79d2971d",
+      "bytes": 8514
+    }
+  ]
+}
