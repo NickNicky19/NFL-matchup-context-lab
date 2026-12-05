@@ -1,0 +1,8 @@
+{
+  "id": "s81a-prizepicks-venue-capture-v1",
+  "sources": "Reuse canonical Website producer-board ingestion only for explicit originating venue, or privately ingest an authorized original or licensed owner-supplied observation. Direct automated monitoring of PrizePicks is excluded by its currently published terms. Other books, House and fixed research thresholds cannot substitute.",
+  "decision_rule": "Latest fully identified quote at or before an independently prespecified model decision time, observed and persisted before kickoff for witnessed use. Original, independent witness, receipt and model clocks have distinct fields. Conflicting equally recent quotes for an identical player/game/period/statistic/side/variant remain ambiguous. Never collapse legitimate distinct versions.",
+  "coverage": "Every event/target/venue has separate unknown market census, quote evidence class, available side(s), model support, action and settlement status. No full board inferred from an entry or an editorial article.",
+  "outcomes": "Statistical outcomes and venue settlement are append-only, separately content-addressed editions tied to exact offer, decision and rule identity. Use exact decimal comparison including ties. A later statistical correction cannot rewrite a prior settlement. Do not derive DNP/Reboot/win from another venue or a missing appearance.",
+  "privacy": "Keep offers, private capture and statistical/settlement rows outside the public repository. Canonical writer may publish only aggregate coverage and content-addressed bindings. A hosted ephemeral observation without durable original evidence is not an independently persisted quote."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "s81a-player-maximum-and-named-punt-reference-v1",
+  "registered_scope": "Zero fits. Previously exposed historical statistical targets. Use existing cohorts without new collection. No new forecasts issued.",
+  "sources": {"2025": "c571a394d5d234ff1795ec1199aea29bdfa28fc787b36176f7348a76a29c37ab","2026": "2a0fb4fa6eb29c5d28bb57df8c83ab612d3518763ec099da9981e8a1bc5b70c8","qualification": "Ranking supplement input, verified event role edition, game/week team membership and positive offensive-use population. Join official punt credits to positive P-position special-teams snaps through exact game and weekly team crosswalk. All observed other-role credited punts remain separate."},
+  "endpoints": ["QB longest official rush conditional on at least one official attempt", "named P punt counts among positively participating punters whose role and individual credits reconcile to the team-game count"],
+  "controls": "League earlier same-season role/target mean vs player’s mean over last four earlier known same-season team-player-game observations. Raw signed actuals. Require at least four prior qualified observations and a league history. Use strictly earlier weeks. No prior-season borrowing or fit. Report own history availability, league fallback and same-mask MAE, RMSE, bias and per-season cases, games, athletes and weeks.",
+  "chronology": "2025 W5–18 and 2026 W5–12. Freeze definitions before scoring these new controls. Source snapshots were retained later. All controls are retrospective development.",
+  "uncertainty": "Descriptive paired MAE delta, player minus league, from 10000 deterministic paired cluster bootstraps for each of 4 season/target endpoints; 98.75% intervals for game and week blocking. A point interval favorable in one season is insufficient for admission.",
+  "qualification": "Each actual external offer requires its own stage of qualification. No fixed generic threshold is an actual PrizePicks line. Conditional maxima are undefined without a credited play. No inferred platform action or independent prospective superiority. Other existing target results and owned forecasts are preserved."
+}
