@@ -1,0 +1,52 @@
+{
+  "schema": "nfl-lab-private-handoff-readback/3",
+  "observed_utc": "2026-12-06T13:00:38.077020+00:00",
+  "destination": "Audit GitHub Website Progress in the NFL github project",
+  "channel": "Owner-designated private ChatGPT conversation",
+  "source": "5d97c99fa568d9af3274811df3183b6216bd7d2b",
+  "publication": "75d85e51c0a827aff8d11d5b5b23b122e7a03e0e",
+  "verification": "7e9fa06433cfbc36f77cd4cd92892194c635a5da",
+  "local_files": {
+    "NFL_LAB_SECTION84_COMPLETE_HANDOFF.zip": {
+      "bytes": 31832791,
+      "sha256": "101142d997bc9a0c8d390d1be1ed630f833b4f9effb0efd058712fd423ee7b19"
+    },
+    "NFL_LAB_SECTION84_OWNER_20261206.zip": {
+      "bytes": 31190327,
+      "sha256": "213aa8b4f4f5da4a5ef3aa467aaade6eddb496ba5a5bd3ea6826b6cf5c2df8b2"
+    },
+    "NFL_LAB_SECTION81_OWNER_20261205.zip": {
+      "bytes": 208308707,
+      "sha256": "7d6ee1a3e439629557f398842d6d7025501b0c9ad73b6d4e4009813e53f01aee"
+    }
+  },
+  "receipt_title": "Section 84 — Independent recipient intake",
+  "disposition": "Accepted at byte-integrity level",
+  "recipient_hash_readback": {
+    "NFL_LAB_SECTION84_COMPLETE_HANDOFF.zip": "101142d997bc9a0c8d390d1be1ed630f833b4f9effb0efd058712fd423ee7b19",
+    "NFL_LAB_SECTION84_OWNER_20261206.zip": "213aa8b4f4f5da4a5ef3aa467aaade6eddb496ba5a5bd3ea6826b6cf5c2df8b2",
+    "NFL_LAB_SECTION81_OWNER_20261205.zip": "7d6ee1a3e439629557f398842d6d7025501b0c9ad73b6d4e4009813e53f01aee"
+  },
+  "recipient_reported_checks": {
+    "carrier_files": 7,
+    "inner_manifest_payloads": 147,
+    "detached_checksums": 5,
+    "embedded_replay_log_hashes": 16,
+    "private_C_receipts": 2,
+    "missing_payloads": 0,
+    "unexpected_payloads": 0,
+    "hash_or_size_mismatches": 0,
+    "crc_errors": 0,
+    "prior_requirements": 371,
+    "new_requirements": 6,
+    "cumulative_requirements": 377,
+    "fit_consumption_scope": "Actual consumed records, resource receipts, solutions and saved predictions were present in the verified manifest. Producer reports one execution per fit.",
+    "producer_source_inventory_count": 7033,
+    "producer_Pages_inventory_count": 5065
+  },
+  "scope": "Recipient opened actual uploaded carrier, inner ZIP and sealed prior base, verified manifests, detached ledgers and both original private C receipt hashes. It acknowledged scientific findings and prior audit scopes.",
+  "producer_scientific_scope": "18 outputs reproduced, 890 tests and source/Pages/live-tree checks are producer evidence. Recipient scientific replay is pending.",
+  "recipient_scientific_replay": "Pending",
+  "recipient_upstream_authentication": "Separate scope",
+  "prospective_superiority": "No admission criterion passed."
+}
