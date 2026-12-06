@@ -1,0 +1,51 @@
+{
+  "schema": "nfl-lab-private-handoff-readback/3",
+  "observed_utc": "2026-12-06T04:44:03.691452+00:00",
+  "destination": "Audit GitHub Website Progress in the NFL github project",
+  "channel": "Owner-designated private ChatGPT conversation",
+  "source": "2093b238b6df8f8d9c43327170c0f34e43ef8bd3",
+  "publication": "90a239f2a676dba8375b118cb9308572d4ad5f05",
+  "verification": "db87b50c423bd282d7a95044024ed4fdebbaf50c",
+  "local_files": {
+    "NFL_LAB_SECTION83_COMPLETE_HANDOFF.zip": {
+      "bytes": 11995193,
+      "sha256": "d153339a59da4546713006a8eac0dff6567db326ca36908bfbcd621ed1ef4f31"
+    },
+    "NFL_LAB_SECTION83_OWNER_20261206.zip": {
+      "bytes": 11365547,
+      "sha256": "9f8f4921abf84ed0cb9a516d4dd1bda402ab2ebd32579ca54963d329f1976320"
+    },
+    "NFL_LAB_SECTION81_OWNER_20261205.zip": {
+      "bytes": 208308707,
+      "sha256": "7d6ee1a3e439629557f398842d6d7025501b0c9ad73b6d4e4009813e53f01aee"
+    }
+  },
+  "receipt_title": "Section 83 — Independent recipient intake",
+  "disposition": "Accepted for independent scientific review",
+  "recipient_hash_readback": {
+    "NFL_LAB_SECTION83_COMPLETE_HANDOFF.zip": "d153339a59da4546713006a8eac0dff6567db326ca36908bfbcd621ed1ef4f31",
+    "NFL_LAB_SECTION83_OWNER_20261206.zip": "9f8f4921abf84ed0cb9a516d4dd1bda402ab2ebd32579ca54963d329f1976320",
+    "NFL_LAB_SECTION81_OWNER_20261205.zip": "7d6ee1a3e439629557f398842d6d7025501b0c9ad73b6d4e4009813e53f01aee"
+  },
+  "recipient_reported_checks": {
+    "carrier_files": 7,
+    "inner_zip_members": 151,
+    "inner_manifest_payloads": 150,
+    "uncompressed_manifest_payload_bytes": 19736349,
+    "detached_checksums": 5,
+    "embedded_replay_log_hashes": 22,
+    "crc_errors": 0,
+    "missing_payloads": 0,
+    "unexpected_payloads": 0,
+    "hash_or_size_mismatches": 0,
+    "earlier_requirements": 364,
+    "section83_additions": 7,
+    "cumulative_requirements": 371,
+    "historical_comparison": "Section 81, 81A and 82 matrices matched retained originals. Earlier Section 82 recipient intake remained byte-identical."
+  },
+  "scope": "The private destination opened the transmitted carrier, checked both ZIPs and the prior sealed base, compared the earlier matrices and reviewed the reported scientific findings.",
+  "producer_scientific_scope": "27 regenerated files, 6,995 source and 5,056 Pages files, and 873 regression tests. The recipient confirmed inventory counts. The execution and hosted crawl were performed by the producer.",
+  "recipient_scientific_replay": "Pending",
+  "recipient_upstream_authentication": "Pending",
+  "prospective_superiority": "No admission criterion passed."
+}
