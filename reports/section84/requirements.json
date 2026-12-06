@@ -1,0 +1,76 @@
+{
+  "schema": "section84-append-only-requirements/1",
+  "prior_requirements": 371,
+  "total_requirements": 377,
+  "prior_matrix_sha256": "431cd4660adc0c1f8b68cdff514624752d4e511abbd5e9b770c9937c1d053685",
+  "section84": [
+    {
+      "id": "84.1",
+      "status": "PASS",
+      "requirement": "Authenticate both new C clearances and preserve the earlier dated check",
+      "evidence": [
+        "reports/section84/fit-clearance.json",
+        "reports/section84/fit-consumption.json"
+      ]
+    },
+    {
+      "id": "84.2",
+      "status": "PASS",
+      "requirement": "Execute each authorized fit once and compare its intended forecast against original controls",
+      "evidence": [
+        "reports/section84/fit-results.json",
+        "reports/section84/fit-verification.json"
+      ]
+    },
+    {
+      "id": "84.3",
+      "status": "PARTIAL",
+      "requirement": "Preserve and grade original prospective offers and separately register qualified future fitted issues",
+      "evidence": [
+        "reports/section84/grades.json",
+        "reports/section84/forward-registration.json",
+        "reports/section84/registration-readback.json"
+      ]
+    },
+    {
+      "id": "84.4",
+      "status": "PASS",
+      "requirement": "Retain strong compatible controls and all twelve category contracts",
+      "evidence": [
+        "reports/section84/fit-results.json",
+        "reports/section84/grades.json",
+        "reports/section84/README.md"
+      ]
+    },
+    {
+      "id": "84.5",
+      "status": "PASS",
+      "requirement": "Reopen original punts and publish the dated full remaining-team outlook",
+      "evidence": [
+        "reports/section84/punt-outlook.json",
+        "reports/section84/punt-outlook.md"
+      ]
+    },
+    {
+      "id": "84.6",
+      "status": "PASS",
+      "requirement": "Limit execution to the authorized scientific questions and deliver a verified private checkpoint",
+      "evidence": [
+        "reports/section84/verification.json",
+        "reports/section84/operational-readback.json",
+        "reports/section84/README.md"
+      ]
+    }
+  ],
+  "dated_overlays": [
+    {
+      "prior_id": "83.3",
+      "observed_utc": "2026-12-06T12:34:12.117797+00:00",
+      "status": "PASS",
+      "scope": "Actual new C receipts authenticated and each specifically approved fit executed once.",
+      "original_status_preserved": "BLOCKED",
+      "evidence": "reports/section84/fit-clearance.json"
+    }
+  ],
+  "scientific_disposition": "Historical developmental gains below practical thresholds with game intervals crossing zero. No future fitted superiority established."
+}

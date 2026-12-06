@@ -1,0 +1,135 @@
+{
+  "schema": "s81-fit-authority/1",
+  "owner_approved_at": "2026-12-05T11:25:00+00:00",
+  "clock_scope": "Owner approval for the two exact proposals observed in the Section 81 user message at 2026-12-05 11:25:00 UTC. The clock records first observation, not a reconstructed platform delivery timestamp.",
+  "source_proposals_and_prior_review": [
+    {
+      "path": "reports/audit5/advanced-fit-request.json",
+      "revision": "34077f038d560d0d56b718e663065aa5203936ef",
+      "git_blob": "a53542ef3060105fc8830b8aa8eedb3e9276de67",
+      "sha256": "7f9fdc27030a941216230d619a683204fde47cf811668ae6d22947a96627b9e5",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/34077f038d560d0d56b718e663065aa5203936ef/reports/audit5/advanced-fit-request.json"
+    },
+    {
+      "path": "reports/section79/fit-request.json",
+      "revision": "b065e04a2529ef8a8b86f81271f1c2f235b65020",
+      "git_blob": "8171dea01a16cae912a3fb072ee35e0b06cfe5ea",
+      "sha256": "1e369e1cd3bc3cd163cefcc7b6fd5fd382f08256bb109f13e6752e3b5b166659",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/b065e04a2529ef8a8b86f81271f1c2f235b65020/reports/section79/fit-request.json"
+    },
+    {
+      "path": "reports/section80/fit-review.json",
+      "revision": "34077f038d560d0d56b718e663065aa5203936ef",
+      "git_blob": "987bdc5ac2002203900e1493be3a98e7c0a0f4bb",
+      "sha256": "a15c5a479a73eaa788eb55e0001045020fa6a6899c6c7db5469e9cbb05368c33",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/34077f038d560d0d56b718e663065aa5203936ef/reports/section80/fit-review.json"
+    }
+  ],
+  "coordination": {
+    "checked_at_utc": "2026-12-05T11:33:17.210233+00:00",
+    "issue_1_records": [
+      {
+        "id": 7392149595,
+        "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/issues/1#issuecomment-7392149595",
+        "published": "2026-12-03T21:00:49Z",
+        "body_sha256": "91723a3f67a5c83a54a846067ac0e3d7ed7316b0c09a3048d0ef89972718d6d5"
+      },
+      {
+        "id": 7395627062,
+        "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/issues/1#issuecomment-7395627062",
+        "published": "2026-12-03T23:29:52Z",
+        "body_sha256": "2b0a9f385780f927f5b673c5e114f8a0df4797f756b53e7201b5824b96bd715f"
+      },
+      {
+        "id": 7423770402,
+        "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/issues/1#issuecomment-7423770402",
+        "published": "2026-12-04T20:45:43Z",
+        "body_sha256": "c1d8c573da0ac4b884bbc82d64a85041704112dfd957474b95865f178f9fa450"
+      },
+      {
+        "id": 7437243279,
+        "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/issues/1#issuecomment-7437243279",
+        "published": "2026-12-05T11:31:23Z",
+        "body_sha256": "33f58f612f190c65ea94487ba41c9fab3b6cd7a96909d62644eebf26559d1964"
+      }
+    ],
+    "post_request_comments": [],
+    "C_main": "b76e800146ba46dd5adec2d59cdfc578a1680539",
+    "C_latest_reviewed_branch": {
+      "revision": "70106b107503d975a7b809361a4eb93cf7fa1d95",
+      "pr": "https://github.com/NickNicky19/NFL-forecasting-NGS-C/pull/65",
+      "updated": "2026-12-04T01:05:26Z",
+      "scope": "Preserve fixed-canary numerical stop and receiving delivery follow-through"
+    }
+  },
+  "C_request": "For each named proposal, report the result of checking the private C inventory. If an equivalent exists, identify law/model revision, exact feature and compatible source/grade/horizon/mask and permitted reuse. Otherwise attest that C cleared the exact one Lab fit after review. Restricted bodies stay in the owner exchange.",
+  "follow_through": "The original Lab proposals, C main and draft PR 65, all six coordination comments existing before the new request, and the new request were inspected. Neither silence nor reviewed C methodology provides private nonduplication authority. No canonical execution artifact for either ID is registered in the inspected Lab or C sources. Follow the existing Issue 1 exchange. An independent C response may later move one proposal without changing the other.",
+  "fits": {
+    "receiving-yardage-residual-ridge-proposal-v1": {
+      "owner_authorized": true,
+      "proposal_revision": "34077f038d560d0d56b718e663065aa5203936ef",
+      "proposal_sha256": "7f9fdc27030a941216230d619a683204fde47cf811668ae6d22947a96627b9e5",
+      "fit_budget": 1,
+      "charged_fits": 1,
+      "equivalent_saved_artifact": null,
+      "c_clearance": {
+        "decision": "cleared_one_fit",
+        "proposal_sha256": "7f9fdc27030a941216230d619a683204fde47cf811668ae6d22947a96627b9e5",
+        "receipt_sha256": "0f87c4d35016b9e47ee1b6d3301a45bef49d3edd7fa57ca9287592ac527c3013",
+        "receipt_bytes": 9846,
+        "reviewed_at_utc": "2026-12-06T04:16:09.047392+00:00",
+        "authenticated_utc": "2026-12-06T12:33:58.675548+00:00",
+        "public_return": "https://github.com/NickNicky19/NFL-matchup-context-lab/issues/1#issuecomment-7451373359"
+      },
+      "remaining_gate": null,
+      "resources": {
+        "new_fits": 1,
+        "CPU_threads": 1,
+        "maximum_CPU_seconds": 60,
+        "maximum_RAM_MiB": 256,
+        "maximum_new_output_MiB": 32,
+        "network_during_fit": false,
+        "paid_services": 0,
+        "protected_accounts": 0
+      },
+      "fit_receipt_sha256": "6f10215d134539c11d0a680f3804f1f980cba6ec37c759c881c37d3c9fe17461",
+      "consumption_sha256": "8a664c84da0a3bd44652c09a2b688101186ce07c97b1e25984e6b3dc11be74e6"
+    },
+    "proposed-reception-provider-error-calibration-v1": {
+      "owner_authorized": true,
+      "proposal_revision": "b065e04a2529ef8a8b86f81271f1c2f235b65020",
+      "proposal_sha256": "1e369e1cd3bc3cd163cefcc7b6fd5fd382f08256bb109f13e6752e3b5b166659",
+      "fit_budget": 1,
+      "charged_fits": 1,
+      "equivalent_saved_artifact": null,
+      "c_clearance": {
+        "decision": "cleared_one_fit",
+        "proposal_sha256": "1e369e1cd3bc3cd163cefcc7b6fd5fd382f08256bb109f13e6752e3b5b166659",
+        "receipt_sha256": "67c561718a45247506b3587eee1936796695d03f67877e51ae8914d40ba47dea",
+        "receipt_bytes": 10624,
+        "reviewed_at_utc": "2026-12-06T04:16:09.047392+00:00",
+        "authenticated_utc": "2026-12-06T12:33:58.675548+00:00",
+        "public_return": "https://github.com/NickNicky19/NFL-matchup-context-lab/issues/1#issuecomment-7451373359"
+      },
+      "remaining_gate": null,
+      "resources": {
+        "additional_disk_MiB": 32,
+        "cpu_seconds": 60,
+        "maximum_fits": 1,
+        "network_during_fit": false,
+        "paid_services": 0,
+        "ram_MiB": 256,
+        "threads": 1,
+        "wall_seconds": 120
+      },
+      "fit_receipt_sha256": "00dbad6e03987766731d143c9c8828410b0cf4c08b753f416f1df662dcd4ee3a",
+      "consumption_sha256": "bb6b93b612bc11441388fda7a3a79e28a27d30be1341a220e3ee52b21329a684"
+    }
+  },
+  "parameter_interpretation": {
+    "ridge": "No intercept or centering. Divide the two signed features by their joint-known training RMS with floor 1. Minimize mean squared residual error plus unscaled penalty 1 on the squared coefficients; use normal equations XTX/n + I. Both coefficients have unrestricted signs.",
+    "calibration": "Intercept a is a real location parameter; b is the contraction slope in [0,1]. The original Section 79 specification, Section 80 review, and owner instruction identify a monotone slope which can reach zero. Both parameters receive the registered 0.05 penalty toward (0,0.5); one normalized unit per athlete/game. At b=0 rank equal masses by the saved deterministic identity order. P(Under) is exactly 1-P(Over) on the same qualified binary event. A change in own preferred direction is tracked separately from fixed-side rank.",
+    "calibration_training": "W5\u20138 includes all 810 original reception offers; W5 has no qualified earlier residual probability. The 708 decisions having both a local law and qualified label come from W6\u20138 only.",
+    "data_hotfix": "No change to pinned bytes or parameter values. The two features of the ridge are numerical residuals in yards; no probability is implied. Held-out outcomes are not consulted to resolve a parameter domain."
+  }
+}

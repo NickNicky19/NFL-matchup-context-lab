@@ -1,5 +1,13 @@
 // Public aggregates only. Exact quotes and case-level capsules are owner evidence.
 export const additionalColumns = {
+  fit_points: ['period','mask','method','eligible','available','cases','fallback','games','weeks','mae','rmse','bias'],
+  fit_probabilities: ['period','mask','weighting','method','eligible','issued','graded','athlete_game_units','games','weeks','binary_brier','log_loss','auc','bias'],
+  fit_effects: ['period','mask','weighting','metric','method','reference','cases','delta','game_low','game_high','week_low','week_high'],
+  fit_selections: ['period','frame','category','comparison','method','side','requested','filled','wins','losses','dnp','unknown','unfilled','correct_per_slot','all_hit'],
+  fit_reliability: ['period','mask','weighting','method','bin','cases','mean_probability','observed_over'],
+  current_punts: ['rank','team','opponent','kickoff_america_chicago','expected','offense_mean','offense_known','offense_games','forced_mean','defense_known','defense_games','history_first_week','history_last_week','observed_utc'],
+  current_grades: ['study','stage','category','method','side','eligible','supported','requested','filled','decided','wins','losses','dnp','push','unknown','unfilled','games','weeks'],
+
   future_board: ['study','venue','status','season','week','issued_at','method','challenger','side','eligible','requested','filled','graded','wins','losses','unknown','games','evidence'],
   maximum_probability: ['category','mask','method','eligible','matched','events','games','weeks','athletes','binary_brier','log_loss','binary_auc'],
   maximum_ranking: ['category','book','mask','stage','method','side','requested','filled','wins','losses','push','dnp','unknown','unfilled','wins_per_slot','all_six'],
@@ -37,7 +45,7 @@ export const additionalColumns = {
   additional_team_errors: ['season','target','method','n','games','weeks','mae','rmse','bias','supported_analog','mean_donors','difference','week_low','week_high'],
   additional_player_results: ['stage','target','category','mask','policy','method','side','eligible','matched','qualified','games','brier','mae','wins','losses','dnp','push','unknown','unfilled','filled','requested','correct_per_slot','difference'],
 };
-export const additionalFilters = ['study','book','endpoint','offensive_group','defensive_group','metric','archive','sport','mask','season','week','target','category','position','product','team','role','source_scope',
+export const additionalFilters = ['period','split','weighting','mode','study','book','endpoint','offensive_group','defensive_group','metric','archive','sport','mask','season','week','target','category','position','product','team','role','source_scope',
   'venue','period','frame','variant','comparison','stage','method','model','reference','side','rule_id','component','status'];
 
 export function addendumLinks(name, active, route, link) {

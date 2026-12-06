@@ -16,7 +16,8 @@ from datetime import datetime, timezone
 
 from . import s81_fits as frozen
 
-AUTHORITY = frozen.ROOT/'reports/section81/fit-authority.json'
+CURRENT_AUTHORITY = frozen.ROOT/'reports/section84/fit-authority.json'
+AUTHORITY = CURRENT_AUTHORITY if CURRENT_AUTHORITY.is_file() else frozen.ROOT/'reports/section81/fit-authority.json'
 MODELS = {'ridge': frozen.RIDGE, 'calibration': frozen.CALIBRATION}
 MAX_OUTPUT = 32*1024**2
 

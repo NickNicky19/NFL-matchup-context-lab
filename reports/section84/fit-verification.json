@@ -1,0 +1,31 @@
+{
+  "calibration": {
+    "athlete_game_weight_units": 360,
+    "equal_athlete_game_training_weights": true,
+    "max_prediction_error": 3.3306690738754696e-16,
+    "missing_inputs_preserved": 77,
+    "multiple_threshold_law_groups": 49,
+    "new_fit_calls": 0,
+    "outputs_checked": 1951,
+    "penalized_training_objective": 0.6783222701620321,
+    "projected_gradient_error": 4.676341176958759e-18,
+    "receipt_sha256": "00dbad6e03987766731d143c9c8828410b0cf4c08b753f416f1df662dcd4ee3a",
+    "slope_positive": true,
+    "slope_zero": false,
+    "strict_convexity": true,
+    "training_rows": 708
+  },
+  "ridge": {
+    "fallbacks_checked": 1156,
+    "max_absolute_gradient": 1.3418300916356027e-16,
+    "max_prediction_error": 7.105427357601002e-15,
+    "new_fit_calls": 0,
+    "outputs_checked": 2350,
+    "receipt_sha256": "6f10215d134539c11d0a680f3804f1f980cba6ec37c759c881c37d3c9fe17461",
+    "strict_convexity": true,
+    "training_only_rms_verified": true,
+    "training_rows": 413
+  },
+  "schema": "s84-independent-fixed-solution-certificates/1",
+  "scope": "Independent high-precision gradient, strict convexity, input, output, identity, cutoff and probability checks at supplied canonical solutions. No solve, fit, search or model update."
+}
