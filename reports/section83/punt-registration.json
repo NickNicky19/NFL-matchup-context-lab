@@ -1,0 +1,33 @@
+{
+  "id": "s83-team-punts-opponent-vs-league-shrink-v1",
+  "kind": "Zero-fit retrospective development. Earlier punt forecasts and both seasons were already examined. Target and sample limits fixed before this new comparison.",
+  "source_code_commit": "f13a15410d02c79e92b6bfeaa79930c61adcdc6b",
+  "code_and_original_report_sha256": {
+    "lab/expanded_controls.py": "8674c47f65e4ac111f4aa48b7823a134d26f4d6eb9f4205fbd25d66ffdfc9ef5",
+    "lab/tactical_plays.py": "83a4c8ddcf865d4d43f97ae17e1b682c4de7af70d35cb8c2b01f36a903568785",
+    "lab/tactical_run.py": "91044f9421a3eb2a8848022dfeb036bdf3d8d0b09cfe336300bd7adc1ee31a4e",
+    "lab/period_stats.py": "8b631fd71c3ff6ab7c31ae19e147130ba823469ea35ffcf6ffb30abfac43fdc8",
+    "reports/audit4/expanded-report.md": "f472239e81e0adb8200a276bea100d4f697e2d2b88761c7655635318d4d2eefc"
+  },
+  "inputs_sha256": {
+    "2025_pbp": "c5d8ea60b5b9163a6db133a0a7a868fb4a325cda03a22e9e1cf620a6868ac280",
+    "2026_pbp": "c0693dbdc1d1fa0b3a0f723361918afaf778b295594fa377517cf7f94bcdffa2",
+    "2025_team_games": "1f1887a392f156a2135240c6672fe73b7022f666be17c4a6977595d53d12fbec",
+    "2026_team_games": "67118085ce0de0b811127e9091784921897af2a8a1d96bc0306ebfda111c9f6e",
+    "audit4_original_cases": "de6f1c4c6ed705ea2e32952e10c896d525e19a865532cbc80ea4563d25e47289",
+    "s81a_credited_games": "988607f685645d2eef9d70b4d75bd28b7c78382429b9a8535237f0e3fff329ce"
+  },
+  "population": "Original expanded-fixed-controls-v1. Full-game official team punt attempts, including overtime, for both scheduled sides in 2025 regular-season W6–18 and 2026 W6–12, using all earlier known team-game outcomes in the same season. No future or same-week rows. Exact case identities, official outcomes and three original point predictions must match the original sealed edition. Require three earlier games with known counts for both offense and opposing defense. Retain every exclusion; qualified zero requires the original qualified flag. No change to original forecasts, games or grades.",
+  "controls": [
+    "Earlier league mean, equal weight per qualified team-game.",
+    "Earlier offensive team mean.",
+    "Original half offense plus half opposing-defense mean of opponents’ credited team punts.",
+    "New fixed half offense plus half league mean. No rounding before scoring; equal weighting per focal team-game."
+  ],
+  "rank": "Earlier same-season pooled known EPA per eligible tactical scrimmage play under lab.tactical_plays.prepare and lab.tactical_run.ranking: pass/run/kneel/spike play type with nondeleted, non-two-point, non-kneel, non-spike flags; valid game sides. High offense EPA and low EPA allowed give rank 1. Compare the original five-decimal rounded mean and preserve competition ties. At least three distinct earlier games and one known EPA for each club and side. Form groups only when all 32 qualify on both sides. Require exactly 8/16/8 per side; with a tie crossing either cutoff omit that whole rank matrix week and log it. Groups are ranks 1–8, 9–24, 25–32; no tie broken for convenience. Grades/target-week features unavailable to construction.",
+  "drive": "Use Section 41 tactical represented offensive drives, unique game/offense/(fixed_drive or drive) with at least one eligible tactical scrimmage play and nonmissing ID. Earlier count per team-game. An ending is known only with a unique, nonblank fixed_drive_result on the represented scrimmage rows for that fixed_drive; skip fallback IDs for ending qualification. Source labels Punt and Blocked Punt count as punt endings; if source uses a different label retain its literal frequency and do not reinterpret. Denominator for the rate is drives with classifiable endings. Report unknown, all literal endings and coverage. This descriptive drive result convention can differ from official team punts. No target possession, choices, script, outcomes or end-of-season ranks enter predictions.",
+  "metrics": "Per season MAE (primary), RMSE, forecast-minus-actual bias, known and excluded denominators, cases/games/weeks. Positive residual is actual minus original mixture. Give means of actual and all controls and paired MAE equality on common support. Publish the full 3x3 per season, joint ranked support and unranked cells; provide earlier offensive and defensive represented drives/game and pooled rate on both histories with denominators.",
+  "family": "Six prespecified endpoints, three per season: (1) MAE(original opponent mixture) minus MAE(fixed league shrink), (2) actual minus opponent-mixture residual in top-defense/bottom-offense cell, (3) difference in differences of mean residuals: [bottom offense / top defense minus middle offense / top defense] minus [bottom offense / middle defense minus middle offense / middle defense]. Lower favors opponent information in (1); positive favors excess punts beyond the mixture in (2) and (3). All other differences/cells descriptive. For each calculate 10,000 paired nonparametric cluster bootstrap draws resampling distinct whole NFL games or distinct whole NFL weeks within season, preserving both sides and all denominators. Fixed numpy default_rng seed 8304, sorted cluster keys, percentiles linear, Bonferroni family of 6 (99.1667% two-sided), report valid draws. Empty resampled cell = undefined; withhold interval if <9500 valid, fewer than 2 contributing blocks or required cell empty. Whole-week resampling retains within-week dependence; neither approach resolves all recurring-team or overlapping-history dependence.",
+  "decision": "Developmental support for incremental opponent value requires a point improvement of at least 0.05 punts/game MAE and both adjusted intervals entirely below zero in both seasons. A rank interaction merits a prospective statistical hypothesis only if each season has at least 20 distinct NFL games and 4 weeks in the top-defense/bottom-offense cell, at least 10 games in each of its other three contrast cells, positive residual >=0.5 punt in the focal cell and positive interaction with both adjusted intervals excluding zero. No new fit, weight, metric search, ranking selection, six-pick claims, prices, venue outcome or admission. Descriptive subgroups outside these gates remain visible.",
+  "future": "Usable actual lines require pregame witnessed native team or named-punter identity, source, role, game, side, period, true line, timestamp, kickoff, official punt and action/settlement rules, and a precommitted comparator forecast. Team totals do not identify a punter when there are substitutions, non-punters or blocked/aborted credits. No retrospective unquoted line or hit rate."
+}
