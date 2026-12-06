@@ -1,0 +1,1349 @@
+{
+  "fits": {
+    "checked_at": "2026-12-06T04:16:58.790644+00:00",
+    "coordination": {
+      "C_bodies_scope": "Two C decision editions, corrected-grade and label-amendment evidence, and an older retention probe. These bodies cover a previous fixed-forecast label study and operational retention.",
+      "C_public_refs": {
+        "branch_count": 62,
+        "c_main": "b76e800146ba46dd5adec2d59cdfc578a1680539",
+        "changed_since_82": 0,
+        "latest_pr": 65,
+        "latest_pr_head": "70106b107503d975a7b809361a4eb93cf7fa1d95",
+        "latest_pr_updated_at": "2026-12-04T01:05:26Z"
+      },
+      "actual_C_bodies_opened": 5,
+      "attestation_received": false,
+      "prior_request": {
+        "at": "2026-12-05T11:31:23Z",
+        "body_sha256": "33f58f612f190c65ea94487ba41c9fab3b6cd7a96909d62644eebf26559d1964",
+        "id": 7437243279,
+        "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/issues/1#issuecomment-7437243279"
+      },
+      "private_folder_scope": [
+        {
+          "direct_children": 11,
+          "holder": "Lab owner exchange",
+          "latest_modified": "2026-12-05T03:19:28.859Z",
+          "pagination_complete": true
+        },
+        {
+          "direct_children": 5,
+          "holder": "C owner-private evidence",
+          "latest_modified": "2026-12-03T21:51:48.034Z",
+          "pagination_complete": true
+        }
+      ],
+      "total_comments": 7
+    },
+    "fits": [
+      {
+        "authorized_calls": 1,
+        "evaluation": "Pending the C receipt. Compared saved controls and verified source identities without entering either solver.",
+        "new_fit_CPU_seconds": 0,
+        "new_fit_outputs_bytes": 0,
+        "new_solver_calls": 0,
+        "original_comparator_readback": {
+          "equal_game": {
+            "bias": -0.29237132352941186,
+            "mae": 20.139503676470586,
+            "raw_fallbacks": 0,
+            "rmse": 27.707509510456887,
+            "rows": 544
+          },
+          "full": {
+            "bias": -0.6259007352941176,
+            "mae": 20.48049632352941,
+            "raw_fallbacks": 0,
+            "rmse": 28.371356953878884,
+            "rows": 544
+          },
+          "half": {
+            "bias": -0.46722426470588235,
+            "mae": 20.151783088235295,
+            "raw_fallbacks": 0,
+            "rmse": 27.853582754156548,
+            "rows": 544
+          },
+          "median": {
+            "bias": -0.2628492647058823,
+            "mae": 19.96825367647059,
+            "raw_fallbacks": 0,
+            "rmse": 27.55287479996683,
+            "rows": 544
+          },
+          "none": {
+            "bias": -0.3092463235294117,
+            "mae": 19.906121323529412,
+            "raw_fallbacks": 0,
+            "rmse": 27.499925671690995,
+            "rows": 544
+          },
+          "tactical": {
+            "bias": -0.11582720588235294,
+            "mae": 19.9459375,
+            "raw_fallbacks": 0,
+            "rmse": 27.544199049650448,
+            "rows": 544
+          }
+        },
+        "original_resource_limits": {
+          "CPU_threads": 1,
+          "maximum_CPU_seconds": 60,
+          "maximum_RAM_MiB": 256,
+          "maximum_new_output_MiB": 32,
+          "network_during_fit": false,
+          "new_fits": 1,
+          "paid_services": 0,
+          "protected_accounts": 0
+        },
+        "owner_authorized_at": "2026-12-05T11:25:00+00:00",
+        "prior_charged_calls": 0,
+        "proposal_id": "receiving-yardage-residual-ridge-proposal-v1",
+        "proposal_revision": "34077f038d560d0d56b718e663065aa5203936ef",
+        "required_artifact": "C-owned private review and nonduplication receipt on this proposal hash, or an authenticated equivalent with permitted reuse, common mask, target, action rule and horizon.",
+        "reused_model": null,
+        "sha256": "7f9fdc27030a941216230d619a683204fde47cf811668ae6d22947a96627b9e5",
+        "status": "BLOCKED",
+        "train_diagnostic_exposed_replication": [
+          413,
+          168,
+          544
+        ]
+      },
+      {
+        "authorized_calls": 1,
+        "evaluation": "Pending the C receipt. Compared saved controls and verified source identities without entering either solver.",
+        "new_fit_CPU_seconds": 0,
+        "new_fit_outputs_bytes": 0,
+        "new_solver_calls": 0,
+        "original_comparator_readback": {
+          "earlier-category-prevalence": {
+            "auc": 0.49513798348544114,
+            "bias_over": 0.040806542454119646,
+            "binary_over_brier": 0.24639628039026132,
+            "cases": 823,
+            "log_loss": 0.6859307361965912,
+            "multiclass_sum_no_push_brier": 0.49279256078052264
+          },
+          "neutral-050": {
+            "auc": 0.5,
+            "bias_over": 0.07351154313487242,
+            "binary_over_brier": 0.25,
+            "cases": 823,
+            "log_loss": 0.6931471805599453,
+            "multiclass_sum_no_push_brier": 0.5
+          },
+          "s79-local-residual-half-v1": {
+            "auc": 0.5775327152445796,
+            "bias_over": 0.06099180231219443,
+            "binary_over_brier": 0.24462008476326305,
+            "cases": 823,
+            "log_loss": 0.6823911436302124,
+            "multiclass_sum_no_push_brier": 0.4892401695265261
+          },
+          "s79-local-residual-v1": {
+            "auc": 0.5775327152445796,
+            "bias_over": 0.04847206148951644,
+            "binary_over_brier": 0.24654418717888973,
+            "cases": 823,
+            "log_loss": 0.6879800132602677,
+            "multiclass_sum_no_push_brier": 0.49308837435777947
+          }
+        },
+        "original_resource_limits": {
+          "additional_disk_MiB": 32,
+          "cpu_seconds": 60,
+          "maximum_fits": 1,
+          "network_during_fit": false,
+          "paid_services": 0,
+          "ram_MiB": 256,
+          "threads": 1,
+          "wall_seconds": 120
+        },
+        "owner_authorized_at": "2026-12-05T11:25:00+00:00",
+        "prior_charged_calls": 0,
+        "proposal_id": "proposed-reception-provider-error-calibration-v1",
+        "proposal_revision": "b065e04a2529ef8a8b86f81271f1c2f235b65020",
+        "required_artifact": "C-owned private review and nonduplication receipt on this proposal hash, or an authenticated equivalent with permitted reuse, common mask, target, action rule and horizon.",
+        "reused_model": null,
+        "sha256": "1e369e1cd3bc3cd163cefcc7b6fd5fd382f08256bb109f13e6752e3b5b166659",
+        "status": "BLOCKED",
+        "train_diagnostic_exposed_replication": [
+          708,
+          271,
+          823
+        ]
+      }
+    ],
+    "owner_relay": "Please ask C through the existing private exchange to reply separately for each named, hash-bound proposal. For a compatible artifact, identify its immutable revision, permission, feature and output law, participation contract, decision horizon and matched case mask. Otherwise supply a C-authored clearance after reviewing its private inventory, or state the specific inventory it could not inspect. The existing owner authorization applies.",
+    "schema": "s83-independent-fit-gates/1",
+    "source_readiness": {
+      "data_hashes": {
+        "local_laws_gzip": "229282e73b2a7452bf310da055ae2a28d4d9b3975857975088674079b17ca42e",
+        "reception_grade_gzip": "368e6f630500bc4877e2f18bd380a58cc91f0aa742755884ddc596217588f20d",
+        "ridge_canonical_labels": "88005d8399a93a0bd66bd0f4b5e26c838ef8a0a212efed4146be7c895c6a73e0",
+        "ridge_canonical_predictors": "53b7fdae6a06115b3d63457cfe23a335c357e4b871caeaf3282c7b2f6e8fba43"
+      },
+      "preflight_output_sha256": "5370155b2f2a5a9ae04f6793d871c5ee4a837f3cf1b73b0c356eab78e55a3d72",
+      "readback": "Reopened both original protocols at their pinned Git revisions; reexecuted input hash, population and unchanged control reconstructions from all four original private input files. No model solver called."
+    }
+  },
+  "scheduled": {
+    "artifact": {
+      "created_at": "2026-12-06T03:31:59Z",
+      "digest": "sha256:a25c0fc0e67205fe8b786e673c82d4f6c989b2c85bc67ceb37dfd471757ee05d",
+      "exact_verifier_stdout_match": true,
+      "expired": false,
+      "expires_at": "2027-03-06T03:31:23Z",
+      "hashed_from_download": true,
+      "id": 15968297314,
+      "json_bytes": 77198,
+      "json_sha256": "25d1210f6aa8918f40e0f3ee6057ef2e5a55969a40c6af5b341ea4800395ce3a",
+      "name": "verified-refresh-47603286654-audit-attempt-1",
+      "size_in_bytes": 17308,
+      "workflow_run": {
+        "head_branch": "main",
+        "head_sha": "cbca8df3c19a8bc556bf4ed64e27423b0cf875e1",
+        "id": 47603687796
+      }
+    },
+    "checked_at": "2026-12-06T04:14:37.816723+00:00",
+    "hosted_test_result": "2026-12-06T03:27:20.4889315Z Ran 842 tests in 11.918s",
+    "hosted_verified_at": {
+      "America/Chicago": "2026-12-05T21:31:58.374559-06:00",
+      "UTC": "2026-12-06T03:31:58.374559+00:00"
+    },
+    "immutable_release_files": 105,
+    "immutable_release_manifest_sha256": "c43431c20076890eafe3c3f15b51cd24d25bedacbe845553f785b9d986629e0c",
+    "independent_outcome_checked_revision": "439e9157295b83347adbb26d9427aa8ad5bdd9b2",
+    "latest_original_points": 1487,
+    "latest_original_sha256": "26e693e371b2a5c7dab32156b439cbc4658e7c401fe301619a47888bf0683b3f",
+    "native_build_url": "https://api.github.com/repos/NickNicky19/NFL-matchup-context-lab/pages/builds/1436338197",
+    "original_study_commitments": [
+      {
+        "after_sha256": "33b9e11446f168a9a42bedbb97a94470c2a04e8a9de08c37b499b3b63e16eee1",
+        "before_sha256": "33b9e11446f168a9a42bedbb97a94470c2a04e8a9de08c37b499b3b63e16eee1",
+        "bytes": 19481,
+        "path": "reports/section77/forward-issue.json"
+      },
+      {
+        "after_sha256": "9c32aae6af636b6175aaede7fbe93e7a7e57eb9eef58d52d5ba55b0daab6507f",
+        "before_sha256": "9c32aae6af636b6175aaede7fbe93e7a7e57eb9eef58d52d5ba55b0daab6507f",
+        "bytes": 13085,
+        "path": "reports/section78/forward-issue.json"
+      },
+      {
+        "after_sha256": "b9f2d8a3e3a7297ec49bef33a71e0329244adff1f8624ee1816bb800c94c6305",
+        "before_sha256": "b9f2d8a3e3a7297ec49bef33a71e0329244adff1f8624ee1816bb800c94c6305",
+        "bytes": 2374,
+        "path": "reports/section78/forward-grid-issue.json"
+      },
+      {
+        "after_sha256": "9d7af482f05a208c0e2391db15d30536fb2b8e00fd2e179db033e982b626d080",
+        "before_sha256": "9d7af482f05a208c0e2391db15d30536fb2b8e00fd2e179db033e982b626d080",
+        "bytes": 5910,
+        "path": "reports/section78/transport-issue.json"
+      },
+      {
+        "after_sha256": "c26db7887a761665c71194a54367159ec93375084e6f0382c8eb653f91f288e7",
+        "before_sha256": "c26db7887a761665c71194a54367159ec93375084e6f0382c8eb653f91f288e7",
+        "bytes": 642,
+        "path": "reports/section78/carryover-commitment.json"
+      },
+      {
+        "after_sha256": "21ccac639965d8ca59836a009b0a7386959f274baec6af7e72be8973ad095498",
+        "before_sha256": "21ccac639965d8ca59836a009b0a7386959f274baec6af7e72be8973ad095498",
+        "bytes": 5252,
+        "path": "reports/section79/forward-registration.json"
+      },
+      {
+        "after_sha256": "8949fd5cb5e60aaab9adc6e0ae7705167d32d80bfef153a9553b29de19a3d41e",
+        "before_sha256": "8949fd5cb5e60aaab9adc6e0ae7705167d32d80bfef153a9553b29de19a3d41e",
+        "bytes": 8373,
+        "path": "reports/section80/registration.json"
+      },
+      {
+        "after_sha256": "a2e28a3c12256d95decc0a9ff081aa574878b5a653d2f92a3991e0a066bceda1",
+        "before_sha256": "a2e28a3c12256d95decc0a9ff081aa574878b5a653d2f92a3991e0a066bceda1",
+        "bytes": 1285,
+        "path": "reports/section82/publisher-issue-commitment.json"
+      },
+      {
+        "after_sha256": "a2a3fd26fc29f16d63b5bfc47525460195c5de6eb02d580aadeff9bce56ff813",
+        "before_sha256": "a2a3fd26fc29f16d63b5bfc47525460195c5de6eb02d580aadeff9bce56ff813",
+        "bytes": 1454,
+        "path": "reports/section82/editorial-shadow-commitment.json"
+      }
+    ],
+    "outcome_receipts": [
+      {
+        "bytes": null,
+        "file_revision": null,
+        "first_observed_at": "2026-12-03T00:13:24.523153+00:00",
+        "git_blob": null,
+        "observed_head": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f",
+        "path": "output/data/weeks/2026_w13.json",
+        "previous": null,
+        "root_tree": "f5ad6d916ac253154a0711eca43e96ed6274a3ce",
+        "schema": "lab-week-outcome-v1",
+        "season": 2026,
+        "sha256": null,
+        "source_committed_at": null,
+        "source_repository": "NickNicky19/nicks-expert-nfl-picks",
+        "state": "FILE_ABSENT",
+        "week": 13
+      }
+    ],
+    "pages_commit": "1bc3509c4df9ba2ba5b9a510cbf31611abc8150e",
+    "persisted_commit": "cbca8df3c19a8bc556bf4ed64e27423b0cf875e1",
+    "point_origins": [
+      {
+        "canonical_points_sha256": "61134e0280371d537d2ca2f17433625990d7bde9e5240308a9feb47cdfe1ec96",
+        "event_count": 14,
+        "first_lab_persistence": {
+          "commit": "70bcdf488d8574da9885a496a28dffcab020caf0",
+          "factor_input_sha256": "6b9b7af08e0f7869288b6cfda671ca85c4a978e2441ad23f375cf5d7975cc071",
+          "git_blob": "470436584aaca7332df3a3abac031a4ec130eb1c",
+          "git_committed_at": "2026-12-05T22:04:06Z",
+          "origin_bytes": 111329,
+          "origin_sha256": "26e693e371b2a5c7dab32156b439cbc4658e7c401fe301619a47888bf0683b3f",
+          "producer_sha256": "71023c13d6b53e436f0e090335904cb6602df44f56c6d4fcc813b830abb4177b",
+          "research_manifest_sha256": "43c9151e40c4cb73ee4508f986edf9d5e46f0e6198205be211312e9df13a4c12",
+          "source_manifest_sha256": "af64d456a525406c001030b683935a25803de876d8c2697770af5c9a12e109e4",
+          "status_sha256": "3fbd8aff280683d29a6e841da1cef4b6c09db811cad0249cb9b88aeb378de9ae"
+        },
+        "forecast_cutoff": "2026-12-05T21:51:06.283709+00:00",
+        "grading_points_sha256": "61134e0280371d537d2ca2f17433625990d7bde9e5240308a9feb47cdfe1ec96",
+        "issued_at": "2026-12-05T21:51:10.218033+00:00",
+        "point_count": 1487,
+        "revision": "439e9157295b83347adbb26d9427aa8ad5bdd9b2"
+      },
+      {
+        "canonical_points_sha256": "cfa24b26a83cfc4abd073e038a67e62925a516c082fbc73c44f09f82fe2d0e2a",
+        "event_count": 14,
+        "first_lab_persistence": {
+          "commit": "ae7d2e612cb86c285ac9a686fa86f7d780a61582",
+          "factor_input_sha256": "263553fe651d0ed2bb9bdd9fcd6e49b30250e51b5a3e5c016fe5b26cf905c8ab",
+          "git_blob": "1ebeac844e37fe56d937673ac3c4f3556d421f90",
+          "git_committed_at": "2026-12-02T22:25:46Z",
+          "origin_bytes": 113385,
+          "origin_sha256": "1e0dc2fcc71030579526e84e962d4f892ea7c73ad90d79201a8cecf1c5eca9fb",
+          "producer_sha256": "956d8e292c72f9c0788f432f0777751ab14b4b7d4b4c9413f8a9350840be0ddd",
+          "research_manifest_sha256": "b67fb5ac2ffffbd12f6ba1ffd92b687d0662e75b01f9ed42f565a50ec0b7195c",
+          "source_manifest_sha256": "201f5ff1051930618faa74a67cd2365e5d8601fed586894b069a8e9cfae5b5a4",
+          "status_sha256": "4a60b95978189233942c14c6970f3a5730a05eb65df5cd8c3fc97a3f84c4cb48"
+        },
+        "forecast_cutoff": "2026-12-02T12:24:07.051918+00:00",
+        "grading_points_sha256": "cfa24b26a83cfc4abd073e038a67e62925a516c082fbc73c44f09f82fe2d0e2a",
+        "issued_at": "2026-12-02T12:24:12.954391+00:00",
+        "point_count": 1499,
+        "revision": "6894e30222fd6523c31a4bcc726deadd91375fb3"
+      },
+      {
+        "canonical_points_sha256": "013d3dfe585b7759b25f22187281584c1aa258e7167bdd47faf5af187d3b6e3a",
+        "event_count": 14,
+        "first_lab_persistence": {
+          "commit": "7b77b19b1712ea52aa6f77f2083e046e157cd5dc",
+          "factor_input_sha256": "1d2cd44fbad0d2d36d955e6409e8073b10e22d7b9f5facb534adee5c82e55c79",
+          "git_blob": "6b9e96e8d93d6da972f197b02576c4a515bdd2f2",
+          "git_committed_at": "2026-12-04T00:31:00Z",
+          "origin_bytes": 112947,
+          "origin_sha256": "6629ed4e0f4cb37ad88f3230445e4657a06ecb1dbb70f9543c297853947ba4b9",
+          "producer_sha256": "5998de888ae0a87dbf2f47653b388bfdf6ad75055dc83751cb89b06361263f59",
+          "research_manifest_sha256": "a35e86343d088f34861f7a7162b1cbfc52d708ec0d15f56eae0403ddfe4d77d3",
+          "source_manifest_sha256": "543f2d62b8161dc282a9dcd8bcfe6273372fdd60741b6d19d51563803c3dd0ae",
+          "status_sha256": "f0acefefabfc209faa67c64fa395de39b9be588b5f8d70a52ca1edefea1ff4f2"
+        },
+        "forecast_cutoff": "2026-12-04T00:17:15.419167+00:00",
+        "grading_points_sha256": "4b61b82f51159d863cfa5fee50f2ec93fb8558aab85e3cfba928c44743073963",
+        "issued_at": "2026-12-04T00:17:19.736339+00:00",
+        "point_count": 1493,
+        "revision": "8534e47038645f9deb832c01528f2f48de4c3546"
+      },
+      {
+        "canonical_points_sha256": "6df109be4c0d22733830a7d606ad4da4667e1ab47e66090039ff1f8ff48cde7d",
+        "event_count": 14,
+        "first_lab_persistence": {
+          "commit": "4a48d3ad8b126a9095eab7b9a23ab898dc02f4ea",
+          "factor_input_sha256": "8007add656a59d8d7cc3143f97fcab69d24bc6c532928e5b1b5e6000260ff988",
+          "git_blob": "2b76afadbf0856400ce9238102dd9068e2ba927b",
+          "git_committed_at": "2026-12-03T19:08:51Z",
+          "origin_bytes": 113296,
+          "origin_sha256": "a26d82c78781bdc7ad371a1be61d62c43aa90160b2ec2bd69a7f52b0b016d1ae",
+          "producer_sha256": "f6cee6c188cc5739dd1dc9854ee76fdb5eab51c80d6dbe9bfd783eb575d61361",
+          "research_manifest_sha256": "f2ca9af7dbee5879c417f71de972479c983fd0c3d947975530c7958d0e9ecd5c",
+          "source_manifest_sha256": "c8f3765386b1cc45eeb56cb92a4934ea8ea6215260ea140237f646cfd5fa1f3e",
+          "status_sha256": "e3c1d5934af9be391fea957c18d7a6ded82f3b0070102a17a1f1f638eef8c2c3"
+        },
+        "forecast_cutoff": "2026-12-03T16:28:42.955367+00:00",
+        "grading_points_sha256": "6df109be4c0d22733830a7d606ad4da4667e1ab47e66090039ff1f8ff48cde7d",
+        "issued_at": "2026-12-03T16:28:47.465148+00:00",
+        "point_count": 1498,
+        "revision": "c218236cc3a5ddeeb449828f11ea382caa35db1e"
+      },
+      {
+        "canonical_points_sha256": "74f245557a3e941e525fb9dac01d9a4a0c86a82d352018bcb0565f8cd46a675c",
+        "event_count": 14,
+        "first_lab_persistence": {
+          "commit": "be9fe69b170a3295e63f1890d75a8af311e6cb3e",
+          "factor_input_sha256": "0eafddd3277e1441df10b618545a72c672e938b235ff9ba4e2dd924c95a0685f",
+          "git_blob": "8e20b4c9adfd2cfde0787d4216b8adf6783666e1",
+          "git_committed_at": "2026-12-05T03:50:11Z",
+          "origin_bytes": 111472,
+          "origin_sha256": "f6581b472aeaf488c38939a86c8985c72bae118c3822791c9c1d225838e524ba",
+          "producer_sha256": "c5c46074f3f7a5d7e96501ea7f3d381b4e941e1700669936c03b89dbb42f7d0f",
+          "research_manifest_sha256": "883a7291230718296e866896e13f012f34b9b6514370bfca5eb6ca27672b0c55",
+          "source_manifest_sha256": "5893463762058712701d92e80e53cd963b94b4e2ac0ffd954af8728a524ba234",
+          "status_sha256": "8a889c240bf9c1274c801ce7014a85f9105b058889a10a1648c25cbbdec72047"
+        },
+        "forecast_cutoff": "2026-12-04T21:56:36.613592+00:00",
+        "grading_points_sha256": "74f245557a3e941e525fb9dac01d9a4a0c86a82d352018bcb0565f8cd46a675c",
+        "issued_at": "2026-12-04T21:56:42.628575+00:00",
+        "point_count": 1489,
+        "revision": "d4b0aa80acc2bf6e18baae929434bf7d23f01707"
+      },
+      {
+        "canonical_points_sha256": "0b1e32fd826afccff20530818d6e0512cbfc2a24f6490e02d6298022698c36a2",
+        "event_count": 14,
+        "first_lab_persistence": {
+          "commit": "d187a4f1a1c54d480fae26115c736bd3e65b35f9",
+          "factor_input_sha256": "ba8ca43903cf0ca12d2bebc537a55ee20c035c06dccff4f455d2eb793a4126cd",
+          "git_blob": "2ea643f438d541d828d81d14695319c8a1bb868d",
+          "git_committed_at": "2026-12-03T00:14:14Z",
+          "origin_bytes": 113301,
+          "origin_sha256": "580d4659b4f7f63b5d33255aeedcabcfcad72c8ad910607a7af5a048d25760de",
+          "producer_sha256": "ce56457d03aabab9c62cb999fde085b0f44c1769cbfa48808ca89ae780b7a6c4",
+          "research_manifest_sha256": "745669d9df47149551f8b22fbd7a3876033f2dfdf80be6b91c73df5bc25c0ad5",
+          "source_manifest_sha256": "238ce69bfcffdd30b350b29d4c09ababd43b3855b938ca84b87c6aa9c80ed220",
+          "status_sha256": "cbf6a556dbdc0b498453c2a619a375c22e69e5b9d7a51252df77caf6eaf88998"
+        },
+        "forecast_cutoff": "2026-12-02T23:47:42.078334+00:00",
+        "grading_points_sha256": "0b1e32fd826afccff20530818d6e0512cbfc2a24f6490e02d6298022698c36a2",
+        "issued_at": "2026-12-02T23:47:46.350613+00:00",
+        "point_count": 1498,
+        "revision": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f"
+      }
+    ],
+    "previous_failed_verifier": {
+      "artifact_count": 0,
+      "error": "2026-12-05T22:06:09.0216931Z urllib.error.HTTPError: HTTP Error 502: Bad Gateway",
+      "failed_step": {
+        "completed_at": "2026-12-05T22:06:09Z",
+        "conclusion": "failure",
+        "name": "Compare the exact completed run, frozen origin and published tree",
+        "number": 3,
+        "started_at": "2026-12-05T22:05:45Z"
+      },
+      "stack": "verify_refresh.verify > verify_audit1.audit > week_book > verified_week > file_at > tree > metadata > github_get",
+      "verifier": {
+        "conclusion": "failure",
+        "created": {
+          "America/Chicago": "2026-12-05T16:05:36-06:00",
+          "UTC": "2026-12-05T22:05:36Z"
+        },
+        "event": "workflow_run",
+        "head_branch": "main",
+        "head_sha": "70bcdf488d8574da9885a496a28dffcab020caf0",
+        "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47574884168",
+        "id": 47574884168,
+        "job_end": {
+          "America/Chicago": "2026-12-05T16:06:11-06:00",
+          "UTC": "2026-12-05T22:06:11Z"
+        },
+        "job_start": {
+          "America/Chicago": "2026-12-05T16:05:38-06:00",
+          "UTC": "2026-12-05T22:05:38Z"
+        },
+        "path": ".github/workflows/verify-refresh.yml",
+        "run_attempt": 1
+      },
+      "writer": {
+        "conclusion": "success",
+        "created": {
+          "America/Chicago": "2026-12-05T15:59:15-06:00",
+          "UTC": "2026-12-05T21:59:15Z"
+        },
+        "event": "schedule",
+        "head_branch": "main",
+        "head_sha": "22440f154c3525621d17ee65a6a457b40893d066",
+        "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47574247662",
+        "id": 47574247662,
+        "job_end": {
+          "America/Chicago": "2026-12-05T16:05:32-06:00",
+          "UTC": "2026-12-05T22:05:32Z"
+        },
+        "job_start": {
+          "America/Chicago": "2026-12-05T15:59:18-06:00",
+          "UTC": "2026-12-05T21:59:18Z"
+        },
+        "path": ".github/workflows/research.yml",
+        "run_attempt": 1
+      }
+    },
+    "producer_revision": "439e9157295b83347adbb26d9427aa8ad5bdd9b2",
+    "producer_run": "https://github.com/NickNicky19/nicks-expert-nfl-picks/actions/runs/47573382870",
+    "registered_schedule": "37 6,8,10,13,16,19,22 * * *",
+    "release_readback": {
+      "checked_at": "2026-12-06T04:14:37.816723+00:00",
+      "deployment": "1bc3509c4df9ba2ba5b9a510cbf31611abc8150e",
+      "files": [
+        {
+          "body_bytes": 58935,
+          "git_sha256": "c86fc5c299081495ff929e42559021307ced86ec80f8fe3afac2b98664e50ab1",
+          "live_sha256": "c86fc5c299081495ff929e42559021307ced86ec80f8fe3afac2b98664e50ab1",
+          "path": "app.js",
+          "status": 200
+        },
+        {
+          "body_bytes": 4061,
+          "git_sha256": "ca6dad3b4284dcf5168f5ed2288a76ef89e7a4aacd2a4e4414dfe6f9ac539437",
+          "live_sha256": "ca6dad3b4284dcf5168f5ed2288a76ef89e7a4aacd2a4e4414dfe6f9ac539437",
+          "path": "data/audit4/context_field_qualification/2026-all-01.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 30599,
+          "git_sha256": "072591de45c61a4481bf4745176bba4ed55ccf607f689467621ab2b609c2d07e",
+          "live_sha256": "072591de45c61a4481bf4745176bba4ed55ccf607f689467621ab2b609c2d07e",
+          "path": "data/audit4/index.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 20528,
+          "git_sha256": "54f6ae317b7b0f5d4aef397b7239633e92fa48073e04f427de44edd5e8cc732c",
+          "live_sha256": "54f6ae317b7b0f5d4aef397b7239633e92fa48073e04f427de44edd5e8cc732c",
+          "path": "data/audit5_leader/index.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 63742,
+          "git_sha256": "e6072613d3d79debbb470dd8a8027ac3a1cc2f3772791d8b189a531b326cb718",
+          "live_sha256": "e6072613d3d79debbb470dd8a8027ac3a1cc2f3772791d8b189a531b326cb718",
+          "path": "data/audit5_leader/leader_points/2025-01.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 1719,
+          "git_sha256": "c25285366ef1de3de560084011d137b525e2ffc2f95374a553c6bcd2ae51c1d5",
+          "live_sha256": "c25285366ef1de3de560084011d137b525e2ffc2f95374a553c6bcd2ae51c1d5",
+          "path": "data/environment/environment_results/study-c25285366ef1.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 13918,
+          "git_sha256": "01dbe908503c321fc1829b864fbc17da9868ca1fd63670d62cbc346726316d43",
+          "live_sha256": "01dbe908503c321fc1829b864fbc17da9868ca1fd63670d62cbc346726316d43",
+          "path": "data/environment/index.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 39009,
+          "git_sha256": "f4c8542347d910250ee3f93ee31169f735364f7fcc3edbf0c1fb64c6f328a2d3",
+          "live_sha256": "f4c8542347d910250ee3f93ee31169f735364f7fcc3edbf0c1fb64c6f328a2d3",
+          "path": "data/external/external_sources/inventory-f4c8542347d910.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 22676,
+          "git_sha256": "b3ccfbd0bb8ba99c667dbfa9250089de3f4cd86c2db625f2d6b5ccb94fc6a58d",
+          "live_sha256": "b3ccfbd0bb8ba99c667dbfa9250089de3f4cd86c2db625f2d6b5ccb94fc6a58d",
+          "path": "data/external/index.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 3813,
+          "git_sha256": "94ab27c896b8e8e638c8704d76a947be8b7785d1e89ba8ca49e5040f1fbac15e",
+          "live_sha256": "94ab27c896b8e8e638c8704d76a947be8b7785d1e89ba8ca49e5040f1fbac15e",
+          "path": "data/external_live/coverage.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 1946,
+          "git_sha256": "1e430d46bbb153af9b582a2ecc357d682c619cee10bb1610d5a48fb091432f8c",
+          "live_sha256": "1e430d46bbb153af9b582a2ecc357d682c619cee10bb1610d5a48fb091432f8c",
+          "path": "data/external_live/index.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 7925,
+          "git_sha256": "e9eb5e23112918cee557195578ae94821518c7f0e64858cafa61408a706fc9b4",
+          "live_sha256": "e9eb5e23112918cee557195578ae94821518c7f0e64858cafa61408a706fc9b4",
+          "path": "data/laws/law_eligibility.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 8129,
+          "git_sha256": "34e357641e5a62f63346ffa18fecd25caaada4c91fb53d8fdb25f869e8e02a1e",
+          "live_sha256": "34e357641e5a62f63346ffa18fecd25caaada4c91fb53d8fdb25f869e8e02a1e",
+          "path": "data/laws/manifest.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 7143,
+          "git_sha256": "0db6d5555adfe5a80c5e2134fa580997a22ccbbe0a136316e45fe884ed0515aa",
+          "live_sha256": "0db6d5555adfe5a80c5e2134fa580997a22ccbbe0a136316e45fe884ed0515aa",
+          "path": "data/monitoring/index.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 1196134,
+          "git_sha256": "e51d515720374ce56cb95d39a5ead6ce3016a74c5cdce2735d31859ba0c955d6",
+          "live_sha256": "e51d515720374ce56cb95d39a5ead6ce3016a74c5cdce2735d31859ba0c955d6",
+          "path": "data/monitoring/live_factors.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 27860,
+          "git_sha256": "84ebf5b4ff850412720297dbe26e6d9ae9faed6aa7fbde34aa167dee99453ed2",
+          "live_sha256": "84ebf5b4ff850412720297dbe26e6d9ae9faed6aa7fbde34aa167dee99453ed2",
+          "path": "data/operations/freshness.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 1369,
+          "git_sha256": "5bf2f72280fcd1facb5c07d18cd6a16dcf2809b0072fa4372957f1aa4f3f530f",
+          "live_sha256": "5bf2f72280fcd1facb5c07d18cd6a16dcf2809b0072fa4372957f1aa4f3f530f",
+          "path": "data/operations/index.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 52965,
+          "git_sha256": "1c362d7c7c6538e94c7178c5acbb16300157b8f739a935da80e0bfedcc6558ea",
+          "live_sha256": "1c362d7c7c6538e94c7178c5acbb16300157b8f739a935da80e0bfedcc6558ea",
+          "path": "data/period_rankings/index.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 486231,
+          "git_sha256": "c8f373682a272ecd7eeeda5ae4d82f7ef0f8611956f247efec14a74600df074b",
+          "live_sha256": "c8f373682a272ecd7eeeda5ae4d82f7ef0f8611956f247efec14a74600df074b",
+          "path": "data/period_rankings/period_qb_pass_yards/2026-w00.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 52328,
+          "git_sha256": "63b95e39386b9dc38df69e4e6734c9b813dd0aa5903ff9fe8979a59c8aacd86d",
+          "live_sha256": "63b95e39386b9dc38df69e4e6734c9b813dd0aa5903ff9fe8979a59c8aacd86d",
+          "path": "data/periods/index.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 244771,
+          "git_sha256": "05f721720c478cd2711d1439a8d2587f412336f26859aff1e86a22637f6a5ea9",
+          "live_sha256": "05f721720c478cd2711d1439a8d2587f412336f26859aff1e86a22637f6a5ea9",
+          "path": "data/periods/period_defense/2026-w13-001.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 117,
+          "git_sha256": "3b9c996093a6c7184c71a2b4e603088b48262d33ee59c2761bd5acd809b045cc",
+          "live_sha256": "3b9c996093a6c7184c71a2b4e603088b48262d33ee59c2761bd5acd809b045cc",
+          "path": "data/play_grades/grades.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 1476,
+          "git_sha256": "b7318ae942181e1a28ee62bfddfffd7fa0e59c0d4207010273cb3f255f002146",
+          "live_sha256": "b7318ae942181e1a28ee62bfddfffd7fa0e59c0d4207010273cb3f255f002146",
+          "path": "data/play_grades/index.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 30675,
+          "git_sha256": "1d6c29877ef76662a12710c8c3bb2917a4b613f733fbad01afc612e7469c047a",
+          "live_sha256": "1d6c29877ef76662a12710c8c3bb2917a4b613f733fbad01afc612e7469c047a",
+          "path": "data/probability_audit/h1_scores-00.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 32128,
+          "git_sha256": "671d196780c6605e5a25eaa0999a42a5574f06e568f1690764cc01a7d0d05528",
+          "live_sha256": "671d196780c6605e5a25eaa0999a42a5574f06e568f1690764cc01a7d0d05528",
+          "path": "data/probability_audit/manifest.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 830618,
+          "git_sha256": "e022c4d8dd067d287ad2fd91b11d5cc25dea1f231aae1d57c91eb6c037b0f2f2",
+          "live_sha256": "e022c4d8dd067d287ad2fd91b11d5cc25dea1f231aae1d57c91eb6c037b0f2f2",
+          "path": "data/rank-support/defensive_rank_support/2026-w13-01.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 9676,
+          "git_sha256": "4173b7165ea5195317b267de45fa7d5d43956857faeadbfb8b554699a7fc39c5",
+          "live_sha256": "4173b7165ea5195317b267de45fa7d5d43956857faeadbfb8b554699a7fc39c5",
+          "path": "data/rank-support/manifest.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 1076,
+          "git_sha256": "3e0ae30dda5d0216cfe7dd736c9a2a69a4e26e9542d84158b08f291a7b10fc38",
+          "live_sha256": "3e0ae30dda5d0216cfe7dd736c9a2a69a4e26e9542d84158b08f291a7b10fc38",
+          "path": "data/ranking_updates/current.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 1150,
+          "git_sha256": "527ee83bb9ced5700f5930d0c951028a690bc51677d3f0fc3ed137cea9b9ee37",
+          "live_sha256": "527ee83bb9ced5700f5930d0c951028a690bc51677d3f0fc3ed137cea9b9ee37",
+          "path": "data/ranking_updates/index.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 3308,
+          "git_sha256": "ff0964fe209b05d5a70b0d3f18a83015bd228c131553484a4f7bdeeb7869974c",
+          "live_sha256": "ff0964fe209b05d5a70b0d3f18a83015bd228c131553484a4f7bdeeb7869974c",
+          "path": "data/repairs/index.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 6444,
+          "git_sha256": "63a467671d795be96ad2325483822a583859b5d58f0b6327a40e80d447992f21",
+          "live_sha256": "63a467671d795be96ad2325483822a583859b5d58f0b6327a40e80d447992f21",
+          "path": "data/repairs/outcome_repairs/summary.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 34538,
+          "git_sha256": "43c9151e40c4cb73ee4508f986edf9d5e46f0e6198205be211312e9df13a4c12",
+          "live_sha256": "43c9151e40c4cb73ee4508f986edf9d5e46f0e6198205be211312e9df13a4c12",
+          "path": "data/research/manifest.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 480988,
+          "git_sha256": "222e9ae927ca9c44e048d8a955fcf0a7da10c56d662ef7e71c95e9bc5a2c1b29",
+          "live_sha256": "222e9ae927ca9c44e048d8a955fcf0a7da10c56d662ef7e71c95e9bc5a2c1b29",
+          "path": "data/research/players/2026-w13.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 16038,
+          "git_sha256": "c02c63eed102f50d475eee401d9dc121e3e1fe22c6a33a0066f364a0e6f12e28",
+          "live_sha256": "c02c63eed102f50d475eee401d9dc121e3e1fe22c6a33a0066f364a0e6f12e28",
+          "path": "data/review35/index.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 20757,
+          "git_sha256": "d0192156d51a148fec31b664f162951b4cb283f790042bb983947c1cc7db00a0",
+          "live_sha256": "d0192156d51a148fec31b664f162951b4cb283f790042bb983947c1cc7db00a0",
+          "path": "data/review35/reviewed_h2_scales.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 30210,
+          "git_sha256": "6d34c9b4f46e3ca034bbc0c6e71087f61a41ba38615104a8e070f1c3a6bdd265",
+          "live_sha256": "6d34c9b4f46e3ca034bbc0c6e71087f61a41ba38615104a8e070f1c3a6bdd265",
+          "path": "data/reviewed/factor_support/pass_att-1.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 22797,
+          "git_sha256": "1e817bd3c078fc511cc66cad407e331deec6d3d009618595e61de7f04c151e7d",
+          "live_sha256": "1e817bd3c078fc511cc66cad407e331deec6d3d009618595e61de7f04c151e7d",
+          "path": "data/reviewed/manifest.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 1440419,
+          "git_sha256": "d6952dbef9f0f19858cd65c23547c186b14bd123d008f96f0048786d310e5320",
+          "live_sha256": "d6952dbef9f0f19858cd65c23547c186b14bd123d008f96f0048786d310e5320",
+          "path": "data/section77/index.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 839,
+          "git_sha256": "72949dc6038a56a5b7a6917037dfbe3eaa8258b511c90638833a4f3a9c3b9060",
+          "live_sha256": "72949dc6038a56a5b7a6917037dfbe3eaa8258b511c90638833a4f3a9c3b9060",
+          "path": "data/section77/window_leaders/2025-pooled-001.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 1738,
+          "git_sha256": "b2f8368f4fdceecb05339ba67f1c50591986770111eecd3ab20878851999c9b5",
+          "live_sha256": "b2f8368f4fdceecb05339ba67f1c50591986770111eecd3ab20878851999c9b5",
+          "path": "data/section78/history_interactions/2026-pooled-001.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 668045,
+          "git_sha256": "d51e4fddc837a8176379dd24005135753d3575b6a19c40a19141000a74d8ac59",
+          "live_sha256": "d51e4fddc837a8176379dd24005135753d3575b6a19c40a19141000a74d8ac59",
+          "path": "data/section78/index.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 462578,
+          "git_sha256": "37a1b0942c7d275ab126abd9d9bf46e7cc78e178f271debd6b044cfd0a10a25b",
+          "live_sha256": "37a1b0942c7d275ab126abd9d9bf46e7cc78e178f271debd6b044cfd0a10a25b",
+          "path": "data/section79/index.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 159459,
+          "git_sha256": "79658aca1c6948d15f12e0617b55ae9aad0e1efb39282a45a6ac57f46631d9f0",
+          "live_sha256": "79658aca1c6948d15f12e0617b55ae9aad0e1efb39282a45a6ac57f46631d9f0",
+          "path": "data/section79/pick_capacity/2026-pooled-001.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 203846,
+          "git_sha256": "27c7e697911ed2a8d5080ef09888ad08785ffcc985b105123d510206eccee255",
+          "live_sha256": "27c7e697911ed2a8d5080ef09888ad08785ffcc985b105123d510206eccee255",
+          "path": "data/section80/balanced_policy/2026-pooled-001.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 583144,
+          "git_sha256": "a4952eb8eca96776e2b76ba9009da2d6e787b0026b1faf2e5de9ecf58c34a4cb",
+          "live_sha256": "a4952eb8eca96776e2b76ba9009da2d6e787b0026b1faf2e5de9ecf58c34a4cb",
+          "path": "data/section80/index.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 1264,
+          "git_sha256": "f4f583098f3a350da49097abbae1525d31547d388be13d80aa8c8981d6b4aa8a",
+          "live_sha256": "f4f583098f3a350da49097abbae1525d31547d388be13d80aa8c8981d6b4aa8a",
+          "path": "data/section81/incremental_numerical/2026-pooled-001.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 73844,
+          "git_sha256": "b473013ee03d07e14b70db7a54437ceec6824d7a263741aaf6b90168f4c2802a",
+          "live_sha256": "b473013ee03d07e14b70db7a54437ceec6824d7a263741aaf6b90168f4c2802a",
+          "path": "data/section81/index.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 473,
+          "git_sha256": "3614b32b50e2be897e2e170f3a58fb0364753055f7440148a892c3bfdc63f3e9",
+          "live_sha256": "3614b32b50e2be897e2e170f3a58fb0364753055f7440148a892c3bfdc63f3e9",
+          "path": "data/section81a/additional_products/2025-w1-001.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 127709,
+          "git_sha256": "0628940af422f7aa3fd48141d2d19b89b641c993da8e0119fc829057a52ff73d",
+          "live_sha256": "0628940af422f7aa3fd48141d2d19b89b641c993da8e0119fc829057a52ff73d",
+          "path": "data/section81a/index.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 5,
+          "git_sha256": "a930ec39e7339fde7af6a7f1009d621c595aab52ec9324dde1e8387212ae64aa",
+          "live_sha256": "a930ec39e7339fde7af6a7f1009d621c595aab52ec9324dde1e8387212ae64aa",
+          "path": "data/section82/archive_coverage/2025-w1-001.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 55163,
+          "git_sha256": "7bf0f9ffd84318e21beaf0317dc3d9b5d5b10ac4618dfebdb1ea0c7ba97582c6",
+          "live_sha256": "7bf0f9ffd84318e21beaf0317dc3d9b5d5b10ac4618dfebdb1ea0c7ba97582c6",
+          "path": "data/section82/index.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 6766,
+          "git_sha256": "bbb3433a01bc67a22d814f00a629f9b34ffeff26dca7e62467e44c18d34ca525",
+          "live_sha256": "bbb3433a01bc67a22d814f00a629f9b34ffeff26dca7e62467e44c18d34ca525",
+          "path": "data/selections/index.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 38563,
+          "git_sha256": "c485e6d5dd8ac9858229fb567b5d2df9457e45861add8743e53e4d467eb59073",
+          "live_sha256": "c485e6d5dd8ac9858229fb567b5d2df9457e45861add8743e53e4d467eb59073",
+          "path": "data/selections/selection_grades/2026-w13-c485e6d5dd8a.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 155538,
+          "git_sha256": "3a32568806824623f2d503b8e135071ebb1dbf3568f1d06a13132311b8fe4445",
+          "live_sha256": "3a32568806824623f2d503b8e135071ebb1dbf3568f1d06a13132311b8fe4445",
+          "path": "data/sequence_rankings/index.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 100663,
+          "git_sha256": "f48204c79519f2681d02ac86cde06b0ba008a3d4baa95cb85b12020b523248e7",
+          "live_sha256": "f48204c79519f2681d02ac86cde06b0ba008a3d4baa95cb85b12020b523248e7",
+          "path": "data/sequence_rankings/rush_five_players/2025-w00-001.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 3018,
+          "git_sha256": "ca8fc3286b3fecf5e3199d1e878ed9d4b87215625a569d39af6c7f7603373ee2",
+          "live_sha256": "ca8fc3286b3fecf5e3199d1e878ed9d4b87215625a569d39af6c7f7603373ee2",
+          "path": "data/stability/by-category.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 2003,
+          "git_sha256": "e2c0c5a67c011fe2a6fee23256369ab3a96015165aa4248fa62c65ae077adf74",
+          "live_sha256": "e2c0c5a67c011fe2a6fee23256369ab3a96015165aa4248fa62c65ae077adf74",
+          "path": "data/stability/index.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 3210,
+          "git_sha256": "8f7eaccc4b6247cad65665c210738c646ef53d889a3fbde864e51fff8edaa9da",
+          "live_sha256": "8f7eaccc4b6247cad65665c210738c646ef53d889a3fbde864e51fff8edaa9da",
+          "path": "data/statistical_results/grades.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 1569,
+          "git_sha256": "c493e3ccdc8cfbe4e9c4ab6ac63c5df826a5c148bafab33bd10f745223742343",
+          "live_sha256": "c493e3ccdc8cfbe4e9c4ab6ac63c5df826a5c148bafab33bd10f745223742343",
+          "path": "data/statistical_results/index.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 2627,
+          "git_sha256": "399ea9161c78d263857668d1d5761f13b5036d1f12827ee17df48d9ed3508e01",
+          "live_sha256": "399ea9161c78d263857668d1d5761f13b5036d1f12827ee17df48d9ed3508e01",
+          "path": "data/statistical_shadow/capacity.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 1392,
+          "git_sha256": "37c507bfd50adf4abdb984f2b206156ff28a8f08c4e93068f0c8b04b50094ca7",
+          "live_sha256": "37c507bfd50adf4abdb984f2b206156ff28a8f08c4e93068f0c8b04b50094ca7",
+          "path": "data/statistical_shadow/index.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 33181,
+          "git_sha256": "3daaf74b9c120a8365d4e43a7b05b098e3b88bb3445b059a780333b763fffd75",
+          "live_sha256": "3daaf74b9c120a8365d4e43a7b05b098e3b88bb3445b059a780333b763fffd75",
+          "path": "data/status.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 28785,
+          "git_sha256": "c3d30411f8fe0b7848d08b1f009c65c8ed90a574079ee499139315a2aa4347fa",
+          "live_sha256": "c3d30411f8fe0b7848d08b1f009c65c8ed90a574079ee499139315a2aa4347fa",
+          "path": "data/studies/index.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 290462,
+          "git_sha256": "c6fa02414a4b68b3a76e61cd39f953a6b604cca3759cc5ebe84e692a76074cd5",
+          "live_sha256": "c6fa02414a4b68b3a76e61cd39f953a6b604cca3759cc5ebe84e692a76074cd5",
+          "path": "data/studies/rate_factors/w01-01.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 2699,
+          "git_sha256": "74766c2a5d2794a812dd2d32cc1833f1717ae0aa83a83ec638386f35efa17cb7",
+          "live_sha256": "74766c2a5d2794a812dd2d32cc1833f1717ae0aa83a83ec638386f35efa17cb7",
+          "path": "data/supplement/classic_bounds.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 7641,
+          "git_sha256": "7d6d6b1d7617a8d5e8b20595a6f082218d989e01b1490a0a67b1efa5d9d60475",
+          "live_sha256": "7d6d6b1d7617a8d5e8b20595a6f082218d989e01b1490a0a67b1efa5d9d60475",
+          "path": "data/supplement/index.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 522666,
+          "git_sha256": "8c44fbe11ea944dcafcfd2d677f84e61db582000eb013ad4100ce8e99fc57bf4",
+          "live_sha256": "8c44fbe11ea944dcafcfd2d677f84e61db582000eb013ad4100ce8e99fc57bf4",
+          "path": "data/tactical/defense_rank_comparison/2026-w01-01.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 40740,
+          "git_sha256": "d489a18679eafeb97345a88a2580e2ec1089e22854ddb5fc562a1293080b7d3a",
+          "live_sha256": "d489a18679eafeb97345a88a2580e2ec1089e22854ddb5fc562a1293080b7d3a",
+          "path": "data/tactical/index.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 36183,
+          "git_sha256": "97b715d0931c28a9f9dd13b45f0deb8c2b1b95520ba1a26d4f0aff9da30a58fe",
+          "live_sha256": "97b715d0931c28a9f9dd13b45f0deb8c2b1b95520ba1a26d4f0aff9da30a58fe",
+          "path": "data/ticket_sensitivity/first_six_benchmarks.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 4780,
+          "git_sha256": "2502704e43636b1f90f2773620488f5c99a195687631b7f7d709ca79195cab53",
+          "live_sha256": "2502704e43636b1f90f2773620488f5c99a195687631b7f7d709ca79195cab53",
+          "path": "data/ticket_sensitivity/index.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 10030,
+          "git_sha256": "2224308d113038e2f644dfd251d94ae390f0e7cab5451fe672b1627a066a2930",
+          "live_sha256": "2224308d113038e2f644dfd251d94ae390f0e7cab5451fe672b1627a066a2930",
+          "path": "data/weather_live/forecasts.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 3593,
+          "git_sha256": "b16bfa877fcb16605f9c379da3aa346b9c989d7d0fd68ccb7be522f4f5f4d1fa",
+          "live_sha256": "b16bfa877fcb16605f9c379da3aa346b9c989d7d0fd68ccb7be522f4f5f4d1fa",
+          "path": "data/weather_live/index.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 5952,
+          "git_sha256": "671a339947c0c8446c3420bf1ff4ca88fc1b3c9745a20675929811197b090d0c",
+          "live_sha256": "671a339947c0c8446c3420bf1ff4ca88fc1b3c9745a20675929811197b090d0c",
+          "path": "data/weekly_play_research/index.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 3438,
+          "git_sha256": "5c3a7d2c5d204bb115eb1253638902e849a9d1afbd3e0400e21dd1fe64c05498",
+          "live_sha256": "5c3a7d2c5d204bb115eb1253638902e849a9d1afbd3e0400e21dd1fe64c05498",
+          "path": "data/weekly_play_research/weekly_play_issue_status-001.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 99455,
+          "git_sha256": "9abd58ae999fd23470a731b4256a3eef3516882a5224848c05bcd9e827c03797",
+          "live_sha256": "9abd58ae999fd23470a731b4256a3eef3516882a5224848c05bcd9e827c03797",
+          "path": "data/workload_audit/index.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 228482,
+          "git_sha256": "5125b514b0931d344304c277d18b742c165e2c904b3487a3e535fe9a467211f4",
+          "live_sha256": "5125b514b0931d344304c277d18b742c165e2c904b3487a3e535fe9a467211f4",
+          "path": "data/workload_audit/workload_experiments/period-all.json",
+          "status": 200
+        },
+        {
+          "body_bytes": 2677,
+          "git_sha256": "2b36c51562193253bf57f9c92238c402a4967de547e37bf7790498089b07ce95",
+          "live_sha256": "2b36c51562193253bf57f9c92238c402a4967de547e37bf7790498089b07ce95",
+          "path": "index.html",
+          "status": 200
+        },
+        {
+          "body_bytes": 26761,
+          "git_sha256": "68ac5412ab0622fcf652d2993da9831b34ba86c20db5b263bc2d19c3d13a687e",
+          "live_sha256": "68ac5412ab0622fcf652d2993da9831b34ba86c20db5b263bc2d19c3d13a687e",
+          "path": "style.css",
+          "status": 200
+        }
+      ],
+      "full_site_rehashed_at_this_step": false,
+      "independent_HTTP_files": 78,
+      "source_and_pages_tree": "baeea630b115cd5daf6aaa497b9d21d160fc69a1",
+      "total_HTTP_bytes": 9309197,
+      "verified_receipt_paths": 78
+    },
+    "schema": "s83-canonical-schedule/1",
+    "scope": "The repaired single writer and its independent scheduled verifier passed on the named revision. Subsequent deployments have their own event. Weekly issue and witness steps 15 and 16 skipped. The receipt supplies operational evidence and preserves earlier study clocks.",
+    "season": 2026,
+    "section82_ancestry": {
+      "ahead_by": 3,
+      "behind_by": 0,
+      "status": "ahead"
+    },
+    "section82_implementation": "f13a15410d02c79e92b6bfeaa79930c61adcdc6b",
+    "selection_freezes": [
+      {
+        "first_git": {
+          "first_git_at": "2026-12-03T00:08:05Z",
+          "first_git_commit": "ac39c3b5d1e0f37746f3f9c026a62cb13ab1da7d",
+          "persistence_evidence_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47000720364",
+          "public_persistence_at": "2026-12-03T00:08:08Z",
+          "state": "VERIFIED_PRE_SLATE"
+        },
+        "freeze_sha256": "489c30a10fac5709ecc79d245d77c42bd1c8c742bd1b5e8df8835540a3679d07",
+        "masks_sha256": "9ef4c8637bff5080fd611803e50a9f4580b60c7a2b8d95824bb5bf5feaa4230a",
+        "ordered_lists": 34,
+        "private_packet_sha256": "3e8b55a7d95f54ab73ddca38a75f9c62784d5c46321d22865e721021f8915a5f",
+        "season": 2026,
+        "week": 13
+      }
+    ],
+    "selection_manifest_sha256": "bbb3433a01bc67a22d814f00a629f9b34ffeff26dca7e62467e44c18d34ca525",
+    "source_checked_at": "2026-12-06T03:27:26.096808+00:00",
+    "source_site_tree": "baeea630b115cd5daf6aaa497b9d21d160fc69a1",
+    "statistical_threshold_origin": {
+      "attempted": 995,
+      "case_sha256": "ca07f8961a15d82a70dbf99fbbd13cb23728456e140a6005b5ace9e87502759b",
+      "first_kickoff": "2026-12-04T01:15:00+00:00",
+      "github_available_at": "2026-12-03T01:16:11Z",
+      "github_run": 47010140618,
+      "issued_at": "2026-12-03T01:15:12.362988+00:00",
+      "state": "Witnessed pregame",
+      "supported": 851
+    },
+    "status": "PASS",
+    "verifier": {
+      "conclusion": "success",
+      "created": {
+        "America/Chicago": "2026-12-05T21:31:22-06:00",
+        "UTC": "2026-12-06T03:31:22Z"
+      },
+      "event": "workflow_run",
+      "head_branch": "main",
+      "head_sha": "cbca8df3c19a8bc556bf4ed64e27423b0cf875e1",
+      "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47603687796",
+      "id": 47603687796,
+      "job_end": {
+        "America/Chicago": "2026-12-05T21:32:01-06:00",
+        "UTC": "2026-12-06T03:32:01Z"
+      },
+      "job_start": {
+        "America/Chicago": "2026-12-05T21:31:25-06:00",
+        "UTC": "2026-12-06T03:31:25Z"
+      },
+      "path": ".github/workflows/verify-refresh.yml",
+      "run_attempt": 1
+    },
+    "week": 13,
+    "writer": {
+      "conclusion": "success",
+      "created": {
+        "America/Chicago": "2026-12-05T21:26:48-06:00",
+        "UTC": "2026-12-06T03:26:48Z"
+      },
+      "event": "schedule",
+      "head_branch": "main",
+      "head_sha": "70bcdf488d8574da9885a496a28dffcab020caf0",
+      "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47603286654",
+      "id": 47603286654,
+      "job_end": {
+        "America/Chicago": "2026-12-05T21:31:20-06:00",
+        "UTC": "2026-12-06T03:31:20Z"
+      },
+      "job_start": {
+        "America/Chicago": "2026-12-05T21:26:50-06:00",
+        "UTC": "2026-12-06T03:26:50Z"
+      },
+      "path": ".github/workflows/research.yml",
+      "run_attempt": 1
+    },
+    "writer_steps": [
+      {
+        "completed_at": "2026-12-06T03:26:52Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "number": 1,
+        "started_at": "2026-12-06T03:26:50Z"
+      },
+      {
+        "completed_at": "2026-12-06T03:27:00Z",
+        "conclusion": "success",
+        "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "number": 2,
+        "started_at": "2026-12-06T03:26:52Z"
+      },
+      {
+        "completed_at": "2026-12-06T03:27:01Z",
+        "conclusion": "success",
+        "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+        "number": 3,
+        "started_at": "2026-12-06T03:27:00Z"
+      },
+      {
+        "completed_at": "2026-12-06T03:27:06Z",
+        "conclusion": "success",
+        "name": "Install pinned workbook and scientific test dependencies",
+        "number": 4,
+        "started_at": "2026-12-06T03:27:01Z"
+      },
+      {
+        "completed_at": "2026-12-06T03:27:20Z",
+        "conclusion": "success",
+        "name": "Offline contracts",
+        "number": 5,
+        "started_at": "2026-12-06T03:27:06Z"
+      },
+      {
+        "completed_at": "2026-12-06T03:27:35Z",
+        "conclusion": "success",
+        "name": "Refresh from the verified producer and preserve the first capture",
+        "number": 6,
+        "started_at": "2026-12-06T03:27:20Z"
+      },
+      {
+        "completed_at": "2026-12-06T03:27:35Z",
+        "conclusion": "success",
+        "name": "Inspect the retained producer board for exact PrizePicks source coverage",
+        "number": 7,
+        "started_at": "2026-12-06T03:27:35Z"
+      },
+      {
+        "completed_at": "2026-12-06T03:27:44Z",
+        "conclusion": "success",
+        "name": "Capture upcoming venue weather at its own observation time",
+        "number": 8,
+        "started_at": "2026-12-06T03:27:35Z"
+      },
+      {
+        "completed_at": "2026-12-06T03:27:44Z",
+        "conclusion": "success",
+        "name": "Check registered current-season roster, snap and participation sources",
+        "number": 9,
+        "started_at": "2026-12-06T03:27:44Z"
+      },
+      {
+        "completed_at": "2026-12-06T03:27:44Z",
+        "conclusion": "success",
+        "name": "Grade the frozen statistical threshold cohort after authenticated finals",
+        "number": 10,
+        "started_at": "2026-12-06T03:27:44Z"
+      },
+      {
+        "completed_at": "2026-12-06T03:27:50Z",
+        "conclusion": "success",
+        "name": "Install official credited-play reader",
+        "number": 11,
+        "started_at": "2026-12-06T03:27:44Z"
+      },
+      {
+        "completed_at": "2026-12-06T03:28:14Z",
+        "conclusion": "success",
+        "name": "Update official first-five, receiving maxima and period rankings",
+        "number": 12,
+        "started_at": "2026-12-06T03:27:50Z"
+      },
+      {
+        "completed_at": "2026-12-06T03:28:18Z",
+        "conclusion": "success",
+        "name": "Grade the frozen team play distribution from independent final revisions",
+        "number": 13,
+        "started_at": "2026-12-06T03:28:14Z"
+      },
+      {
+        "completed_at": "2026-12-06T03:28:18Z",
+        "conclusion": "success",
+        "name": "Prepare the first qualified successor week using the verified producer",
+        "number": 14,
+        "started_at": "2026-12-06T03:28:18Z"
+      },
+      {
+        "completed_at": "2026-12-06T03:28:18Z",
+        "conclusion": "skipped",
+        "name": "Independently timestamp the complete weekly research issue on GitHub",
+        "number": 15,
+        "started_at": "2026-12-06T03:28:18Z"
+      },
+      {
+        "completed_at": "2026-12-06T03:28:18Z",
+        "conclusion": "skipped",
+        "name": "Read back the independent artifact hash, scope, deadline and exact forecast contents",
+        "number": 16,
+        "started_at": "2026-12-06T03:28:18Z"
+      },
+      {
+        "completed_at": "2026-12-06T03:28:18Z",
+        "conclusion": "success",
+        "name": "Grade and publish only original, witnessed weekly play products",
+        "number": 17,
+        "started_at": "2026-12-06T03:28:18Z"
+      },
+      {
+        "completed_at": "2026-12-06T03:28:19Z",
+        "conclusion": "success",
+        "name": "Update source-specific operational clocks",
+        "number": 18,
+        "started_at": "2026-12-06T03:28:18Z"
+      },
+      {
+        "completed_at": "2026-12-06T03:28:28Z",
+        "conclusion": "success",
+        "name": "Publish extended history comparisons and witnessed grade coverage",
+        "number": 19,
+        "started_at": "2026-12-06T03:28:19Z"
+      },
+      {
+        "completed_at": "2026-12-06T03:28:34Z",
+        "conclusion": "success",
+        "name": "Publish Website selection and probability research",
+        "number": 20,
+        "started_at": "2026-12-06T03:28:28Z"
+      },
+      {
+        "completed_at": "2026-12-06T03:28:43Z",
+        "conclusion": "success",
+        "name": "Publish registered Over and Under comparisons",
+        "number": 21,
+        "started_at": "2026-12-06T03:28:34Z"
+      },
+      {
+        "completed_at": "2026-12-06T03:28:44Z",
+        "conclusion": "success",
+        "name": "Publish incremental-information research",
+        "number": 22,
+        "started_at": "2026-12-06T03:28:43Z"
+      },
+      {
+        "completed_at": "2026-12-06T03:28:45Z",
+        "conclusion": "success",
+        "name": "Publish historical market terms, credited targets and playcalling comparisons",
+        "number": 23,
+        "started_at": "2026-12-06T03:28:44Z"
+      },
+      {
+        "completed_at": "2026-12-06T03:28:45Z",
+        "conclusion": "success",
+        "name": "Publish source-qualified market comparisons and prospective evidence",
+        "number": 24,
+        "started_at": "2026-12-06T03:28:45Z"
+      },
+      {
+        "completed_at": "2026-12-06T03:29:35Z",
+        "conclusion": "success",
+        "name": "Check each dataset, Pages subpath, mobile widths and browser interactions",
+        "number": 25,
+        "started_at": "2026-12-06T03:28:45Z"
+      },
+      {
+        "completed_at": "2026-12-06T03:30:13Z",
+        "conclusion": "success",
+        "name": "Verify publication and persist only research outputs",
+        "number": 26,
+        "started_at": "2026-12-06T03:29:35Z"
+      },
+      {
+        "completed_at": "2026-12-06T03:31:18Z",
+        "conclusion": "success",
+        "name": "Publish the site-only branch and verify GitHub Pages",
+        "number": 27,
+        "started_at": "2026-12-06T03:30:13Z"
+      },
+      {
+        "completed_at": "2026-12-06T03:31:18Z",
+        "conclusion": "skipped",
+        "name": "Surface degraded upstream health after publishing retained research",
+        "number": 28,
+        "started_at": "2026-12-06T03:31:18Z"
+      },
+      {
+        "completed_at": "2026-12-06T03:31:19Z",
+        "conclusion": "success",
+        "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+        "number": 55,
+        "started_at": "2026-12-06T03:31:18Z"
+      },
+      {
+        "completed_at": "2026-12-06T03:31:19Z",
+        "conclusion": "success",
+        "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "number": 56,
+        "started_at": "2026-12-06T03:31:19Z"
+      },
+      {
+        "completed_at": "2026-12-06T03:31:19Z",
+        "conclusion": "success",
+        "name": "Complete job",
+        "number": 57,
+        "started_at": "2026-12-06T03:31:19Z"
+      }
+    ]
+  },
+  "schema": "section83-operations/1"
+}

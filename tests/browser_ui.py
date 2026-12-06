@@ -273,6 +273,29 @@ def check_selection_research(page, url, screenshot=None):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
 
 
+def check_section83(page, url, screenshot=None):
+    page.goto(url + "#/offers?dataset=maximum_probability&category=WR%2FTE+longest+reception&method=count-mixture-max&mask=matched+maximum+support")
+    expect(page.locator("#dataset-select")).to_have_value("maximum_probability")
+    selected_records(page, 1)
+    with page.expect_download() as download:
+        page.get_by_role("button", name="Export results").click()
+    record, = json.loads(Path(download.value.path()).read_bytes())["records"]
+    assert record["events"] == 72 and record["matched"] == 151 and record["log_loss"] == "Infinity"
+    assert abs(record["binary_brier"] - 0.2961551985282133) < 1e-12
+    page.goto(url + "#/offers?dataset=punt_matchups&season=2026&offensive_group=bottom&defensive_group=top")
+    expect(page.locator("#dataset-select")).to_have_value("punt_matchups")
+    selected_records(page, 1)
+    with page.expect_download() as download:
+        page.get_by_role("button", name="Export results").click()
+    cell, = json.loads(Path(download.value.path()).read_bytes())["records"]
+    assert cell["games"] == 9 and abs(cell["mean_actual"] - 41/9) < 1e-10
+    page.goto(url + "#/offers?dataset=future_board")
+    expect(page.locator("#table-wrap tbody tr").first).to_be_visible()
+    if screenshot:
+        page.screenshot(path=screenshot)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
 def check_market_archive(page, url, screenshot=None):
     page.goto(url + "#/offers?dataset=archive_selections")
     expect(page.locator("#dataset-select")).to_have_value("archive_selections")
@@ -738,6 +761,7 @@ def run(args):
         check_balanced_selection(page,url,args.screenshots/'balanced-desktop.png' if args.screenshots else None)
         check_incremental_research(page,url,args.screenshots/'incremental-desktop.png' if args.screenshots else None)
         check_market_archive(page,url,args.screenshots/'archive-desktop.png' if args.screenshots else None)
+        check_section83(page,url,args.screenshots/'section83-desktop.png' if args.screenshots else None)
         check_addendum_market(page,url,args.screenshots/'market-desktop.png' if args.screenshots else None)
         check_history_length(page,url,args.screenshots/'windows-desktop.png' if args.screenshots else None)
         check_extended_windows(page,url,args.screenshots/'extended-history-desktop.png' if args.screenshots else None)

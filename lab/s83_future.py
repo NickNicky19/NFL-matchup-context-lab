@@ -138,7 +138,12 @@ def native_inputs(board,revision,rows):
             r=links.get((c["event"],c["player_id"],c["category"],c["book"],c["line"]))
             valid=r and r["source_updated_ms"]/1000<=instant(board["generated_at"]).timestamp() and (r["team"],r["opponent"],r["role"])==(team(c["team"]),team(c["opponent"]),c["position"])
             native[side].append(dict(source_id=m["id"],offer_id=r["offer_id"] if valid else None))
-    players={(str(p["game_id"]),str(p["id"]),team(p["team"]),team(p["opp"]),p["pos"],q["key"]):(p,q) for p in board["players"] for q in p["props"]}
+    players={}
+    for player in board["players"]:
+        for prop in player["props"]:
+            key=(str(player["game_id"]),str(player["id"]),team(player["team"]),team(player["opp"]),player["pos"],prop["key"])
+            require(key not in players,"Duplicate native point identity")
+            players[key]=player,prop
     for r in rows:
         p,q=players.get((r["event"],r["player"],r["team"],r["opponent"],r["role"],r["category"]),(None,None))
         raw=literal_projection(p,q) if p else None
@@ -159,22 +164,32 @@ def prepare(directory,assets,history_file,prior_file,season,week):
     games,skipped=base.future_games(facts,srcs["espn-scoreboard"],board,at,season=season,week=week)
     rows,coverage=census(srcs["native-regular"],games,logical,at,season,week)
     original=native_inputs(board,revision,rows)
-    require((season,week)==(2026,13),"Later origin needs authenticated earlier rolling Section 79 donors and history")
-    require(sha(history_file)==load(ROOT/"reports/section77/intake.json")["private_projections"]["history"]["gzip_sha256"],"Wrong earlier data")
+    rolling=None
+    if (season,week)==(2026,13):
+        require(sha(history_file)==load(ROOT/"reports/section77/intake.json")["private_projections"]["history"]["gzip_sha256"],"Wrong earlier data")
+        require(sha(calendar)=="a5807eb81a4dc8fcf740cf1c23bdee73b8a214f5b1a96fd691b5e3bd992ab548" and sha(roster)=="829906fbb5d4e4ccf0254571258545e2b497f2c445a7f56e12d531acfd5f1ccf","Wrong pre-origin W13 identity assets")
+    else:
+        require(season==2026 and 14<=week<=18,"Annual source requalification required")
+        rolling=load(directory/"rolling.json.gz")
+        require((rolling["season"],rolling["week"])==(season,week) and instant(rolling["created"])<instant(rec["native-regular"]["started"]),"Later Section 79 donors missed registered origin")
+        require(sha(history_file)==rolling["history_sha256"] and sha(calendar)==rolling["calendar_sha256"] and sha(roster)==rolling["roster_sha256"],"Unbound rolling history/calendar/roster")
     with gzip.open(history_file,"rt") as f: history=[json.loads(line) for line in f]
     history=[h for h in history if h["season"]==season and h["week"]<week and h["appearance"]=="Positive offensive participation"]
     seen,hist=set(),defaultdict(list)
     for h in history:
-        key=(h["game"],h["gsis"],h["team"])
+        key=(h.get("game") or h["event"],h["gsis"],h["team"])
         require(key not in seen,"Duplicate player-game")
         seen.add(key);hist[h["gsis"],team(h["team"]),h["role"]].append(h)
     prior_refs=prior.prior_receptions(prior_file,history)
     for r in rows:
-        values=[h["snaps"] for h in sorted(hist[r["gsis"],r["team"],r["role"]],key=lambda h:(h["week"],h["game"]))[-3:]]
+        values=[h["snaps"] for h in sorted(hist[r["gsis"],r["team"],r["role"]],key=lambda h:(h["week"],h.get("game") or h["event"]))[-3:]]
         r["expected_snaps"]=median(values) if len(values)==3 and all(type(v) in (float,int) and v>0 for v in values) else None
         r["rec_control"]=pair(prior.reception_control(r,prior_refs))
         r["option_commitment"]=digest(r.pop("options"))
-    return dict(season=season,week=week,observed=at,website_generated=board["generated_at"],website_revision=revision,sources=rec,qualified_games=len(games),noneligible_games=skipped,calendar_sha256=sha(calendar),roster_sha256=sha(roster),history_sha256=sha(history_file),prior_sha256=sha(prior_file),donors_sha256=prior.DONORS,coverage=coverage,original=original,rows=rows)
+    result=dict(season=season,week=week,observed=at,website_generated=board["generated_at"],website_revision=revision,sources=rec,qualified_games=len(games),noneligible_games=skipped,calendar_sha256=sha(calendar),roster_sha256=sha(roster),history_sha256=sha(history_file),prior_sha256=sha(prior_file),donors_sha256=prior.DONORS,coverage=coverage,original=original,rows=rows)
+    if rolling is not None:
+        result["rolling"]=rolling
+    return result
 
 
 def score(rows,donors,season,week):
@@ -226,7 +241,16 @@ def freeze(inputs,donor_file,issued):
     require(sha(donor_file)==inputs["donors_sha256"]==prior.DONORS,"Residual donor identity mismatch")
     rows=inputs["rows"]
     require(len({r["offer_id"] for r in rows})==len(rows) and instant(inputs["observed"])<=instant(issued) and all(instant(issued)<instant(r["kickoff"]) for r in rows),"Repeated or elapsed offer")
-    cases=score(rows,residual.read_donors(donor_file),inputs["season"],inputs["week"])
+    donors=list(residual.read_donors(donor_file))
+    if inputs["week"]>13:
+        rolling=inputs["rolling"]
+        require(instant(rolling["created"])<instant(inputs["observed"]),"Rolling donor input is late")
+        for record in rolling["additional_donors"]:
+            item=dict(record)
+            for key in ("raw","actual","snaps","prevalence"):
+                item[key]=F(*item[key]) if item[key] is not None else None
+            donors.append(residual.Donor(**item))
+    cases=score(rows,donors,inputs["season"],inputs["week"])
     return dict(schema="s83-sleeper-observed-sunday/1",registration_sha256=REG,inputs_sha256=digest(inputs),season=inputs["season"],week=inputs["week"],issued_at=issued,observed=inputs["observed"],cases=cases,lists=orders(cases),original_website=inputs["original"])
 
 
@@ -244,7 +268,9 @@ def main():
     q.add_argument("--season",type=int,required=True);q.add_argument("--week",type=int,required=True)
     q=sub.add_parser("freeze")
     for name in ("inputs","donors","output","public"):q.add_argument(name,type=Path)
-    q.add_argument("--at")
+    q.add_argument("--at",help="Offline replay clock from a prior witnessed issue")
+    q.add_argument("--replay-commitment",type=Path,default=REPORT/"future-issue.json")
+    q.add_argument("--replay-witness",type=Path,default=REPORT/"future-issue-readback.json")
     a=parser.parse_args()
     if a.cmd=="capture":capture(a.private_dir,a.slot)
     elif a.cmd=="prepare":
@@ -253,7 +279,15 @@ def main():
     else:
         require(not a.output.resolve().is_relative_to(ROOT),"Private issue path required")
         ins=load(a.inputs);issue=freeze(ins,a.donors,a.at or observation.now())
-        save(a.output,issue);save(a.public,public(ins,issue))
+        aggregate=public(ins,issue)
+        if a.at:
+            original=load(a.replay_commitment)
+            proof=load(a.replay_witness)
+            records=[r for r in proof["files"] if r["path"].endswith("/"+a.replay_commitment.name)]
+            require(len(records)==1 and records[0]["sha256"]==sha(a.replay_commitment) and original==aggregate and
+                    instant(original["issued_at"])<=instant(proof["readback_utc"])<instant(original["earliest_kickoff"]),
+                    "A caller-supplied clock is valid only for a byte-identical already witnessed issue")
+        save(a.output,issue);save(a.public,aggregate)
 
 
 if __name__=="__main__":

@@ -174,6 +174,8 @@ jobs:
         run: python -m lab.s81a_site
       - name: Publish source-qualified market comparisons and prospective evidence
         run: python -m lab.s82_site
+      - name: Publish prospective offer evidence and fixed longest-play and punt comparisons
+        run: python -m lab.s83_site
       - name: Check each dataset, Pages subpath, mobile widths and browser interactions
         run: |
           python -m pip install playwright==1.62.0

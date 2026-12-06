@@ -1,0 +1,189 @@
+{
+  "checked_at": "2026-12-06T04:16:58.790644+00:00",
+  "coordination": {
+    "C_bodies_scope": "Two C decision editions, corrected-grade and label-amendment evidence, and an older retention probe. These bodies cover a previous fixed-forecast label study and operational retention.",
+    "C_public_refs": {
+      "branch_count": 62,
+      "c_main": "b76e800146ba46dd5adec2d59cdfc578a1680539",
+      "changed_since_82": 0,
+      "latest_pr": 65,
+      "latest_pr_head": "70106b107503d975a7b809361a4eb93cf7fa1d95",
+      "latest_pr_updated_at": "2026-12-04T01:05:26Z"
+    },
+    "actual_C_bodies_opened": 5,
+    "attestation_received": false,
+    "prior_request": {
+      "at": "2026-12-05T11:31:23Z",
+      "body_sha256": "33f58f612f190c65ea94487ba41c9fab3b6cd7a96909d62644eebf26559d1964",
+      "id": 7437243279,
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/issues/1#issuecomment-7437243279"
+    },
+    "private_folder_scope": [
+      {
+        "direct_children": 11,
+        "holder": "Lab owner exchange",
+        "latest_modified": "2026-12-05T03:19:28.859Z",
+        "pagination_complete": true
+      },
+      {
+        "direct_children": 5,
+        "holder": "C owner-private evidence",
+        "latest_modified": "2026-12-03T21:51:48.034Z",
+        "pagination_complete": true
+      }
+    ],
+    "total_comments": 7
+  },
+  "fits": [
+    {
+      "authorized_calls": 1,
+      "evaluation": "Pending the C receipt. Compared saved controls and verified source identities without entering either solver.",
+      "new_fit_CPU_seconds": 0,
+      "new_fit_outputs_bytes": 0,
+      "new_solver_calls": 0,
+      "original_comparator_readback": {
+        "equal_game": {
+          "bias": -0.29237132352941186,
+          "mae": 20.139503676470586,
+          "raw_fallbacks": 0,
+          "rmse": 27.707509510456887,
+          "rows": 544
+        },
+        "full": {
+          "bias": -0.6259007352941176,
+          "mae": 20.48049632352941,
+          "raw_fallbacks": 0,
+          "rmse": 28.371356953878884,
+          "rows": 544
+        },
+        "half": {
+          "bias": -0.46722426470588235,
+          "mae": 20.151783088235295,
+          "raw_fallbacks": 0,
+          "rmse": 27.853582754156548,
+          "rows": 544
+        },
+        "median": {
+          "bias": -0.2628492647058823,
+          "mae": 19.96825367647059,
+          "raw_fallbacks": 0,
+          "rmse": 27.55287479996683,
+          "rows": 544
+        },
+        "none": {
+          "bias": -0.3092463235294117,
+          "mae": 19.906121323529412,
+          "raw_fallbacks": 0,
+          "rmse": 27.499925671690995,
+          "rows": 544
+        },
+        "tactical": {
+          "bias": -0.11582720588235294,
+          "mae": 19.9459375,
+          "raw_fallbacks": 0,
+          "rmse": 27.544199049650448,
+          "rows": 544
+        }
+      },
+      "original_resource_limits": {
+        "CPU_threads": 1,
+        "maximum_CPU_seconds": 60,
+        "maximum_RAM_MiB": 256,
+        "maximum_new_output_MiB": 32,
+        "network_during_fit": false,
+        "new_fits": 1,
+        "paid_services": 0,
+        "protected_accounts": 0
+      },
+      "owner_authorized_at": "2026-12-05T11:25:00+00:00",
+      "prior_charged_calls": 0,
+      "proposal_id": "receiving-yardage-residual-ridge-proposal-v1",
+      "proposal_revision": "34077f038d560d0d56b718e663065aa5203936ef",
+      "required_artifact": "C-owned private review and nonduplication receipt on this proposal hash, or an authenticated equivalent with permitted reuse, common mask, target, action rule and horizon.",
+      "reused_model": null,
+      "sha256": "7f9fdc27030a941216230d619a683204fde47cf811668ae6d22947a96627b9e5",
+      "status": "BLOCKED",
+      "train_diagnostic_exposed_replication": [
+        413,
+        168,
+        544
+      ]
+    },
+    {
+      "authorized_calls": 1,
+      "evaluation": "Pending the C receipt. Compared saved controls and verified source identities without entering either solver.",
+      "new_fit_CPU_seconds": 0,
+      "new_fit_outputs_bytes": 0,
+      "new_solver_calls": 0,
+      "original_comparator_readback": {
+        "earlier-category-prevalence": {
+          "auc": 0.49513798348544114,
+          "bias_over": 0.040806542454119646,
+          "binary_over_brier": 0.24639628039026132,
+          "cases": 823,
+          "log_loss": 0.6859307361965912,
+          "multiclass_sum_no_push_brier": 0.49279256078052264
+        },
+        "neutral-050": {
+          "auc": 0.5,
+          "bias_over": 0.07351154313487242,
+          "binary_over_brier": 0.25,
+          "cases": 823,
+          "log_loss": 0.6931471805599453,
+          "multiclass_sum_no_push_brier": 0.5
+        },
+        "s79-local-residual-half-v1": {
+          "auc": 0.5775327152445796,
+          "bias_over": 0.06099180231219443,
+          "binary_over_brier": 0.24462008476326305,
+          "cases": 823,
+          "log_loss": 0.6823911436302124,
+          "multiclass_sum_no_push_brier": 0.4892401695265261
+        },
+        "s79-local-residual-v1": {
+          "auc": 0.5775327152445796,
+          "bias_over": 0.04847206148951644,
+          "binary_over_brier": 0.24654418717888973,
+          "cases": 823,
+          "log_loss": 0.6879800132602677,
+          "multiclass_sum_no_push_brier": 0.49308837435777947
+        }
+      },
+      "original_resource_limits": {
+        "additional_disk_MiB": 32,
+        "cpu_seconds": 60,
+        "maximum_fits": 1,
+        "network_during_fit": false,
+        "paid_services": 0,
+        "ram_MiB": 256,
+        "threads": 1,
+        "wall_seconds": 120
+      },
+      "owner_authorized_at": "2026-12-05T11:25:00+00:00",
+      "prior_charged_calls": 0,
+      "proposal_id": "proposed-reception-provider-error-calibration-v1",
+      "proposal_revision": "b065e04a2529ef8a8b86f81271f1c2f235b65020",
+      "required_artifact": "C-owned private review and nonduplication receipt on this proposal hash, or an authenticated equivalent with permitted reuse, common mask, target, action rule and horizon.",
+      "reused_model": null,
+      "sha256": "1e369e1cd3bc3cd163cefcc7b6fd5fd382f08256bb109f13e6752e3b5b166659",
+      "status": "BLOCKED",
+      "train_diagnostic_exposed_replication": [
+        708,
+        271,
+        823
+      ]
+    }
+  ],
+  "owner_relay": "Please ask C through the existing private exchange to reply separately for each named, hash-bound proposal. For a compatible artifact, identify its immutable revision, permission, feature and output law, participation contract, decision horizon and matched case mask. Otherwise supply a C-authored clearance after reviewing its private inventory, or state the specific inventory it could not inspect. The existing owner authorization applies.",
+  "schema": "s83-independent-fit-gates/1",
+  "source_readiness": {
+    "data_hashes": {
+      "local_laws_gzip": "229282e73b2a7452bf310da055ae2a28d4d9b3975857975088674079b17ca42e",
+      "reception_grade_gzip": "368e6f630500bc4877e2f18bd380a58cc91f0aa742755884ddc596217588f20d",
+      "ridge_canonical_labels": "88005d8399a93a0bd66bd0f4b5e26c838ef8a0a212efed4146be7c895c6a73e0",
+      "ridge_canonical_predictors": "53b7fdae6a06115b3d63457cfe23a335c357e4b871caeaf3282c7b2f6e8fba43"
+    },
+    "preflight_output_sha256": "5370155b2f2a5a9ae04f6793d871c5ee4a837f3cf1b73b0c356eab78e55a3d72",
+    "readback": "Reopened both original protocols at their pinned Git revisions; reexecuted input hash, population and unchanged control reconstructions from all four original private input files. No model solver called."
+  }
+}

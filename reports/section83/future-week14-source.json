@@ -1,0 +1,10 @@
+{
+  "requested_season": 2026,
+  "requested_week": 14,
+  "observed_season": 2026,
+  "observed_week": 13,
+  "board_revision": "439e9157295b83347adbb26d9427aa8ad5bdd9b2",
+  "board_sha256": "ea606104e8a8477a5e61cd9e7f9f92e7c347f9aeb201e9f15e525157f07b41e6",
+  "observed_at": "2026-12-06T04:10:11.256029+00:00",
+  "qualified": false
+}

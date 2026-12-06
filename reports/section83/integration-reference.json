@@ -1,0 +1,90 @@
+{
+  "inputs": {
+    "forecasts": "cecbef8ec7517248b8e01be36da33316dea28e7c0afbfc7ab01160a05cde4419",
+    "grades": "9db9d8881829d99eb9eb07cdfa6838a18b98d1da5cfd37968192fafd490de033",
+    "history": "4c248a23bddc212dc1426561313572e64faa58d0c6ed3a67914639c7f58a86d8",
+    "punt": "a58e801e0252f1a0684a9331758669f5335772b6dbca4c0760f73b2b06fd210b"
+  },
+  "maximum": {
+    "by_role": {
+      "QB": 42,
+      "RB": 69,
+      "TE": 68,
+      "WR": 129
+    },
+    "primary_event_weighted_brier": {
+      "count-mixture-max": 0.2961551985282133,
+      "earlier-game-max": 0.30957304526748974,
+      "league-2025": 0.26067408059924946,
+      "neutral": 0.25,
+      "player-shrink8": 0.23465257488995203
+    },
+    "primary_graded_events": 72,
+    "supported": 251,
+    "supported_by_role": {
+      "QB": 40,
+      "RB": 60,
+      "TE": 53,
+      "WR": 98
+    },
+    "supported_terms_with_signed_negative_history": 145,
+    "supported_terms_with_zero_history": 120,
+    "terms": 308
+  },
+  "punts": {
+    "frozen_qualified_cases": 588,
+    "mean_absolute_errors": [
+      {
+        "cases": 388,
+        "mae": 1.4480148123232934,
+        "method": "league_history",
+        "season": 2025
+      },
+      {
+        "cases": 388,
+        "mae": 1.3788556374896581,
+        "method": "offense_defense_mixture",
+        "season": 2025
+      },
+      {
+        "cases": 388,
+        "mae": 1.4285082579613868,
+        "method": "offense_league_mixture",
+        "season": 2025
+      },
+      {
+        "cases": 388,
+        "mae": 1.4441882287243113,
+        "method": "team_history",
+        "season": 2025
+      },
+      {
+        "cases": 200,
+        "mae": 1.3734414977377505,
+        "method": "league_history",
+        "season": 2026
+      },
+      {
+        "cases": 200,
+        "mae": 1.3284733946608946,
+        "method": "offense_defense_mixture",
+        "season": 2026
+      },
+      {
+        "cases": 200,
+        "mae": 1.3648633012605111,
+        "method": "offense_league_mixture",
+        "season": 2026
+      },
+      {
+        "cases": 200,
+        "mae": 1.410675505050505,
+        "method": "team_history",
+        "season": 2026
+      }
+    ],
+    "source_team_games": 902
+  },
+  "schema": "s83-independent-fixed-method-reference/1",
+  "scope": "Exact-line grades, the two original conditional laws at all supported October terms, event-weighted main Brier, and independent SQL reconstruction of both-season team-punt controls. Upstream source authentication, future grades and recipient replay have separate scopes."
+}

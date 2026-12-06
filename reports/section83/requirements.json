@@ -1,0 +1,97 @@
+{
+  "schema": "section83-append-only-requirements/1",
+  "prior_requirements": 364,
+  "total_requirements": 371,
+  "owner_prior_complete_sha256": "65730be0743561ef51d089f2890315c90ed2530148b56e429098857107abc5af",
+  "prior_verified_revision": "7f5a93a27f72ae5728b0798953e9f5977aa0390e",
+  "section83": [
+    {
+      "id": "83.1",
+      "status": "PASS",
+      "requirement": "Preserve the latest qualified baseline and bind real scheduled operation",
+      "evidence": [
+        "reports/section83/operations.json",
+        "reports/section83/README.md"
+      ],
+      "limitation": "The accepted scheduled writer and matching independent verifier are pinned to their own revisions. The separate earlier HTTP 502 remains in its original record."
+    },
+    {
+      "id": "83.2",
+      "status": "PARTIAL",
+      "requirement": "Freeze and grade authentic future offers at their registered origins",
+      "evidence": [
+        "reports/section83/future-registration.json",
+        "reports/section83/forward-site.json",
+        "reports/section83/grades.json",
+        "reports/section83/README.md"
+      ],
+      "limitation": "Source and availability are study-specific. Missing PrizePicks side, action, period or quote-clock evidence cannot fill the original studies. Future game finals and the minimum number of witnessed weeks have their own clocks."
+    },
+    {
+      "id": "83.3",
+      "status": "BLOCKED",
+      "requirement": "Resolve both authorized single fits or authenticate compatible saved artifacts",
+      "evidence": [
+        "reports/section83/operations.json",
+        "reports/section83/README.md"
+      ],
+      "limitation": "Each proposal retains independent owner authorization. A C-owned proposal-specific private equivalence or nonduplication receipt is outstanding for each. No fit was charged."
+    },
+    {
+      "id": "83.4",
+      "status": "PASS",
+      "requirement": "Test existing maximum distributions at the original October Over lines",
+      "evidence": [
+        "reports/section83/max-registration-readback.json",
+        "reports/section83/max-results.json",
+        "reports/section83/integration-reference.json"
+      ],
+      "limitation": "The experiment executed. Its primary probability comparison on exposed weeks failed the shadow-advancement gate."
+    },
+    {
+      "id": "83.5",
+      "status": "PASS",
+      "requirement": "Compare opponent punt information with fixed league shrinkage and examine ranked matchups",
+      "evidence": [
+        "reports/section83/punt-registration-readback.json",
+        "reports/section83/punt-results.json",
+        "reports/section83/integration-reference.json"
+      ],
+      "limitation": "Both-season zero-fit diagnostic executed. The rank interaction and two-season improvement failed their prespecified gates. Named-punter and team-punt venue selections require authentic terms."
+    },
+    {
+      "id": "83.6",
+      "status": "PASS",
+      "requirement": "Limit acquisition and experiments to the specified NFL questions",
+      "evidence": [
+        "reports/section83/README.md",
+        "reports/section83/operations.json",
+        "reports/section83/future-registration.json"
+      ],
+      "limitation": "Earlier inventories and registrations retained. No added fit, paid access or non-NFL implementation."
+    },
+    {
+      "id": "83.7",
+      "status": "PASS",
+      "requirement": "Publish aggregates and deliver independently reproducible owner-private evidence",
+      "evidence": [
+        "reports/section83/README.md",
+        "reports/section83/verification.json",
+        "reports/section83/operational-readback.json"
+      ],
+      "limitation": "Publisher-original reauthentication and recipient replay have separate evidence requirements. Prospective superiority requires future outcomes."
+    }
+  ],
+  "dated_overlays": [
+    {
+      "prior_id": "82.11",
+      "as_of": "2026-12-06",
+      "scope": "Scheduled writer repair exercised by genuine schedule and independently verified",
+      "status": "PASS",
+      "writer": 47603286654,
+      "verifier": 47603687796,
+      "evidence": "reports/section83/operations.json",
+      "preserved_historical_disposition": "PARTIAL"
+    }
+  ]
+}

@@ -311,7 +311,7 @@ def authenticate_documents(public_path, witness_path):
             raise ValueError("Canonical weekly issue or witness mismatch")
 
 
-def run(private_path, public_path, witness_path, out, cache=None):
+def run(private_path, public_path, witness_path, out, cache=None, *, observation=None):
     private(out)
     authenticate_documents(public_path, witness_path)
     packet, pub, witness = verified_issue(private_path, public_path, witness_path)
@@ -321,11 +321,14 @@ def run(private_path, public_path, witness_path, out, cache=None):
             raise ValueError(
                 "The current canonical final-source intake is qualified only for 2026"
             )
-        ptr, body, source, remote = intake.resolve(intake.fetch)
+        if observation is None:
+            ptr, body, source, remote = intake.resolve(intake.fetch)
+            at = now()
+        else:
+            (ptr, body, source, remote), at = intake.reopen_observation(observation)
         rs_refresh.verify_progress(
             intake.previous_source(out), source["assets"], source["events"]
         )
-        at = now()
         if instant(at) < instant(witness["observed_at"]):
             raise ValueError("Grading preceded independent pregame persistence")
         units, finals, withheld, traces = official_labels(

@@ -1,0 +1,19 @@
+# Section 83 prospective grades
+
+Seven owner-local grading runs reopened all seven original issues. The authenticated final-source revision changed. It added **zero outcomes** to these issues. Their original forecast bytes, case identities and membership commitments passed their checks.
+
+| Frozen issue | Population | Result at the new source |
+|---|---:|---|
+| Section 77 and four Section 78 origins | 486 unique offers, 151 athletes, 13 games across all five | 486 unresolved. Five new grade editions, zero newly qualified cases. |
+| Section 82 publisher thresholds | 3 statistical targets, 10 model forecasts | 3 awaiting a final. |
+| Section 82 editorial thresholds | 23 terms, 20 supported | 20 awaiting a final, 3 unsupported. |
+| Earlier signed sequences | 419 cases | 23 already known. All 419 per-case states match Section 82. |
+| Earlier period study | 1,274 cases | 72 already known, including 5 verified zeros. The candidate-grade hash, full summary and empty revision-change register agree throughout the two intervening source editions. |
+
+The first five origins share one ordered offer population. All their games were still ahead of the December 6 04:10:35 UTC observation, with the first kickoff at 18:00 UTC. The eight-asset official source contained 180 regular-season finals. Its only Week 13 final, Kansas City at Los Angeles, accounted for all the previously known sequence and period results. Each Section 82 statistical issue has its own participation contract and original pregame witness. Neither issue generated venue settlements.
+
+The separate Website-native grading source still lacked its 2026 Week 13 file at December 6 04:16:04 UTC. The final-source check reopens the complete upstream directory tree at revision `439e9157295b83347adbb26d9427aa8ad5bdd9b2`. No absent-file edition was duplicated. All three original numerical issues retain their 1,499, 1,498 and 1,498 cases. Regrading the original selection packet matched the prior outcome digest and every ordered Top 12 disposition. Both original first-six lists retained six unresolved slots. The 851 supported statistical thresholds and 144 abstentions retain their original identities. Owner-side support-aware grading reverified all 1,498 case commitments and found zero finals across the 14 prospective games. The expanded graders returned zero graded statistical keys for the 7,839 supported Audit 4 terms, 39 Audit 5 QB half-count issues and 132 supported Audit 5 longest-reception issues.
+
+The December 6 04:10:11 UTC Week 14 query returned Week 13. The Section 79 and 80 registered paths at the observed Lab revision contained zero witnessed confirmation weeks, contributing games or requested slots. Section 79 still requires eight weeks and 40 games, plus 200 paired decisions for Brier or 48 requested slots and 90% coverage for its Under ranking. Section 80 retains the simultaneous four-comparison look after each has eight witnessed weeks, 40 contributing games, 48 requested slots per arm and side, and 90% final-qualified coverage. The next qualifying source is a correctly dated, actionable board with its required side evidence, matched forecasts, and an independent pregame issue witness. No unavailable preflight created requested slots.
+
+The hosted runner recorded “Private grading input not provisioned” at 03:27:51 UTC. The owner-local grading route was available. The portable replay computes both new Section 82 editions from the prior chains and original private issue derivatives, verifies the five earlier chains, ordered identity/membership projections and unresolved labels, checks the intervening public sequence/period editions, and reconstructs Website file absence from the Git trees. Expanded native grader returns and native issue counts are retained producer observations. Independent upstream authentication, recipient execution and future predictive validation retain their own status. [Machine-readable grades and bindings](grades.json)

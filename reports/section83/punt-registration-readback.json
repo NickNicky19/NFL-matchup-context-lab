@@ -1,0 +1,16 @@
+{
+  "commit": "c136f487888b03343f680256a87814179455bb3c",
+  "readback_utc": "2026-12-06T04:11:38.198373+00:00",
+  "readback_america_chicago": "2026-12-05T22:11:38.198373-06:00",
+  "evidence": "GitHub Contents and raw bytes reopened independently by Codex. Scientific recipient acceptance is separate.",
+  "files": [
+    {
+      "path": "reports/section83/punt-registration.json",
+      "raw_url": "https://raw.githubusercontent.com/NickNicky19/NFL-matchup-context-lab/c136f487888b03343f680256a87814179455bb3c/reports/section83/punt-registration.json",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/c136f487888b03343f680256a87814179455bb3c/reports/section83/punt-registration.json",
+      "sha256": "3736d733e8292757ac393e811b81c2727cdae57771a9bc330d2d23890000abb1",
+      "git_blob": "0850627ecd72858c57432c952f67fa370e133eae",
+      "bytes": 6615
+    }
+  ]
+}

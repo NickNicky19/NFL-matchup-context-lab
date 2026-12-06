@@ -1,5 +1,12 @@
 // Public aggregates only. Exact quotes and case-level capsules are owner evidence.
 export const additionalColumns = {
+  future_board: ['study','venue','status','season','week','issued_at','method','challenger','side','eligible','requested','filled','graded','wins','losses','unknown','games','evidence'],
+  maximum_probability: ['category','mask','method','eligible','matched','events','games','weeks','athletes','binary_brier','log_loss','binary_auc'],
+  maximum_ranking: ['category','book','mask','stage','method','side','requested','filled','wins','losses','push','dnp','unknown','unfilled','wins_per_slot','all_six'],
+  maximum_effects: ['category','mask','endpoint','method','challenger','reference','matched','delta','game_low','game_high','week_low','week_high'],
+  punt_errors: ['season','method','known','games','weeks','mae','rmse','bias'],
+  punt_effects: ['season','metric','method','reference','cases','games','weeks','estimate','game_low','game_high','week_low','week_high'],
+  punt_matchups: ['season','offensive_group','defensive_group','cases','games','weeks','mean_actual','offense_defense_mixture','residual','game_low','game_high','week_low','week_high'],
   archive_coverage: ['archive','season','week','venue','category','period','stage','raw_rows','observations','distinct_terms','athletes','games','supported_sides'],
   archive_contracts: ['category','role','period','contract','market_evidence','next_evidence'],
   archive_scores: ['archive','venue','frame','category','role','method','mask','stage','eligible','issued','graded','known','unknown','binary_brier','log_loss','binary_auc','mae','rmse','bias','games','athletes','history_weeks'],
@@ -30,12 +37,16 @@ export const additionalColumns = {
   additional_team_errors: ['season','target','method','n','games','weeks','mae','rmse','bias','supported_analog','mean_donors','difference','week_low','week_high'],
   additional_player_results: ['stage','target','category','mask','policy','method','side','eligible','matched','qualified','games','brier','mae','wins','losses','dnp','push','unknown','unfilled','filled','requested','correct_per_slot','difference'],
 };
-export const additionalFilters = ['archive','sport','mask','season','week','target','category','position','product','team','role','source_scope',
+export const additionalFilters = ['study','book','endpoint','offensive_group','defensive_group','metric','archive','sport','mask','season','week','target','category','position','product','team','role','source_scope',
   'venue','period','frame','variant','comparison','stage','method','model','reference','side','rule_id','component','status'];
 
 export function addendumLinks(name, active, route, link) {
   if (name !== 'offers' && active.pack !== 'section81a') return '';
   const shortcuts = [
+    ['Current offers and grades','offers','future_board'],
+    ['Longest-play probabilities','offers','maximum_probability'],
+    ['First-six longest plays','offers','maximum_ranking'],
+    ['Team punt matchups','offers','punt_matchups'],
     ['Archive coverage','offers','archive_coverage'],
     ['NFL market contracts','offers','archive_contracts'],
     ['More and Less results','offers','archive_selections'],

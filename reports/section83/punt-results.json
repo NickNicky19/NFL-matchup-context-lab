@@ -1,0 +1,267 @@
+{
+  "frames": {
+    "2025": {
+      "edition_revision": "ca09c35cad7ac747b05bae644dc017f720f1275dc61e3e8284e8ce57a62ff1dd",
+      "epa_known": 32813,
+      "named_punter_frame": {
+        "known_credits": 1924,
+        "other_role_credits": 1,
+        "role_OTHER_CREDITED": 1,
+        "role_P": 544,
+        "rows": 545,
+        "state_known": 545
+      },
+      "prior_only_team_games": 156,
+      "rank_ineligible": 0,
+      "represented_drive_endings": {
+        "End of half": 210,
+        "Field goal": 929,
+        "Missed field goal": 154,
+        "Opp touchdown": 65,
+        "Punt": 1915,
+        "Safety": 11,
+        "Touchdown": 1323,
+        "Turnover": 550,
+        "Turnover on downs": 361
+      },
+      "retained_at": "2026-12-03T23:24:08.446570+00:00",
+      "tactical_plays": 32813,
+      "target_scheduled": 388,
+      "target_weeks": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "team_credit_verification": {
+        "blocked_separate_stat_credits": 9,
+        "fully_punter_identity_matched_team_games": 544,
+        "official_punts": 1924,
+        "official_punts_with_matching_pbp_punter": 1924,
+        "official_punts_with_pbp_block_flag": 0,
+        "team_games": 544
+      },
+      "unknown_drive_endings": 0,
+      "whole_games": 272,
+      "whole_team_games": 544
+    },
+    "2026": {
+      "edition_revision": "cebca12003449a5f042535078c3f6145f8b16e0687610e9ecb8a0b8614ccd87a",
+      "epa_known": 21900,
+      "named_punter_frame": {
+        "known_credits": 1364,
+        "other_role_credits": 1,
+        "role_OTHER_CREDITED": 1,
+        "role_P": 358,
+        "rows": 359,
+        "state_known": 359
+      },
+      "prior_only_team_games": 158,
+      "rank_ineligible": 0,
+      "represented_drive_endings": {
+        "End of half": 156,
+        "Field goal": 633,
+        "Missed field goal": 115,
+        "Opp touchdown": 25,
+        "Punt": 1363,
+        "Safety": 7,
+        "Touchdown": 883,
+        "Turnover": 406,
+        "Turnover on downs": 214
+      },
+      "retained_at": "2026-12-03T23:24:08.446570+00:00",
+      "tactical_plays": 21900,
+      "target_scheduled": 200,
+      "target_weeks": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "team_credit_verification": {
+        "blocked_separate_stat_credits": 3,
+        "fully_punter_identity_matched_team_games": 358,
+        "official_punts": 1364,
+        "official_punts_with_matching_pbp_punter": 1364,
+        "official_punts_with_pbp_block_flag": 0,
+        "team_games": 358
+      },
+      "unknown_drive_endings": 0,
+      "whole_games": 179,
+      "whole_team_games": 358
+    }
+  },
+  "heldout_table_reproduction": {
+    "fields": [
+      "epa",
+      "epa_rank",
+      "plays",
+      "epa_known",
+      "drives",
+      "games"
+    ],
+    "file_sha256": "5a37315d8fcd46f94f3f74d606240512106c072247b0732a5929d099ff6d7d8f",
+    "scope": "Strictly after W12 readback of the existing 2026 tactical definition; unused in W6\u201312 forecasting.",
+    "teams_sides": 64
+  },
+  "input_sha256": "a58e801e0252f1a0684a9331758669f5335772b6dbca4c0760f73b2b06fd210b",
+  "original_memberships_and_three_forecasts_matched": 588,
+  "private_cases_sha256": "e8253e636673ba8df92b10ad958066d64c5cd89a6d1da5995a65a47f6b56144f",
+  "rank_weeks": [
+    {
+      "defensive_ranks": 32,
+      "offensive_ranks": 32,
+      "season": 2025,
+      "status": "qualified",
+      "week": 6
+    },
+    {
+      "defensive_ranks": 32,
+      "offensive_ranks": 32,
+      "season": 2025,
+      "status": "qualified",
+      "week": 7
+    },
+    {
+      "defensive_ranks": 32,
+      "offensive_ranks": 32,
+      "season": 2025,
+      "status": "qualified",
+      "week": 8
+    },
+    {
+      "defensive_ranks": 32,
+      "offensive_ranks": 32,
+      "season": 2025,
+      "status": "qualified",
+      "week": 9
+    },
+    {
+      "defensive_ranks": 32,
+      "offensive_ranks": 32,
+      "season": 2025,
+      "status": "qualified",
+      "week": 10
+    },
+    {
+      "defensive_ranks": 32,
+      "offensive_ranks": 32,
+      "season": 2025,
+      "status": "qualified",
+      "week": 11
+    },
+    {
+      "defensive_ranks": 32,
+      "offensive_ranks": 32,
+      "season": 2025,
+      "status": "qualified",
+      "week": 12
+    },
+    {
+      "defensive_ranks": 32,
+      "offensive_ranks": 32,
+      "season": 2025,
+      "status": "qualified",
+      "week": 13
+    },
+    {
+      "defensive_ranks": 32,
+      "offensive_ranks": 32,
+      "season": 2025,
+      "status": "qualified",
+      "week": 14
+    },
+    {
+      "defensive_ranks": 32,
+      "offensive_ranks": 32,
+      "season": 2025,
+      "status": "qualified",
+      "week": 15
+    },
+    {
+      "defensive_ranks": 32,
+      "offensive_ranks": 32,
+      "season": 2025,
+      "status": "qualified",
+      "week": 16
+    },
+    {
+      "defensive_ranks": 32,
+      "offensive_ranks": 32,
+      "season": 2025,
+      "status": "qualified",
+      "week": 17
+    },
+    {
+      "defensive_ranks": 32,
+      "offensive_ranks": 32,
+      "season": 2025,
+      "status": "qualified",
+      "week": 18
+    },
+    {
+      "defensive_ranks": 32,
+      "offensive_ranks": 32,
+      "season": 2026,
+      "status": "qualified",
+      "week": 6
+    },
+    {
+      "defensive_ranks": 32,
+      "offensive_ranks": 32,
+      "season": 2026,
+      "status": "qualified",
+      "week": 7
+    },
+    {
+      "defensive_ranks": 32,
+      "offensive_ranks": 32,
+      "season": 2026,
+      "status": "qualified",
+      "week": 8
+    },
+    {
+      "defensive_ranks": 32,
+      "offensive_ranks": 32,
+      "season": 2026,
+      "status": "qualified",
+      "week": 9
+    },
+    {
+      "defensive_ranks": 32,
+      "offensive_ranks": 32,
+      "season": 2026,
+      "status": "qualified",
+      "week": 10
+    },
+    {
+      "defensive_ranks": 32,
+      "offensive_ranks": 32,
+      "season": 2026,
+      "status": "qualified",
+      "week": 11
+    },
+    {
+      "defensive_ranks": 32,
+      "offensive_ranks": 32,
+      "season": 2026,
+      "status": "qualified",
+      "week": 12
+    }
+  ],
+  "registration_sha256": "3736d733e8292757ac393e811b81c2727cdae57771a9bc330d2d23890000abb1",
+  "scope": "Retrospective, source-vintage limited statistical counts. No original punt offer or venue settlement. Drive rates pool repeated earlier game histories for the changing weekly matchup mix.",
+  "site_sha256": "61fdc7ac967ab56c5f3a2b547c6e39ea1fa93f1a644318631e144c1d34ef46d9"
+}

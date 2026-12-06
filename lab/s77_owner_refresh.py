@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import re
 import sys
+import subprocess
 from tempfile import NamedTemporaryFile, TemporaryDirectory
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -86,6 +87,39 @@ def resolve(receive):
     return pointer,body,validate_source(pointer,body),dict(main_commit=commit,requests=[head_receipt,pointer_receipt,source_receipt])
 
 
+def retained_head(directory):
+    """Bind the retained ref response bytes to the recorded HTTP observation and commit."""
+    directory = Path(directory)
+    remote = json.loads((directory / "readback.json").read_bytes())
+    receipt = remote["requests"][0]
+    head = (directory / "head-response.json").read_bytes()
+    ref = json.loads(head)
+    commit = immutable_revision(remote["main_commit"])
+    if (len(head) != receipt["response_bytes"] or grade.hashed(head) != receipt["response_sha256"]
+            or receipt["url"] != API + "/git/ref/heads/main" or receipt["http_status"] != 200
+            or ref["ref"] != "refs/heads/main" or ref["object"]["type"] != "commit"
+            or ref["object"]["sha"] != commit or ref["object"]["url"] != API + "/git/commits/" + commit):
+        raise ValueError("Retained original GitHub ref observation differs from its recorded commit")
+    return commit
+
+
+def reopen_observation(directory):
+    """Reopen a retained GitHub observation and verify the exact files against its Git commit."""
+    from .s82_shadow_grade import intake
+
+    directory = Path(directory)
+    source, observed = intake(directory)
+    remote = json.loads((directory / "readback.json").read_bytes())
+    commit = retained_head(directory)
+    for leaf, remote_path in (("pointer.json", "current.json"),
+                              ("source.json", source["revision"] + "/source.json")):
+        raw = subprocess.check_output(["git", "-C", str(grade.ROOT), "show", f"{commit}:{BASE}/{remote_path}"])
+        if raw != (directory / leaf).read_bytes():
+            raise ValueError("Retained outcome observation differs from its canonical Git commit")
+    return (json.loads((directory / "pointer.json").read_bytes()), (directory / "source.json").read_bytes(),
+            source, remote), observed
+
+
 def qualified_assets(refs,cache,receive):
     """Try the immutable upstream release-asset ID, then the registered filename, verifying actual bytes at both."""
     out={};witnesses=[]
@@ -128,7 +162,7 @@ def previous_source(out):
     return validate_source(link,(out/"intakes"/key/"source.json").read_bytes())
 
 
-def local_run(capsule_path,out,*,cache=None,receive=fetch,clock=utc):
+def local_run(capsule_path,out,*,cache=None,receive=fetch,clock=utc,observation=None):
     capsule_path=Path(capsule_path);out=Path(out);cache=Path(cache) if cache else out/"assets"
     if any(p.resolve().is_relative_to(grade.ROOT) for p in (capsule_path,out,cache)):
         raise ValueError("Keep private grading inputs, cache and output directory outside the public checkout")
@@ -136,7 +170,10 @@ def local_run(capsule_path,out,*,cache=None,receive=fetch,clock=utc):
     grade.pinned(grade.ROOT/grade.REPORT/"forward-grading-contract.json",CONTRACT_SHA)
     value=capsule_path.read_text();cases,packet=grade.unpack(value)
     with grade.locked_folder(out):
-        pointer,body,source,remote=resolve(receive);obs=clock()
+        if observation is None:
+            pointer,body,source,remote=resolve(receive);obs=clock()
+        else:
+            (pointer,body,source,remote),obs=reopen_observation(observation)
         issue=grade.binding();witness=grade.pinned(grade.ROOT/grade.REPORT/"forward-witness.json",grade.WITNESS_SHA)
         if grade.instant(obs)<grade.instant(witness["observed_utc"]):
             raise ValueError("Owner collection precedes the source issue's actual durable witness")
