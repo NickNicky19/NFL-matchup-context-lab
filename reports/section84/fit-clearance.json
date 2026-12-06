@@ -1,0 +1,34 @@
+{
+  "schema": "section84-C-private-receipt-authentication/1",
+  "observed_utc": "2026-12-06T12:33:58.675548+00:00",
+  "prior_authority_sha256": "7807ff2f5371e1237ec7560ed06cc4a6b280bc82c549815dcfcd283e2ab9a98b",
+  "bound_authority_sha256": "68d1bc163fe91723d9598fab48c84349b215f8f1f9ca1228daefd9b97f71cf21",
+  "public_return_id": 7451373359,
+  "public_posted": "2026-12-06T04:17:11Z",
+  "prior_section83_check": "2026-12-06T04:16:58.790644+00:00",
+  "scope": "Actual owner-private JSON bytes reopened through authenticated Drive, hashes and protocol IDs cross-checked against public C return and owner supplied identities.",
+  "fits": [
+    {
+      "proposal_id": "receiving-yardage-residual-ridge-proposal-v1",
+      "proposal_revision": "34077f038d560d0d56b718e663065aa5203936ef",
+      "proposal_sha256": "7f9fdc27030a941216230d619a683204fde47cf811668ae6d22947a96627b9e5",
+      "receipt_sha256": "0f87c4d35016b9e47ee1b6d3301a45bef49d3edd7fa57ca9287592ac527c3013",
+      "receipt_bytes": 9846,
+      "decision": "cleared_one_fit",
+      "authenticated_utc": "2026-12-06T12:33:58.675548+00:00",
+      "prior_consumed": 0,
+      "C_reviewed_utc": "2026-12-06T04:16:09.047392+00:00"
+    },
+    {
+      "proposal_id": "proposed-reception-provider-error-calibration-v1",
+      "proposal_revision": "b065e04a2529ef8a8b86f81271f1c2f235b65020",
+      "proposal_sha256": "1e369e1cd3bc3cd163cefcc7b6fd5fd382f08256bb109f13e6752e3b5b166659",
+      "receipt_sha256": "67c561718a45247506b3587eee1936796695d03f67877e51ae8914d40ba47dea",
+      "receipt_bytes": 10624,
+      "decision": "cleared_one_fit",
+      "authenticated_utc": "2026-12-06T12:33:58.675548+00:00",
+      "prior_consumed": 0,
+      "C_reviewed_utc": "2026-12-06T04:16:09.047392+00:00"
+    }
+  ]
+}

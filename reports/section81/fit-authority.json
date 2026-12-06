@@ -70,10 +70,18 @@
       "proposal_revision": "34077f038d560d0d56b718e663065aa5203936ef",
       "proposal_sha256": "7f9fdc27030a941216230d619a683204fde47cf811668ae6d22947a96627b9e5",
       "fit_budget": 1,
-      "charged_fits": 0,
+      "charged_fits": 1,
       "equivalent_saved_artifact": null,
-      "c_clearance": null,
-      "remaining_gate": "C-owned private nonduplication attestation or qualified equivalent at the registered horizon",
+      "c_clearance": {
+        "decision": "cleared_one_fit",
+        "proposal_sha256": "7f9fdc27030a941216230d619a683204fde47cf811668ae6d22947a96627b9e5",
+        "receipt_sha256": "0f87c4d35016b9e47ee1b6d3301a45bef49d3edd7fa57ca9287592ac527c3013",
+        "receipt_bytes": 9846,
+        "reviewed_at_utc": "2026-12-06T04:16:09.047392+00:00",
+        "authenticated_utc": "2026-12-06T12:33:58.675548+00:00",
+        "public_return": "https://github.com/NickNicky19/NFL-matchup-context-lab/issues/1#issuecomment-7451373359"
+      },
+      "remaining_gate": null,
       "resources": {
         "new_fits": 1,
         "CPU_threads": 1,
@@ -83,17 +91,27 @@
         "network_during_fit": false,
         "paid_services": 0,
         "protected_accounts": 0
-      }
+      },
+      "fit_receipt_sha256": "6f10215d134539c11d0a680f3804f1f980cba6ec37c759c881c37d3c9fe17461",
+      "consumption_sha256": "8a664c84da0a3bd44652c09a2b688101186ce07c97b1e25984e6b3dc11be74e6"
     },
     "proposed-reception-provider-error-calibration-v1": {
       "owner_authorized": true,
       "proposal_revision": "b065e04a2529ef8a8b86f81271f1c2f235b65020",
       "proposal_sha256": "1e369e1cd3bc3cd163cefcc7b6fd5fd382f08256bb109f13e6752e3b5b166659",
       "fit_budget": 1,
-      "charged_fits": 0,
+      "charged_fits": 1,
       "equivalent_saved_artifact": null,
-      "c_clearance": null,
-      "remaining_gate": "C-owned private nonduplication attestation or qualified equivalent at the registered horizon",
+      "c_clearance": {
+        "decision": "cleared_one_fit",
+        "proposal_sha256": "1e369e1cd3bc3cd163cefcc7b6fd5fd382f08256bb109f13e6752e3b5b166659",
+        "receipt_sha256": "67c561718a45247506b3587eee1936796695d03f67877e51ae8914d40ba47dea",
+        "receipt_bytes": 10624,
+        "reviewed_at_utc": "2026-12-06T04:16:09.047392+00:00",
+        "authenticated_utc": "2026-12-06T12:33:58.675548+00:00",
+        "public_return": "https://github.com/NickNicky19/NFL-matchup-context-lab/issues/1#issuecomment-7451373359"
+      },
+      "remaining_gate": null,
       "resources": {
         "additional_disk_MiB": 32,
         "cpu_seconds": 60,
@@ -103,7 +121,9 @@
         "ram_MiB": 256,
         "threads": 1,
         "wall_seconds": 120
-      }
+      },
+      "fit_receipt_sha256": "00dbad6e03987766731d143c9c8828410b0cf4c08b753f416f1df662dcd4ee3a",
+      "consumption_sha256": "bb6b93b612bc11441388fda7a3a79e28a27d30be1341a220e3ee52b21329a684"
     }
   },
   "parameter_interpretation": {

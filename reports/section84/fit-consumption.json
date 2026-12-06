@@ -1,0 +1,43 @@
+{
+  "schema": "section84-persistent-fit-consumption/1",
+  "fits": [
+    {
+      "c_receipt_sha256": "0f87c4d35016b9e47ee1b6d3301a45bef49d3edd7fa57ca9287592ac527c3013",
+      "charged_fits": 1,
+      "completed_utc": "2026-12-06T12:34:11.542586+00:00",
+      "cpu_seconds": 0.06294496499999999,
+      "files": {
+        "predictions.ndjson.gz": "4d804d91f6314bc5f466759866588bc6edc6db24f04f87fe2684964341caf102",
+        "solution.json": "70286a1d53605ef425221fa7a73b3f1eb2e4c073256d0cb1ae6e1e99f419d3c1"
+      },
+      "model_id": "receiving-yardage-residual-ridge-proposal-v1",
+      "network_used": false,
+      "process_peak_rss_KiB": 53172,
+      "proposal_sha256": "7f9fdc27030a941216230d619a683204fde47cf811668ae6d22947a96627b9e5",
+      "started_utc": "2026-12-06T12:34:11.479694+00:00",
+      "threads": 1,
+      "wall_seconds": 0.06295044199941913,
+      "consumption_sha256": "8a664c84da0a3bd44652c09a2b688101186ce07c97b1e25984e6b3dc11be74e6",
+      "fit_receipt_sha256": "6f10215d134539c11d0a680f3804f1f980cba6ec37c759c881c37d3c9fe17461"
+    },
+    {
+      "c_receipt_sha256": "67c561718a45247506b3587eee1936796695d03f67877e51ae8914d40ba47dea",
+      "charged_fits": 1,
+      "completed_utc": "2026-12-06T12:34:12.117797+00:00",
+      "cpu_seconds": 0.10297112999999997,
+      "files": {
+        "predictions.ndjson.gz": "140d89e51e64edaf80d149cf83e19c276fc6cf31366e52869100d1a09303b61b",
+        "solution.json": "d8859a8af3c34e32dfd86d4d1e25b125655b2a961abbef4a21ea383b88c6a7a8"
+      },
+      "model_id": "proposed-reception-provider-error-calibration-v1",
+      "network_used": false,
+      "process_peak_rss_KiB": 88560,
+      "proposal_sha256": "1e369e1cd3bc3cd163cefcc7b6fd5fd382f08256bb109f13e6752e3b5b166659",
+      "started_utc": "2026-12-06T12:34:12.014702+00:00",
+      "threads": 1,
+      "wall_seconds": 0.10369280799932312,
+      "consumption_sha256": "bb6b93b612bc11441388fda7a3a79e28a27d30be1341a220e3ee52b21329a684",
+      "fit_receipt_sha256": "00dbad6e03987766731d143c9c8828410b0cf4c08b753f416f1df662dcd4ee3a"
+    }
+  ]
+}
