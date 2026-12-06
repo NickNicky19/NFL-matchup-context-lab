@@ -1,0 +1,70 @@
+{
+  "schema": "section84-producer-verification/1",
+  "implementation": "5d97c99fa568d9af3274811df3183b6216bd7d2b",
+  "pages": "75d85e51c0a827aff8d11d5b5b23b122e7a03e0e",
+  "checked_utc": "2026-12-06T12:54:22.652080+00:00",
+  "implementation_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/commit/5d97c99fa568d9af3274811df3183b6216bd7d2b",
+  "pages_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/commit/75d85e51c0a827aff8d11d5b5b23b122e7a03e0e",
+  "deployment_receipt_sha256": "1b93cba68306ebc1730f72530fe04b574327d1eced3b616cafbf2f5fd65b0071",
+  "matrix_sha256": "d70671282104d4ca5a4ef17fe9c24113f5ccf8d3deaeebb0edbc966d943a8ff2",
+  "aggregate_sha256": {
+    "README.md": "e50789f2b52e7aba68892ea3c7fa3e636185fb46374c0982335b5144c901a1cb",
+    "fit-authority.json": "01c371545ce14d20e530e51d0ccd4f5ad6e3f33a005969362563ae5e4f3ad79c",
+    "fit-clearance.json": "300dc0b7215d4e53f2a708854b2c9eb1416dc5a636165f841b2d9ae41fd8c73e",
+    "fit-consumption.json": "eadea309f860343623ac5e452354cb86e4d4f968ed8f7d297698012380599af8",
+    "fit-results.json": "f60cf8d834481c105ab85b4ef5fd4280a268e48823429a08908ceab1aae8278e",
+    "fit-results.md": "d2a91c7aaed9d1c31664bd20ecd6129c11f86dc91b0acc6403a3582882bb5faf",
+    "fit-site.json": "7b11b5a81ff707679bd57ab0d30379e326a2ed9558c26006b07cea2998a28b21",
+    "fit-verification.json": "41b61dad38bba228faf980a979415e014b96226f62bbcb4ec58d1bc8eca2169b",
+    "fit-verification.md": "e5aa74ec963d5cc2808a0a03e30b9388753134ca68d440f029cb1f06af0b771b",
+    "forward-registration.json": "7a782a51ba11f22ac803cf02ccb8079d117d0749ee22b3e2920229a86cc110b2",
+    "grade-site.json": "ee635b0da404f91c161eb19dcd92bab0ce781a2d55a2570c64c2f60e7de753f1",
+    "grades.json": "3050275abd669a8cb6cbda89fc7a6eb6bf4f061cfc46ca84cf4e70cf9bc14d66",
+    "grades.md": "538d384ad5b707b01bfa941102ac579d098eec715e4ec72b1298478feee5751d",
+    "punt-outlook.json": "5094b2dc88f3f69e2818ba73e6cae4b2bc8c0c28dab0354d19b59a68309fb568",
+    "punt-outlook.md": "bd4dad36b8baa4513ba499d238f1b13c2795d8cb1e56603708abbbea097049b8",
+    "registration-readback.json": "22c315c5b18f6be4496c3f5e93b3c481e8a5a5dc19c33f9287d29102dc49eaec",
+    "requirements.json": "1947fec15aa1031d59acfd4789af33d575386828bd657f12181df01b19f70140"
+  },
+  "local_tests": 890,
+  "local_test_log_sha256": "6e6cb71e36bcd0f841212b26355b88bba5e032148aa8929f606547269d64d639",
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "sqlite": "3.53.1"
+  },
+  "source_site_tree": "6f3f197c7d7b083edbac13a7b0191f1412ceeb91",
+  "served_files": {
+    "bytes": 543331695,
+    "datasets": 285,
+    "expected": 5065,
+    "ledger_sha256": "61a78d1c83a20982784ddd7732eff19d8d25559ae25be4941054295199efb47a",
+    "manifest_count": 39,
+    "partitions": 5003,
+    "verified": 5065
+  },
+  "parent": "b92e8fdc1d3cee64aafae39c37186eb54493173d",
+  "writer": 47650987482,
+  "event": "push",
+  "writer_verifier": {
+    "conclusion": "skipped",
+    "created_at": "2026-12-06T12:47:59Z",
+    "event": "workflow_run",
+    "head_sha": "5d97c99fa568d9af3274811df3183b6216bd7d2b",
+    "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/47651289713",
+    "id": 47651289713,
+    "name": "Verify completed refresh",
+    "path": ".github/workflows/verify-refresh.yml",
+    "run_attempt": 1,
+    "run_started_at": "2026-12-06T12:47:59Z",
+    "status": "completed",
+    "updated_at": "2026-12-06T12:48:10Z"
+  },
+  "contemporary_prior_audits": {
+    "section80_scientific": "Completed supplied-code replay at its actual scope",
+    "section81_and_81a": "Recipient archive-byte checks at 3d0d846",
+    "section82": "Recipient intake at 22440f1: 170/170, five detached hashes, 33 log hashes. Recipient scientific replay last recorded pending.",
+    "section83": "Recipient intake b92e8fd:150 manifest payloads,5 detached checksums,22 log hashes. Full scientific replay pending. Recipient limited punt reconstruction retains its own scope."
+  },
+  "scope": "Producer computation, hosted release and independent code-path QA. The sealed physical replay has a detached receipt. Recipient physical replay, native settlement and prospective superiority require their own evidence."
+}
