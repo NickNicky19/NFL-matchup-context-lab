@@ -1,0 +1,61 @@
+{
+  "schema": "nfl-lab-private-handoff-readback/3",
+  "observed_utc": "2026-12-09T22:31:31.680196+00:00",
+  "destination": "Audit GitHub Website Progress in the NFL github project",
+  "channel": "Owner-designated private ChatGPT conversation",
+  "source": "910a8ec53d773c08649df5e3544038072d49f587",
+  "publication": "838e56e77ce3ccc134d680bc6d9221610321dc1e",
+  "verification": "ee24a2f7e51282595fb3dfd9be428f2834c07fab",
+  "local_files": {
+    "NFL_LAB_SECTION85_COMPLETE_HANDOFF.zip": {
+      "bytes": 24653005,
+      "sha256": "a51862e29b701c884a41daf80886d19204fdf4216ed501d8c132a3ee3a9f5266"
+    },
+    "NFL_LAB_SECTION85_OWNER_20261209.zip": {
+      "bytes": 24563018,
+      "sha256": "2fe14341a70421887cdc2f93090e4e55ab440cfdd2d473398dac506851511ea9"
+    },
+    "NFL_LAB_SECTION81_OWNER_20261205.zip": {
+      "bytes": 208308707,
+      "sha256": "7d6ee1a3e439629557f398842d6d7025501b0c9ad73b6d4e4009813e53f01aee"
+    },
+    "NFL_LAB_SECTION85_SHA256SUMS.txt": {
+      "bytes": 522,
+      "sha256": "6baed5477407f1ca57a3b53b8ca3fa5e0e272c76b618c0c35a2c4f1573f64c51"
+    }
+  },
+  "receipt_title": "Section 85 — Independent recipient intake receipt",
+  "disposition": "Accepted at byte-integrity level for independent scientific review",
+  "recipient_hash_readback": {
+    "NFL_LAB_SECTION85_COMPLETE_HANDOFF.zip": "a51862e29b701c884a41daf80886d19204fdf4216ed501d8c132a3ee3a9f5266",
+    "NFL_LAB_SECTION85_OWNER_20261209.zip": "2fe14341a70421887cdc2f93090e4e55ab440cfdd2d473398dac506851511ea9",
+    "NFL_LAB_SECTION81_OWNER_20261205.zip": "7d6ee1a3e439629557f398842d6d7025501b0c9ad73b6d4e4009813e53f01aee",
+    "NFL_LAB_SECTION85_SHA256SUMS.txt": "6baed5477407f1ca57a3b53b8ca3fa5e0e272c76b618c0c35a2c4f1573f64c51"
+  },
+  "recipient_reported_checks": {
+    "carrier_files": 6,
+    "inner_files_including_manifest": 113,
+    "section85_manifest_payloads_verified": 112,
+    "section81_manifest_payloads_verified": 134,
+    "uncompressed_manifest_payload_bytes_verified": 250265270,
+    "inner_manifest_sha256": "c6ea07686a73a319fbf42ea1adb14ee69fbf1ac98e8ff9659ecaa7f57704ccf8",
+    "detached_checksum_entries_verified": 5,
+    "identical_detached_documents": [
+      "checkpoint report",
+      "deployment receipt",
+      "cumulative requirement matrix"
+    ],
+    "mismatches": 0,
+    "historical_check": "Reopened the original Section 84 carrier and verified byte-identical predecessor matrix, physical replay receipt and detached checksum ledger.",
+    "prior_requirement_records": 377,
+    "new_requirement_records": 6,
+    "cumulative_requirement_records": 383
+  },
+  "scope": "Direct recipient confirmation in the owner-designated conversation after opening the uploaded carrier, inner ZIP and prior sealed base. The recipient checked archive structure, bytes, manifests, checksums and historical preservation.",
+  "producer_scientific_scope": "Producer physical offline replay reproduced 12 scientific outputs and 17 site files. Producer tests passed 919 cases. Producer release checks matched 5,136 live files.",
+  "recipient_scientific_replay": "Section 85 pending. This recipient intake did not execute replay scripts or model solvers. Section 80 keeps its earlier completed replay scope. Full independent Section 82, 83 and 84 scientific replays remain pending.",
+  "earlier_recipient_checks": "The Sunday selected-offer checks and the recipient's limited punt calculation retain their original scopes.",
+  "upstream_authentication": "Full independent upstream authentication would require separate permitted access to restricted originals.",
+  "native_settlement": "Unverified",
+  "prospective_superiority": "No admission criterion passed."
+}
