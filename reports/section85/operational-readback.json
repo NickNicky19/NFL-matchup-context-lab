@@ -1,0 +1,142 @@
+{
+  "browser_log_sha256": "93bcbe9dee645547f97159e2492cad3107f4bfcc1093e91d8b0f00827a8e4a85",
+  "browser_readback": "Desktop and 320/390/768-pixel widths using hosted HTTPS responses.",
+  "browser_tables": 292,
+  "detached_deployment_receipt_sha256": "b04f31b5e4749d548ed5050af324a6819b2f66384fbd278e69342e7062c35359",
+  "file_count": 5136,
+  "focused_browser_log_sha256": "0864b7cc710ac6aefb5ea8d1ec0e712c4f036b439dafecbe9c3f1ec2b1eeb099",
+  "follower": {
+    "conclusion": "skipped",
+    "created_at": "2026-12-09T22:17:39Z",
+    "event": "workflow_run",
+    "head_sha": "910a8ec53d773c08649df5e3544038072d49f587",
+    "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/48418622166",
+    "id": 48418622166,
+    "name": "Verify completed refresh",
+    "path": ".github/workflows/verify-refresh.yml",
+    "run_attempt": 1,
+    "run_started_at": "2026-12-09T22:17:39Z",
+    "status": "completed",
+    "updated_at": "2026-12-09T22:17:40Z"
+  },
+  "hosted_workflow_log_sha256": "682296c6c240ddaaca5881839cb744ab4b0e79294b1136d4b4b5593e134f2bc0",
+  "implementation": "910a8ec53d773c08649df5e3544038072d49f587",
+  "pages_commit": "838e56e77ce3ccc134d680bc6d9221610321dc1e",
+  "per_file_ledger_sha256": "f4593dc07dab2b8a445e28de04b705ae8491fcc0f5eac579012820d894bf632e",
+  "research_manifest_sha256": "2261931e21b1b095b96699f51abc1abcd149f903e3d8e4ed409779bbb2316e8b",
+  "schedule_2026_12_09": {
+    "failure_step": {
+      "completed_at": "2026-12-09T13:42:06Z",
+      "conclusion": "failure",
+      "name": "Surface degraded upstream health after publishing retained research",
+      "started_at": "2026-12-09T13:42:06Z"
+    },
+    "follower": {
+      "completed": {
+        "America/Chicago": "2026-12-09T07:42:25-06:00",
+        "utc": "2026-12-09T13:42:25Z"
+      },
+      "conclusion": "skipped",
+      "created": {
+        "America/Chicago": "2026-12-09T07:42:15-06:00",
+        "utc": "2026-12-09T13:42:15Z"
+      },
+      "created_at": "2026-12-09T13:42:15Z",
+      "event": "workflow_run",
+      "head_branch": "main",
+      "head_sha": "492b948ee99da4ce031331c7579586f8553767b1",
+      "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/48315243735",
+      "id": 48315243735,
+      "jobs": [
+        {
+          "completed_at": "2026-12-09T13:42:15Z",
+          "conclusion": "skipped",
+          "id": 148342777524,
+          "name": "verify",
+          "started_at": "2026-12-09T13:42:15Z",
+          "steps": []
+        }
+      ],
+      "path": ".github/workflows/verify-refresh.yml",
+      "run_attempt": 1,
+      "updated_at": "2026-12-09T13:42:25Z"
+    },
+    "observed_at_utc": "2026-12-09T21:58:11.518234+00:00",
+    "scope": "The W14 weekly-play artifact existed before the later upstream-health failure. The artifact covers only the weekly-play issue.",
+    "upstream_health_log": [
+      "2026-12-09T13:33:43.4975987Z {\"season\": 2026, \"day\": \"2026-12-04\", \"families\": {\"pbp_participation\": \"Absent from release\", \"rosters\": \"Verified unchanged\", \"snap_counts\": \"Degraded\", \"weekly_rosters\": \"Verified unchanged\"}}"
+    ],
+    "weekly_play_artifact": {
+      "created_at": "2026-12-09T13:35:43Z",
+      "digest": "sha256:bdb451ca4f8de12922a63cfd2af62c267b68a1e1460bc4b2a10e5689f3bc586a",
+      "id": 16290208374,
+      "name": "weekly-play-issue-2026-w14-v1",
+      "size_in_bytes": 345898,
+      "workflow_run": {
+        "head_branch": "main",
+        "head_repository_id": 1481319609,
+        "head_sha": "6500a84e7b4d1656eca24ba080df62c6317b3e69",
+        "id": 48313566676,
+        "repository_id": 1481319609
+      }
+    },
+    "writer": {
+      "completed": {
+        "America/Chicago": "2026-12-09T07:42:10-06:00",
+        "utc": "2026-12-09T13:42:10Z"
+      },
+      "conclusion": "failure",
+      "created": {
+        "America/Chicago": "2026-12-09T07:33:13-06:00",
+        "utc": "2026-12-09T13:33:13Z"
+      },
+      "created_at": "2026-12-09T13:33:13Z",
+      "event": "schedule",
+      "head_branch": "main",
+      "head_sha": "6500a84e7b4d1656eca24ba080df62c6317b3e69",
+      "html_url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/48313566676",
+      "id": 48313566676,
+      "jobs": [
+        {
+          "completed_at": "2026-12-09T13:42:09Z",
+          "conclusion": "failure",
+          "id": 148336843209,
+          "name": "build",
+          "started_at": "2026-12-09T13:33:16Z",
+          "steps": [
+            {
+              "completed_at": "2026-12-09T13:42:06Z",
+              "conclusion": "success",
+              "name": "Publish the site-only branch and verify GitHub Pages",
+              "started_at": "2026-12-09T13:37:44Z"
+            },
+            {
+              "completed_at": "2026-12-09T13:42:06Z",
+              "conclusion": "failure",
+              "name": "Surface degraded upstream health after publishing retained research",
+              "started_at": "2026-12-09T13:42:06Z"
+            }
+          ]
+        }
+      ],
+      "path": ".github/workflows/research.yml",
+      "run_attempt": 1,
+      "updated_at": "2026-12-09T13:42:10Z"
+    },
+    "writer_log_sha256": "55f25ffd198d33ca7ca29c9839bd0711e340b302f373d2043aae1cc6e9f10efb",
+    "writer_log_zip_sha256": "953ca5ac2b89938dc02202182efb9a78c05e96ca6f6c47f9b2562a813dde3aba"
+  },
+  "schema": "section85-native-pages-readback/1",
+  "scope": "Producer verification of the Section 85 push deployment. The December 9 13:33 UTC scheduled writer uploaded a Week 14 weekly-play witness and published retained research, then failed its upstream-health step. Its verifier was skipped. The successful December 6 scheduled writer and verifier and the earlier verifier HTTP 502 retain their original scopes. These release checks provide no new independent replay, upstream authentication, performance admission or settlement.",
+  "section85_rows": 1648,
+  "section85_tables": 6,
+  "site_sha256": "fe5312eefc2c62d739bd2f52a518cb11048fc196f38a2cf0ee22480729ddf91b",
+  "source_site_tree": "d16fd18a3311a8fa6e8a3330f862945182265913",
+  "verified_at": "2026-12-09T22:23:58.634944+00:00",
+  "whole_site_sections": 22,
+  "writer": {
+    "conclusion": "success",
+    "event": "push",
+    "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/48417823153"
+  }
+}
