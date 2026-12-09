@@ -1,7 +1,7 @@
 import unittest
 from collections import defaultdict
 
-from lab import rs_refresh, rs_source, s77_forward, s78_forward_weekly
+from lab import rs_refresh, rs_source, s77_forward, s78_forward_weekly, s78_forward_grid
 
 
 class ForwardSourceTests(unittest.TestCase):
@@ -21,6 +21,13 @@ class ForwardSourceTests(unittest.TestCase):
         for alteration in [dict(event="bad"), dict(team="ARI"), dict(week=15), dict(season=2025)]:
             with self.subTest(alteration=alteration), self.assertRaises(ValueError):
                 list(s78_forward_weekly.seasonal_player_history(dict(data, period_player_games=[rows[0] | alteration]), 2026))
+
+    def test_weekly_grid_joins_aliases_without_changing_frozen_inputs(self):
+        rows = [{"team": "LAR", "opponent": "JAX"}]
+        games = [{"home": "LA", "away": "JAC"}]
+        players, calendar = s78_forward_grid.weekly_club_identities(rows, games)
+        self.assertEqual((players[0]["team"], players[0]["opponent"]), (calendar[0]["home"], calendar[0]["away"]))
+        self.assertEqual((rows[0]["team"], games[0]["away"]), ("LAR", "JAC"))
 
     def test_w13_role_reconciliation_needs_game_and_all_sources(self):
         ledger = rs_source.RankingLedger.__new__(rs_source.RankingLedger)

@@ -16,6 +16,7 @@ from .s77_grade import hashed
 from .s78_forward import REPORT, now, private, qualify, schedule_view, verified_issue
 from .s78_forward_grade import authenticate_documents
 from .selection_policy import digest, encoded
+from .peer_identity import team
 from .sources import immutable_write
 
 REG = REPORT / "forward-grid-registration.json"
@@ -151,6 +152,14 @@ def summarize(cases, features):
     return decisions
 
 
+def weekly_club_identities(rows, games):
+    """Align official schedule and play-credit abbreviations with the native offer club IDs."""
+    return (
+        [dict(r, team=team(r["team"]), opponent=team(r["opponent"])) for r in rows],
+        [dict(g, home=team(g["home"]), away=team(g["away"])) for g in games],
+    )
+
+
 def forecast(source, packet, pub, witness, store):
     cases = packet["cases"]
     season, week = packet["season"], packet["week"]
@@ -182,6 +191,10 @@ def forecast(source, packet, pub, witness, store):
         raise ValueError(
             "Target-week, future or wrong-season inputs entered prospective weekly grid"
         )
+    if (season, week) != (2026, 13):
+        # The current official calendar says LA while credited participant tables
+        # say LAR. Use the same franchise vocabulary as the bound Sleeper cases.
+        rows, games = weekly_club_identities(rows, games)
     timeline = history.Timeline(
         history.history_frame(rows), (r | {"completed": True} for r in games)
     )

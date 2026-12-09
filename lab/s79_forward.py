@@ -12,6 +12,7 @@ from . import s77_forward, s77_grade, s77_observe
 from . import s78_forward as parent, s78_forward_grade, s78_forward_weekly as weekly
 from . import s79_residual as residual, selection_policy as website
 from .environment_db import franchise
+from .peer_identity import team as canonical_club
 from .evaluate import instant
 from .s78_prior_sources import read_rows
 from .selection_policy import digest, encoded
@@ -74,14 +75,14 @@ def recent_donors(prior_cases, history):
     """Derive newly observed positive-use final residuals from intact earlier forecast issues."""
     appearances = {}
     for r in history:
-        key = r["event"], r["gsis"], r["team"], r["role"], r["opponent"]
+        key = r["event"], r["gsis"], canonical_club(r["team"]), r["role"], canonical_club(r["opponent"])
         if key in appearances:
             raise ValueError("Duplicate prior credited identity")
         appearances[key] = r
     groups = defaultdict(list)
     for c in prior_cases:
         actual = appearances.get(
-            tuple(c[k] for k in ("game", "gsis", "team", "role", "opponent"))
+            (c["game"], c["gsis"], canonical_club(c["team"]), c["role"], canonical_club(c["opponent"]))
         )
         raw = (c["decisions"]["raw"] or {}).get("point")
         y = actual["stats"].get(c["category"]) if actual else None
@@ -172,10 +173,10 @@ def native_view(board, revision, rows):
         row = by_terms.get(key)
         if not row:
             continue
-        if (c["position"], c["team"], c["opponent"], instant(c["kickoff"])) != (
+        if (c["position"], canonical_club(c["team"]), canonical_club(c["opponent"]), instant(c["kickoff"])) != (
             row["role"],
-            row["team"],
-            row["opponent"],
+            canonical_club(row["team"]),
+            canonical_club(row["opponent"]),
             instant(row["kickoff"]),
         ):
             raise ValueError("Website term clashes with the athlete, game or kickoff")
