@@ -1,5 +1,11 @@
 // Public aggregates only. Exact quotes and case-level capsules are owner evidence.
 export const additionalColumns = {
+  issued_arms: ['method','stage','side','eligible','requested','filled','wins','losses','push','dnp','unknown','wins_per_slot'],
+  website_closeout: ['edition','method','stage','side','category','requested','filled','wins','losses','push','dnp','unknown','mae'],
+  sleeper_closeout: ['edition','study','method','stage','side','category','requested','filled','wins','losses','push','dnp','unknown','unfilled'],
+  game_closeout: ['scope','week','stage','filled','wins','losses','tie','push','decided','hit_rate','brier','market_favorite_wins','issue_provenance','line_provenance'],
+  punts_closeout: ['stage','method','games','cases','mean_expected','mean_actual','mae','above','below','equal','dnp','unknown'],
+  issue_closeout: ['week','method','status','origin','eligible','issued','witness','next_action'],
   fit_points: ['period','mask','method','eligible','available','cases','fallback','games','weeks','mae','rmse','bias'],
   fit_probabilities: ['period','mask','weighting','method','eligible','issued','graded','athlete_game_units','games','weeks','binary_brier','log_loss','auc','bias'],
   fit_effects: ['period','mask','weighting','metric','method','reference','cases','delta','game_low','game_high','week_low','week_high'],
@@ -45,7 +51,7 @@ export const additionalColumns = {
   additional_team_errors: ['season','target','method','n','games','weeks','mae','rmse','bias','supported_analog','mean_donors','difference','week_low','week_high'],
   additional_player_results: ['stage','target','category','mask','policy','method','side','eligible','matched','qualified','games','brier','mae','wins','losses','dnp','push','unknown','unfilled','filled','requested','correct_per_slot','difference'],
 };
-export const additionalFilters = ['period','split','weighting','mode','study','book','endpoint','offensive_group','defensive_group','metric','archive','sport','mask','season','week','target','category','position','product','team','role','source_scope',
+export const additionalFilters = ['edition','capacity','period','split','weighting','mode','study','book','endpoint','offensive_group','defensive_group','metric','archive','sport','mask','season','week','target','category','position','product','team','role','source_scope',
   'venue','period','frame','variant','comparison','stage','method','model','reference','side','rule_id','component','status'];
 
 export function addendumLinks(name, active, route, link) {
