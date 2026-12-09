@@ -13,6 +13,38 @@ from .play_grade_extended import acquire
 from .tactical_credits import Ledger, num
 from .tactical_ranks import position_games
 
+
+class RankingLedger(Ledger):
+    """Reconcile the reviewed Week 13 backfield roles in the official ranking source."""
+
+    def position(self, game, team, player):
+        position = super().position(game, team, player)
+        if position != "Unknown":
+            return position
+        role = REVIEWED_BACKFIELD_ROLES.get((game, team, player))
+        if role is None:
+            return position
+        key = game, team, player
+        snap = self.snaps.get(key, {})
+        if (
+            self.box.get(key, {}).get("position") == "RB"
+            and self.roster.get((13, team, player)) == {"RB"}
+            and snap.get("position") == ("HB" if role == "RB" else "FB")
+            and (num(snap.get("offense_snaps")) or 0) > 0
+        ):
+            return role
+        return position
+
+
+# Event gamebooks supply the narrower designation. The same-event weekly
+# box, roster identity and positive offensive snap role must still corroborate it.
+REVIEWED_BACKFIELD_ROLES = {
+    ("2026_13_CIN_CLE", "CIN", "00-0033526"): "RB",
+    ("2026_13_CIN_CLE", "CIN", "00-0038597"): "RB",
+    ("2026_13_CIN_CLE", "CIN", "00-0040208"): "RB",
+    ("2026_13_SF_NYG", "NYG", "00-0033376"): "FB",
+}
+
 CREDIT = "play_stats_2026.rds"
 NAMES = (
     src.SCHEDULE,
@@ -133,7 +165,7 @@ def prepare(assets, season, observed_at, out):
     events, plays = complete_events(read, season, observed_at)
     spec, credit_file = assets[CREDIT]
     out.mkdir(parents=True, exist_ok=True)
-    ledger = Ledger(
+    ledger = RankingLedger(
         out,
         credit_file,
         read=read,

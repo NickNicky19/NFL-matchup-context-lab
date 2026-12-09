@@ -115,6 +115,25 @@ def target_facts(season, week, calendar, roster, native_schedule, board):
     return {"games": games}, roster_map
 
 
+def seasonal_player_history(data, season):
+    """Bind seasonless official period rows to their qualified REG schedule identity."""
+    for row in data["period_player_games"]:
+        event = row["event"]
+        game = data["events"].get(event)
+        if game is None or game["game_id"] != event:
+            raise ValueError("Player history event is missing from the qualified schedule")
+        week = int(game["week"])
+        away, home = team(game["away_team"]), team(game["home_team"])
+        if (
+            event != f"{season}_{week:02}_{game['away_team']}_{game['home_team']}"
+            or row.get("season", season) != season
+            or row["week"] != week
+            or (team(row["team"]), team(row["opponent"])) not in ((away, home), (home, away))
+        ):
+            raise ValueError("Player history and qualified schedule identities disagree")
+        yield {**row, "season": season}
+
+
 def terms_and_history(season, week, assets, source, source_dir, at):
     meta, inputs = base.source_files(source_dir, at, season=season, week=week)
     raw_schedule = gzip.decompress(
@@ -177,7 +196,7 @@ def terms_and_history(season, week, assets, source, source_dir, at):
         data, assets, season, week, at, source, source_dir / "grid-history"
     )
     people, defenses = base.history_records(
-        data["period_player_games"], {"sides": []}, season=season, week=week
+        seasonal_player_history(data, season), {"sides": []}, season=season, week=week
     )
     cards = {}
     for p in board["players"]:

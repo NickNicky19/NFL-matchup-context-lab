@@ -126,13 +126,31 @@ def support_counts(index, parent):
     return counts
 
 
-def verify_support(old, new):
+def verify_support(old, new, *, reviewed_digest=None):
+    decreases = []
     for key, (outcomes, denominators) in old.items():
         observed, measured = new.get(key, (0, 0))
         if observed < outcomes or measured < denominators:
+            if reviewed_digest is None:
+                raise ValueError("A previously qualified weekly ranking lost historical support")
+            decreases.append((key, (outcomes, denominators), (observed, measured)))
+    if decreases:
+        decreases.sort(key=rs_source.canonical)
+        if rs_source.digest(decreases) != reviewed_digest:
             raise ValueError(
                 "A previously qualified weekly ranking lost historical support"
             )
+    return len(decreases)
+
+
+def reviewed_support_change(prior, pack, inputs):
+    """Bind the single W13 RB-to-FB amendment to its old source and reviewed new role."""
+    if prior["revision"] == "ad52ce9affcbe1c79d5ef70807232048ed906030658374aea2b8f2ac018ff516":
+        if ["2026_13_SF_NYG", "NYG", "00-0033376", "FB", "offense"] in inputs["sequence_personnel"]:
+            return {
+                "sequence_rankings": "b0d23185b2b0f5cee1393e5ef8e700ddacad3995827bb543eb408b0cee48283f",
+                "period_rankings": "e9b59fae66637552b0385a018d62eab706ff85d86b4f77217b497f116477406f",
+            }[pack]
 
 
 def gradeable_events(schedule, frozen, finals, clock):
@@ -397,10 +415,18 @@ def run(
                     new_index = validate_pack(seasonal / "index.json")
                     if prior:
                         old_index = load(retained_index(root, prior, pack))
-                        verify_support(
+                        review = reviewed_support_change(prior, pack, inputs)
+                        count = verify_support(
                             support_counts(old_index, root / SITE / pack),
                             support_counts(new_index, seasonal),
+                            reviewed_digest=review,
                         )
+                        if count:
+                            proof.setdefault("reviewed_rank_support_changes", {})[pack] = {
+                                "rows": count, "sha256": review,
+                                "reason": "Final gamebook and event roster identify FB in prior strict RB rows",
+                                "prior_revision": prior["revision"],
+                            }
                     otherpacks = []
                     for old in others:
                         path = retained_index(root, old, pack)

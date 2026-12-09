@@ -1,0 +1,47 @@
+{
+  "schema": "s85-official-role-reclassification/1",
+  "required_previous_revision": "ad52ce9affcbe1c79d5ef70807232048ed906030658374aea2b8f2ac018ff516",
+  "new_raw_revision": "1986f9f923265c04f922e9c873ef9725f95996fd42d74875f07e927423293a38",
+  "raw_inputs": "Eight original NFL-source revisions shared with the official full-week intake.",
+  "role_binding_sha256": "4a7528d0804a13dad82e89060bd9f7a7b32850e5de24ad2ca437d516677ee225",
+  "qualified_gamebooks": [
+    {
+      "event": "2026_13_CIN_CLE",
+      "url": "https://static.www.nfl.com/image/upload/v1796644135/gamecenter/ac015cdc-4feb-11f1-abca-2c54536568a9.pdf",
+      "sha256": "39b975c8e3214af34119b0c90f2aaec77c2b41d8bd635ea49a3efac09346f7a5",
+      "bytes": 339242
+    },
+    {
+      "event": "2026_13_SF_NYG",
+      "url": "https://static.www.nfl.com/image/upload/v1796644132/gamecenter/ac016348-4feb-11f1-abca-2c54536568a9.pdf",
+      "sha256": "20961f07d6708f0df1ffeb9520846e9506e3525f3e252175eb164818eaab59f1",
+      "bytes": 339043
+    }
+  ],
+  "roles": {
+    "QB/WR/CB/other unresolved identities changed": 0,
+    "Cincinnati positive offensive HB with consistent broad RB weekly roster and individual box": 3,
+    "New York Giants positive offensive FB with explicit starting FB in final gamebook, roster depth FB, broad weekly box RB": 1
+  },
+  "support": [
+    {
+      "pack": "sequence_rankings",
+      "old_weekly_cells": 39429,
+      "fresh_weekly_cells": 39844,
+      "initial_support_drops": 86,
+      "reviewed_final_reclassifications": 6,
+      "reviewed_digest": "b0d23185b2b0f5cee1393e5ef8e700ddacad3995827bb543eb408b0cee48283f",
+      "all_final_changes": "Exact W13 NYG individual strict RB category rows move out of RB on the reviewed game-specific FB designation. All team-level support is preserved."
+    },
+    {
+      "pack": "period_rankings",
+      "old_weekly_cells": 41622,
+      "fresh_weekly_cells": 41766,
+      "initial_support_drops": 48,
+      "reviewed_final_reclassifications": 8,
+      "reviewed_digest": "e9b59fae66637552b0385a018d62eab706ff85d86b4f77217b497f116477406f",
+      "all_final_changes": "Exact W13 NYG individual strict RB category rows move out of RB on the reviewed game-specific FB designation. All team-level support is preserved."
+    }
+  ],
+  "gate": "Default rejection still applies to any missing-known regression. A dated predecessor, exact specific FB evidence, and exact per-table decrease digest bind the only permitted source transition. Older editions retain all reported values."
+}
