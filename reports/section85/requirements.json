@@ -1,0 +1,72 @@
+{
+  "schema": "section85-append-only-requirements/1",
+  "prior_requirements": 377,
+  "total_requirements": 383,
+  "prior_matrix_sha256": "d70671282104d4ca5a4ef17fe9c24113f5ccf8d3deaeebb0edbc966d943a8ff2",
+  "section85": [
+    {
+      "id": "85.1",
+      "status": "PASS",
+      "requirement": "Grade immutable W13 Website editions and pregame experimental arms, both sides and all original slots",
+      "evidence": [
+        "reports/section85/webprops.json",
+        "reports/section85/selection-reconciliation.json",
+        "reports/section85/sources-selection-check.json"
+      ]
+    },
+    {
+      "id": "85.2",
+      "status": "PARTIAL",
+      "requirement": "Advance existing grade chains using qualified current outcomes, preserving all original cases and contracts",
+      "evidence": [
+        "reports/section85/grade-native.json",
+        "reports/section85/grade-reconciled.json",
+        "reports/section85/grade-supplement.json",
+        "reports/section85/grades.md"
+      ]
+    },
+    {
+      "id": "85.3",
+      "status": "PARTIAL",
+      "requirement": "Witness new issues at each registered origin and preserve the missed Website opportunity deadline",
+      "evidence": [
+        "reports/section85/forward-receipt.json",
+        "reports/section85/forward-site.json"
+      ]
+    },
+    {
+      "id": "85.4",
+      "status": "PASS",
+      "requirement": "Reconcile existing winner and lean editions, matched market benchmarks and the precise scopes of perfect lists",
+      "evidence": [
+        "reports/section85/games.json",
+        "reports/section85/games.md"
+      ]
+    },
+    {
+      "id": "85.5",
+      "status": "PASS",
+      "requirement": "Explain tested matchup changes and complete the original team and named-punter statistical readback",
+      "evidence": [
+        "reports/section85/webprops.md",
+        "reports/section85/methods.md",
+        "reports/section85/punts.json"
+      ]
+    },
+    {
+      "id": "85.6",
+      "status": "PARTIAL",
+      "requirement": "Publish permitted aggregates and deliver reproducible owner evidence with independent acceptance kept separate",
+      "evidence": [
+        "reports/section85/README.md",
+        "reports/section85/verification.json"
+      ]
+    }
+  ],
+  "dated_overlays": [],
+  "remaining": {
+    "earlier_chains": "Source-specific, outcome or contract gaps remain on some expanded and Website-linked targets.",
+    "prospective": "Separate future grades and original minimum evidence remain open. W14 primary O1 missed.",
+    "independent": "Section 85 recipient replay and upstream authentication require their own evidence."
+  }
+}

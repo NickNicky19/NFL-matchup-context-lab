@@ -1,0 +1,644 @@
+{
+  "website": "29e0de9c470d3f67188943ef326a6a2e8296d568",
+  "lab_at_intake": "492b948ee99da4ce031331c7579586f8553767b1",
+  "initial_observed_utc": "2026-12-09T21:35:34.859707+00:00",
+  "website_run": 48197648704,
+  "website_artifact": 16233274668,
+  "website_zip_sha256": "1ed5c5113a3ddac04ef48141f3e3e96e79b9f464ac7f439c70f9090d8263ea07",
+  "website_packet_sha256": "4b61f8aab7f7ceeb2291f237bf4c8b4d53fe5b0df5dfee7f34e0f08b3298df7c",
+  "website_capture": "2026-12-09T00:39:40.517945+00:00",
+  "website_witness_at": "2026-12-09T00:39:41Z",
+  "cutoff": "2026-12-09T14:30:00+00:00",
+  "deadline": "2026-12-09T16:00:00+00:00",
+  "qb_rows": 55,
+  "qb_supported": 52,
+  "qb_games": 15,
+  "qb_attribution": {
+    "CONTROL_FALLBACK": 1,
+    "NATIVE_OPPORTUNITY": 51,
+    "UNAVAILABLE_CONTROL": 3
+  },
+  "companion_hashes": {
+    "relations.json.gz": "617472727c0d8ebb75f348d33f9d7510f72cbb332f8fba32a18c004ac16b4b1c",
+    "selections.json.gz": "766c0540dfeab67571d2c252d8e6e494ccd8eebce9f4445b32a1237233499613"
+  },
+  "companion_sizes": {
+    "O0": {
+      "over": 12,
+      "under": 12
+    },
+    "O1": {
+      "over": 12,
+      "under": 12
+    }
+  },
+  "lab_run": 48313566676,
+  "lab_run_event": "schedule",
+  "lab_run_conclusion": "failure",
+  "lab_artifact": 16290208374,
+  "play_archive_sha256": "bdb451ca4f8de12922a63cfd2af62c267b68a1e1460bc4b2a10e5689f3bc586a",
+  "play_issued_utc": "2026-12-09T13:35:41.191943+00:00",
+  "play_manifest_sha256": "196d252539763da9d32834f1e4122c60274eb229a306d2cc400ab2e08e58c3ed",
+  "play_components": {
+    "allocation.json": "b0eab44df0da44996a585d925b55bd4557ec732ee1e718570cc067e03a2076e5",
+    "chart.json": "92f2a1bf82a914023c561f29fa87170f1f24e42aec02250c5cc97a778d519bdd",
+    "team-player.json": "009ea27967c81c15b326e2cc532bb0049545937b9afb6378f2587913cd11cbc8"
+  },
+  "play_witness_at": "2026-12-09T13:35:43Z",
+  "play_supported": 447,
+  "play_eligible": 727,
+  "play_teams": 30,
+  "play_prior_games": 193,
+  "earliest": "2026-12-11T01:15Z",
+  "point_origin": "2026-12-09T00:38:58.868232+00:00",
+  "point_count": 1634,
+  "point_sha256": "5b639a10486b47f178ec2ba7d06e970d0ab8c62d88e904caa82b4a3b21aa1978",
+  "selection_origin": "2026-12-09T13:34:15.036784+00:00",
+  "selection_sha256": "c8ed9765ecad934c910e97a1dd1c18ca8f6e00503baa1bf2eb67b85b7bbf9e8c",
+  "source_prop_rows": 2306,
+  "primary_offers": 222,
+  "external_offers": 408,
+  "source_memberships": [
+    {
+      "arm": "original",
+      "policy": "website-issued",
+      "selector": "ordinary_margin",
+      "side": "over",
+      "selected": 98,
+      "eligible": 222,
+      "capacity": null,
+      "unfilled": null
+    },
+    {
+      "arm": "original",
+      "policy": "website-issued",
+      "selector": "ordinary_margin",
+      "side": "under",
+      "selected": 58,
+      "eligible": 222,
+      "capacity": null,
+      "unfilled": null
+    },
+    {
+      "arm": "original",
+      "policy": "website-issued",
+      "selector": "top12",
+      "side": "over",
+      "selected": 12,
+      "eligible": 36,
+      "capacity": 12,
+      "unfilled": 0
+    },
+    {
+      "arm": "original",
+      "policy": "website-issued",
+      "selector": "first6",
+      "side": "over",
+      "selected": 6,
+      "eligible": 36,
+      "capacity": 6,
+      "unfilled": 0
+    },
+    {
+      "arm": "original",
+      "policy": "website-issued",
+      "selector": "top12",
+      "side": "under",
+      "selected": 12,
+      "eligible": 27,
+      "capacity": 12,
+      "unfilled": 0
+    },
+    {
+      "arm": "original",
+      "policy": "website-issued",
+      "selector": "first6",
+      "side": "under",
+      "selected": 6,
+      "eligible": 27,
+      "capacity": 6,
+      "unfilled": 0
+    },
+    {
+      "arm": "none",
+      "policy": "lab-shadow",
+      "selector": "ordinary_strict",
+      "side": "over",
+      "selected": 273,
+      "eligible": 408,
+      "capacity": null,
+      "unfilled": null
+    },
+    {
+      "arm": "none",
+      "policy": "lab-shadow",
+      "selector": "ordinary_strict",
+      "side": "under",
+      "selected": 135,
+      "eligible": 408,
+      "capacity": null,
+      "unfilled": null
+    },
+    {
+      "arm": "none",
+      "policy": "lab-shadow",
+      "selector": "ordinary_margin",
+      "side": "over",
+      "selected": 192,
+      "eligible": 408,
+      "capacity": null,
+      "unfilled": null
+    },
+    {
+      "arm": "none",
+      "policy": "lab-shadow",
+      "selector": "ordinary_margin",
+      "side": "under",
+      "selected": 74,
+      "eligible": 408,
+      "capacity": null,
+      "unfilled": null
+    },
+    {
+      "arm": "none",
+      "policy": "lab-shadow",
+      "selector": "top12",
+      "side": "over",
+      "selected": 12,
+      "eligible": 37,
+      "capacity": 12,
+      "unfilled": 0
+    },
+    {
+      "arm": "none",
+      "policy": "lab-shadow",
+      "selector": "first6",
+      "side": "over",
+      "selected": 6,
+      "eligible": 37,
+      "capacity": 6,
+      "unfilled": 0
+    },
+    {
+      "arm": "none",
+      "policy": "lab-shadow",
+      "selector": "top12",
+      "side": "under",
+      "selected": 12,
+      "eligible": 18,
+      "capacity": 12,
+      "unfilled": 0
+    },
+    {
+      "arm": "none",
+      "policy": "lab-shadow",
+      "selector": "first6",
+      "side": "under",
+      "selected": 6,
+      "eligible": 18,
+      "capacity": 6,
+      "unfilled": 0
+    },
+    {
+      "arm": "half",
+      "policy": "lab-shadow",
+      "selector": "ordinary_strict",
+      "side": "over",
+      "selected": 262,
+      "eligible": 408,
+      "capacity": null,
+      "unfilled": null
+    },
+    {
+      "arm": "half",
+      "policy": "lab-shadow",
+      "selector": "ordinary_strict",
+      "side": "under",
+      "selected": 146,
+      "eligible": 408,
+      "capacity": null,
+      "unfilled": null
+    },
+    {
+      "arm": "half",
+      "policy": "lab-shadow",
+      "selector": "ordinary_margin",
+      "side": "over",
+      "selected": 183,
+      "eligible": 408,
+      "capacity": null,
+      "unfilled": null
+    },
+    {
+      "arm": "half",
+      "policy": "lab-shadow",
+      "selector": "ordinary_margin",
+      "side": "under",
+      "selected": 90,
+      "eligible": 408,
+      "capacity": null,
+      "unfilled": null
+    },
+    {
+      "arm": "half",
+      "policy": "lab-shadow",
+      "selector": "top12",
+      "side": "over",
+      "selected": 12,
+      "eligible": 35,
+      "capacity": 12,
+      "unfilled": 0
+    },
+    {
+      "arm": "half",
+      "policy": "lab-shadow",
+      "selector": "first6",
+      "side": "over",
+      "selected": 6,
+      "eligible": 35,
+      "capacity": 6,
+      "unfilled": 0
+    },
+    {
+      "arm": "half",
+      "policy": "lab-shadow",
+      "selector": "top12",
+      "side": "under",
+      "selected": 12,
+      "eligible": 23,
+      "capacity": 12,
+      "unfilled": 0
+    },
+    {
+      "arm": "half",
+      "policy": "lab-shadow",
+      "selector": "first6",
+      "side": "under",
+      "selected": 6,
+      "eligible": 23,
+      "capacity": 6,
+      "unfilled": 0
+    },
+    {
+      "arm": "full",
+      "policy": "lab-shadow",
+      "selector": "ordinary_strict",
+      "side": "over",
+      "selected": 248,
+      "eligible": 408,
+      "capacity": null,
+      "unfilled": null
+    },
+    {
+      "arm": "full",
+      "policy": "lab-shadow",
+      "selector": "ordinary_strict",
+      "side": "under",
+      "selected": 158,
+      "eligible": 408,
+      "capacity": null,
+      "unfilled": null
+    },
+    {
+      "arm": "full",
+      "policy": "lab-shadow",
+      "selector": "ordinary_margin",
+      "side": "over",
+      "selected": 182,
+      "eligible": 408,
+      "capacity": null,
+      "unfilled": null
+    },
+    {
+      "arm": "full",
+      "policy": "lab-shadow",
+      "selector": "ordinary_margin",
+      "side": "under",
+      "selected": 104,
+      "eligible": 408,
+      "capacity": null,
+      "unfilled": null
+    },
+    {
+      "arm": "full",
+      "policy": "lab-shadow",
+      "selector": "top12",
+      "side": "over",
+      "selected": 12,
+      "eligible": 36,
+      "capacity": 12,
+      "unfilled": 0
+    },
+    {
+      "arm": "full",
+      "policy": "lab-shadow",
+      "selector": "first6",
+      "side": "over",
+      "selected": 6,
+      "eligible": 36,
+      "capacity": 6,
+      "unfilled": 0
+    },
+    {
+      "arm": "full",
+      "policy": "lab-shadow",
+      "selector": "top12",
+      "side": "under",
+      "selected": 12,
+      "eligible": 27,
+      "capacity": 12,
+      "unfilled": 0
+    },
+    {
+      "arm": "full",
+      "policy": "lab-shadow",
+      "selector": "first6",
+      "side": "under",
+      "selected": 6,
+      "eligible": 27,
+      "capacity": 6,
+      "unfilled": 0
+    },
+    {
+      "arm": "probability",
+      "policy": "exact-probability-withheld",
+      "selector": "top12",
+      "side": "over",
+      "selected": 0,
+      "eligible": 0,
+      "capacity": 12,
+      "unfilled": 12
+    },
+    {
+      "arm": "probability",
+      "policy": "exact-probability-withheld",
+      "selector": "first6",
+      "side": "over",
+      "selected": 0,
+      "eligible": 0,
+      "capacity": 6,
+      "unfilled": 6
+    },
+    {
+      "arm": "probability",
+      "policy": "exact-probability-withheld",
+      "selector": "top12",
+      "side": "under",
+      "selected": 0,
+      "eligible": 0,
+      "capacity": 12,
+      "unfilled": 12
+    },
+    {
+      "arm": "probability",
+      "policy": "exact-probability-withheld",
+      "selector": "first6",
+      "side": "under",
+      "selected": 0,
+      "eligible": 0,
+      "capacity": 6,
+      "unfilled": 6
+    }
+  ],
+  "private_preflight": {
+    "both_sides": 508,
+    "by_category": {
+      "pass_att": 28,
+      "pass_cmp": 28,
+      "pass_int": 24,
+      "pass_td": 28,
+      "pass_yd": 28,
+      "rec": 123,
+      "rec_yd": 118,
+      "rush_att": 47,
+      "rush_rec_yd": 28,
+      "rush_yd": 56
+    },
+    "candidate_source_revision": "1986f9f923265c04f922e9c873ef9725f95996fd42d74875f07e927423293a38",
+    "capture_binding": "28fc9089476a654ee49eb098d5b943f25c05ef8d79e7f21b36afd3e683e64b59",
+    "eligible": 508,
+    "literal_provider": 497,
+    "models": {
+      "defense-all": 482,
+      "mixed-all": 482,
+      "player-all": 503,
+      "raw": 497
+    },
+    "observed_at": "2026-12-09T21:35:20.550451+00:00",
+    "prepared_at": "2026-12-09T21:35:34.859707+00:00",
+    "prepared_case_body_sha256": "1be04fc5478256bf53151892c62826ddd10bbd4cccf5ccc5726be0c768511e4d",
+    "required_revision": "ad52ce9affcbe1c79d5ef70807232048ed906030658374aea2b8f2ac018ff516",
+    "state": "Private eligibility and fixed-component preparation; canonical source gate unresolved, zero issues",
+    "unique_athletes": 159,
+    "unique_events": 15
+  },
+  "s83_rolling_inputs": {
+    "additional_donor_count": 471,
+    "body_sha256": "c3c8261114711715060cd2654137fd4b10ecaeb4b59b0b0682a34890ae15e2d1",
+    "calendar_sha256": "e28273dff1e81c82195f47b2f6219151d79d2a3207678618102af77e441171b5",
+    "created": "2026-12-09T21:55:32.576438+00:00",
+    "grid_input_sha256": "fe3bdc6500e628f564c3f986d79a28ca87ec5a4a3ffb19d5f69530a89be9400c",
+    "history_sha256": "41a3093e520fb97955c8123bf6855add51bc57237ab7112204ea667a1af82219",
+    "parent_issue_sha256": "0d333cb3524850458f2c6d1ad212e2ce0f8d6cee4a2cd2c39c74e060b587af67",
+    "parent_witness_sha256": "d2c3b5d5464643f6d5e646071c236301b140ae8afb7e13b22d0a814244cdec33",
+    "roster_sha256": "ba063048dd81d0d9610a31a26ef8c6392dedf78f466ecff3c4484322f7472a39",
+    "scope": "Preparation only. Registered Sunday native quote remains in the future.",
+    "season": 2026,
+    "week": 14
+  },
+  "witnessed_W14": {
+    "mixtures": {
+      "section": 78,
+      "issue_sha256": "0d333cb3524850458f2c6d1ad212e2ce0f8d6cee4a2cd2c39c74e060b587af67",
+      "witness_sha256": "d2c3b5d5464643f6d5e646071c236301b140ae8afb7e13b22d0a814244cdec33",
+      "commit": "a40cc2f9739e0305c0fbd6a90895769aa4bb0398",
+      "issued": "2026-12-09T21:48:10.246911+00:00",
+      "witness": "2026-12-09T21:50:33.432282+00:00",
+      "first_kickoff": "2026-12-11T01:15Z",
+      "case_count": 513,
+      "distinct_players": 161,
+      "games_with_cases": 15,
+      "private_packet_sha256": "d2e5744845ee82481741d1cc9c8b1f4134b3c8d2abf69b749f3ec15aafaf567e",
+      "case_identity_sha256": "ba01a1afcae85cea27fdc8c6c6f0e67c40d14f8b9a1550aebcbbabf33b6e11be",
+      "ordered_membership_sha256": "58ef3a9d469cdb33328d1a507aa785767204a69b6a9ec426a84d6857b438bb70",
+      "coverage": [
+        {
+          "abstentions": 81,
+          "eligible": 513,
+          "model": "player",
+          "over": 202,
+          "supported": 509,
+          "unavailable": 4,
+          "under": 230
+        },
+        {
+          "abstentions": 34,
+          "eligible": 513,
+          "model": "p75d25",
+          "over": 205,
+          "supported": 488,
+          "unavailable": 25,
+          "under": 274
+        },
+        {
+          "abstentions": 41,
+          "eligible": 513,
+          "model": "p50d50",
+          "over": 185,
+          "supported": 488,
+          "unavailable": 25,
+          "under": 287
+        },
+        {
+          "abstentions": 513,
+          "eligible": 513,
+          "model": "neutral",
+          "over": 0,
+          "supported": 513,
+          "unavailable": 0,
+          "under": 0
+        },
+        {
+          "abstentions": 12,
+          "eligible": 513,
+          "model": "raw",
+          "over": 314,
+          "supported": 502,
+          "unavailable": 11,
+          "under": 187
+        }
+      ]
+    },
+    "grid": {
+      "section": 78,
+      "issue_sha256": "faa765bf4f3acdcef9031e5c456bbec666d199c4785171d30ea08b135f29485d",
+      "witness_sha256": "002ef5d7f7a54114902a2b0e8abb936fd00decebddd16a664ce394b3d4c7b9bd",
+      "commit": "6b3640a77fc851854b938262446d5626019b3bfe",
+      "issued": "2026-12-09T21:54:31.890221+00:00",
+      "witness": "2026-12-09T21:57:29.670066+00:00",
+      "first_kickoff": "2026-12-11T01:15Z",
+      "case_count": 513,
+      "athletes": 161,
+      "game_count": 15,
+      "private_packet_sha256": "95874b4c8fcaac3a2624cb8ed5f1c7ac93977d1910fb66bff405cdd085c71c2b",
+      "case_identity_sha256": "ba01a1afcae85cea27fdc8c6c6f0e67c40d14f8b9a1550aebcbbabf33b6e11be",
+      "designs": 459,
+      "common_expected_workload_designs": 238,
+      "features_sha256": "94ffa2916dcdf9100c59810d8030b4c69674a8beb23d2b027d990b5733bb1fad"
+    },
+    "residual": {
+      "section": 79,
+      "issue_sha256": "13a33d5975fe6f74a14bae22a7c5789a773dd54dea599a9e3396ecc909cefc0b",
+      "witness_sha256": "1ffe1abefb8bc9bba46c30a9b154b03d75ba7d8bbf6e3697f186ba757007be41",
+      "commit": "6b3640a77fc851854b938262446d5626019b3bfe",
+      "issued": "2026-12-09T21:54:28.295972+00:00",
+      "witness": "2026-12-09T21:57:30.031221+00:00",
+      "first_kickoff": "2026-12-11T01:15Z",
+      "case_count": 513,
+      "distinct_games": 15,
+      "distinct_players": 161,
+      "supported": 502,
+      "private_packet_sha256": "350d439371b443792ac3856b9e4294865fd92e189c5fd57cbb84d04baf1afdb7",
+      "case_identity_sha256": "ba01a1afcae85cea27fdc8c6c6f0e67c40d14f8b9a1550aebcbbabf33b6e11be",
+      "ordered_membership_sha256": "7135da385cc9d654b621c19357ecc367baccd82e4b97dc76795a8bce8ffb4f55",
+      "filled": {
+        "common-residual-first-six-under": 0,
+        "common-website-first-six-under": 0
+      }
+    },
+    "balanced": {
+      "section": 80,
+      "issue_sha256": "ce6bce84fe4dc2d5b28f344d457c4eed13002869a4903a1c3f2df907570d89a0",
+      "witness_sha256": "1eaf33e53ba27050f567731b540cb1bf8de053dd10d7826f93802e6b66f209bf",
+      "commit": "682c60fae5bc6972b696df96662453068c59fce6",
+      "issued": "2026-12-09T21:58:32.703985+00:00",
+      "witness": "2026-12-09T22:00:30.838432+00:00",
+      "first_kickoff": "2026-12-11T01:15Z",
+      "case_count": 513,
+      "distinct_games": 15,
+      "distinct_players": 161,
+      "pre_direction_eligible": 0,
+      "private_packet_sha256": "bf690be9e6a2c65f3bd7fe5c46ad2bd2841af1dae79e0a9882f15111151a6c6f",
+      "case_identity_sha256": "ba01a1afcae85cea27fdc8c6c6f0e67c40d14f8b9a1550aebcbbabf33b6e11be",
+      "ordered_membership_sha256": "02dd50a043125b36cc7678f8cca4a48907ae170079f05683fbd684be648f36a9",
+      "primary": [
+        {
+          "challenger_filled": 0,
+          "joint_available": 0,
+          "pair": "raw",
+          "requested": 6,
+          "side": "over",
+          "website_filled": 0
+        },
+        {
+          "challenger_filled": 0,
+          "joint_available": 0,
+          "pair": "raw",
+          "requested": 6,
+          "side": "under",
+          "website_filled": 0
+        },
+        {
+          "challenger_filled": 0,
+          "joint_available": 0,
+          "pair": "residual",
+          "requested": 6,
+          "side": "over",
+          "website_filled": 0
+        },
+        {
+          "challenger_filled": 0,
+          "joint_available": 0,
+          "pair": "residual",
+          "requested": 6,
+          "side": "under",
+          "website_filled": 0
+        }
+      ]
+    },
+    "fitted": {
+      "section": 84,
+      "issue_sha256": "a5fb3ce20e7fe65ecaec082ee386775cd5ef909a0ea41e3b9734a5ad3253bd8b",
+      "witness_sha256": "3e3a2e109032f88f7895d5edbe14f0da2b7e9e327a7fb8a77b240c07044b998c",
+      "commit": "682c60fae5bc6972b696df96662453068c59fce6",
+      "issued": "2026-12-09T21:58:30.482178+00:00",
+      "witness": "2026-12-09T21:59:38.514435+00:00",
+      "first_kickoff": "2026-12-11T01:15Z",
+      "eligible": 513,
+      "athletes": 161,
+      "private_packet_sha256": "faea768ba90dfb07e3de25ba9f2b421dfc131a3e06c90f487730b9e8ec6ea87c",
+      "case_identity_sha256": "ba01a1afcae85cea27fdc8c6c6f0e67c40d14f8b9a1550aebcbbabf33b6e11be",
+      "ordered_membership_sha256": "0fad94cf4441fe49071bf29516a17eda2f8739c1fb68ae702f5aff5b7c61686d",
+      "reception_eligible": 125,
+      "reception_supported": 125,
+      "ridge_jointly_supported": 119,
+      "ridge_fallbacks": 2,
+      "ridge_eligible": 121
+    }
+  },
+  "observed_utc": "2026-12-09T22:02:43.076343+00:00",
+  "strict_selection_funnel": {
+    "cases": 513,
+    "website_terms": 2492,
+    "exact_match": 141,
+    "updated_after_website_forecast": 130,
+    "timely": 11,
+    "failed_primary_external": 10,
+    "failed_available": 1,
+    "failed_snap_share": 4,
+    "failed_role_ppr": 1,
+    "source_observed": null,
+    "website_board_generated": "2026-12-09T00:38:58.868232+00:00",
+    "source_commit": "29e0de9c470d3f67188943ef326a6a2e8296d568"
+  },
+  "s80_initial_grade": {
+    "observed_at": "2026-12-09T22:02:43.076343+00:00",
+    "eligible": 513,
+    "known": 0,
+    "frozen_games": 15,
+    "fully_observed_week": false,
+    "qualified_final_games": [],
+    "source_revision": "1986f9f923265c04f922e9c873ef9725f95996fd42d74875f07e927423293a38",
+    "grade_sha256": "4ed206f256609ee53badc0cd786a15d61565221a81279d6747e0fcbc527ac66f"
+  }
+}

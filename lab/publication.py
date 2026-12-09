@@ -40,6 +40,8 @@ STATISTICAL_PROJECTIONS = {
         'a9d38ee0e90ee4f07423daba067f686366ab34f3441524ade3e48177e20eb0c3',
     ROOT/'reports/section77/windows-reliability.ndjson.gz':
         '3baee2f98845db1171da03aaf336a67a88d42b2d66bab94f8fbe5fcbb21de0af',
+    ROOT/'releases/section78/forward/2026/w14/grid-support.ndjson.gz':
+        '82e4cc626ffcfb424c8ebce88b6cac5840672a26a4772b56b0624726f55e097f',
     ROOT/'reports/section78/expanded-grid.ndjson.gz':
         '41c94fff9ddcffc4e9540b538d6ecd6fd265485222db8031313fb8e9156e08c7',
     ROOT/'reports/section78/forward-grid-support.ndjson.gz':

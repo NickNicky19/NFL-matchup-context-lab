@@ -46,6 +46,8 @@ def official_labels(cases, source, at, cache, *, receive=intake.fetch):
     from .rs_period_ranks_roles import correct_roles
 
     data = correct_roles(data, season=season)
+    if (season, week) == (2026, 13):
+        data = s77_grade.original_w13_role_view(data, cases, source["revision"])
     with rs_source.records(
         assets[rs_source.src.SCHEDULE][1], rs_source.src.LOCK[rs_source.src.SCHEDULE]
     ) as read:

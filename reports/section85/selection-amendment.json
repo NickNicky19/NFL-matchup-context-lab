@@ -1,0 +1,14 @@
+{
+  "schema": "section85-original-selection-label-amendment/1",
+  "terms": 837,
+  "unchanged": 833,
+  "changed": 4,
+  "reason": "Exact event and alternate native athlete identity for C.J. Daniels resolved four repeated reception or receiving-yard terms. Positive offensive participation and complete team and individual credits support zero.",
+  "prior_labels_sha256": "0af2ee40ecf3a7829fb706bcb613dd0ee36a63682205bb27d6e693f8d49b4969",
+  "revised_labels_sha256": "a24c270b12f25652750a554b15382b0c95ace96d940bd7f14f5d8bc6fbbfe24e",
+  "prior_summary_sha256": "02bdca7a23b85725d02662f29ae5007cfb3c9abf3b594b9d9c0498ac869a662c",
+  "revised_summary_sha256": "c2e75b1e6772daecf7a99427267d005f54a374b9a80a661c74e1b01c301baf0d",
+  "sealed_issue_sha256": "3e8b55a7d95f54ab73ddca38a75f9c62784d5c46321d22865e721021f8915a5f",
+  "outcome_revision": "1986f9f923265c04f922e9c873ef9725f95996fd42d74875f07e927423293a38",
+  "scope": "Membership, ordering, original lines and requested capacities were preserved. Both label editions remain owner-private."
+}

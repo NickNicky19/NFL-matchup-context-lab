@@ -74,11 +74,14 @@ def main():
         except HTTPError as error:
             if error.code!=409:
                 raise
-    for attempt in range(32):
+    # The native build can take over five minutes for the complete ranking tree.
+    # Read the HTTPS files after GitHub reports that this exact tree is served.
+    deadline = time.monotonic() + 8 * 60
+    while time.monotonic() < deadline:
         try:
-            count=verify(ROOT/'site',deployment)
             live=api('/pages/builds/latest')
             if live['commit']==deployment and live['status']=='built':
+                count=verify(ROOT/'site',deployment)
                 remote = {ref:sha for sha,ref in (line.split() for line in git('ls-remote','origin','refs/heads/main','refs/heads/gh-pages').splitlines())}
                 if remote!={'refs/heads/main':current,'refs/heads/gh-pages':deployment}:
                     raise RuntimeError('Canonical source advanced during publication')
@@ -87,7 +90,6 @@ def main():
             if live['commit']==deployment and live['status']=='errored':
                 raise RuntimeError('Native GitHub Pages build failed')
         except (HTTPError,URLError,ValueError) as error:
-            if attempt>=31:raise
             print('Waiting for Pages readback:',error,flush=True)
         time.sleep(8)
     raise RuntimeError('Pages failed to verify this revision')

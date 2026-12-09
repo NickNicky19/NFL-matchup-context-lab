@@ -60,3 +60,28 @@ class ForwardSourceTests(unittest.TestCase):
                 rs_refresh.verify_support(old, source, reviewed_digest=reviewed)
         with self.assertRaises(ValueError):
             rs_refresh.verify_support(old, new)
+
+    def test_original_w13_contract_keeps_source_specific_unknown_roles(self):
+        from unittest.mock import patch
+        from lab import s77_grade
+        from lab.selection_policy import digest
+
+        key = next(iter(rs_source.REVIEWED_BACKFIELD_ROLES))
+        row = dict(event=key[0], team=key[1], gsis_id=key[2], position="RB")
+        other = dict(row, gsis_id="different-player")
+        source = dict(period_player_games=[row, other], backfield_role_amendments=[list(key)])
+        cases = [{"offer_id": "original"}]
+        exact = s77_grade.W13_RECLASSIFIED_ASSETS
+        with patch.object(s77_grade, "W13_CASES_SHA", digest(["original"])):
+            self.assertEqual(s77_grade.original_w13_role_view(source, cases, exact)["period_player_games"], [other])
+            self.assertIs(s77_grade.original_w13_role_view(source, [{"offer_id":"different-origin"}], exact), source)
+            newer = dict(source, backfield_role_amendments=[])
+            self.assertEqual(s77_grade.original_w13_role_view(newer, cases, "new-source")["period_player_games"], [row, other])
+            for invalid in [
+                {"period_player_games": [row]}, newer,
+                dict(source, period_player_games=[dict(row,position="QB")]),
+                dict(source, period_player_games=[row,row]),
+                dict(source, backfield_role_amendments=[[*key[:2], "unreviewed"]]),
+            ]:
+                with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                    s77_grade.original_w13_role_view(invalid, cases, exact)

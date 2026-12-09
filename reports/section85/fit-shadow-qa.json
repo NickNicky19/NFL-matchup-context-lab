@@ -1,0 +1,165 @@
+{
+  "calibration_max_error": 2.220446049250313e-16,
+  "calibration_supported": 125,
+  "case_ids_sha256": "ba01a1afcae85cea27fdc8c6c6f0e67c40d14f8b9a1550aebcbbabf33b6e11be",
+  "direct_matched_order_review": [
+    {
+      "baseline_filled": 6,
+      "baseline_side_admitted": 182,
+      "common_board": 502,
+      "comparator": "unmodified_raw",
+      "fit_filled": 6,
+      "fit_side_admitted": 179,
+      "mode": "complete",
+      "same_ordinal": 3,
+      "shared_offers": 4,
+      "side": "over"
+    },
+    {
+      "baseline_filled": 6,
+      "baseline_side_admitted": 92,
+      "common_board": 502,
+      "comparator": "unmodified_raw",
+      "fit_filled": 6,
+      "fit_side_admitted": 92,
+      "mode": "complete",
+      "same_ordinal": 6,
+      "shared_offers": 6,
+      "side": "under"
+    },
+    {
+      "baseline_filled": 6,
+      "baseline_side_admitted": 182,
+      "common_board": 502,
+      "comparator": "unmodified_raw",
+      "fit_filled": 6,
+      "fit_side_admitted": 182,
+      "mode": "fixed_side",
+      "same_ordinal": 3,
+      "shared_offers": 4,
+      "side": "over"
+    },
+    {
+      "baseline_filled": 6,
+      "baseline_side_admitted": 92,
+      "common_board": 502,
+      "comparator": "unmodified_raw",
+      "fit_filled": 6,
+      "fit_side_admitted": 92,
+      "mode": "fixed_side",
+      "same_ordinal": 6,
+      "shared_offers": 6,
+      "side": "under"
+    },
+    {
+      "baseline_filled": 6,
+      "baseline_side_admitted": 241,
+      "common_board": 502,
+      "comparator": "unmodified_contracted",
+      "fit_filled": 6,
+      "fit_side_admitted": 236,
+      "mode": "complete",
+      "same_ordinal": 2,
+      "shared_offers": 5,
+      "side": "over"
+    },
+    {
+      "baseline_filled": 6,
+      "baseline_side_admitted": 261,
+      "common_board": 502,
+      "comparator": "unmodified_contracted",
+      "fit_filled": 6,
+      "fit_side_admitted": 266,
+      "mode": "complete",
+      "same_ordinal": 0,
+      "shared_offers": 4,
+      "side": "under"
+    },
+    {
+      "baseline_filled": 6,
+      "baseline_side_admitted": 241,
+      "common_board": 502,
+      "comparator": "unmodified_contracted",
+      "fit_filled": 6,
+      "fit_side_admitted": 241,
+      "mode": "fixed_side",
+      "same_ordinal": 2,
+      "shared_offers": 5,
+      "side": "over"
+    },
+    {
+      "baseline_filled": 6,
+      "baseline_side_admitted": 261,
+      "common_board": 502,
+      "comparator": "unmodified_contracted",
+      "fit_filled": 6,
+      "fit_side_admitted": 261,
+      "mode": "fixed_side",
+      "same_ordinal": 0,
+      "shared_offers": 4,
+      "side": "under"
+    }
+  ],
+  "distinct_events": 15,
+  "distinct_players": 161,
+  "donor_receptions": 1075,
+  "earlier_input_assets": 8,
+  "earlier_input_games": 193,
+  "filled": 192,
+  "fit_body_sha256": "a6379fd62d4ebe57e8eea1447be066ece294f7e581ea819474f3558d4f6e76b0",
+  "fit_consumption": [
+    1,
+    1
+  ],
+  "issued_at": "2026-12-09T21:58:30.482178+00:00",
+  "last_input_week": 13,
+  "methods": "Independent rational residual donors, 65-digit logistic reference, direct ridge arithmetic, rational peer and depth-bin reconstruction from earlier credited plays, one-athlete orders and all requested slots. No solver call.",
+  "multiple_line_groups": 0,
+  "native_checks": "Each retained case checked against both unique normal active Sleeper option IDs, exact half-point line, athlete, team, event, period, source timestamp and unstarted kickoff.",
+  "new_solver_calls": 0,
+  "ordered_lists": 32,
+  "ordered_membership_sha256": "0fad94cf4441fe49071bf29516a17eda2f8739c1fb68ae702f5aff5b7c61686d",
+  "original_W13_S83_sha256": "9ca9ee6a4d8b24a10b288b3a28a6d7c7009c6c79c285735b950a789048f6ef0f",
+  "parent_sha256": "5356cda6eff5739d6f9c6e3979de7b6a50efc9577c207bfd77bc9b1154c329cd",
+  "parent_witnesses": {
+    "78": {
+      "issued_at": "2026-12-09T21:48:10.246911+00:00",
+      "observed_at": "2026-12-09T21:50:33.432282+00:00",
+      "public_issue_sha256": "0d333cb3524850458f2c6d1ad212e2ce0f8d6cee4a2cd2c39c74e060b587af67",
+      "witness_sha256": "d2c3b5d5464643f6d5e646071c236301b140ae8afb7e13b22d0a814244cdec33"
+    },
+    "79": {
+      "issued_at": "2026-12-09T21:54:28.295972+00:00",
+      "observed_at": "2026-12-09T21:57:30.031221+00:00",
+      "public_issue_sha256": "13a33d5975fe6f74a14bae22a7c5789a773dd54dea599a9e3396ecc909cefc0b",
+      "witness_sha256": "1ffe1abefb8bc9bba46c30a9b154b03d75ba7d8bbf6e3697f186ba757007be41"
+    }
+  },
+  "preflight_status": "Earlier 508-case preparation excluded; all checks here used the final W14 parent only.",
+  "raw_public_issue_sha256": "a5fb3ce20e7fe65ecaec082ee386775cd5ef909a0ea41e3b9734a5ad3253bd8b",
+  "registration_sha256": "7a782a51ba11f22ac803cf02ccb8079d117d0749ee22b3e2920229a86cc110b2",
+  "requested": 192,
+  "ridge_fallback": 2,
+  "ridge_max_error": 1.4210854715202004e-14,
+  "ridge_supported": 119,
+  "scope": "Producer-side independent code-path numerical, chronology, identity, order and original-gate audit. Online GitHub bytes verify the commitment. No external recipient scientific replay, outcome grading or prospective admission is claimed by this check.",
+  "signals": {
+    "decimal_cent_rounding_disparities": 0,
+    "equal_game_signal_checked": 119,
+    "history_game_count": 193,
+    "peak_equal_game_yard_disparity": 0,
+    "tactical_signal_checked": 120
+  },
+  "solutions_sha256": [
+    "70286a1d53605ef425221fa7a73b3f1eb2e4c073256d0cb1ae6e1e99f419d3c1",
+    "d8859a8af3c34e32dfd86d4d1e25b125655b2a961abbef4a21ea383b88c6a7a8"
+  ],
+  "source_note": "Eight canonical earlier statistical source hashes. The ensemble feature comparison shares the qualified credit ledger parser. Native settlement, payouts and future validation are outside this receipt.",
+  "source_origin": "2026-12-09T21:47:53.180550+00:00",
+  "status": "PASS",
+  "terms": 513,
+  "threshold_perturbation_triplets": 125,
+  "verified_native_provider_points": 502,
+  "witnessed_at": "2026-12-09T21:59:38.514435+00:00",
+  "witnessed_commit": "682c60fae5bc6972b696df96662453068c59fce6"
+}

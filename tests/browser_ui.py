@@ -273,6 +273,20 @@ def check_selection_research(page, url, screenshot=None):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
 
 
+def check_section85(page, url):
+    page.goto(url + "#/leaderboard?dataset=website_closeout&edition=archive-6894e30&category=all&capacity=6&side=under&stage=Ranked+list")
+    expect(page.locator("#dataset-select")).to_have_value("website_closeout")
+    selected_records(page, 1)
+    with page.expect_download() as download:
+        page.get_by_role("button", name="Export results").click()
+    record, = json.loads(Path(download.value.path()).read_bytes())["records"]
+    assert (record["requested"], record["wins"], record["losses"]) == (6, 4, 2)
+    for dataset in ("issued_arms", "sleeper_closeout", "game_closeout", "punts_closeout", "issue_closeout"):
+        page.goto(url + "#/leaderboard?dataset=" + dataset)
+        expect(page.locator("#dataset-select")).to_have_value(dataset)
+        expect(page.locator("#table-wrap tbody tr").first).to_be_visible()
+
+
 def check_section84(page, url, screenshot=None):
     page.goto(url + "#/offers?dataset=current_punts&team=ARI")
     expect(page.locator("#dataset-select")).to_have_value("current_punts")
@@ -779,6 +793,7 @@ def run(args):
         check_balanced_selection(page,url,args.screenshots/'balanced-desktop.png' if args.screenshots else None)
         check_incremental_research(page,url,args.screenshots/'incremental-desktop.png' if args.screenshots else None)
         check_market_archive(page,url,args.screenshots/'archive-desktop.png' if args.screenshots else None)
+        check_section85(page,url)
         check_section84(page,url,args.screenshots/'section84-desktop.png' if args.screenshots else None)
         check_section83(page,url,args.screenshots/'section83-desktop.png' if args.screenshots else None)
         check_addendum_market(page,url,args.screenshots/'market-desktop.png' if args.screenshots else None)

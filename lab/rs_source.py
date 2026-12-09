@@ -190,6 +190,12 @@ def prepare(assets, season, observed_at, out):
     data = {k: json.loads((out / (k + ".json")).read_bytes()) for k in PERIOD_FILES}
     data.update(position_games=groups, unbound_snaps=ledger.unbound_snaps)
     data.update(supplemental(ledger))
+    # Preserve the native role ruling for contracts frozen before the gamebook amendment.
+    data["backfield_role_amendments"] = [
+        list(key) for key, reviewed in sorted(REVIEWED_BACKFIELD_ROLES.items())
+        if key[0] in ledger.games and key in ledger.snaps
+        and Ledger.position(ledger, *key) == "Unknown" and ledger.position(*key) == reviewed
+    ]
     # Full game schedule corrections and any explicit credit/box disagreements
     # must remain available to the target-specific qualification layers.
     data["source_quality"] = quality

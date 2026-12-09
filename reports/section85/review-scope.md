@@ -1,0 +1,7 @@
+# Section 85 descriptive review
+
+The unit for a numerical adjustment is the same issued player, game, category, period and origin with a verified numeric outcome and both saved forecasts. Compare absolute errors directly against the unchanged raw point. Count improved, tied and worsened separately. For direction use the original actual line, preserve equalities and classify raw and adjusted direction flips on common terms. For ranks and capacity use only original lists or clearly identified same-board reconstructions. Report results in both directions. Use the original positive, negative and unchanged adjustment divisions, category, side, recorded provider or fallback identity, and original support when present. Reuse registered magnitude bands where available. Mark unsupported attribution explicitly. Effects on common decisions and effects from changing membership have separate denominators.
+
+This review was specified after the recipient's Sunday and December 9 summaries were known. It is descriptive. No subgroup winner, causal coaching conclusion, new fitted model or future decision look follows from this review. Each proposal remains charged once. No solver is part of the checkpoint.
+
+The preserved original first-six prefixes retain their requested capacity and every slot. A win on every decisive case qualifies as an all-hit list only when all original slots are filled, decided and wins. Actual-game ties, spread or total pushes, athlete DNP, statistical equality, venue action and unknown participation have separate meanings.

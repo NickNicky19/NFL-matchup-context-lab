@@ -117,6 +117,41 @@ def unpack(value,root=ROOT):
     return rows,d
 
 
+W13_CASES_SHA = "58de5795b85019f85ea23235eb7a8b06a7d99876881e8d6ace7d2983017210fe"
+W13_RECLASSIFIED_ASSETS = "1986f9f923265c04f922e9c873ef9725f95996fd42d74875f07e927423293a38"
+
+
+def original_w13_role_view(data, cases, source_revision):
+    """Recover original role support only for the five frozen, identical W13 case sets."""
+    if digest([c["offer_id"] for c in cases]) != W13_CASES_SHA:
+        return data
+    players = data.get("period_player_games", [])
+    identity = lambda row: (row["event"], row["team"], row["gsis_id"])
+    present = {identity(row) for row in players} & rs_source.REVIEWED_BACKFIELD_ROLES.keys()
+    amendments = data.get("backfield_role_amendments")
+    if amendments is None:
+        if source_revision == W13_RECLASSIFIED_ASSETS and present:
+            raise ValueError("Missing originally adjudicated role evidence for amended W13 players")
+        return data
+    changed = {tuple(key) for key in amendments}
+    if len(changed) != len(amendments) or not changed <= rs_source.REVIEWED_BACKFIELD_ROLES.keys():
+        raise ValueError("Unknown or duplicated W13 backfield role amendment")
+    if source_revision == W13_RECLASSIFIED_ASSETS and not present <= changed:
+        raise ValueError("Incomplete backfield role provenance for this exact original W13 source")
+    seen = set()
+    for row in players:
+        key = identity(row)
+        if key in changed and key in seen:
+            raise ValueError("Duplicate amended player in the original W13 role view")
+        seen.add(key)
+        if key in changed and row["position"] != rs_source.REVIEWED_BACKFIELD_ROLES[key]:
+            raise ValueError("W13 amended role differs from its bound player and event")
+    # All four amended source records originally had Unknown position. The native
+    # player table omitted those records. A later source with an ordinary unambiguous
+    # role has no amendment and retains the independently qualified position.
+    return dict(data, period_player_games=[r for r in players if identity(r) not in changed])
+
+
 def outcome_units(data,source_schedule,cases,at,*,native_book=None,season=2026,week=13):
     """The source loader already requires final scores, four periods, official END GAME and valid credits."""
     events=data["events"]
@@ -323,6 +358,7 @@ def hosted(root,data,assets,*,source_revision,observed_at,capsule_b64=None,outpu
     if any(instant(r["first_observed_at"])>instant(observed_at) or instant(r["source_committed_at"])>instant(observed_at) for r in native_receipts):
         raise ValueError("Additional final publication was observed after the assessment")
     if native_receipts:source_revision=digest([official_revision,native_receipts])
+    data = original_w13_role_view(data, cases, official_revision)
     units,finals,withheld=outcome_units(data,schedule,cases,observed_at,native_book=native_book)
     result=score(cases,packet,units,finals,withheld,revision=source_revision,clock=observed_at,sources=refs)
     result.update(official_credits_revision=official_revision,authenticated_native_outcome_receipt_sha256=digest(native_receipts) if native_receipts else None)

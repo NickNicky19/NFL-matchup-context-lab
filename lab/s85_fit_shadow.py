@@ -429,6 +429,38 @@ def replay_view(view,issue,witness,ridge_solution=None,calibration_solution=None
                 source="Derived original forecast outputs. Native source reopening and new future grades remain separate.")
 
 
+def issue_summary(owner,week):
+    base=ROOT/f"releases/section84/forward/2026/w{week:02}"
+    issue=load(parent.private(owner)/f"section84/forward/weekly/2026/w{week:02}/issued.json.gz")
+    pub=load(base/"issue.json")
+    witness=load(base/"witness.json")
+    require(public(issue)==pub and witness["sha256"]==sha(base/"issue.json"),"Unverified private issue")
+    body={k:pub[k] for k in ("season","week","issued_at","cohort_first_kickoff","eligible","games","athletes",
+            "ridge_eligible","ridge_jointly_supported","ridge_fallbacks","reception_eligible","reception_supported",
+            "private_packet_sha256","ordered_membership_sha256","eligible_categories")}
+    contrasts=[]
+    for cat,a,b in (("rec_yd","unmodified_raw","raw"),("rec","unmodified_contracted","contracted")):
+        part=[r for r in issue["cases"] if r["category"]==cat]
+        transitions=Counter((r["directions"][a],r["directions"][b]) for r in part)
+        modes=defaultdict(list)
+        for group in issue["lists"]:
+            if group["comparator"].endswith(" versus "+a):
+                modes[group["mode"],group["side"]].append(group)
+        lists=[]
+        for (mode,side),(old,new) in sorted(modes.items()):
+            require(old["method"]==a and old["common"]==new["common"],"Paired report masks differ")
+            lists.append(dict(mode=mode,side=side,board_common=old["common"],
+                        reference_eligible_for_side=old["side_eligible"],candidate_eligible_for_side=new["side_eligible"],
+                        requested_per_arm=6,filled=[len(g["first6"]) for g in (old,new)],
+                        shared_members=len(set(old["first6"])&set(new["first6"])),
+                        identical_positions=sum(x==y for x,y in zip(old["first6"],new["first6"]))))
+        contrasts.append(dict(category=cat,terms=len(part),
+            direction_changes=[dict(reference=x,candidate=y,cases=n) for (x,y),n in sorted(transitions.items())],
+            mixed_board_first_six=lists))
+    return body|dict(witness=witness,comparisons=contrasts,solver_calls_this_issue=0,
+        scope="Prospective predictions frozen before kickoff. The side transitions are category-specific. Ordered comparisons are complete mixed-category boards. Future performance, participation and native action require later grades.")
+
+
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     modes=p.add_subparsers(dest="mode",required=True)
@@ -450,7 +482,11 @@ if __name__=="__main__":
         v.add_argument(arg,type=Path)
     v.add_argument("--ridge-solution",type=Path)
     v.add_argument("--calibration-solution",type=Path)
+    a=modes.add_parser("issue-summary")
+    a.add_argument("owner",type=Path)
+    a.add_argument("week",type=int)
     args=vars(p.parse_args())
     command=args.pop("mode")
-    receipt={"prepare":dry,"stage":stage,"witness":witness,"export":export,"replay-view":replay_view}[command](**args)
+    receipt={"prepare":dry,"stage":stage,"witness":witness,"export":export,"replay-view":replay_view,
+             "issue-summary":issue_summary}[command](**args)
     print(json.dumps(receipt,sort_keys=True))

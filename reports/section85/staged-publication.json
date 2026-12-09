@@ -1,0 +1,92 @@
+{
+  "scope": "Intermediate push runs for separately witnessed immutable commitments. The final science write and complete served verification have separate receipts.",
+  "events": [
+    {
+      "conclusion": "failure",
+      "createdAt": "2026-12-09T21:46:51Z",
+      "event": "push",
+      "headSha": "ed31dfc774dce1afdd18b292f60a2838246ededd",
+      "status": "completed",
+      "updatedAt": "2026-12-09T21:54:33Z",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/48412974063",
+      "failed_steps": [
+        "Publish the site-only branch and verify GitHub Pages"
+      ]
+    },
+    {
+      "conclusion": "cancelled",
+      "createdAt": "2026-12-09T21:50:16Z",
+      "event": "push",
+      "headSha": "a40cc2f9739e0305c0fbd6a90895769aa4bb0398",
+      "status": "completed",
+      "updatedAt": "2026-12-09T21:54:13Z",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/48413589809",
+      "failed_steps": []
+    },
+    {
+      "conclusion": "failure",
+      "createdAt": "2026-12-09T21:54:11Z",
+      "event": "push",
+      "headSha": "ae655f23337764a90c87fcbdd9d799373003cd89",
+      "status": "completed",
+      "updatedAt": "2026-12-09T21:56:21Z",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/48414298621",
+      "failed_steps": [
+        "Check each dataset, Pages subpath, mobile widths and browser interactions"
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "createdAt": "2026-12-09T21:57:14Z",
+      "event": "push",
+      "headSha": "6b3640a77fc851854b938262446d5626019b3bfe",
+      "status": "completed",
+      "updatedAt": "2026-12-09T21:58:53Z",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/48414858189",
+      "failed_steps": [
+        "Check each dataset, Pages subpath, mobile widths and browser interactions"
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "createdAt": "2026-12-09T21:58:08Z",
+      "event": "push",
+      "headSha": "0b00afb3b5b66e00060bda2ec18611364b6f9362",
+      "status": "completed",
+      "updatedAt": "2026-12-09T22:00:52Z",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/48415017867",
+      "failed_steps": [
+        "Check each dataset, Pages subpath, mobile widths and browser interactions"
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "createdAt": "2026-12-09T21:59:23Z",
+      "event": "push",
+      "headSha": "682c60fae5bc6972b696df96662453068c59fce6",
+      "status": "completed",
+      "updatedAt": "2026-12-09T22:02:48Z",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/48415239552",
+      "failed_steps": [
+        "Check each dataset, Pages subpath, mobile widths and browser interactions"
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "createdAt": "2026-12-09T22:01:47Z",
+      "event": "push",
+      "headSha": "460278834186ec803ffe0813435f76873cf17529",
+      "status": "completed",
+      "updatedAt": "2026-12-09T22:04:49Z",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/48415696607",
+      "failed_steps": [
+        "Check each dataset, Pages subpath, mobile widths and browser interactions"
+      ]
+    }
+  ],
+  "observations": [
+    "The first native Pages build completed after the previous verification retry window. Its period-ranking index was still stale during the failed writer readback.",
+    "A second issue on the history page selected the newest issue week for a query for all statistical grades. W14 had no final outcomes. The explorer now loads all weeks unless the visitor specifies a week.",
+    "A retained support file for the 459-design forecast has 5,967 aggregate rows across 13 category labels. Its exact reviewed hash was bound to the publication check."
+  ]
+}
