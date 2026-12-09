@@ -1,0 +1,112 @@
+{
+    "@context": [
+        "https://geojson.org/geojson-ld/geojson-context.jsonld",
+        {
+            "@version": "1.1",
+            "wx": "https://api.weather.gov/ontology#",
+            "s": "https://schema.org/",
+            "geo": "http://www.opengis.net/ont/geosparql#",
+            "unit": "http://codes.wmo.int/common/unit/",
+            "@vocab": "https://api.weather.gov/ontology#",
+            "geometry": {
+                "@id": "s:GeoCoordinates",
+                "@type": "geo:wktLiteral"
+            },
+            "city": "s:addressLocality",
+            "state": "s:addressRegion",
+            "distance": {
+                "@id": "s:Distance",
+                "@type": "s:QuantitativeValue"
+            },
+            "bearing": {
+                "@type": "s:QuantitativeValue"
+            },
+            "value": {
+                "@id": "s:value"
+            },
+            "unitCode": {
+                "@id": "s:unitCode",
+                "@type": "@id"
+            },
+            "forecastOffice": {
+                "@type": "@id"
+            },
+            "forecastGridData": {
+                "@type": "@id"
+            },
+            "publicZone": {
+                "@type": "@id"
+            },
+            "county": {
+                "@type": "@id"
+            }
+        }
+    ],
+    "id": "https://api.weather.gov/points/39.2779,-76.6227",
+    "type": "Feature",
+    "geometry": {
+        "type": "Point",
+        "coordinates": [
+            -76.6227,
+            39.2779
+        ]
+    },
+    "properties": {
+        "@id": "https://api.weather.gov/points/39.2779,-76.6227",
+        "@type": "wx:Point",
+        "cwa": "LWX",
+        "type": "land",
+        "forecastOffice": "https://api.weather.gov/offices/LWX",
+        "gridId": "LWX",
+        "gridX": 109,
+        "gridY": 90,
+        "forecast": "https://api.weather.gov/gridpoints/LWX/109,90/forecast",
+        "forecastHourly": "https://api.weather.gov/gridpoints/LWX/109,90/forecast/hourly",
+        "forecastGridData": "https://api.weather.gov/gridpoints/LWX/109,90",
+        "observationStations": "https://api.weather.gov/gridpoints/LWX/109,90/stations",
+        "relativeLocation": {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -76.6104761,
+                    39.3000324
+                ]
+            },
+            "properties": {
+                "city": "Baltimore",
+                "state": "MD",
+                "distance": {
+                    "unitCode": "wmoUnit:m",
+                    "value": 0
+                },
+                "bearing": {
+                    "unitCode": "wmoUnit:degree_(angle)",
+                    "value": 0
+                }
+            }
+        },
+        "forecastZone": "https://api.weather.gov/zones/forecast/MDZ011",
+        "county": "https://api.weather.gov/zones/county/MDC510",
+        "fireWeatherZone": "https://api.weather.gov/zones/fire/MDZ011",
+        "timeZone": "America/New_York",
+        "radarStation": "KLWX",
+        "astronomicalData": {
+            "sunrise": "2026-12-09T07:14:30-05:00",
+            "sunset": "2026-12-09T16:43:18-05:00",
+            "transit": "2026-12-09T11:58:54-05:00",
+            "civilTwilightBegin": "2026-12-09T06:44:39-05:00",
+            "civilTwilightEnd": "2026-12-09T17:13:09-05:00",
+            "nauticalTwilightBegin": "2026-12-09T06:11:08-05:00",
+            "nauticalTwilightEnd": "2026-12-09T17:46:40-05:00",
+            "astronomicalTwilightBegin": "2026-12-09T05:38:37-05:00",
+            "astronomicalTwilightEnd": "2026-12-09T18:19:11-05:00"
+        },
+        "nwr": {
+            "transmitter": "KEC83",
+            "sameCode": "024510",
+            "areaBroadcast": "https://api.weather.gov/radio/KEC83/broadcast",
+            "pointBroadcast": "https://api.weather.gov/points/39.2779,-76.6227/radio"
+        }
+    }
+}
