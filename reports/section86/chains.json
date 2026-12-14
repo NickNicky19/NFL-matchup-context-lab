@@ -1,0 +1,150 @@
+{
+  "native": {
+    "carryover": {
+      "observed_at": "2026-12-14T18:19:30.957736+00:00",
+      "forecast_issue_sha256": "c26db7887a761665c71194a54367159ec93375084e6f0382c8eb653f91f288e7",
+      "grade_input_sha256": "b0990f5f15bdd56f25100bc65c286f85459bd231713e9e741dc0d64163e85fbf",
+      "private_grade_sha256": "3c3e07a6e32f70f3330caee9fcc0dba2cfdf7a0e0ff28b1483ea342db858ddf4",
+      "previous_grade_sha256": "665721f2ded91551bd8e12d97b582ab0cc62ce6cfbc4bbb5b7609dfade814948",
+      "source_revision": "7dd81408b501cad9a0a4f94e406fa755591ab45cf7cf42e25721a2b1e2db779d",
+      "known": 467,
+      "eligible": 486,
+      "case_identity_sha256": "58de5795b85019f85ea23235eb7a8b06a7d99876881e8d6ace7d2983017210fe",
+      "labels_sha256": "59c661a5c7b2492dd2428fadea1b4705cfe24e3dde7dc9e6bdfe499a3ed33cd8"
+    },
+    "grid": {
+      "observed_at": "2026-12-14T18:19:30.957736+00:00",
+      "forecast_issue_sha256": "b9f2d8a3e3a7297ec49bef33a71e0329244adff1f8624ee1816bb800c94c6305",
+      "grade_input_sha256": "41e3b83963c67b49ab04e8c54f186351218a3eeef1fe08235a4376b64b4a56f4",
+      "private_grade_sha256": "2f6f1503774943e30cad32dcec41a2bb909a94307ea4bf2b7b87d94edcea56e2",
+      "previous_grade_sha256": "d956be0d37366e724fc81dc4fce6c4c5f1b909e4046af8ae82a042b66901db6b",
+      "source_revision": "7dd81408b501cad9a0a4f94e406fa755591ab45cf7cf42e25721a2b1e2db779d",
+      "known": 467,
+      "eligible": 486,
+      "panels_sha256": "e026ba785a57db4d329799dfea6996d638868ebe069f9e5d9b721ad0c566bfb2"
+    },
+    "mixture": {
+      "observed_at": "2026-12-14T18:19:30.957736+00:00",
+      "forecast_issue_sha256": "9c32aae6af636b6175aaede7fbe93e7a7e57eb9eef58d52d5ba55b0daab6507f",
+      "grade_input_sha256": "865030c6c587ec3290bcfa02ecd8db6cc4f8c4489fdf81247eeda125df6db682",
+      "private_grade_sha256": "d5b8d7c63cb0e8194b15102bf8a51c77b8b242c9bc857d016561775cf6fc0ce6",
+      "previous_grade_sha256": "2c0858e958840a7a73a3c2c218473896dacf594bf47844112b07b61d59f5fa07",
+      "source_revision": "7dd81408b501cad9a0a4f94e406fa755591ab45cf7cf42e25721a2b1e2db779d",
+      "known": 467,
+      "eligible": 486,
+      "case_identity_sha256": "58de5795b85019f85ea23235eb7a8b06a7d99876881e8d6ace7d2983017210fe",
+      "labels_sha256": "59c661a5c7b2492dd2428fadea1b4705cfe24e3dde7dc9e6bdfe499a3ed33cd8"
+    },
+    "s77": {
+      "observed_at": "2026-12-14T18:19:30.957736+00:00",
+      "forecast_issue_sha256": "33b9e11446f168a9a42bedbb97a94470c2a04e8a9de08c37b499b3b63e16eee1",
+      "grade_input_sha256": "8bd81119567675205acd5e98c91cffd3b604378f2b7ada0f144b665f849c6a88",
+      "private_grade_sha256": "e668d9b68816ce94a851e516de6785227962064dc8f2f83fe3d27e87f52f0b6e",
+      "previous_grade_sha256": "caab7e7db10498a548cc450b99475732497abf28f8224eb9596a49a1f446d75b",
+      "source_revision": "7dd81408b501cad9a0a4f94e406fa755591ab45cf7cf42e25721a2b1e2db779d",
+      "known": 467,
+      "eligible": 486
+    },
+    "transport": {
+      "observed_at": "2026-12-14T18:19:30.957736+00:00",
+      "forecast_issue_sha256": "9d7af482f05a208c0e2391db15d30536fb2b8e00fd2e179db033e982b626d080",
+      "grade_input_sha256": "a75be975384062526c6333a88003e312a09efb464ac013a5af585057512f57f2",
+      "private_grade_sha256": "3d825dca4496cf3c3cef0ff96cc4b697be47f61ab85351e3c1cfe2a53e0b5e2b",
+      "previous_grade_sha256": "c08925240b9a81684387408973e5d64844021dab2538a452f58558003b1108fc",
+      "source_revision": "7dd81408b501cad9a0a4f94e406fa755591ab45cf7cf42e25721a2b1e2db779d",
+      "known": 467,
+      "eligible": 486,
+      "case_identity_sha256": "58de5795b85019f85ea23235eb7a8b06a7d99876881e8d6ace7d2983017210fe",
+      "labels_sha256": "59c661a5c7b2492dd2428fadea1b4705cfe24e3dde7dc9e6bdfe499a3ed33cd8"
+    }
+  },
+  "s83": {
+    "observed": "2026-12-14T18:19:30.957736+00:00",
+    "grade_sha256": "3eabf58ea5b819491c0e09d43772040ca1be858d82d66ac4381906e74cf663c0",
+    "prior": "86be1a5ec37abfa028443adfa529c248b8639d5a155485b58351211a1dd8a4ba",
+    "original_issue_sha256": "9ca9ee6a4d8b24a10b288b3a28a6d7c7009c6c79c285735b950a789048f6ef0f",
+    "membership_sha256": "d9a5690207f3fdb013e88f1f38dfa9ef36647c08b4666b3e06160754367600fb",
+    "states": {
+      "over": 296,
+      "statistical DNP": 4,
+      "under": 275,
+      "verified zero offensive snaps": 1
+    },
+    "source_revision": "7dd81408b501cad9a0a4f94e406fa755591ab45cf7cf42e25721a2b1e2db779d",
+    "numerical_zeros": 53,
+    "editions": [
+      {
+        "edition": "3eabf58ea5b819491c0e09d43772040ca1be858d82d66ac4381906e74cf663c0",
+        "prior": "86be1a5ec37abfa028443adfa529c248b8639d5a155485b58351211a1dd8a4ba",
+        "observed": "2026-12-14T18:19:30.957736+00:00",
+        "states": {
+          "over": 296,
+          "under": 275,
+          "statistical DNP": 4,
+          "verified zero offensive snaps": 1
+        },
+        "labels": "c810da830d840ed21a6400c798d3bed00b347c457ba0c788b11d7ac22204c7d0"
+      },
+      {
+        "edition": "86be1a5ec37abfa028443adfa529c248b8639d5a155485b58351211a1dd8a4ba",
+        "prior": "b8abf5c20ee4bfae7b84dc3a905e29eddaa92ffdbd97b60d6b3739d67aa8f920",
+        "observed": "2026-12-09T21:31:33.799585+00:00",
+        "states": {
+          "over": 296,
+          "under": 275,
+          "statistical DNP": 4,
+          "verified zero offensive snaps": 1
+        },
+        "labels": "c810da830d840ed21a6400c798d3bed00b347c457ba0c788b11d7ac22204c7d0"
+      },
+      {
+        "edition": "b8abf5c20ee4bfae7b84dc3a905e29eddaa92ffdbd97b60d6b3739d67aa8f920",
+        "prior": "ecbf13d15de3195a3cbfd0871448315bdbc0aa58bd95fc3c0d8e1e6514c676ac",
+        "observed": "2026-12-09T21:30:59.474115+00:00",
+        "states": {
+          "over": 293,
+          "unknown participation or credit": 10,
+          "under": 268,
+          "statistical DNP": 4,
+          "verified zero offensive snaps": 1
+        },
+        "labels": "4fba0f5f9b27690b27cb4ccfc8398f6598fe9b17187215bc1256ca7a9de46d53"
+      },
+      {
+        "edition": "ecbf13d15de3195a3cbfd0871448315bdbc0aa58bd95fc3c0d8e1e6514c676ac",
+        "prior": "951db16f0b2b70f861f576ead46af4bc3713ce7f979ccd3ee59cb060beae5b0e",
+        "observed": "2026-12-06T12:33:33.454562+00:00",
+        "states": {
+          "awaiting final": 576
+        },
+        "labels": "229cdadc9125ba3638a06d884111808852b18abf2972599cb1a10a3356cba1f2"
+      },
+      {
+        "edition": "951db16f0b2b70f861f576ead46af4bc3713ce7f979ccd3ee59cb060beae5b0e",
+        "prior": null,
+        "observed": "2026-12-06T04:20:38.241885+00:00",
+        "states": {
+          "awaiting final": 576
+        },
+        "labels": "229cdadc9125ba3638a06d884111808852b18abf2972599cb1a10a3356cba1f2"
+      }
+    ]
+  },
+  "s77_s78_review": {
+    "eligible": 486,
+    "overlap_issues": 5,
+    "states": {
+      "dnp": 9,
+      "over": 244,
+      "under": 233
+    },
+    "trace_sha256": "cdc42f2652b7b8f696c2543341fc849fead6ab01d23e9454329010b2db4662c5",
+    "scope": "Secondary full-week gamebook and role reconciliation; original grade heads remain separately identified."
+  },
+  "s83_w14": {
+    "status": "Missed. No matching original response, issue or independent witness recovered.",
+    "required": "2026-12-13T04:18:00Z",
+    "preflight_only": "9c6b3e9fd6c2207594a6d62be69813a759f592f4b8ce44cee06acbc034199a68",
+    "cause": "No initiation receipt found. No verified scheduling cause."
+  }
+}

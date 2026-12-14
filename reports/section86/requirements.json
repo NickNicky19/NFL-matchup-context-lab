@@ -1,0 +1,81 @@
+{
+  "schema": "section86-append-only-requirements/1",
+  "prior_requirements": 383,
+  "total_requirements": 389,
+  "prior_matrix_sha256": "edcc31c65fb88fd2af0feebb8cf5a6523e41f54e98c4bf333ccbb67e955a7f79",
+  "section86": [
+    {
+      "id": "86.1",
+      "status": "PARTIAL",
+      "requirement": "Grade the 513 frozen offers, retained history designs, paired trials and fitted shadows under their source-specific rules",
+      "evidence": [
+        "reports/section86/native.json",
+        "reports/section86/supplemental.json",
+        "reports/section86/grid14.json",
+        "reports/section86/combined.json",
+        "reports/section86/intact-under.json"
+      ]
+    },
+    {
+      "id": "86.2",
+      "status": "PARTIAL",
+      "requirement": "Grade the imported Website and weekly forecasts using terminal component and action evidence, with a historical equivalence test",
+      "evidence": [
+        "reports/section86/weekly.md",
+        "reports/section86/historical-unchanged.json",
+        "reports/section86/website.md",
+        "reports/section86/credit.json"
+      ]
+    },
+    {
+      "id": "86.3",
+      "status": "PARTIAL",
+      "requirement": "Append earlier ledgers and distinguish the missed W14 origins from preparations and genuine witnessed studies",
+      "evidence": [
+        "reports/section86/chains.json",
+        "reports/section86/website.json"
+      ]
+    },
+    {
+      "id": "86.4",
+      "status": "PASS",
+      "requirement": "Repair ranking ranges, exports, longest reception denominators, direction explanations and Website historical grade lineage",
+      "evidence": [
+        "reports/section86/website.md",
+        "reports/section86/ranking-verification.json",
+        "reports/section86/website-history-check.json"
+      ]
+    },
+    {
+      "id": "86.5",
+      "status": "PARTIAL",
+      "requirement": "Correct live health and verify successful and superseded publications within the available artifact scope",
+      "evidence": [
+        "reports/section86/health.md",
+        "reports/section86/verification.md"
+      ]
+    },
+    {
+      "id": "86.6",
+      "status": "PASS",
+      "requirement": "Prepare owner-scoped source and pricing exchange with decision-time links, rights and unavailable economic evidence",
+      "evidence": [
+        "reports/section86/exchange.md",
+        "reports/section86/exchange.json"
+      ]
+    }
+  ],
+  "dated_overlays": [
+    "85.2 W13 classifications carried, W14 official grades advanced on partial slate",
+    "85.3 W14 clock misses preserved, W15 upstream dependency open",
+    "85.6 Lab publication verified separately from recipient work"
+  ],
+  "remaining": [
+    "PIT–JAX and any subsequent statistical corrections",
+    "Role, participation and conditional targets, missing FTN flags, full Website week and native settlement",
+    "External operator action, price and realized return evidence",
+    "Original owner W15 source and independent confirmation support",
+    "Hosted secret permission, run 81 expired artifact and skipped hosted verification",
+    "Independent scientific reviews remain separate"
+  ]
+}
