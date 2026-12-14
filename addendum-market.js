@@ -1,5 +1,10 @@
 // Public aggregates only. Exact quotes and case-level capsules are owner evidence.
 export const additionalColumns = {
+  grade_editions: ['week','arm','selector','side','selected','wins','losses','dnp','pending','unknown','prior_wins','prior_losses','prior_unknown','venue_unknown'],
+  frozen_outcomes: ['edition','study','mode','method','arm','selector','comparator','side','requested','filled','selected','wins','losses','push','dnp','pending','unknown','unfilled','all_hit'],
+  frozen_metrics: ['edition','study','method','arm','category','mask','eligible','known','paired','mae','rmse','bias','binary_brier','log_loss','dnp','pending','unknown'],
+  historical_sides: ['mask','offers','side','requested','raw_filled','raw_wins','raw_losses','raw_dnp','raw_unknown','website_filled','website_wins','website_losses','website_dnp','website_unknown'],
+  frozen_windows: ['category','clock','player_length','defense_family','defense_length','supported','scored','support_games','over_wins','over_losses','under_wins','under_losses','binary_brier','log_loss','zero_mass'],
   issued_arms: ['method','stage','side','eligible','requested','filled','wins','losses','push','dnp','unknown','wins_per_slot'],
   website_closeout: ['edition','method','stage','side','category','requested','filled','wins','losses','push','dnp','unknown','mae'],
   sleeper_closeout: ['edition','study','method','stage','side','category','requested','filled','wins','losses','push','dnp','unknown','unfilled'],
@@ -51,7 +56,7 @@ export const additionalColumns = {
   additional_team_errors: ['season','target','method','n','games','weeks','mae','rmse','bias','supported_analog','mean_donors','difference','week_low','week_high'],
   additional_player_results: ['stage','target','category','mask','policy','method','side','eligible','matched','qualified','games','brier','mae','wins','losses','dnp','push','unknown','unfilled','filled','requested','correct_per_slot','difference'],
 };
-export const additionalFilters = ['edition','capacity','period','split','weighting','mode','study','book','endpoint','offensive_group','defensive_group','metric','archive','sport','mask','season','week','target','category','position','product','team','role','source_scope',
+export const additionalFilters = ['arm','selector','clock','player_length','defense_length','comparator','edition','capacity','period','split','weighting','mode','study','book','endpoint','offensive_group','defensive_group','metric','archive','sport','mask','season','week','target','category','position','product','team','role','source_scope',
   'venue','period','frame','variant','comparison','stage','method','model','reference','side','rule_id','component','status'];
 
 export function addendumLinks(name, active, route, link) {
@@ -91,6 +96,12 @@ const fixedThresholdViews = new Set([
 ]);
 
 export function offerEvidenceNote(dataset, route, link) {
+  if (['selection_grades','website_closeout','grade_editions','issue_closeout','current_grades','frozen_outcomes','frozen_metrics','historical_sides','frozen_windows','balanced_policy','pick_confirmation'].includes(dataset.id)) {
+    return '<nav class="note-links" aria-label="December 14 audit">'+[
+      ['Compare grade editions','grade_editions'],['Frozen Week 14 lists','frozen_outcomes'],
+      ['Forecast scores','frozen_metrics'],['Over and Under records','historical_sides'],['History windows','frozen_windows']
+    ].map(([label,id])=>link(route('leaderboard',{dataset:id}),label,'btn small')).join('')+'</nav>';
+  }
   if (dataset.pack === 'section82') {
     return '<p class="scope-note" data-offer-evidence>Historical sportsbook, fantasy-platform and independent publisher records retain their original source. Prices, statistical grades and native settlement have separate evidence. <a href="https://prizepicksapi.com/?ref=attribution">Data by PrizePicks API</a> · <a href="https://theoddsgap.com/data">The Odds Gap</a> · <a href="https://huggingface.co/datasets/propline/graded-player-props-sample">PropLine archive</a> · <a href="https://endzoneapi.com/data/player-props">EndzoneAPI</a></p>';
   }

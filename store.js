@@ -108,12 +108,16 @@ export function compare(a, b, dir = 'asc') {
   return dir === 'asc' ? sign : -sign;
 }
 const presentation = {
+  reception_long_players: {rank:'Average rank',mean_player_longest:'Average longest catch (yd)',receiver_games:'Games with a catch',maximum_rank:'Maximum rank'},
+  reception_long_teams: {rank:'Average rank',mean_player_longest:'Average longest catch per receiver (yd)',receiver_games:'Player-games with a catch',games_with_catch:'Team games with a catch',maximum_rank:'Maximum rank'},
   players: {rank:'Matchup difficulty rank (1 toughest)'},
   rate_factors: {rank:'Experimental matchup difficulty rank (1 toughest)'},
   defense: {rank:'Production allowed rank (per known player-game)',rate_rank:'Efficiency rank (per opportunity)'},
   adjusted_defense: {rank:'Opponent-adjusted efficiency rank'},
 };
 const definitions = {
+  reception_long_players:'The primary rank uses the player’s average longest reception in games with at least one catch. Catchless appearances are counted separately. Sort by maximum to compare single longest catches. Filtering keeps the original ranks.',
+  reception_long_teams:'The primary rank averages the longest catch for each player in each game with a catch. The team-game average counts one maximum per game with a catch. Filtering keeps the original ranks.',
   players:'Compare players within one position and category. A factor of 1.10 increases the numerical base by 10%. A higher interception factor indicates greater interception pressure. Original points and factors are shown at their source issuance.',
   defense:'Native Website history. Production allowed is a mean per known opposing player-game. Efficiency pools production across matched positive opportunities. More interceptions represent greater pressure. The original Week 13 file has no explicit zero among its 9,370 known outcomes. The rank support table compares original observations with later reconciled credits.',
   adjusted_defense:'Observed production divided by expected production at prior player rates and observed workload, shrunk by distinct peer games. Compare one model, position and category at a time. For interceptions higher pressure ranks first.',
