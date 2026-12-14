@@ -71,8 +71,15 @@ class ExtendedHistoryPublication(unittest.TestCase):
             issue=json.loads((REPORTS/(name+"-issue.json")).read_bytes())
             witness=json.loads((REPORTS/(name+"-witness.json")).read_bytes())
             self.assertEqual(hashlib.sha256((REPORTS/(name+"-issue.json")).read_bytes()).hexdigest(),witness["public_sha256"])
-            received={r["ordered_hash"] for r in live if r["cohort"]==issue["id"]}
-            self.assertEqual(received,{row["sha256"] for row in issue["lists"]})
+            received=[r["ordered_hash"] for r in live if r["cohort"]==issue["id"] and r["week"]==issue["week"]]
+            self.assertCountEqual(received,[row["sha256"] for row in issue["lists"]])
+        # The same cohort is registered across weeks. Verify each witnessed
+        # edition separately, including duplicate orders at small capacities.
+        for path in (ROOT/"releases/section78/forward").glob("*/*/grades/current.json"):
+            issue=json.loads((path.parent.parent/"issue.json").read_bytes())
+            received=[(r["method"],r["side"],r["capacity"],r["ordered_hash"]) for r in live
+                      if (r["season"],r["week"],r["cohort"])==(issue["season"],issue["week"],issue["id"])]
+            self.assertCountEqual(received,[(r["model"],r["side"],r["capacity"],r["sha256"]) for r in issue["lists"]])
 
     def test_prospective_grid_requires_witness_and_original_grade_bindings(self):
         from copy import deepcopy

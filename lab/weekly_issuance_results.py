@@ -232,9 +232,11 @@ def evaluate(rows, observed):
     return out
 
 
-def publish(root, cache):
+def publish(root, cache, *, asset_cache=None):
     from .play_grade_extended import load_amendment
 
+    for spec, path in (asset_cache or {}).values():
+        ev.src.check(path.read_bytes(), spec)
     t, w = play_grade.load_packet(root)
     c = load_amendment(root, w["sha256"])
     a = opportunity_allocation.load(root)
@@ -347,7 +349,7 @@ def publish(root, cache):
         state = ev.admitted(root, rel, issue)
         gr = []
         if state == "VERIFIED_PREGAME":
-            grade_state = play_grade.run(root, cache, issue=issue)
+            grade_state = play_grade.run(root, cache, issue=issue, asset_cache=asset_cache)
             if grade_state in {"EXTERNAL_ARCHIVE_UNAVAILABLE", "PENDING_OR_LATE_GIT"}:
                 state = grade_state
             gr = json.loads(
@@ -413,8 +415,14 @@ def publish(root, cache):
                 status="Prospective research",
             )
             meta.append(spec)
+        # The private post-game grade can be newer than the frozen board's last refresh.
+        as_of = max(
+            [status["checked_at"], check["checked_at"]]
+            + [r["grade_observed_at"] for r in lookup["weekly_play_issue_status"] if r.get("grade_observed_at")],
+            key=instant,
+        )
         (directory / "index.json").write_bytes(
-            ev.encode(dict(schema_version=1, as_of=status["checked_at"], datasets=meta))
+            ev.encode(dict(schema_version=1, as_of=as_of, datasets=meta))
         )
         validate_pack(directory / "index.json")
         old = Path(tmp) / "old"

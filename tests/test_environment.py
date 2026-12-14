@@ -12,8 +12,8 @@ from lab.environment import PACKET_SHA, PUBLIC_WEATHER
 from lab.environment_analysis import contrast, station_context, workload
 from lab.environment_db import SCHEMA, start_utc, team_binding
 from lab.environment_io import REGISTRY, encoded, get, obtain, sealed, verify
-from lab.environment_refresh import cached_observations, forecast_rows_live, publish, window_state
-from lab.environment_weather import Venues, bind, capture_key, clock, faa_center, km_between
+from lab.environment_refresh import cached_observations, capture_health, forecast_rows_live, publish, window_state
+from lab.environment_weather import UnmappedVenue, Venues, bind, capture_key, clock, faa_center, km_between
 from lab.release import validate_pack
 
 
@@ -122,8 +122,46 @@ class HistoricalResearch(unittest.TestCase):
             self.assertEqual((out/"forecasts.json").read_bytes(),before)
             self.assertEqual(validate_pack(out/"index.json")["weather"]["status"],"Degraded")
 
+    def test_no_mapping_is_distinct_from_fetch_failure_or_incomplete_hours(self):
+        missing = {"unmapped_venue": True, "fetch_failed": False}
+        packet = {"events": [{"reason": "Game started"}, missing]}
+        self.assertEqual(capture_health(packet, 1, 0)[0], "Unsupported")
+        self.assertEqual(capture_health(packet, 2, 0)[0], "Degraded")
+        self.assertEqual(capture_health(packet, 2, 1)[0], "Partial")
+        for good in (0, 1):
+            packet["events"].append({"fetch_failed": True})
+            self.assertEqual(capture_health(packet, 2, good)[0], "Degraded")
+        self.assertEqual(capture_health({"events": [{}]}, 1, 1)[0], "Current")
+
 
 class PublicReceipts(unittest.TestCase):
+    def test_jacksonville_requires_both_names_and_exact_event_venue_and_feature(self):
+        spec = json.loads(REGISTRY.read_bytes())["context"]["faa-all.json"]
+        faa = json.loads(obtain(PUBLIC_WEATHER/"faa"/(spec["sha256"]+".json"), spec))
+        fixture = dict(season=2026, venue_name="EverBank Stadium", stadium_id="JAX00",
+                       venue_city="Jacksonville", venue_state="FL", venue_id="3712",
+                       home_team="JAX", neutral_site=False)
+        names = [dict(stadium_id="JAX00", stadium=s) for s in ("EverBank Field", "EverBank Stadium")]
+        venues = Venues(names, [])
+        with self.assertRaises(UnmappedVenue):
+            faa_center(fixture, faa)
+        lat, lon, feature = faa_center(fixture, faa, venues)
+        self.assertEqual((round(lat,4), round(lon,4)), (30.3239, -81.6374))
+        for change in (dict(venue_id="1"), dict(season=2027), dict(neutral_site=True),
+                       dict(home_team="PIT"), dict(stadium_id="OTHER"), dict(venue_city="London"),
+                       dict(venue_state="GA"), dict(venue_name="EverBank")):
+            with self.subTest(change=change), self.assertRaises(UnmappedVenue):
+                faa_center(fixture | change, faa, venues)
+        for history in [names[1:], names + [dict(stadium_id="OTHER", stadium="EverBank Field")]]:
+            with self.assertRaises(UnmappedVenue):
+                faa_center(fixture, faa, Venues(history, []))
+        candidate = next(f for f in faa["features"] if f["attributes"]["GLOBAL_ID"] == feature)
+        with self.assertRaisesRegex(ValueError, "unique"):
+            faa_center(fixture, faa | {"features":[candidate, candidate]}, venues)
+        candidate["attributes"]["GLOBAL_ID"] = "UNREVIEWED"
+        with self.assertRaisesRegex(ValueError, "feature ID"):
+            faa_center(fixture, faa, venues)
+
     def test_government_sources_and_clocks_reopen(self):
         path=PUBLIC_WEATHER/(PACKET_SHA+".json")
         self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),PACKET_SHA)

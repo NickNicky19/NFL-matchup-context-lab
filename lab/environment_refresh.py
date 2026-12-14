@@ -102,6 +102,22 @@ def window_state(board, now):
     return sum(now < start <= now + timedelta(days=7) for start in starts)
 
 
+def capture_health(packet, count, good):
+    """Identify unsupported venue coverage separately from failed source intake."""
+    if any(r.get("fetch_failed") for r in packet["events"]):
+        return "Degraded", "Weather source acquisition failed. Showing last qualified windows."
+    if not good:
+        if count and sum(r.get("unmapped_venue") is True for r in packet["events"]) == count:
+            return "Unsupported", (
+                f"FAA venue matches for 0 of {count} upcoming games. No NWS request qualified. "
+                "Showing last qualified windows."
+            )
+        return "Degraded", "No complete usable NWS game window. Showing last qualified windows."
+    return ("Current" if good == count else "Partial",
+            f"Complete area forecasts for {good} of {count} upcoming games inside seven days. "
+            "Unknown conditions remain in the event table.")
+
+
 def view(id_, title, description, source_url, keys, rows, path, season=None, week=None):
     raw = encoded(rows)
     return ({"id":id_,"title":title,"description":description,"source_url":source_url,
@@ -161,7 +177,7 @@ def refresh(root, cache_root):
         old = previous.get("weather",{})
         now = timestamp()
         slot = clock(now).strftime("%Y%m%d") + "-" + str(clock(now).hour//6)
-        status = dict(old, attempted_at=now, slot=slot)
+        status = dict(old, attempted_at=now, slot=slot, evidence_url=None, qualified=None, in_window=None)
         table = None
         try:
             rev, board_path, board_sig, board, slate = bound_inputs(root,cache_root)
@@ -187,12 +203,11 @@ def refresh(root, cache_root):
                 rows=forecast_rows_live(packet)
                 good=sum(r["status"]=="Experimental" for r in rows)
                 link=(CHECKPOINT+f"/live/{board['season']}/w{board['week']:02}/{packet_file.stem}/packet.json")
-                status.update(qualified=good,evidence_url=link)
-                if any(r.get("fetch_failed") for r in packet["events"]) or not good:
-                    raise ValueError("NWS collection unavailable or no complete usable game window")
-                table=rows
-                status.update(status="Current" if good==count else "Partial",last_qualified_at=packet["completed_at"],
-                              message=f"{good} complete area forecasts across {count} upcoming games inside seven days. Unknown conditions remain in the event table.")
+                state, message = capture_health(packet, count, good)
+                status.update(qualified=good, evidence_url=link, status=state, message=message)
+                if state in ("Current", "Partial"):
+                    table=rows
+                    status.update(last_qualified_at=packet["completed_at"])
         except (ValueError,OSError,KeyError,TypeError,IndexError) as exc:
             reason = (f"{urlsplit(exc.geturl()).hostname} returned HTTP {exc.code}"
                       if isinstance(exc, HTTPError) else type(exc).__name__)

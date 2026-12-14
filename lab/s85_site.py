@@ -42,12 +42,17 @@ def build(reports=ROOT / "reports/section85", out=ROOT / "site/data/section85"):
             period["week"] = 13
         datasets[key] = [period | selected(row, *FIELDS) | {"source_report": filename} for row in rows]
         tables[key] = title, description
+    from .s86_site import extend
+    extend(Path(reports).parent / "section86", datasets, bindings, tables)
+    defaults = {"grade_editions":{"arm":"original"}, "frozen_windows":{"category":"ALL"},
+                "frozen_metrics":{"study":"Section 84","edition":"native"},
+                "frozen_outcomes":{"edition":"supplemental","study":"Section 84"}}
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=out.parent) as folder:
         stage = Path(folder)
-        result = write_study_pack(stage / "pack", datasets, bindings, tables, {}, [], {},
-                                  "section85", "Week 13 results and Week 14 origins", set(tables))
+        result = write_study_pack(stage / "pack", datasets, bindings, tables, defaults, [], {},
+                                  "section85", "Week 13 and Week 14 statistical grades", set(tables))
         safe_repo_update([(stage / "pack", out)], stage)
     return result
 

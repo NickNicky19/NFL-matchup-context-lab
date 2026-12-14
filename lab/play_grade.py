@@ -226,6 +226,10 @@ def run(root, cache, now=None, git_check=True, *, issue=None, asset_cache=None):
         outcome_feed.materialize(r, cache, sources.read_url)
         for r in outcome_feed.history(root / "releases/outcomes" / str(season) / f"w{week:02}")
     ]
+    if issue:
+        from .weekly_play_finals import supplement
+
+        batches = supplement(root, cache, batches, packet, checked, git_check=git_check)
     if not any(
         g.get("state") == "post" and g.get("completed") is True for b in batches for g in b.games.values()
     ):

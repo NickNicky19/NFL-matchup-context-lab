@@ -1,0 +1,39 @@
+{
+  "scope": "Producer validation of ranking display, season-specific export and historical aggregate arithmetic. No venue settlement or predictive admission.",
+  "baseline": "157ba3d3aea7e5db012ac3e5c3063a36a4fc8328",
+  "earlier": "5d9fc4acd15b9b66f1b181589856f2d850db64e4",
+  "inputs_and_results": {
+    "site/data/sequence_rankings/index.json": "7d4823a6c2a434cd42d1c3a4a4ba49e689a8db7c12d6fd760fa682c5751b187e",
+    "site/data/period_rankings/index.json": "16ffc4a4695e650f202131b6fe4330c484d625412859486afc1925989db22382",
+    "site/data/research/manifest.json": "0a48b5e7ac8cf81ed7f792c38171774d0abdc95b9e6e407182147e5c21686bf6",
+    "../evidence/section86/common/replay/wr_audit.py": "ed5647497022ae181a457dcabac74ea41cdec4b69798de89dd448272be808d0e",
+    "../evidence/section86/ranks/patches/lab/test_lab_season_metadata.mjs": "7bfeb1d5bf49806740a256aaa40702833bdb2a664e149cbc177d25cb54a0769d",
+    "../evidence/section86/ranks/browser-results.json": "d6c38341d52db16b9818a45554d6fefa41b3e999f7b8253c168429583da3d002",
+    "../evidence/section86/ranks/checked.log": "19b427e0a1f6eba79efe5524c7b732c686f42b2036220356a0e0c8ff3c5028cf",
+    "../evidence/section86/ranks/dated-replay.json": "a856f3771ce764be1dce2aa8c760eca0dcedb3ed41d2334cd5988ce376c116ea",
+    "../evidence/section86/ranks/current-replay.json": "3593fefd6e481ef8f74c62b592a963dba5a374cce9e23b3393e10421e2bb9528"
+  },
+  "verified_partitions": 549,
+  "checks": {
+    "dataset_season_view_exports": 39,
+    "mobile_width": 320,
+    "desktop_width": 1200,
+    "node_fixture_season_combinations": 6,
+    "node_real_season_combinations": 39,
+    "replays": [
+      "original audit method and pinned sequence index",
+      "original audit method with Dec 14 sequence index"
+    ]
+  },
+  "limitations": [
+    "Latest coverage uses source-bound completed game rows and scheduled games from the corresponding Website partition when available.",
+    "Small sample marks 1\u20134 receiver-games with a catch on season aggregates.",
+    "The pooled diagnostic requires a catch and earlier catch history, excludes zero-catch games and uses revised data. A new forecasting study requires pregame opportunity and no-catch modeling, actual offered lines and fresh confirmation."
+  ],
+  "commands": [
+    "python ../evidence/section86/common/replay/wr_audit.py ../evidence/section86/ranks/dated",
+    "python ../evidence/section86/ranks/recheck.py site/data/sequence_rankings 7d4823a6c2a434cd42d1c3a4a4ba49e689a8db7c12d6fd760fa682c5751b187e",
+    "node ../evidence/section86/ranks/patches/lab/test_lab_season_metadata.mjs site/app.js site/data",
+    "python ../evidence/section86/ranks/validate.py"
+  ]
+}

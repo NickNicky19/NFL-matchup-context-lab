@@ -17,7 +17,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from . import forward, origin_audit as origins, outcome_feed as feed, selection_freeze as freeze
-from . import point_witness, selection_git, selections, sources
+from . import point_witness, selection_git, selections, sources, verify_forward_pointers as weekly
 from .check_operations import get as lab_get
 from .evaluate import instant
 from .pages import API, REPO
@@ -350,7 +350,11 @@ def sequence_grade_state(row, subjects, values, finals):
 def verify_pointer_history(root, name, versions, additions):
     folder = (root / name).parent
     match = RANK_POINTER.fullmatch(name)
-    if match:
+    forward_match = weekly.POINTER.fullmatch(name)
+    prior_source = None
+    if forward_match:
+        records = weekly.records(root, folder, forward_match.group(1), additions)
+    elif match:
         records = rank_pointer(root, folder, int(match.group(1)))
     else:
         records, issue, subjects = grade_registry(root, name, folder)
@@ -368,8 +372,9 @@ def verify_pointer_history(root, name, versions, additions):
             git(root, "ls-tree", commit, "--", name).startswith(b"100644 blob "),
             "Nonregular historical pointer",
         )
-        pointer = parse(git(root, "show", commit + ":" + name))
-        head = pointer.get("revision" if match or name == PERIOD_POINTER else "sha256")
+        raw = git(root, "show", commit + ":" + name)
+        pointer = parse(raw)
+        head = sha(raw) if forward_match else pointer.get("revision" if match or name == PERIOD_POINTER else "sha256")
         require(
             isinstance(head, str)
             and SHA256.fullmatch(head)
@@ -393,7 +398,9 @@ def verify_pointer_history(root, name, versions, additions):
             chain.append(row)
             key = parent
         for row in reversed(chain):
-            if match:
+            if forward_match:
+                prior_source = weekly.verify_progress(root, row, previous_record, prior_source, commit, additions)
+            elif match:
                 if previous_record:
                     from .rs_refresh import verify_progress
 
@@ -450,7 +457,8 @@ def verify_pointer_history(root, name, versions, additions):
 
 
 def pointer_path(name):
-    return name in (PERIOD_POINTER, SEQUENCE_POINTER) or RANK_POINTER.fullmatch(name) is not None
+    return (name in (PERIOD_POINTER, SEQUENCE_POINTER) or RANK_POINTER.fullmatch(name) is not None
+            or weekly.POINTER.fullmatch(name) is not None)
 
 
 def release_file_evidence(root, changes):
@@ -485,7 +493,7 @@ def release_file_evidence(root, changes):
             result["versioned_pointers"][key] = dict(
                 first_git_commit=first,
                 sha256=sha(body),
-                current_revision=pointer.get("revision") or pointer["sha256"],
+                current_revision=sha(body) if weekly.POINTER.fullmatch(key) else pointer.get("revision") or pointer["sha256"],
             )
     return result
 
@@ -564,6 +572,9 @@ def first_changes(root):
             "Release bytes differ from their Git blob: " + name,
         )
     for name in result:
+        if weekly.MEMBER.match(name):
+            require(weekly.MEMBER.match(name).group(0) + "current.json" in pointers,
+                    "Weekly grade lacks its pointer")
         family = re.match(
             r"(releases/sequence-rankings/[0-9]{4}|releases/period-prediction-grades/2026-w13|releases/ranking-supplement/sequence-w13-grades)/",
             name,

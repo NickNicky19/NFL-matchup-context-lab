@@ -63,6 +63,31 @@ class WriterStepProofs(unittest.TestCase):
         )
         fetch.assert_not_called()
 
+    def test_only_failed_post_publication_health_is_eligible_for_readback(self):
+        job = deepcopy(self.job)
+        run = self.run | {"conclusion": "failure"}
+        job["conclusion"] = "failure"
+        job["steps"].insert(0, job["steps"][0] | {"name": "Offline contracts", "number": 5})
+        job["steps"].append(dict(
+            name=audit.HEALTH_STEP, number=21, status="completed", conclusion="failure",
+            started_at="2026-12-04T00:32:04Z", completed_at="2026-12-04T00:32:05Z",
+        ))
+        self.assertIs(audit.verified_writer_job(job, run), job)
+        for index, changed in [
+            (-1, {"name": "Other step"}), (-1, {"number": 9}),
+            (-1, {"started_at": "2026-12-04T00:32:02Z"}),
+            (-1, {"conclusion": "success"}), (-2, {"conclusion": "failure"}),
+            (0, {"conclusion": "skipped"}),
+        ]:
+            bad = deepcopy(job)
+            bad["steps"][index].update(changed)
+            with self.subTest(change=changed), self.assertRaises(ValueError):
+                audit.verified_writer_job(bad, run, fetch=lambda _: bad, pause=lambda _: None)
+        bad = deepcopy(job)
+        bad["steps"].append(bad["steps"][-1] | {"number": 22, "name": "Other failure"})
+        with self.assertRaisesRegex(ValueError, "outside"):
+            audit.verified_writer_job(bad, run)
+
     def test_bounded_readback_accepts_delayed_complete_projection_and_rejects_permanent_gap(
         self,
     ):

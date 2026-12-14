@@ -23,16 +23,18 @@ STEPS = (
     'Verify publication and persist only research outputs',
     'Publish the site-only branch and verify GitHub Pages',
 )
+HEALTH_STEP = 'Surface degraded upstream health after publishing retained research'
 ROOT = Path(__file__).resolve().parents[1]
 require = origin.require
 
 
-def require_run(run):
+def require_run(run, *, inspect_failure=False):
+    conclusions = ('success', 'failure') if inspect_failure else ('success',)
     if (run['repository']['full_name'] != REPO or run['head_branch'] != 'main'
             or run['path'] != '.github/workflows/research.yml'
             or run['event'] not in ('schedule', 'workflow_dispatch')
-            or (run['status'], run['conclusion']) != ('completed', 'success')):
-        raise ValueError('The selected run is not a successful main-branch Lab refresh')
+            or run['status'] != 'completed' or run['conclusion'] not in conclusions):
+        raise ValueError('The selected run is not an eligible completed main-branch Lab refresh')
 
 
 def writer_step_index(job):
@@ -71,6 +73,8 @@ def verified_writer_job(job, run, *, fetch=None, pause=sleep):
     """The attempt index can finish before all job-step conclusions become available."""
     fetch = fetch or get
     rid, attempt, jid = run["id"], run["run_attempt"], job["id"]
+    conclusion = run.get("conclusion", "success")
+    require(conclusion in ("success", "failure"), "Unexpected refresh conclusion")
     expected = dict(
         id=jid,
         run_id=rid,
@@ -79,7 +83,7 @@ def verified_writer_job(job, run, *, fetch=None, pause=sleep):
         head_branch="main",
         name="build",
         status="completed",
-        conclusion="success",
+        conclusion=conclusion,
         html_url=f"https://github.com/{REPO}/actions/runs/{rid}/job/{jid}",
         check_run_url=f"{API}/check-runs/{jid}",
     )
@@ -104,7 +108,12 @@ def verified_writer_job(job, run, *, fetch=None, pause=sleep):
             for s in steps.values()
             if (s.get("status"), s.get("conclusion")) == ("completed", "success")
         }
-        if set(STEPS) <= completed:
+        required = set(STEPS)
+        if conclusion == "failure":
+            required.add("Offline contracts")
+        if required <= completed:
+            if conclusion == "failure":
+                require_health_only_failure(steps, job)
             return job
         if readback == 3:
             break
@@ -140,6 +149,22 @@ def verified_writer_job(job, run, *, fetch=None, pause=sleep):
     raise ValueError(
         "Source, test, persistence or deployment evidence is missing after bounded job readback"
     )
+
+
+def require_health_only_failure(steps, job):
+    """Prove a completed publication before accepting a failed writer for readback."""
+    rows = list(steps.values())
+    gates = [s for s in rows if s["name"] == HEALTH_STEP]
+    failures = [s for s in rows if s.get("conclusion") not in ("success", "skipped")]
+    require(len(gates) == 1 and failures == gates and gates[0]["conclusion"] == "failure"
+            and all(s.get("status") == "completed" for s in rows),
+            "Failure outside the final upstream health check")
+    gate = gates[0]
+    pages = next(s for s in rows if s["name"] == STEPS[-1])
+    require(gate["number"] > pages["number"] and gate.get("started_at") and gate.get("completed_at")
+            and instant(pages["completed_at"]) <= instant(gate["started_at"])
+            <= instant(gate["completed_at"]) <= instant(job["completed_at"]),
+            "Health check failure does not follow successful publication")
 
 
 def git(root, *args):
@@ -192,9 +217,9 @@ def git_binding(root, revision, run, status):
     require(git(root,'show','-s','--format=%an',revision) == 'github-actions[bot]' and
             git(root,'show','-s','--format=%cn',revision) == 'github-actions[bot]', 'Commit lacks workflow writer identity')
     require(instant(run['run_started_at']) <= instant(git(root,'show','-s','--format=%cI',revision)) <= instant(run['updated_at']),
-            'Persistence commit falls outside the successful run')
+            'Persistence commit falls outside the completed run')
     require(origin.parse((root/'site/data/status.json').read_bytes()) == status and status['state'] in ('Current','Stale'),
-            'Checked-out release status conflicts with this successful run')
+            'Checked-out release status conflicts with this completed run')
     if 'lab_checkout_sha' in status or 'lab_run_attempt' in status or (root/'lab/point_witness.py').is_file():
         require(status.get('lab_checkout_sha') == parent and status.get('lab_run_attempt') == run['run_attempt'],
                 'Recorded runner checkout or Actions attempt differs from Git and GitHub')
@@ -252,11 +277,11 @@ def live_evidence(deployment, native, digests, *, fetch=sources.read_url, requir
 
 def verify(run_id, *, root=ROOT, cache=None, require_live=False, require_audit1=False):
     run = get(f'{API}/actions/runs/{int(run_id)}')
-    require_run(run)
+    require_run(run, inspect_failure=True)
     require(run['id']==int(run_id) and run['html_url']==f'https://github.com/{REPO}/actions/runs/{int(run_id)}'
             and run['head_repository']['full_name']==REPO, 'Actions run identity differs')
     jobs = page_list(f"{API}/actions/runs/{run_id}/attempts/{run['run_attempt']}/jobs",field='jobs')
-    job, = (j for j in jobs if j['name']=='build' and j['conclusion']=='success')
+    job, = (j for j in jobs if j['name']=='build')
     job = verified_writer_job(job,run)
     bindings = []
     for entry in run_window(run,'main','site/data/status.json'):
@@ -301,7 +326,11 @@ def verify(run_id, *, root=ROOT, cache=None, require_live=False, require_audit1=
         modern = bool({'outcome_receipts','point_origin_receipts','selection_manifest_sha256'} & set(status))
         require(modern or not ((target/'lab/outcome_feed.py').exists() or require_audit1), 'Run lacks audit1 outcome and selection evidence')
         ledger = audit(target,cache or temporary,fetch=True) if modern else None
+        weather_path = target/'site/data/weather_live/status.json'
         return {'schema':'lab-run-attestation-v2','verified_at':datetime.now(timezone.utc).isoformat(),'repository':REPO,
+                'writer_conclusion':run['conclusion'],'writer_job':job['html_url'],
+                'failed_step':HEALTH_STEP if run['conclusion']=='failure' else None,
+                'published_weather':origin.parse(weather_path.read_bytes()) if weather_path.is_file() else None,
                 'event':run['event'],'schedule':status.get('lab_schedule'),'run':run['html_url'],'attempt':run['run_attempt'],
                 'started_at':run['run_started_at'],'finished_at':run['updated_at'],'trigger_commit':run['head_sha'],
                 'checkout_parent':parent,'persisted_commit':published,'pages_commit':deployment,'site_tree':site,
@@ -328,7 +357,9 @@ if __name__=='__main__':
     if args.out:
         sources.immutable_write(args.out,raw.encode())
     if args.summary:
-        args.summary.write_text(f"### Verified {evidence['event']} refresh\n\n"
+        args.summary.write_text(f"### Verified {evidence['event']} publication\n\n"
+                                f"Writer conclusion **{evidence['writer_conclusion']}**. "
+                                f"Failed step **{evidence['failed_step'] or 'none'}**. "
                                 f"GitHub completed [this run]({evidence['run']}) at {evidence['finished_at']}. "
                                 f"The exact Pages tree matches {evidence['persisted_commit']}. "
                                 f"The selected board contains {evidence['original_points']:,} numerical points. "

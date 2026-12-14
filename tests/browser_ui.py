@@ -281,7 +281,15 @@ def check_section85(page, url):
         page.get_by_role("button", name="Export results").click()
     record, = json.loads(Path(download.value.path()).read_bytes())["records"]
     assert (record["requested"], record["wins"], record["losses"]) == (6, 4, 2)
-    for dataset in ("issued_arms", "sleeper_closeout", "game_closeout", "punts_closeout", "issue_closeout"):
+    for week, expected in ((13,(78,67,36,78,100,3,0)),(14,(0,0,98,51,37,2,8))):
+        page.goto(url + f"#/leaderboard?dataset=grade_editions&week={week}&side=over&arm=original&selector=ordinary_margin")
+        expect(page.locator("#dataset-select")).to_have_value("grade_editions")
+        selected_records(page, 1)
+        with page.expect_download() as download:
+            page.get_by_role("button", name="Export results").click()
+        row, = json.loads(Path(download.value.path()).read_bytes())["records"]
+        assert tuple(row[k] for k in ("prior_wins","prior_losses","prior_unknown","wins","losses","dnp","pending")) == expected
+    for dataset in ("frozen_outcomes","frozen_metrics","historical_sides","frozen_windows","issued_arms", "sleeper_closeout", "game_closeout", "punts_closeout", "issue_closeout"):
         page.goto(url + "#/leaderboard?dataset=" + dataset)
         expect(page.locator("#dataset-select")).to_have_value(dataset)
         expect(page.locator("#table-wrap tbody tr").first).to_be_visible()
@@ -633,10 +641,34 @@ def check_sequence_rankings(page, url, screenshot=None):
     selected_records(page,1)
     page.reload()
     expect(page.locator('#table-wrap tbody tr').first).to_contain_text('43')
+    page.goto(url+'#/rankings?dataset=reception_long_players&season=2026')
+    expect(page.locator('[data-filter="position"]')).to_have_value('WR')
+    expect(page.locator('.dataset-desc')).to_contain_text('games with at least one catch')
+    expect(page.locator('[data-sort="appearances"]')).to_be_visible()
+    expect(page.locator('[data-sort="receiver_games"]')).to_contain_text('Games with a catch')
+    page.locator('[data-filter="min_catch_games"]').select_option('5')
+    page.locator('[data-sort="longest"]').click()
+    expect(page.locator('[data-sort="longest"]')).to_contain_text('Season maximum')
+    with page.expect_download() as download:
+        page.locator('[data-export]').click()
+    payload = json.loads(Path(download.value.path()).read_bytes())
+    rows = payload['records']
+    assert rows and all(r['receiver_games'] >= 5 for r in rows)
+    assert all(r['receiver_games']+r['zero_reception_appearances']==r['appearances'] for r in rows)
+    assert rows == sorted(rows, key=lambda r: r['longest'], reverse=True)
+    edition = payload['editions']['2026']
+    expect(page.locator('.release-stamp')).to_contain_text(f"Season 2026 · Week 1–{edition['last_week']}")
+    if edition.get('scheduled_games',0)>edition['last_week_games']:
+        expect(page.locator('.release-stamp')).to_contain_text('(partial)')
     page.goto(url+'#/rankings?dataset=period_qb_pass_yards&season=2025&week=1&side=defense&period=Q1')
     expect(page.locator('#dataset-select')).to_have_value('period_qb_pass_yards')
     selected_records(page,32)
     assert '/2025/' in page.locator('.source-details a').first.get_attribute('href')
+    with page.expect_download() as download:
+        page.locator('[data-export]').click()
+    payload = json.loads(Path(download.value.path()).read_bytes())
+    assert '/2025/' in payload['source_url']
+    assert all(p['as_of']==payload['as_of']==payload['editions']['2025']['as_of'] for p in payload['partitions'])
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.goto(url+'#/rankings?dataset=period_rb_player_yards&season=2026&week=1&period=H2')
     expect(page.locator('#dataset-select')).to_have_value('period_rb_player_yards')

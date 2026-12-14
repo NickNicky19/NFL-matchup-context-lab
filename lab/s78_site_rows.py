@@ -282,9 +282,27 @@ def ongoing_editions(root, read, emit):
                     first_kickoff=witness["first_kickoff"],issued_at=issue["issued_at"],witnessed_at=witness["observed_at"],
                     witness_commit=witness["commit"]))
             continue
-        sha, grade, dangling=s77_grade.reopen(grades,issue_sha=witness["public_sha256"],input_sha=issue["private_packet_sha256"])
-        if not sha or dangling:
-            raise ValueError("Incomplete public grade pointer")
+        # Owner-only ledgers withhold per-case commitments. Verify the public
+        # projection by its exact bytes and link it to the prior private digest.
+        import json
+        body = (grades / "current.json").read_bytes()
+        grade = json.loads(body)
+        if "private_grade_sha256" in grade:
+            sha = s77_grade.hashed(body)
+            if not (grades/(sha+".json")).is_file() or (grades/(sha+".json")).read_bytes()!=body:
+                raise ValueError("Missing immutable aggregate")
+            previous = grade.get("previous_grade_sha256")
+            if previous:
+                prior = [v for f in grades.glob("?"*64 + ".json")
+                         if (v:=json.loads(f.read_bytes())).get("private_grade_sha256")==previous
+                         and f.stem == s77_grade.hashed(f.read_bytes())]
+                if (len(prior)!=1 or prior[0]["forecast_issue_sha256"]!=witness["public_sha256"]
+                        or prior[0]["known"]>grade["known"] or instant(prior[0]["observed_at"])>instant(grade["observed_at"])):
+                    raise ValueError("Broken prior public grade")
+        else:
+            sha, grade, dangling=s77_grade.reopen(grades,issue_sha=witness["public_sha256"],input_sha=issue["private_packet_sha256"])
+            if not sha or dangling:
+                raise ValueError("Incomplete public grade pointer")
         name=(prefix/"grades"/(sha+".json")).as_posix()
         if grade!=read(name):
             raise ValueError("Public grade changed during publication")

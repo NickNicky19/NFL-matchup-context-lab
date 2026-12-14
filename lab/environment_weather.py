@@ -17,6 +17,7 @@ from urllib.parse import urlparse
 from .environment_io import REGISTRY, encoded, get, obtain, rows, sealed, sha, timestamp
 
 SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
+JACKSONVILLE_FAA_ID = "466E63F3-8C2F-48F5-9016-A6BA604E53A4"
 
 
 def canonical_club(team):
@@ -79,17 +80,34 @@ def km_between(lat1, lon1, lat2, lon2):
     return 6371.0088 * 2 * math.asin(math.sqrt(half))
 
 
-def faa_center(venue, faa):
+class UnmappedVenue(ValueError):
+    """No matching open FAA venue in the locked cycle."""
+
+
+def faa_center(venue, faa, venues=None):
     if faa.get("spatialReference", {}).get("wkid") != 4326:
         raise ValueError("FAA coordinate reference mismatch")
+    name = norm(venue["venue_name"])
+    # The locked FAA cycle still uses the historical name. JAX00 by itself
+    # is insufficient: a 2026 neutral game in London also carries that ID.
+    alias = (venues is not None and venue.get("season") == 2026 and name == "everbankstadium"
+             and venue.get("venue_id") == "3712" and venue.get("stadium_id") == "JAX00"
+             and venue.get("home_team") == "JAX" and venue.get("neutral_site") is False
+             and venue["venue_city"] == "Jacksonville" and venue["venue_state"] == "FL"
+             and venues.by_name[name] == venues.by_name["everbankfield"] == {"JAX00"})
+    names = {name, "everbankfield"} if alias else {name}
     matches = [f for f in faa["features"]
-               if norm(f["attributes"]["NAME"]) == norm(venue["venue_name"])
+               if norm(f["attributes"]["NAME"]) in names
                and f["attributes"]["STATE"] == venue["venue_state"]
                and norm(f["attributes"]["CITY"]) == norm(venue["venue_city"])
                and f["attributes"]["STATUS_CODE"] == "Open"]
+    if not matches:
+        raise UnmappedVenue("No matching open FAA center by name, city and state")
     if len(matches) != 1:
         raise ValueError("No unique FAA center by name, city and state")
     row = matches[0]
+    if alias and row["attributes"]["GLOBAL_ID"] != JACKSONVILLE_FAA_ID:
+        raise ValueError("Jacksonville FAA feature ID conflict")
     return row["geometry"]["y"], row["geometry"]["x"], row["attributes"]["GLOBAL_ID"]
 
 
@@ -232,7 +250,7 @@ def collect(cache, board_path, schedule_path, board_hash, schedule_hash, dest, f
                 raise ValueError("Schedule venue name conflicts with scoreboard")
             if venues.by_name[norm(sched["stadium"])] != {sched["stadium_id"]}:
                 raise ValueError("Stadium name maps to multiple facilities")
-            lat, lon, landmark = faa_center(fields, faa)
+            lat, lon, landmark = faa_center(fields, faa, venues)
             rec["faa_feature"] = landmark
             try:
                 sec_lat, sec_lon, method = venues.match(sched["stadium_id"], sched["stadium"], fields["venue_name"])
@@ -241,6 +259,8 @@ def collect(cache, board_path, schedule_path, board_hash, schedule_hash, dest, f
             except ValueError as exc:
                 rec["secondary_gap"] = str(exc)
             basis = "FAA center matched by venue, city and state"
+            if landmark == JACKSONVILLE_FAA_ID and norm(fields["venue_name"]) == "everbankstadium":
+                basis = "FAA EverBank Field via JAX00 name history, Jacksonville FL and ESPN venue 3712"
             fields.update(latitude=round(lat, 4), longitude=round(lon, 4))
             rec["coordinate_method"] = basis
             pts = nws(f"https://api.weather.gov/points/{lat:.4f},{lon:.4f}", dest, sources, first_seen, budget)
@@ -261,6 +281,8 @@ def collect(cache, board_path, schedule_path, board_hash, schedule_hash, dest, f
                        weather=weather, status=weather["status"])
         except (ValueError, OSError, KeyError, TypeError) as exc:
             rec["reason"] = str(exc)
+            if isinstance(exc, UnmappedVenue):
+                rec["unmapped_venue"] = True
             rec["fetch_failed"] = isinstance(exc, OSError) and getattr(exc, "code", None) != 404
     packet = dict(schema="nfl-context-lab-area-weather-v1", events=records,
                   scope="Separate collection origin; NWS area forecast only",
