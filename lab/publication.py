@@ -150,6 +150,13 @@ def site_sha(site):
     return digest.hexdigest()
 
 
+def check_projection_index(names):
+    """A developer checkout may include ignored local files absent from CI."""
+    missing = {p.relative_to(ROOT).as_posix() for p in STATISTICAL_PROJECTIONS} - set(names)
+    if missing:
+        raise ValueError(f"Missing tracked research projection(s): {sorted(missing)}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--site',type=Path,default=ROOT/'site')
@@ -157,6 +164,7 @@ def main():
     a = parser.parse_args()
     if a.tracked:
         paths = subprocess.check_output(['git','-C',str(ROOT),'ls-files','-z']).split(b'\0')
+        check_projection_index(name.decode() for name in paths if name)
         for name in paths:
             if name:
                 path = ROOT/name.decode()

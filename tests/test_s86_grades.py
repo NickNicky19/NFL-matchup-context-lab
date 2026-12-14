@@ -53,6 +53,14 @@ class FrozenChecks(TestCase):
             ]
             self.assertEqual(lists("native"), lists("supplemental"))
 
+    def test_clean_checkout(self):
+        from lab.publication import check_projection_index, STATISTICAL_PROJECTIONS
+        files = {p.relative_to(ROOT).as_posix() for p in STATISTICAL_PROJECTIONS}
+        check_projection_index(files)
+        files.remove("reports/section86/grid-panels.ndjson.gz")
+        with self.assertRaisesRegex(ValueError, "grid-panels"):
+            check_projection_index(files)
+
     def test_grid(self):
         path = REPORT / "grid-panels.ndjson.gz"
         receipt = read(REPORT / "grid14.json")

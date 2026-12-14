@@ -268,7 +268,11 @@ function statusHeader() {
   const r=refresh;
   const overdue=['Refresh overdue','Source issuance stale'].includes(healthState().text) ? stagedStatus() : '';
   return overdue+'<div class="status-grid"><div><small>Release status</small>'+statusPill(r.state)+'</div><div><small>Source check</small><b>'+esc(issued(r.checked_at))+'</b></div><div><small>Board issuance</small><b>'+esc(issued(r.issued_at))+'</b></div><div><small>Source revision</small><code title="'+esc(r.source_revision)+'">'+esc(r.source_revision?.slice(0,12)||'Unknown')+'</code></div></div>'+
-    '<p class="state-detail">'+esc(r.detail||'')+' '+(r.lab_run_url ? sourceLink(r.lab_run_url,'Lab refresh')+' · ' : '')+sourceLink(r.upstream_run_url,'Upstream run')+'</p>';
+    '<p class="state-detail">'+esc(r.detail||'')+' '+(r.lab_run_url ? sourceLink(r.lab_run_url,'Lab refresh')+' · ' : '')+sourceLink(r.upstream_run_url,'Upstream run')+'</p>'+
+    '<nav class="note-links" aria-label="December 14 statistical readback">'+
+    link(route('leaderboard',{dataset:'grade_editions',week:14,arm:'original'}),'Week 14 Website grades','btn small')+
+    link(route('leaderboard',{dataset:'frozen_outcomes'}),'Week 14 Lab lists','btn small')+
+    link(route('leaderboard',{dataset:'grade_editions',week:13,arm:'original'}),'Week 13 corrections','btn small')+'</nav>';
 }
 function rankingStudies() {
   const dir=repo+'/blob/main/reports/ranking-supplement/';
