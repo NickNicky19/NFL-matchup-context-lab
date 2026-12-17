@@ -80,3 +80,5 @@ No executable two-way market prices accompanied this issue. Sleeper multipliers 
 ## Accountability
 
 One integration writer reconciled the producer checks. grades87 staged and replayed native and supplemental credits. rank87 traced the four role conflicts. verify87 challenged degraded releases. website87 verified the independent writer and two artifacts. market87 recovered 1,980 original market-comparison orders. These assignments did not confer recipient acceptance. The prior Section 80 recipient review, open scientific reviews, settlement, prospective confirmation and production approval remain separate. [Cumulative dispositions](requirements.json).
+
+[Release verification, deployed revisions and remaining operational limits](verification.md)
