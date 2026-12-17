@@ -1,0 +1,72 @@
+{
+  "schema": "s87-descriptive-role-reclassification/1",
+  "scope": "Staged producer replay, never a hosted release or an amendment to a forecast, native grading input, settlement or decision.",
+  "required_previous_revision": "65decbd59642aaa67928edbdd63497968cb2db5d20e54e62fbc95ac3571e9aec",
+  "new_raw_revision": "dec38cf57edaa7ef396352e06550a0f2bf90b271843e66f1b6e785d1ddd79e4a",
+  "staged_at": "2026-12-17T23:21:54.129430+00:00",
+  "asset_hashes": {
+    "games.csv.gz": "faa740843e592cb416d6e1537fc0e91f524612505311a5a5d91d3acedf8004b6",
+    "play_by_play_2026.csv.gz": "f73f5c951a71e3fc366307be3d69ca1d2fb89b3ee2efeb4a597e38bfe65f842b",
+    "play_stats_2026.rds": "7ca3cc772aa17728aedc6da2989187483692c155bf51702e788eaab254e20b76",
+    "players.csv.gz": "55da7378ef0df5c0eb1e75972551cf304dc946e38f1ff775ca111ad6bee5a11f",
+    "roster_weekly_2026.csv.gz": "5fa4f252b85badc54ddea1774259db8746939d2e707582d2724d0aeb12b3abdf",
+    "snap_counts_2026.csv.gz": "9d574846b30420c2c171e7a4527f81b6ce9074bf0bcf5b96b575ad7575a45dac",
+    "stats_player_week_2026.csv.gz": "8025e5a9114e564fb7892a68fbd4d0666a9938bcca02e6f3dd7896211e1b658b",
+    "stats_team_week_2026.csv.gz": "8fc89ce74492b9a956880396524fd1658cc831f9e0f11c2f9617c4676dbd4e14"
+  },
+  "qualified_gamebooks": [
+    {
+      "event": "2026_14_CHI_MIA",
+      "espn": "401873111",
+      "sha256": "b269e284f19548468ad76e85ba10143e2f4351f84e19a6fd090b17bf63b4b709",
+      "bytes": 336855,
+      "observed_at": "2026-12-14T18:19:55.066107+00:00",
+      "url": "https://static.www.nfl.com/image/upload/v1797247467/gamecenter/ac2091af-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "event": "2026_14_KC_CIN",
+      "espn": "401873119",
+      "sha256": "c7c44f1e5f78fee0d9b3e6ca745593263b95ddbb29931fb7f9b94c8ac265237e",
+      "bytes": 339028,
+      "observed_at": "2026-12-14T18:19:56.554454+00:00",
+      "url": "https://static.www.nfl.com/image/upload/v1797247466/gamecenter/ac412c64-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "event": "2026_14_NYG_SEA",
+      "espn": "401873121",
+      "sha256": "cecdf1b43c98ca6a86c8527e8525cd10e53e5d2bceca1efe3d1704501c89e9c6",
+      "bytes": 339960,
+      "observed_at": "2026-12-14T18:19:56.492699+00:00",
+      "url": "https://static.www.nfl.com/image/upload/v1797247467/gamecenter/ac413167-4feb-11f1-abca-2c54536568a9.pdf"
+    }
+  ],
+  "role_binding_sha256": "5e2cf4fa03a3b99a7adb2325c4acf92b502995b4314d916198c1356c9e42dc53",
+  "roles": "The three final gamebooks identify two Cincinnati HBs and one FB each for Miami and the New York Giants. For these four Week 14 identities only, require game and opponent, broad RB box and roster, matching jersey, weekly depth role, PFR identity and a matching narrow snap role with positive offensive snaps.",
+  "support": [
+    {
+      "pack": "sequence_rankings",
+      "old_weekly_cells": 42596,
+      "fresh_weekly_cells": 42951,
+      "initial_support_drops": 58,
+      "reviewed_final_reclassifications": 12,
+      "reviewed_digest": "ada9fbb709cbd72abb63f9424e87c741ff2906b3bd8805037915e5d432f04e9f",
+      "team_support_regressions": 0
+    },
+    {
+      "pack": "period_rankings",
+      "old_weekly_cells": 44885,
+      "fresh_weekly_cells": 44981,
+      "initial_support_drops": 64,
+      "reviewed_final_reclassifications": 16,
+      "reviewed_digest": "5b444b3d89a4abb7a1e4a88a911756eba2db7e489d4246bdc8f17fb97b3c035f",
+      "team_support_regressions": 0
+    }
+  ],
+  "gate": "The exact predecessor plus four separately corroborated event roles and per-pack sorted change digests permit only the strict RB individual cells for the two fullbacks to leave. Any other weekly drop, team support regression or partial correction still fails.",
+  "qualified_games": 208,
+  "staged_index_sha256": {
+    "period_rankings": "13c21fc0ae1c195085f84d638ceeb8a2e031a0e3cc5da5af440559fb530e1c2a",
+    "sequence_rankings": "dce225eaebd67fbf3a135067568792e44ad8650a24af5d3f333c3d10f15872f1"
+  },
+  "validation": "Both years of both merged pack manifests and partitions revalidated in a temporary capture-only replay. An unchanged second pass verified the retained sources. No grade or public tree was changed during this check."
+}

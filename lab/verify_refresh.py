@@ -13,7 +13,7 @@ from urllib.parse import quote, urlencode
 from . import origin_audit as origin, sources
 from .evaluate import instant
 from .pages import API, PUBLIC, REPO
-from .release import validate_pack
+from .release import append_status, validate_pack
 from .verify_audit1 import audit, github_get as get
 
 RAW = f'https://raw.githubusercontent.com/{REPO}/'
@@ -206,7 +206,65 @@ def run_window(run, branch, path=None):
     return page_list(API+'/commits?'+urlencode(query))
 
 
-def git_binding(root, revision, run, status):
+def retained_publication(root, revision, run, status, job):
+    """Reattach a failed source refresh to its last verified board, never a new issue."""
+    if status["state"] != "Degraded":
+        return None
+    require(run["conclusion"] == "failure", "Degraded source on a successful writer")
+    require_health_only_failure(writer_step_index(job), job)
+    # These steps only run when the Website refresh actually succeeded.
+    for name in ("Capture upcoming venue weather at its own observation time",
+                 "Prepare the first qualified successor week using the verified producer"):
+        matches = [s for s in job["steps"] if s["name"] == name]
+        require(len(matches) == 1 and matches[0]["conclusion"] == "skipped",
+                "Missing evidence of skipped source-dependent work")
+    require(status.get("lab_run_url") == run["html_url"] and status.get("lab_trigger") == run["event"]
+            and status.get("lab_checkout_sha") and status.get("lab_run_attempt") == run["run_attempt"]
+            and (run["event"] == "schedule") == bool(status.get("lab_schedule")),
+            "Retained board lacks run binding")
+    observations = {"checked_at", "state", "detail", "lab_run_url", "lab_trigger",
+                    "lab_checkout_sha", "lab_schedule", "lab_run_attempt"}
+    cursor = status
+    path = "site/data/status.json"
+    for anchor in git(root, "log", "--first-parent", "--format=%H", revision + "^", "--", path).splitlines():
+        previous = origin.parse(origin.git(root, "show", anchor + ":" + path))
+        retained = {k: v for k, v in previous.items() if k != "history"}
+        retained.update({k: cursor[k] for k in observations})
+        require(instant(previous["checked_at"]) < instant(cursor["checked_at"])
+                and origin.encode(cursor) == origin.encode(append_status(previous, retained)),
+                "Retained source or status history changed")
+        if previous["state"] == "Degraded":
+            cursor = previous
+            continue
+        require(previous["state"] in ("Current", "Stale"), "Unqualified retained board")
+        # Independent ranking and external-feed updates can still run.
+        paths = ("site/data/research", "site/data/monitoring", "site/data/selections",
+                 "releases/[0-9]*", "releases/grades", "releases/point-witness",
+                 "releases/outcomes", "releases/selections")
+        require(not git(root, "log", "--first-parent", "--format=%H", anchor+".."+revision, "--", *paths),
+                "Retained producer data changed")
+        return {"commit": anchor, "source_checked_at": previous["checked_at"],
+                "source_state": previous["state"], "source_run": previous["lab_run_url"]}
+    raise ValueError("No qualified status precedes this degraded refresh")
+
+
+def producer_artifact_check(claims, artifacts, retained):
+    """A retained tree can outlive its producer's artifact listing."""
+    missing = []
+    for claim in claims:
+        matching = [a for a in artifacts if a["id"] == claim["id"]]
+        if not matching and retained is not None:
+            require(not any(a["name"] == claim["name"] for a in artifacts),
+                    "Conflicting producer artifact ID")
+            missing.append(claim["id"])
+            continue
+        require(len(matching) == 1 and all(matching[0].get(k) == claim.get(k)
+                for k in ("name", "digest", "created_at")), "Producer artifact identity mismatch")
+    return {"index_unverified_ids": missing,
+            "scope": "RETAINED_CLAIM_ONLY" if missing else "INDEX_MATCH" if claims else "NO_CLAIMS"}
+
+
+def git_binding(root, revision, run, status, *, retained=None):
     parents = git(root,'show','-s','--format=%P',revision).split()
     require(len(parents)==1, 'Refresh persistence must be a single-parent commit')
     parent = parents[0]
@@ -218,7 +276,9 @@ def git_binding(root, revision, run, status):
             git(root,'show','-s','--format=%cn',revision) == 'github-actions[bot]', 'Commit lacks workflow writer identity')
     require(instant(run['run_started_at']) <= instant(git(root,'show','-s','--format=%cI',revision)) <= instant(run['updated_at']),
             'Persistence commit falls outside the completed run')
-    require(origin.parse((root/'site/data/status.json').read_bytes()) == status and status['state'] in ('Current','Stale'),
+    require(origin.parse((root/'site/data/status.json').read_bytes()) == status
+            and (status['state'] in ('Current','Stale') or
+                 (status['state'] == 'Degraded' and run.get('conclusion') == 'failure' and retained)),
             'Checked-out release status conflicts with this completed run')
     if 'lab_checkout_sha' in status or 'lab_run_attempt' in status or (root/'lab/point_witness.py').is_file():
         require(status.get('lab_checkout_sha') == parent and status.get('lab_run_attempt') == run['run_attempt'],
@@ -293,7 +353,8 @@ def verify(run_id, *, root=ROOT, cache=None, require_live=False, require_audit1=
     require(len(bindings)==1,'No unique status commit bound to this run attempt')
     published,status = bindings[0]
     with checkout(published,root) as target, tempfile.TemporaryDirectory(prefix='lab-inputs-') as temporary:
-        parent = git_binding(target,published,run,status)
+        retained = retained_publication(target,published,run,status,job)
+        parent = git_binding(target,published,run,status,retained=retained)
         site = git(target,'rev-parse','HEAD:site')
         pages = get(API+'/pages')
         require(pages['html_url']==PUBLIC and pages['source']=={'branch':'gh-pages','path':'/'}, 'Changed Pages source')
@@ -316,18 +377,23 @@ def verify(run_id, *, root=ROOT, cache=None, require_live=False, require_audit1=
                 (sources.REPO,status['upstream_run_url'],status['upstream_head_at_run'],'completed','success') and
                 instant(producer_run['updated_at']) == instant(status['upstream_run_at']), 'Producer run evidence conflicts')
         artifacts = list(page_list(f"{sources.API_ROOT}/actions/runs/{producer_run['id']}/artifacts",field='artifacts'))
-        for claim in status['upstream_artifacts']:
-            actual, = (a for a in artifacts if a['id'] == claim['id'])
-            require(all(actual.get(k)==claim.get(k) for k in ('name','digest','created_at')), 'Producer artifact identity mismatch')
+        artifact_check = producer_artifact_check(status['upstream_artifacts'], artifacts, retained)
         origin_path = f"releases/{status['season']}/w{status['week']:02}/{producer}/origin.json"
         raw = (target/origin_path).read_bytes()
         primary = origin.parse(raw)
         require((primary['revision'],primary['issued_at'])==(producer,status['issued_at']), 'Frozen origin disagrees with release')
+        if retained is not None:
+            frozen = origin.parse((target / origin_path).with_name("producer.json").read_bytes())
+            require(all(status[k] == frozen[k] for k in ("source_revision", "upstream_run_id",
+                    "upstream_run_url", "upstream_run_at", "upstream_head_at_run", "upstream_event",
+                    "upstream_artifacts")), "Retained source differs from first producer proof")
         modern = bool({'outcome_receipts','point_origin_receipts','selection_manifest_sha256'} & set(status))
-        require(modern or not ((target/'lab/outcome_feed.py').exists() or require_audit1), 'Run lacks audit1 outcome and selection evidence')
+        if retained or require_audit1 or (target/'lab/outcome_feed.py').exists():
+            require(modern, 'Run lacks audit1 outcome and selection evidence')
         ledger = audit(target,cache or temporary,fetch=True) if modern else None
         weather_path = target/'site/data/weather_live/status.json'
-        return {'schema':'lab-run-attestation-v2','verified_at':datetime.now(timezone.utc).isoformat(),'repository':REPO,
+        return {'schema':'lab-retained-publication-v1' if retained else 'lab-run-attestation-v2','verified_at':datetime.now(timezone.utc).isoformat(),'repository':REPO,
+                'retained_from':retained,'producer_artifact_check':artifact_check,
                 'writer_conclusion':run['conclusion'],'writer_job':job['html_url'],
                 'failed_step':HEALTH_STEP if run['conclusion']=='failure' else None,
                 'published_weather':origin.parse(weather_path.read_bytes()) if weather_path.is_file() else None,
@@ -338,7 +404,8 @@ def verify(run_id, *, root=ROOT, cache=None, require_live=False, require_audit1=
                 'producer_revision':producer,'producer_run':status['upstream_run_url'],'producer_artifacts':status['upstream_artifacts'],
                 'season':primary['season'],'week':primary['week'],'original_points':len(primary['points']),
                 'origin_first_captured_at':primary['first_captured_at'],'origin_sha256':origin.sha(raw),
-                'release_ledgers':ledger,'release_evidence_scope':'FULL_ORIGIN_OUTCOME_SELECTION' if modern else 'LEGACY_SINGLE_ORIGIN',
+                'release_ledgers':ledger,'release_evidence_scope':('RETAINED_ORIGIN_OUTCOME_SELECTION' if retained
+                   else 'FULL_ORIGIN_OUTCOME_SELECTION' if modern else 'LEGACY_SINGLE_ORIGIN'),
                 'public_packs':packs,'pages_readback':http}
 
 
@@ -357,12 +424,16 @@ if __name__=='__main__':
     if args.out:
         sources.immutable_write(args.out,raw.encode())
     if args.summary:
-        args.summary.write_text(f"### Verified {evidence['event']} publication\n\n"
+        label = ('Retained publication only • upstream refresh failed' if evidence['retained_from']
+                 else 'Verified ' + evidence['event'] + ' publication')
+        args.summary.write_text(f"### {label}\n\n"
+                                f"Source state **{evidence['source_state']}**. "
+                                f"Producer artifact check **{evidence['producer_artifact_check']['scope']}**. "
                                 f"Writer conclusion **{evidence['writer_conclusion']}**. "
                                 f"Failed step **{evidence['failed_step'] or 'none'}**. "
                                 f"GitHub completed [this run]({evidence['run']}) at {evidence['finished_at']}. "
                                 f"The exact Pages tree matches {evidence['persisted_commit']}. "
                                 f"The selected board contains {evidence['original_points']:,} numerical points. "
                                 f"HTTP readback state is {evidence['pages_readback']['state']}. "
-                                f"The artifact contains all verified source and grade receipts.\n")
+                                f"The artifact records the source and grade checks in this scope.\n")
     print(raw,end='')

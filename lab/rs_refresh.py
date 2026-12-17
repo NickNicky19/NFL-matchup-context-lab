@@ -144,7 +144,18 @@ def verify_support(old, new, *, reviewed_digest=None):
 
 
 def reviewed_support_change(prior, pack, inputs):
-    """Bind the single W13 RB-to-FB amendment to its old source and reviewed new role."""
+    """Allow only an exact source transition with the reviewed roles and drop digest."""
+    if prior["revision"] == "65decbd59642aaa67928edbdd63497968cb2db5d20e54e62fbc95ac3571e9aec":
+        expected = [
+            [*key, spec[-1]] for key, spec in sorted(rs_source.RANK_ROLES_W14.items())
+        ]
+        if inputs.get("rank_role_amendments") == expected and all(
+            [*row, "offense"] in inputs["sequence_personnel"] for row in expected
+        ):
+            return {
+                "sequence_rankings": "ada9fbb709cbd72abb63f9424e87c741ff2906b3bd8805037915e5d432f04e9f",
+                "period_rankings": "5b444b3d89a4abb7a1e4a88a911756eba2db7e489d4246bdc8f17fb97b3c035f",
+            }[pack]
     if prior["revision"] == "ad52ce9affcbe1c79d5ef70807232048ed906030658374aea2b8f2ac018ff516":
         if ["2026_13_SF_NYG", "NYG", "00-0033376", "FB", "offense"] in inputs["sequence_personnel"]:
             return {
@@ -386,7 +397,9 @@ def run(
                     return 0
                 # Third-party bodies and case data remain in the private cache.
                 with TemporaryDirectory(dir=cache) as scratch:
-                    inputs = rs_source.prepare(assets, season, clock, Path(scratch))
+                    inputs = rs_source.prepare(
+                        assets, season, clock, Path(scratch), review_rank_roles=True
+                    )
                 if (
                     inputs["source_quality"]["exceptions"]
                     or inputs["unfinished_targets"]
@@ -408,6 +421,10 @@ def run(
                     source_url=ORIGIN + str(dest / "source.json"),
                     model=VERSION,
                 )
+                if inputs.get("rank_role_amendments"):
+                    proof["rank_role_amendments_sha256"] = rs_source.digest(
+                        inputs["rank_role_amendments"]
+                    )
                 pairs = []
                 for pack, module in MODELS.items():
                     seasonal = stage / ("season-" + pack)

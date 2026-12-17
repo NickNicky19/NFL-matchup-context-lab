@@ -15,16 +15,20 @@ from .tactical_ranks import position_games
 
 
 class RankingLedger(Ledger):
-    """Reconcile the reviewed Week 13 backfield roles in the official ranking source."""
+    """Reconcile reviewed game-specific backfield roles in the official ranking source."""
+
+    reviewed_rank_roles = None
 
     def position(self, game, team, player):
         position = super().position(game, team, player)
         if position != "Unknown":
             return position
-        role = REVIEWED_BACKFIELD_ROLES.get((game, team, player))
+        key = game, team, player
+        if self.reviewed_rank_roles and key in self.reviewed_rank_roles:
+            return self.reviewed_rank_roles[key]
+        role = REVIEWED_BACKFIELD_ROLES.get(key)
         if role is None:
             return position
-        key = game, team, player
         snap = self.snaps.get(key, {})
         if (
             self.box.get(key, {}).get("position") == "RB"
@@ -44,6 +48,46 @@ REVIEWED_BACKFIELD_ROLES = {
     ("2026_13_CIN_CLE", "CIN", "00-0040208"): "RB",
     ("2026_13_SF_NYG", "NYG", "00-0033376"): "FB",
 }
+
+# Official gamebook personnel, verified against the event roster and snap feed.
+# See reports/section87/ranking-role-amendment.json. Never generalize HB or FB
+# to other players or weeks. This edition applies to descriptive rankings only.
+RANK_ROLES_W14 = {
+    ("2026_14_KC_CIN", "CIN", "00-0033526"): ("401873119", "PeriSa00", "34", "RB"),
+    ("2026_14_KC_CIN", "CIN", "00-0038597"): ("401873119", "BrowCh10", "30", "RB"),
+    ("2026_14_NYG_SEA", "NYG", "00-0033376"): ("401873121", "RicaPa00", "45", "FB"),
+    ("2026_14_CHI_MIA", "MIA", "00-0041436"): ("401873111", "HermDJ00", "34", "FB"),
+}
+
+
+def rank_roles_w14(ledger, roster_rows):
+    """Recover only the four reviewed conflicts on exact live corroboration."""
+    depth = defaultdict(list)
+    for r in roster_rows:
+        if (r["season"], r["game_type"], r["week"]) == ("2026", "REG", "14"):
+            depth[r["team"], r["gsis_id"]].append(
+                (r["pfr_id"], r["jersey_number"], r["depth_chart_position"])
+            )
+    reviewed = {}
+    for key, (event, pfr, jersey, role) in RANK_ROLES_W14.items():
+        game, team, player = key
+        g = ledger.games.get(game, {})
+        snap = ledger.snaps.get(key, {})
+        if (
+            g.get("espn") == event
+            and g.get("week") == "14"
+            and g.get("gameday") == "2026-12-13"
+            and (g.get("away_team"), g.get("home_team")) == tuple(game.split("_")[2:])
+            and ledger.box.get(key, {}).get("position") == "RB"
+            and ledger.roster.get((14, team, player)) == {"RB"}
+            and depth[team, player] == [(pfr, jersey, role)]
+            and snap.get("pfr_player_id") == pfr
+            and snap.get("position") == ("HB" if role == "RB" else "FB")
+            and (num(snap.get("offense_snaps")) or 0) > 0
+        ):
+            reviewed[key] = role
+    return reviewed
+
 
 CREDIT = "play_stats_2026.rds"
 NAMES = (
@@ -151,7 +195,7 @@ def complete_events(read, season, observed_at):
     return wanted, play_ids
 
 
-def prepare(assets, season, observed_at, out):
+def prepare(assets, season, observed_at, out, *, review_rank_roles=False):
     from .rs_ranks_sources import supplemental
 
     def read(_, name):
@@ -177,6 +221,8 @@ def prepare(assets, season, observed_at, out):
         raise ValueError("Incomplete official team sides")
     if any(play not in plays[game] for game, play in ledger.full_credit_keys):
         raise ValueError("Official credit is not bound to a play")
+    if review_rank_roles and season == 2026:
+        ledger.reviewed_rank_roles = rank_roles_w14(ledger, read(None, src.ROLE))
     groups, _ = position_games(ledger)
     quality = periods(
         out,
@@ -190,6 +236,10 @@ def prepare(assets, season, observed_at, out):
     data = {k: json.loads((out / (k + ".json")).read_bytes()) for k in PERIOD_FILES}
     data.update(position_games=groups, unbound_snaps=ledger.unbound_snaps)
     data.update(supplemental(ledger))
+    if ledger.reviewed_rank_roles:
+        data["rank_role_amendments"] = [
+            [*key, role] for key, role in sorted(ledger.reviewed_rank_roles.items())
+        ]
     # Preserve the native role ruling for contracts frozen before the gamebook amendment.
     data["backfield_role_amendments"] = [
         list(key) for key, reviewed in sorted(REVIEWED_BACKFIELD_ROLES.items())
