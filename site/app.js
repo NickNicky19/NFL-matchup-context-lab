@@ -272,7 +272,20 @@ function statusHeader() {
     '<nav class="note-links" aria-label="December 14 statistical readback">'+
     link(route('leaderboard',{dataset:'grade_editions',week:14,arm:'original'}),'Week 14 Website grades','btn small')+
     link(route('leaderboard',{dataset:'frozen_outcomes'}),'Week 14 Lab lists','btn small')+
-    link(route('leaderboard',{dataset:'grade_editions',week:13,arm:'original'}),'Week 13 corrections','btn small')+'</nav>';
+    link(route('leaderboard',{dataset:'grade_editions',week:13,arm:'original'}),'Week 13 corrections','btn small')+'</nav>'+selectionReadback();
+}
+function selectionReadback() {
+  const dir=repo+'/blob/main/reports/section87/';
+  return '<aside class="notes"><h3>Selection audit · December 17, 2026</h3>'+
+    '<p><strong>Week 14 final statistics</strong> · 490 of 513 Sleeper lines had numerical outcomes. Of these, 260 finished above and 230 below. The supplemental review confirmed 23 inactive cases. The original feed alone leaves 31 unresolved.</p>'+
+    '<p><strong>Week 15 pregame</strong> · 631 two-sided Sleeper offers across 16 games. Six met the strict Website comparison rules. The Website used DraftKings for 622 of 636 primary external lines. The independent pregame records below have a different clock from the main release.</p>'+
+    '<details><summary>Do reception Unders hold up?</summary>'+
+    '<p>In Weeks 5–14 the Website’s original mixed Top 12 contained 26 reception Unders (20 wins, 5 losses, 1 unknown) and 5 reception Overs (2 wins, 3 losses). These were selected positions across ten weeks. No extra picks were added.</p>'+
+    '<p>Across 1,101 reception lines with both directions known, the raw provider was right 607 times and the adjusted Website 604 times. The difference is inconclusive. Requiring provider agreement across all first-six categories dropped three winning Unders and no losses. The Over lists were unchanged.</p>'+
+    '<p>Week 15 is a separate pregame observation. The three reception Unders in its original Top 12 include two in the first six. These counts establish neither venue settlement nor future accuracy.</p></details>'+
+    '<div class="note-links">'+sourceLink(dir+'README.md','Full decision table')+
+    sourceLink(dir+'grades/supplemental.json','Week 14 supplemental grades')+
+    sourceLink(dir+'2026-w15-witness.json','Week 15 pregame evidence')+'</div></aside>';
 }
 function rankingStudies() {
   const dir=repo+'/blob/main/reports/ranking-supplement/';

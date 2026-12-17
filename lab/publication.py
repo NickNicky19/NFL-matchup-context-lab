@@ -22,6 +22,8 @@ SITE_TYPES = {'.json','.js','.css','.html','.webp','.woff','.woff2','.txt','.md'
 # Only the exact, individually reviewed forecast projections and aggregate scoring tables.
 # The two original offer cohorts and source law payloads are kept outside Git.
 STATISTICAL_PROJECTIONS = {
+    ROOT/'reports/section87/grades/grid-panels.ndjson.gz':
+        '7cc3e0c2007cf4051d236d9956575d67759d4a78b0010c3d65fd5c241bcd1869',
     ROOT/'reports/section86/grid-panels.ndjson.gz':
         '76dad8cb9e9fc3617519c23b02edef6246de87ae866a95844cf79e00de5b3bd7',
     ROOT/'reports/ranking-supplement/extremes-w13-public.ndjson.gz':

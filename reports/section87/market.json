@@ -1,0 +1,2262 @@
+{
+  "attribution": "PropLine via andyt338 and Hugging Face, CC BY 4.0. Normalized exact-time paired quote counts, scored on final statistical outcomes. No venue settlement or return.",
+  "draftkings_six": [
+    {
+      "category": "all",
+      "comparison": "complete-policy",
+      "methods": {
+        "league-2025": {
+          "all_hit": 0,
+          "all_hit_upper": 0,
+          "athlete_games": 12,
+          "athletes": 10,
+          "completely_graded": 1,
+          "correct_per_slot": 0.5833333333333334,
+          "decided": 10,
+          "decided_accuracy": 0.7,
+          "dnp": 1,
+          "filled": 12,
+          "games": 11,
+          "losses": 3,
+          "possible_per_slot": 0.6666666666666666,
+          "push": 0,
+          "requested": 12,
+          "slate_weeks": [
+            2,
+            3
+          ],
+          "statistical_events": 12,
+          "unfilled": 0,
+          "unknown": 1,
+          "weeks": [
+            2,
+            3
+          ],
+          "wins": 7
+        },
+        "paired-book-no-vig": {
+          "all_hit": 0,
+          "all_hit_upper": 0,
+          "athlete_games": 12,
+          "athletes": 12,
+          "completely_graded": 2,
+          "correct_per_slot": 0.5,
+          "decided": 12,
+          "decided_accuracy": 0.5,
+          "dnp": 0,
+          "filled": 12,
+          "games": 9,
+          "losses": 6,
+          "possible_per_slot": 0.5,
+          "push": 0,
+          "requested": 12,
+          "slate_weeks": [
+            2,
+            3
+          ],
+          "statistical_events": 12,
+          "unfilled": 0,
+          "unknown": 0,
+          "weeks": [
+            2,
+            3
+          ],
+          "wins": 6
+        },
+        "player-shrink8": {
+          "all_hit": 0,
+          "all_hit_upper": 0,
+          "athlete_games": 12,
+          "athletes": 11,
+          "completely_graded": 2,
+          "correct_per_slot": 0.3333333333333333,
+          "decided": 12,
+          "decided_accuracy": 0.3333333333333333,
+          "dnp": 0,
+          "filled": 12,
+          "games": 9,
+          "losses": 8,
+          "possible_per_slot": 0.3333333333333333,
+          "push": 0,
+          "requested": 12,
+          "slate_weeks": [
+            2,
+            3
+          ],
+          "statistical_events": 12,
+          "unfilled": 0,
+          "unknown": 0,
+          "weeks": [
+            2,
+            3
+          ],
+          "wins": 4
+        }
+      },
+      "player_minus_market": {
+        "athlete_games": 23,
+        "athlete_overlap": 1,
+        "athletes": 22,
+        "challenger_only": 12,
+        "delta": -0.16666666666666666,
+        "game_interval": [
+          -0.5833333333333334,
+          0.3333333333333333
+        ],
+        "games": 13,
+        "multiplicity": 1,
+        "net_unknown_bounds": [
+          -2,
+          -2
+        ],
+        "net_wins": -2,
+        "opposite_same_offer": 0,
+        "overlap": 0,
+        "reference_only": 12,
+        "requested": 12,
+        "statistical_events": 24,
+        "week_interval": [
+          -0.16666666666666666,
+          -0.16666666666666666
+        ],
+        "weeks": [
+          2,
+          3
+        ]
+      },
+      "side": "over"
+    },
+    {
+      "category": "all",
+      "comparison": "complete-policy",
+      "methods": {
+        "league-2025": {
+          "all_hit": 0,
+          "all_hit_upper": 0,
+          "athlete_games": 12,
+          "athletes": 10,
+          "completely_graded": 2,
+          "correct_per_slot": 0.5833333333333334,
+          "decided": 11,
+          "decided_accuracy": 0.6363636363636364,
+          "dnp": 1,
+          "filled": 12,
+          "games": 11,
+          "losses": 4,
+          "possible_per_slot": 0.5833333333333334,
+          "push": 0,
+          "requested": 12,
+          "slate_weeks": [
+            2,
+            3
+          ],
+          "statistical_events": 12,
+          "unfilled": 0,
+          "unknown": 0,
+          "weeks": [
+            2,
+            3
+          ],
+          "wins": 7
+        },
+        "paired-book-no-vig": {
+          "all_hit": 0,
+          "all_hit_upper": 0,
+          "athlete_games": 12,
+          "athletes": 12,
+          "completely_graded": 1,
+          "correct_per_slot": 0.4166666666666667,
+          "decided": 11,
+          "decided_accuracy": 0.45454545454545453,
+          "dnp": 0,
+          "filled": 12,
+          "games": 11,
+          "losses": 6,
+          "possible_per_slot": 0.5,
+          "push": 0,
+          "requested": 12,
+          "slate_weeks": [
+            2,
+            3
+          ],
+          "statistical_events": 12,
+          "unfilled": 0,
+          "unknown": 1,
+          "weeks": [
+            2,
+            3
+          ],
+          "wins": 5
+        },
+        "player-shrink8": {
+          "all_hit": 0,
+          "all_hit_upper": 0,
+          "athlete_games": 12,
+          "athletes": 9,
+          "completely_graded": 2,
+          "correct_per_slot": 0.6666666666666666,
+          "decided": 12,
+          "decided_accuracy": 0.6666666666666666,
+          "dnp": 0,
+          "filled": 12,
+          "games": 10,
+          "losses": 4,
+          "possible_per_slot": 0.6666666666666666,
+          "push": 0,
+          "requested": 12,
+          "slate_weeks": [
+            2,
+            3
+          ],
+          "statistical_events": 12,
+          "unfilled": 0,
+          "unknown": 0,
+          "weeks": [
+            2,
+            3
+          ],
+          "wins": 8
+        }
+      },
+      "player_minus_market": {
+        "athlete_games": 24,
+        "athlete_overlap": 0,
+        "athletes": 21,
+        "challenger_only": 12,
+        "delta": 0.25,
+        "game_interval": [
+          -0.3333333333333333,
+          0.8333333333333334
+        ],
+        "games": 14,
+        "multiplicity": 1,
+        "net_unknown_bounds": [
+          2,
+          3
+        ],
+        "net_wins": 3,
+        "opposite_same_offer": 0,
+        "overlap": 0,
+        "reference_only": 12,
+        "requested": 12,
+        "statistical_events": 24,
+        "week_interval": [
+          0.0,
+          0.5
+        ],
+        "weeks": [
+          2,
+          3
+        ]
+      },
+      "side": "under"
+    },
+    {
+      "category": "rec",
+      "comparison": "complete-policy",
+      "methods": {
+        "league-2025": {
+          "all_hit": 0,
+          "all_hit_upper": 0,
+          "athlete_games": 12,
+          "athletes": 12,
+          "completely_graded": 1,
+          "correct_per_slot": 0.5,
+          "decided": 11,
+          "decided_accuracy": 0.5454545454545454,
+          "dnp": 0,
+          "filled": 12,
+          "fixed_and_complete_shared": 12,
+          "games": 7,
+          "losses": 5,
+          "possible_per_slot": 0.5833333333333334,
+          "push": 0,
+          "requested": 12,
+          "slate_weeks": [
+            2,
+            3
+          ],
+          "statistical_events": 12,
+          "unfilled": 0,
+          "unknown": 1,
+          "weekly": {
+            "2": {
+              "dnp": 0,
+              "losses": 2,
+              "unknown": 0,
+              "wins": 4
+            },
+            "3": {
+              "dnp": 0,
+              "losses": 3,
+              "unknown": 1,
+              "wins": 2
+            }
+          },
+          "weeks": [
+            2,
+            3
+          ],
+          "wins": 6
+        },
+        "paired-book-no-vig": {
+          "all_hit": 0,
+          "all_hit_upper": 0,
+          "athlete_games": 12,
+          "athletes": 12,
+          "completely_graded": 2,
+          "correct_per_slot": 0.5,
+          "decided": 12,
+          "decided_accuracy": 0.5,
+          "dnp": 0,
+          "filled": 12,
+          "fixed_and_complete_shared": 5,
+          "games": 9,
+          "losses": 6,
+          "possible_per_slot": 0.5,
+          "push": 0,
+          "requested": 12,
+          "slate_weeks": [
+            2,
+            3
+          ],
+          "statistical_events": 12,
+          "unfilled": 0,
+          "unknown": 0,
+          "weekly": {
+            "2": {
+              "dnp": 0,
+              "losses": 3,
+              "unknown": 0,
+              "wins": 3
+            },
+            "3": {
+              "dnp": 0,
+              "losses": 3,
+              "unknown": 0,
+              "wins": 3
+            }
+          },
+          "weeks": [
+            2,
+            3
+          ],
+          "wins": 6
+        },
+        "player-shrink8": {
+          "all_hit": 0,
+          "all_hit_upper": 0,
+          "athlete_games": 12,
+          "athletes": 11,
+          "completely_graded": 1,
+          "correct_per_slot": 0.25,
+          "decided": 11,
+          "decided_accuracy": 0.2727272727272727,
+          "dnp": 0,
+          "filled": 12,
+          "fixed_and_complete_shared": 7,
+          "games": 8,
+          "losses": 8,
+          "possible_per_slot": 0.3333333333333333,
+          "push": 0,
+          "requested": 12,
+          "slate_weeks": [
+            2,
+            3
+          ],
+          "statistical_events": 12,
+          "unfilled": 0,
+          "unknown": 1,
+          "weekly": {
+            "2": {
+              "dnp": 0,
+              "losses": 5,
+              "unknown": 0,
+              "wins": 1
+            },
+            "3": {
+              "dnp": 0,
+              "losses": 3,
+              "unknown": 1,
+              "wins": 2
+            }
+          },
+          "weeks": [
+            2,
+            3
+          ],
+          "wins": 3
+        }
+      },
+      "player_minus_market": {
+        "athlete_games": 23,
+        "athlete_overlap": 1,
+        "athletes": 22,
+        "challenger_only": 11,
+        "delta": -0.25,
+        "game_interval": [
+          -0.5,
+          0.0
+        ],
+        "games": 13,
+        "multiplicity": 1,
+        "net_unknown_bounds": [
+          -3,
+          -2
+        ],
+        "net_wins": -3,
+        "opposite_same_offer": 0,
+        "overlap": 1,
+        "reference_only": 11,
+        "requested": 12,
+        "statistical_events": 23,
+        "week_interval": [
+          -0.3333333333333333,
+          -0.16666666666666666
+        ],
+        "weeks": [
+          2,
+          3
+        ]
+      },
+      "side": "over"
+    },
+    {
+      "category": "rec",
+      "comparison": "complete-policy",
+      "methods": {
+        "league-2025": {
+          "all_hit": 0,
+          "all_hit_upper": 0,
+          "athlete_games": 12,
+          "athletes": 11,
+          "completely_graded": 2,
+          "correct_per_slot": 0.4166666666666667,
+          "decided": 11,
+          "decided_accuracy": 0.45454545454545453,
+          "dnp": 1,
+          "filled": 12,
+          "fixed_and_complete_shared": 12,
+          "games": 9,
+          "losses": 6,
+          "possible_per_slot": 0.4166666666666667,
+          "push": 0,
+          "requested": 12,
+          "slate_weeks": [
+            2,
+            3
+          ],
+          "statistical_events": 12,
+          "unfilled": 0,
+          "unknown": 0,
+          "weekly": {
+            "2": {
+              "dnp": 1,
+              "losses": 3,
+              "unknown": 0,
+              "wins": 2
+            },
+            "3": {
+              "dnp": 0,
+              "losses": 3,
+              "unknown": 0,
+              "wins": 3
+            }
+          },
+          "weeks": [
+            2,
+            3
+          ],
+          "wins": 5
+        },
+        "paired-book-no-vig": {
+          "all_hit": 0,
+          "all_hit_upper": 0,
+          "athlete_games": 12,
+          "athletes": 12,
+          "completely_graded": 1,
+          "correct_per_slot": 0.4166666666666667,
+          "decided": 11,
+          "decided_accuracy": 0.45454545454545453,
+          "dnp": 0,
+          "filled": 12,
+          "fixed_and_complete_shared": 12,
+          "games": 11,
+          "losses": 6,
+          "possible_per_slot": 0.5,
+          "push": 0,
+          "requested": 12,
+          "slate_weeks": [
+            2,
+            3
+          ],
+          "statistical_events": 12,
+          "unfilled": 0,
+          "unknown": 1,
+          "weekly": {
+            "2": {
+              "dnp": 0,
+              "losses": 3,
+              "unknown": 0,
+              "wins": 3
+            },
+            "3": {
+              "dnp": 0,
+              "losses": 3,
+              "unknown": 1,
+              "wins": 2
+            }
+          },
+          "weeks": [
+            2,
+            3
+          ],
+          "wins": 5
+        },
+        "player-shrink8": {
+          "all_hit": 1,
+          "all_hit_upper": 1,
+          "athlete_games": 12,
+          "athletes": 10,
+          "completely_graded": 2,
+          "correct_per_slot": 0.75,
+          "decided": 12,
+          "decided_accuracy": 0.75,
+          "dnp": 0,
+          "filled": 12,
+          "fixed_and_complete_shared": 12,
+          "games": 11,
+          "losses": 3,
+          "possible_per_slot": 0.75,
+          "push": 0,
+          "requested": 12,
+          "slate_weeks": [
+            2,
+            3
+          ],
+          "statistical_events": 12,
+          "unfilled": 0,
+          "unknown": 0,
+          "weekly": {
+            "2": {
+              "dnp": 0,
+              "losses": 3,
+              "unknown": 0,
+              "wins": 3
+            },
+            "3": {
+              "dnp": 0,
+              "losses": 0,
+              "unknown": 0,
+              "wins": 6
+            }
+          },
+          "weeks": [
+            2,
+            3
+          ],
+          "wins": 9
+        }
+      },
+      "player_minus_market": {
+        "athlete_games": 24,
+        "athlete_overlap": 0,
+        "athletes": 22,
+        "challenger_only": 12,
+        "delta": 0.3333333333333333,
+        "game_interval": [
+          -0.16666666666666666,
+          0.75
+        ],
+        "games": 15,
+        "multiplicity": 1,
+        "net_unknown_bounds": [
+          3,
+          4
+        ],
+        "net_wins": 4,
+        "opposite_same_offer": 0,
+        "overlap": 0,
+        "reference_only": 12,
+        "requested": 12,
+        "statistical_events": 24,
+        "week_interval": [
+          0.0,
+          0.6666666666666666
+        ],
+        "weeks": [
+          2,
+          3
+        ]
+      },
+      "side": "under"
+    },
+    {
+      "category": "all",
+      "comparison": "fixed-side",
+      "methods": {
+        "league-2025": {
+          "all_hit": 0,
+          "all_hit_upper": 0,
+          "athlete_games": 12,
+          "athletes": 10,
+          "completely_graded": 1,
+          "correct_per_slot": 0.5833333333333334,
+          "decided": 10,
+          "decided_accuracy": 0.7,
+          "dnp": 1,
+          "filled": 12,
+          "games": 11,
+          "losses": 3,
+          "possible_per_slot": 0.6666666666666666,
+          "push": 0,
+          "requested": 12,
+          "slate_weeks": [
+            2,
+            3
+          ],
+          "statistical_events": 12,
+          "unfilled": 0,
+          "unknown": 1,
+          "weeks": [
+            2,
+            3
+          ],
+          "wins": 7
+        },
+        "paired-book-no-vig": {
+          "all_hit": 0,
+          "all_hit_upper": 0,
+          "athlete_games": 12,
+          "athletes": 12,
+          "completely_graded": 2,
+          "correct_per_slot": 0.5833333333333334,
+          "decided": 12,
+          "decided_accuracy": 0.5833333333333334,
+          "dnp": 0,
+          "filled": 12,
+          "games": 7,
+          "losses": 5,
+          "possible_per_slot": 0.5833333333333334,
+          "push": 0,
+          "requested": 12,
+          "slate_weeks": [
+            2,
+            3
+          ],
+          "statistical_events": 12,
+          "unfilled": 0,
+          "unknown": 0,
+          "weeks": [
+            2,
+            3
+          ],
+          "wins": 7
+        },
+        "player-shrink8": {
+          "all_hit": 0,
+          "all_hit_upper": 0,
+          "athlete_games": 12,
+          "athletes": 11,
+          "completely_graded": 1,
+          "correct_per_slot": 0.25,
+          "decided": 11,
+          "decided_accuracy": 0.2727272727272727,
+          "dnp": 0,
+          "filled": 12,
+          "games": 10,
+          "losses": 8,
+          "possible_per_slot": 0.3333333333333333,
+          "push": 0,
+          "requested": 12,
+          "slate_weeks": [
+            2,
+            3
+          ],
+          "statistical_events": 12,
+          "unfilled": 0,
+          "unknown": 1,
+          "weeks": [
+            2,
+            3
+          ],
+          "wins": 3
+        }
+      },
+      "player_minus_market": {
+        "athlete_games": 22,
+        "athlete_overlap": 2,
+        "athletes": 20,
+        "challenger_only": 11,
+        "delta": -0.3333333333333333,
+        "game_interval": [
+          -0.75,
+          0.08333333333333333
+        ],
+        "games": 11,
+        "multiplicity": 1,
+        "net_unknown_bounds": [
+          -4,
+          -3
+        ],
+        "net_wins": -4,
+        "opposite_same_offer": 0,
+        "overlap": 1,
+        "reference_only": 11,
+        "requested": 12,
+        "statistical_events": 23,
+        "week_interval": [
+          -0.3333333333333333,
+          -0.3333333333333333
+        ],
+        "weeks": [
+          2,
+          3
+        ]
+      },
+      "side": "over"
+    },
+    {
+      "category": "all",
+      "comparison": "fixed-side",
+      "methods": {
+        "league-2025": {
+          "all_hit": 0,
+          "all_hit_upper": 0,
+          "athlete_games": 12,
+          "athletes": 10,
+          "completely_graded": 2,
+          "correct_per_slot": 0.5833333333333334,
+          "decided": 11,
+          "decided_accuracy": 0.6363636363636364,
+          "dnp": 1,
+          "filled": 12,
+          "games": 11,
+          "losses": 4,
+          "possible_per_slot": 0.5833333333333334,
+          "push": 0,
+          "requested": 12,
+          "slate_weeks": [
+            2,
+            3
+          ],
+          "statistical_events": 12,
+          "unfilled": 0,
+          "unknown": 0,
+          "weeks": [
+            2,
+            3
+          ],
+          "wins": 7
+        },
+        "paired-book-no-vig": {
+          "all_hit": 0,
+          "all_hit_upper": 0,
+          "athlete_games": 12,
+          "athletes": 12,
+          "completely_graded": 1,
+          "correct_per_slot": 0.4166666666666667,
+          "decided": 11,
+          "decided_accuracy": 0.45454545454545453,
+          "dnp": 0,
+          "filled": 12,
+          "games": 11,
+          "losses": 6,
+          "possible_per_slot": 0.5,
+          "push": 0,
+          "requested": 12,
+          "slate_weeks": [
+            2,
+            3
+          ],
+          "statistical_events": 12,
+          "unfilled": 0,
+          "unknown": 1,
+          "weeks": [
+            2,
+            3
+          ],
+          "wins": 5
+        },
+        "player-shrink8": {
+          "all_hit": 0,
+          "all_hit_upper": 0,
+          "athlete_games": 12,
+          "athletes": 9,
+          "completely_graded": 2,
+          "correct_per_slot": 0.6666666666666666,
+          "decided": 12,
+          "decided_accuracy": 0.6666666666666666,
+          "dnp": 0,
+          "filled": 12,
+          "games": 10,
+          "losses": 4,
+          "possible_per_slot": 0.6666666666666666,
+          "push": 0,
+          "requested": 12,
+          "slate_weeks": [
+            2,
+            3
+          ],
+          "statistical_events": 12,
+          "unfilled": 0,
+          "unknown": 0,
+          "weeks": [
+            2,
+            3
+          ],
+          "wins": 8
+        }
+      },
+      "player_minus_market": {
+        "athlete_games": 24,
+        "athlete_overlap": 0,
+        "athletes": 21,
+        "challenger_only": 12,
+        "delta": 0.25,
+        "game_interval": [
+          -0.3333333333333333,
+          0.8333333333333334
+        ],
+        "games": 14,
+        "multiplicity": 1,
+        "net_unknown_bounds": [
+          2,
+          3
+        ],
+        "net_wins": 3,
+        "opposite_same_offer": 0,
+        "overlap": 0,
+        "reference_only": 12,
+        "requested": 12,
+        "statistical_events": 24,
+        "week_interval": [
+          0.0,
+          0.5
+        ],
+        "weeks": [
+          2,
+          3
+        ]
+      },
+      "side": "under"
+    },
+    {
+      "category": "rec",
+      "comparison": "fixed-side",
+      "methods": {
+        "league-2025": {
+          "all_hit": 0,
+          "all_hit_upper": 0,
+          "athlete_games": 12,
+          "athletes": 12,
+          "completely_graded": 1,
+          "correct_per_slot": 0.5,
+          "decided": 11,
+          "decided_accuracy": 0.5454545454545454,
+          "dnp": 0,
+          "filled": 12,
+          "fixed_and_complete_shared": 12,
+          "games": 7,
+          "losses": 5,
+          "possible_per_slot": 0.5833333333333334,
+          "push": 0,
+          "requested": 12,
+          "slate_weeks": [
+            2,
+            3
+          ],
+          "statistical_events": 12,
+          "unfilled": 0,
+          "unknown": 1,
+          "weekly": {
+            "2": {
+              "dnp": 0,
+              "losses": 2,
+              "unknown": 0,
+              "wins": 4
+            },
+            "3": {
+              "dnp": 0,
+              "losses": 3,
+              "unknown": 1,
+              "wins": 2
+            }
+          },
+          "weeks": [
+            2,
+            3
+          ],
+          "wins": 6
+        },
+        "paired-book-no-vig": {
+          "all_hit": 0,
+          "all_hit_upper": 0,
+          "athlete_games": 12,
+          "athletes": 12,
+          "completely_graded": 2,
+          "correct_per_slot": 0.6666666666666666,
+          "decided": 12,
+          "decided_accuracy": 0.6666666666666666,
+          "dnp": 0,
+          "filled": 12,
+          "fixed_and_complete_shared": 5,
+          "games": 8,
+          "losses": 4,
+          "possible_per_slot": 0.6666666666666666,
+          "push": 0,
+          "requested": 12,
+          "slate_weeks": [
+            2,
+            3
+          ],
+          "statistical_events": 12,
+          "unfilled": 0,
+          "unknown": 0,
+          "weekly": {
+            "2": {
+              "dnp": 0,
+              "losses": 1,
+              "unknown": 0,
+              "wins": 5
+            },
+            "3": {
+              "dnp": 0,
+              "losses": 3,
+              "unknown": 0,
+              "wins": 3
+            }
+          },
+          "weeks": [
+            2,
+            3
+          ],
+          "wins": 8
+        },
+        "player-shrink8": {
+          "all_hit": 0,
+          "all_hit_upper": 0,
+          "athlete_games": 12,
+          "athletes": 12,
+          "completely_graded": 1,
+          "correct_per_slot": 0.4166666666666667,
+          "decided": 11,
+          "decided_accuracy": 0.45454545454545453,
+          "dnp": 0,
+          "filled": 12,
+          "fixed_and_complete_shared": 7,
+          "games": 10,
+          "losses": 6,
+          "possible_per_slot": 0.5,
+          "push": 0,
+          "requested": 12,
+          "slate_weeks": [
+            2,
+            3
+          ],
+          "statistical_events": 12,
+          "unfilled": 0,
+          "unknown": 1,
+          "weekly": {
+            "2": {
+              "dnp": 0,
+              "losses": 2,
+              "unknown": 0,
+              "wins": 4
+            },
+            "3": {
+              "dnp": 0,
+              "losses": 4,
+              "unknown": 1,
+              "wins": 1
+            }
+          },
+          "weeks": [
+            2,
+            3
+          ],
+          "wins": 5
+        }
+      },
+      "player_minus_market": {
+        "athlete_games": 17,
+        "athlete_overlap": 7,
+        "athletes": 17,
+        "challenger_only": 5,
+        "delta": -0.25,
+        "game_interval": [
+          -0.5833333333333334,
+          0.08333333333333333
+        ],
+        "games": 11,
+        "multiplicity": 1,
+        "net_unknown_bounds": [
+          -3,
+          -2
+        ],
+        "net_wins": -3,
+        "opposite_same_offer": 0,
+        "overlap": 7,
+        "reference_only": 5,
+        "requested": 12,
+        "statistical_events": 17,
+        "week_interval": [
+          -0.3333333333333333,
+          -0.16666666666666666
+        ],
+        "weeks": [
+          2,
+          3
+        ]
+      },
+      "side": "over"
+    },
+    {
+      "category": "rec",
+      "comparison": "fixed-side",
+      "methods": {
+        "league-2025": {
+          "all_hit": 0,
+          "all_hit_upper": 0,
+          "athlete_games": 12,
+          "athletes": 11,
+          "completely_graded": 2,
+          "correct_per_slot": 0.4166666666666667,
+          "decided": 11,
+          "decided_accuracy": 0.45454545454545453,
+          "dnp": 1,
+          "filled": 12,
+          "fixed_and_complete_shared": 12,
+          "games": 9,
+          "losses": 6,
+          "possible_per_slot": 0.4166666666666667,
+          "push": 0,
+          "requested": 12,
+          "slate_weeks": [
+            2,
+            3
+          ],
+          "statistical_events": 12,
+          "unfilled": 0,
+          "unknown": 0,
+          "weekly": {
+            "2": {
+              "dnp": 1,
+              "losses": 3,
+              "unknown": 0,
+              "wins": 2
+            },
+            "3": {
+              "dnp": 0,
+              "losses": 3,
+              "unknown": 0,
+              "wins": 3
+            }
+          },
+          "weeks": [
+            2,
+            3
+          ],
+          "wins": 5
+        },
+        "paired-book-no-vig": {
+          "all_hit": 0,
+          "all_hit_upper": 0,
+          "athlete_games": 12,
+          "athletes": 12,
+          "completely_graded": 1,
+          "correct_per_slot": 0.4166666666666667,
+          "decided": 11,
+          "decided_accuracy": 0.45454545454545453,
+          "dnp": 0,
+          "filled": 12,
+          "fixed_and_complete_shared": 12,
+          "games": 11,
+          "losses": 6,
+          "possible_per_slot": 0.5,
+          "push": 0,
+          "requested": 12,
+          "slate_weeks": [
+            2,
+            3
+          ],
+          "statistical_events": 12,
+          "unfilled": 0,
+          "unknown": 1,
+          "weekly": {
+            "2": {
+              "dnp": 0,
+              "losses": 3,
+              "unknown": 0,
+              "wins": 3
+            },
+            "3": {
+              "dnp": 0,
+              "losses": 3,
+              "unknown": 1,
+              "wins": 2
+            }
+          },
+          "weeks": [
+            2,
+            3
+          ],
+          "wins": 5
+        },
+        "player-shrink8": {
+          "all_hit": 1,
+          "all_hit_upper": 1,
+          "athlete_games": 12,
+          "athletes": 10,
+          "completely_graded": 2,
+          "correct_per_slot": 0.75,
+          "decided": 12,
+          "decided_accuracy": 0.75,
+          "dnp": 0,
+          "filled": 12,
+          "fixed_and_complete_shared": 12,
+          "games": 11,
+          "losses": 3,
+          "possible_per_slot": 0.75,
+          "push": 0,
+          "requested": 12,
+          "slate_weeks": [
+            2,
+            3
+          ],
+          "statistical_events": 12,
+          "unfilled": 0,
+          "unknown": 0,
+          "weekly": {
+            "2": {
+              "dnp": 0,
+              "losses": 3,
+              "unknown": 0,
+              "wins": 3
+            },
+            "3": {
+              "dnp": 0,
+              "losses": 0,
+              "unknown": 0,
+              "wins": 6
+            }
+          },
+          "weeks": [
+            2,
+            3
+          ],
+          "wins": 9
+        }
+      },
+      "player_minus_market": {
+        "athlete_games": 24,
+        "athlete_overlap": 0,
+        "athletes": 22,
+        "challenger_only": 12,
+        "delta": 0.3333333333333333,
+        "game_interval": [
+          -0.16666666666666666,
+          0.75
+        ],
+        "games": 15,
+        "multiplicity": 1,
+        "net_unknown_bounds": [
+          3,
+          4
+        ],
+        "net_wins": 4,
+        "opposite_same_offer": 0,
+        "overlap": 0,
+        "reference_only": 12,
+        "requested": 12,
+        "statistical_events": 24,
+        "week_interval": [
+          0.0,
+          0.6666666666666666
+        ],
+        "weeks": [
+          2,
+          3
+        ]
+      },
+      "side": "under"
+    }
+  ],
+  "paired_price_orders_reproduced": 1980,
+  "probability": {
+    "draftkings": {
+      "all": {
+        "books": 1,
+        "distinct_outcomes": 463,
+        "games": 29,
+        "metrics": {
+          "league-2025": {
+            "brier": 0.26778000581221223,
+            "delta_from_market": 0.017834356847018007,
+            "directions_by_presentation": {
+              "over": 76,
+              "over_correct": 39,
+              "under": 387,
+              "under_correct": 223
+            },
+            "game95": [
+              -0.006305936283453214,
+              0.041391660909929955
+            ],
+            "logloss": 0.7485819122517923,
+            "mean_over": 0.33212325811780086,
+            "observed_over": 0.43844492440604754,
+            "week95": [
+              -0.0025146932989107184,
+              0.03386218012798111
+            ]
+          },
+          "neutral": {
+            "brier": 0.25,
+            "delta_from_market": 5.435103480577741e-05,
+            "directions_by_presentation": {
+              "abstain": 463,
+              "abstain_correct": 0
+            },
+            "game95": [
+              -0.004076404988933267,
+              0.004293337343133551
+            ],
+            "logloss": 0.6931471805599453,
+            "mean_over": 0.5,
+            "observed_over": 0.43844492440604754,
+            "week95": [
+              -0.0018575364682834002,
+              0.0024816984039238757
+            ]
+          },
+          "paired-book-no-vig": {
+            "brier": 0.24994564896519422,
+            "delta_from_market": 0.0,
+            "directions_by_presentation": {
+              "abstain": 44,
+              "abstain_correct": 0,
+              "over": 194,
+              "over_correct": 85,
+              "under": 225,
+              "under_correct": 132
+            },
+            "game95": [
+              0.0,
+              0.0
+            ],
+            "logloss": 0.6930792086836094,
+            "mean_over": 0.49696961675998774,
+            "observed_over": 0.43844492440604754,
+            "week95": [
+              0.0,
+              0.0
+            ]
+          },
+          "player-shrink8": {
+            "brier": 0.25930627533254635,
+            "delta_from_market": 0.009360626367352132,
+            "directions_by_presentation": {
+              "over": 130,
+              "over_correct": 60,
+              "under": 333,
+              "under_correct": 190
+            },
+            "game95": [
+              -0.005349866690085968,
+              0.02549121921725482
+            ],
+            "logloss": 0.7173620746920433,
+            "mean_over": 0.4074791101261241,
+            "observed_over": 0.43844492440604754,
+            "week95": [
+              0.005438324324084964,
+              0.01245000712729993
+            ]
+          }
+        },
+        "outcomes": {
+          "dnp": 10,
+          "over": 203,
+          "under": 260,
+          "unknown": 6
+        },
+        "pairs": 479,
+        "players": 201,
+        "weeks": [
+          2,
+          3
+        ]
+      },
+      "pass_yd": {
+        "books": 1,
+        "distinct_outcomes": 29,
+        "games": 18,
+        "metrics": {
+          "league-2025": {
+            "brier": 0.26254419374674803,
+            "delta_from_market": 0.012469283228105754,
+            "directions_by_presentation": {
+              "over": 4,
+              "over_correct": 2,
+              "under": 25,
+              "under_correct": 13
+            },
+            "game95": [
+              -0.04374698289822345,
+              0.0732981896086134
+            ],
+            "logloss": 0.7226548636900341,
+            "mean_over": 0.3970114942528736,
+            "observed_over": 0.4827586206896552,
+            "week95": [
+              -0.008190153470023954,
+              0.02705241501502082
+            ]
+          },
+          "neutral": {
+            "brier": 0.25,
+            "delta_from_market": -7.491051864227938e-05,
+            "directions_by_presentation": {
+              "abstain": 29,
+              "abstain_correct": 0
+            },
+            "game95": [
+              -0.0006561498361964077,
+              0.0005594994753715259
+            ],
+            "logloss": 0.6931471805599453,
+            "mean_over": 0.5,
+            "observed_over": 0.4827586206896552,
+            "week95": [
+              -0.0004975890195147992,
+              0.000523884024260457
+            ]
+          },
+          "paired-book-no-vig": {
+            "brier": 0.2500749105186423,
+            "delta_from_market": 0.0,
+            "directions_by_presentation": {
+              "abstain": 14,
+              "abstain_correct": 0,
+              "over": 5,
+              "over_correct": 2,
+              "under": 10,
+              "under_correct": 5
+            },
+            "game95": [
+              0.0,
+              0.0
+            ],
+            "logloss": 0.6932970024966941,
+            "mean_over": 0.4996369165794056,
+            "observed_over": 0.4827586206896552,
+            "week95": [
+              0.0,
+              0.0
+            ]
+          },
+          "player-shrink8": {
+            "brier": 0.2748205322321278,
+            "delta_from_market": 0.024745621713485544,
+            "directions_by_presentation": {
+              "over": 8,
+              "over_correct": 4,
+              "under": 21,
+              "under_correct": 11
+            },
+            "game95": [
+              -0.01719542598570041,
+              0.06395758633982243
+            ],
+            "logloss": 0.7464629135580808,
+            "mean_over": 0.4435407632352528,
+            "observed_over": 0.4827586206896552,
+            "week95": [
+              0.019444963957145376,
+              0.032254886868300685
+            ]
+          }
+        },
+        "outcomes": {
+          "over": 14,
+          "under": 15,
+          "unknown": 1
+        },
+        "pairs": 30,
+        "players": 23,
+        "weeks": [
+          2,
+          3
+        ]
+      },
+      "rec": {
+        "books": 1,
+        "distinct_outcomes": 183,
+        "games": 26,
+        "metrics": {
+          "league-2025": {
+            "brier": 0.2708651073867847,
+            "delta_from_market": 0.020508868705228278,
+            "directions_by_presentation": {
+              "over": 28,
+              "over_correct": 13,
+              "under": 155,
+              "under_correct": 91
+            },
+            "game95": [
+              -0.017345930860924213,
+              0.06009183066086384
+            ],
+            "logloss": 0.7612985329836233,
+            "mean_over": 0.3098261853629305,
+            "observed_over": 0.4207650273224044,
+            "week95": [
+              0.0020956899789539053,
+              0.03683395499862621
+            ]
+          },
+          "neutral": {
+            "brier": 0.25,
+            "delta_from_market": -0.0003562386815564311,
+            "directions_by_presentation": {
+              "abstain": 183,
+              "abstain_correct": 0
+            },
+            "game95": [
+              -0.010755573524138676,
+              0.010093415680622695
+            ],
+            "logloss": 0.6931471805599453,
+            "mean_over": 0.5,
+            "observed_over": 0.4207650273224044,
+            "week95": [
+              -0.005771195429143134,
+              0.005751328812814687
+            ]
+          },
+          "paired-book-no-vig": {
+            "brier": 0.25035623868155643,
+            "delta_from_market": 0.0,
+            "directions_by_presentation": {
+              "abstain": 1,
+              "abstain_correct": 0,
+              "over": 81,
+              "over_correct": 35,
+              "under": 101,
+              "under_correct": 59
+            },
+            "game95": [
+              0.0,
+              0.0
+            ],
+            "logloss": 0.6939628676112102,
+            "mean_over": 0.4925145824937613,
+            "observed_over": 0.4207650273224044,
+            "week95": [
+              0.0,
+              0.0
+            ]
+          },
+          "player-shrink8": {
+            "brier": 0.2634197046224173,
+            "delta_from_market": 0.013063465940860886,
+            "directions_by_presentation": {
+              "over": 50,
+              "over_correct": 21,
+              "under": 133,
+              "under_correct": 77
+            },
+            "game95": [
+              -0.010889592912690043,
+              0.03930116600278667
+            ],
+            "logloss": 0.7282153342389,
+            "mean_over": 0.3857626831429481,
+            "observed_over": 0.4207650273224044,
+            "week95": [
+              0.01178364185810609,
+              0.014506988452805292
+            ]
+          }
+        },
+        "outcomes": {
+          "dnp": 4,
+          "over": 77,
+          "under": 106,
+          "unknown": 2
+        },
+        "pairs": 189,
+        "players": 146,
+        "weeks": [
+          2,
+          3
+        ]
+      },
+      "rec_yd": {
+        "books": 1,
+        "distinct_outcomes": 166,
+        "games": 28,
+        "metrics": {
+          "league-2025": {
+            "brier": 0.2763409819076402,
+            "delta_from_market": 0.026639408888424032,
+            "directions_by_presentation": {
+              "over": 20,
+              "over_correct": 9,
+              "under": 146,
+              "under_correct": 80
+            },
+            "game95": [
+              0.0028841240748632264,
+              0.050127383294830595
+            ],
+            "logloss": 0.7653944609356796,
+            "mean_over": 0.32280184620237584,
+            "observed_over": 0.45180722891566266,
+            "week95": [
+              -0.0034434718192308394,
+              0.04803857145366311
+            ]
+          },
+          "neutral": {
+            "brier": 0.25,
+            "delta_from_market": 0.0002984269807838058,
+            "directions_by_presentation": {
+              "abstain": 166,
+              "abstain_correct": 0
+            },
+            "game95": [
+              -0.0004746143088567608,
+              0.0010456887966744399
+            ],
+            "logloss": 0.6931471805599453,
+            "mean_over": 0.5,
+            "observed_over": 0.45180722891566266,
+            "week95": [
+              -0.00011340176839172353,
+              0.0005913773281354828
+            ]
+          },
+          "paired-book-no-vig": {
+            "brier": 0.2497015730192162,
+            "delta_from_market": 0.0,
+            "directions_by_presentation": {
+              "abstain": 19,
+              "abstain_correct": 0,
+              "over": 69,
+              "over_correct": 32,
+              "under": 78,
+              "under_correct": 46
+            },
+            "game95": [
+              0.0,
+              0.0
+            ],
+            "logloss": 0.6925503086719106,
+            "mean_over": 0.4996564997160225,
+            "observed_over": 0.45180722891566266,
+            "week95": [
+              0.0,
+              0.0
+            ]
+          },
+          "player-shrink8": {
+            "brier": 0.25711806802458215,
+            "delta_from_market": 0.007416495005365953,
+            "directions_by_presentation": {
+              "over": 43,
+              "over_correct": 23,
+              "under": 123,
+              "under_correct": 71
+            },
+            "game95": [
+              -0.010803014287592538,
+              0.02535315068669999
+            ],
+            "logloss": 0.7120121485606995,
+            "mean_over": 0.4136836414984299,
+            "observed_over": 0.45180722891566266,
+            "week95": [
+              -0.00258976613901695,
+              0.014534350870958
+            ]
+          }
+        },
+        "outcomes": {
+          "dnp": 4,
+          "over": 75,
+          "under": 91,
+          "unknown": 2
+        },
+        "pairs": 172,
+        "players": 141,
+        "weeks": [
+          2,
+          3
+        ]
+      },
+      "rush_yd": {
+        "books": 1,
+        "distinct_outcomes": 85,
+        "games": 22,
+        "metrics": {
+          "league-2025": {
+            "brier": 0.2462052167523374,
+            "delta_from_market": -0.00328902167036374,
+            "directions_by_presentation": {
+              "over": 24,
+              "over_correct": 15,
+              "under": 61,
+              "under_correct": 39
+            },
+            "game95": [
+              -0.03649213788014003,
+              0.02928150961777435
+            ],
+            "logloss": 0.6972155561675637,
+            "mean_over": 0.3761933739317386,
+            "observed_over": 0.43529411764705883,
+            "week95": [
+              -0.009657983081097452,
+              0.0016203860837434858
+            ]
+          },
+          "neutral": {
+            "brier": 0.25,
+            "delta_from_market": 0.0005057615772988688,
+            "directions_by_presentation": {
+              "abstain": 85,
+              "abstain_correct": 0
+            },
+            "game95": [
+              -0.0006514896914986514,
+              0.0015279135918152367
+            ],
+            "logloss": 0.6931471805599453,
+            "mean_over": 0.5,
+            "observed_over": 0.43529411764705883,
+            "week95": [
+              0.00035649487098133735,
+              0.0006208213300852757
+            ]
+          },
+          "paired-book-no-vig": {
+            "brier": 0.24949423842270113,
+            "delta_from_market": 0.0,
+            "directions_by_presentation": {
+              "abstain": 10,
+              "abstain_correct": 0,
+              "over": 39,
+              "over_correct": 16,
+              "under": 36,
+              "under_correct": 22
+            },
+            "game95": [
+              0.0,
+              0.0
+            ],
+            "logloss": 0.6921353474790403,
+            "mean_over": 0.5004036991747468,
+            "observed_over": 0.43529411764705883,
+            "week95": [
+              0.0,
+              0.0
+            ]
+          },
+          "player-shrink8": {
+            "brier": 0.24943064477946153,
+            "delta_from_market": -6.359364323960115e-05,
+            "directions_by_presentation": {
+              "over": 29,
+              "over_correct": 12,
+              "under": 56,
+              "under_correct": 31
+            },
+            "game95": [
+              -0.02930194334741755,
+              0.027757979465325287
+            ],
+            "logloss": 0.6945152148521988,
+            "mean_over": 0.42981282765499124,
+            "observed_over": 0.43529411764705883,
+            "week95": [
+              -0.009366151990685414,
+              0.007107128416249893
+            ]
+          }
+        },
+        "outcomes": {
+          "dnp": 2,
+          "over": 37,
+          "under": 48,
+          "unknown": 1
+        },
+        "pairs": 88,
+        "players": 69,
+        "weeks": [
+          2,
+          3
+        ]
+      }
+    },
+    "pooled": {
+      "all": {
+        "books": 11,
+        "distinct_outcomes": 911,
+        "games": 30,
+        "metrics": {
+          "league-2025": {
+            "brier": 0.28055952661578243,
+            "delta_from_market": 0.033406593553061276,
+            "directions_by_presentation": {
+              "over": 507,
+              "over_correct": 249,
+              "under": 2983,
+              "under_correct": 1685
+            },
+            "game95": [
+              0.013508520412016932,
+              0.054220544648771345
+            ],
+            "logloss": 0.7859907135894045,
+            "mean_over": 0.3252375742975217,
+            "observed_over": 0.4478385865872145,
+            "week95": [
+              0.018490079633277562,
+              0.048754988722192825
+            ]
+          },
+          "neutral": {
+            "brier": 0.25,
+            "delta_from_market": 0.002847066937278847,
+            "directions_by_presentation": {
+              "abstain": 3490,
+              "abstain_correct": 0
+            },
+            "game95": [
+              0.0005623489796491696,
+              0.005288834594757188
+            ],
+            "logloss": 0.6931471805599453,
+            "mean_over": 0.5,
+            "observed_over": 0.4478385865872145,
+            "week95": [
+              0.0015072600736454986,
+              0.0041491736077797
+            ]
+          },
+          "paired-book-no-vig": {
+            "brier": 0.24715293306272115,
+            "delta_from_market": 0.0,
+            "directions_by_presentation": {
+              "abstain": 1416,
+              "abstain_correct": 0,
+              "over": 1011,
+              "over_correct": 442,
+              "under": 1063,
+              "under_correct": 635
+            },
+            "game95": [
+              0.0,
+              0.0
+            ],
+            "logloss": 0.6858930615822991,
+            "mean_over": 0.48968527426580843,
+            "observed_over": 0.4478385865872145,
+            "week95": [
+              0.0,
+              0.0
+            ]
+          },
+          "player-shrink8": {
+            "brier": 0.2577465418674515,
+            "delta_from_market": 0.010593608804730342,
+            "directions_by_presentation": {
+              "over": 975,
+              "over_correct": 469,
+              "under": 2515,
+              "under_correct": 1437
+            },
+            "game95": [
+              -0.0015201930388886401,
+              0.023389104364418982
+            ],
+            "logloss": 0.7126412740432188,
+            "mean_over": 0.4082439700332489,
+            "observed_over": 0.4478385865872145,
+            "week95": [
+              0.009376289769001098,
+              0.011846173157752478
+            ]
+          }
+        },
+        "outcomes": {
+          "dnp": 54,
+          "over": 1547,
+          "under": 1943,
+          "unknown": 25
+        },
+        "pairs": 3569,
+        "players": 270,
+        "weeks": [
+          2,
+          3
+        ]
+      },
+      "pass_yd": {
+        "books": 11,
+        "distinct_outcomes": 57,
+        "games": 29,
+        "metrics": {
+          "league-2025": {
+            "brier": 0.2887724258978493,
+            "delta_from_market": 0.0382620059838063,
+            "directions_by_presentation": {
+              "over": 35,
+              "over_correct": 20,
+              "under": 173,
+              "under_correct": 74
+            },
+            "game95": [
+              0.005030609465178808,
+              0.07344772382983021
+            ],
+            "logloss": 0.7787887767930176,
+            "mean_over": 0.3999640459172623,
+            "observed_over": 0.5894736842105264,
+            "week95": [
+              0.011188668402493206,
+              0.06630224847873777
+            ]
+          },
+          "neutral": {
+            "brier": 0.25,
+            "delta_from_market": -0.0005104199140429921,
+            "directions_by_presentation": {
+              "abstain": 208,
+              "abstain_correct": 0
+            },
+            "game95": [
+              -0.002245142589168237,
+              0.0008387839543856797
+            ],
+            "logloss": 0.6931471805599453,
+            "mean_over": 0.5,
+            "observed_over": 0.5894736842105264,
+            "week95": [
+              -0.0011317428047975253,
+              0.00013309307995276246
+            ]
+          },
+          "paired-book-no-vig": {
+            "brier": 0.250510419914043,
+            "delta_from_market": 0.0,
+            "directions_by_presentation": {
+              "abstain": 153,
+              "abstain_correct": 0,
+              "over": 27,
+              "over_correct": 12,
+              "under": 28,
+              "under_correct": 12
+            },
+            "game95": [
+              0.0,
+              0.0
+            ],
+            "logloss": 0.6941990427151757,
+            "mean_over": 0.5009070437726888,
+            "observed_over": 0.5894736842105264,
+            "week95": [
+              0.0,
+              0.0
+            ]
+          },
+          "player-shrink8": {
+            "brier": 0.2744774451637506,
+            "delta_from_market": 0.02396702524970762,
+            "directions_by_presentation": {
+              "over": 75,
+              "over_correct": 41,
+              "under": 133,
+              "under_correct": 55
+            },
+            "game95": [
+              -0.003116564738633457,
+              0.05358828050984801
+            ],
+            "logloss": 0.7453900399551759,
+            "mean_over": 0.46145757562281026,
+            "observed_over": 0.5894736842105264,
+            "week95": [
+              0.022847705953745582,
+              0.025047747328567474
+            ]
+          }
+        },
+        "outcomes": {
+          "over": 119,
+          "under": 89,
+          "unknown": 5
+        },
+        "pairs": 213,
+        "players": 35,
+        "weeks": [
+          2,
+          3
+        ]
+      },
+      "rec": {
+        "books": 9,
+        "distinct_outcomes": 336,
+        "games": 30,
+        "metrics": {
+          "league-2025": {
+            "brier": 0.27818660340080165,
+            "delta_from_market": 0.03266195242718786,
+            "directions_by_presentation": {
+              "over": 160,
+              "over_correct": 72,
+              "under": 1085,
+              "under_correct": 633
+            },
+            "game95": [
+              0.003962628771417513,
+              0.061314156415803144
+            ],
+            "logloss": 0.7902168895860517,
+            "mean_over": 0.29510925714560143,
+            "observed_over": 0.4189980158730159,
+            "week95": [
+              0.03065197356527081,
+              0.034745021429538316
+            ]
+          },
+          "neutral": {
+            "brier": 0.25,
+            "delta_from_market": 0.004475349026386216,
+            "directions_by_presentation": {
+              "abstain": 1245,
+              "abstain_correct": 0
+            },
+            "game95": [
+              -0.0009036538412418657,
+              0.00994138299289735
+            ],
+            "logloss": 0.6931471805599453,
+            "mean_over": 0.5,
+            "observed_over": 0.4189980158730159,
+            "week95": [
+              0.003135034751356748,
+              0.005768634730362075
+            ]
+          },
+          "paired-book-no-vig": {
+            "brier": 0.24552465097361378,
+            "delta_from_market": 0.0,
+            "directions_by_presentation": {
+              "abstain": 70,
+              "abstain_correct": 0,
+              "over": 546,
+              "over_correct": 251,
+              "under": 629,
+              "under_correct": 391
+            },
+            "game95": [
+              0.0,
+              0.0
+            ],
+            "logloss": 0.6826991091644514,
+            "mean_over": 0.48250944972117876,
+            "observed_over": 0.4189980158730159,
+            "week95": [
+              0.0,
+              0.0
+            ]
+          },
+          "player-shrink8": {
+            "brier": 0.25245465115371946,
+            "delta_from_market": 0.006930000180105672,
+            "directions_by_presentation": {
+              "over": 314,
+              "over_correct": 141,
+              "under": 931,
+              "under_correct": 548
+            },
+            "game95": [
+              -0.009087239474455151,
+              0.02307787980112439
+            ],
+            "logloss": 0.702857665592474,
+            "mean_over": 0.38480389517024577,
+            "observed_over": 0.4189980158730159,
+            "week95": [
+              0.002597679954343794,
+              0.011110309169875886
+            ]
+          }
+        },
+        "outcomes": {
+          "dnp": 18,
+          "over": 524,
+          "under": 721,
+          "unknown": 5
+        },
+        "pairs": 1268,
+        "players": 205,
+        "weeks": [
+          2,
+          3
+        ]
+      },
+      "rec_yd": {
+        "books": 11,
+        "distinct_outcomes": 343,
+        "games": 30,
+        "metrics": {
+          "league-2025": {
+            "brier": 0.29416950173489936,
+            "delta_from_market": 0.046773038168856196,
+            "directions_by_presentation": {
+              "over": 151,
+              "over_correct": 64,
+              "under": 1253,
+              "under_correct": 672
+            },
+            "game95": [
+              0.02596592830004266,
+              0.06989396499508843
+            ],
+            "logloss": 0.8158125184458531,
+            "mean_over": 0.3155296203810437,
+            "observed_over": 0.471130084686936,
+            "week95": [
+              0.02486704957504695,
+              0.0695917762874075
+            ]
+          },
+          "neutral": {
+            "brier": 0.25,
+            "delta_from_market": 0.0026035364339568323,
+            "directions_by_presentation": {
+              "abstain": 1404,
+              "abstain_correct": 0
+            },
+            "game95": [
+              0.00015576669966153539,
+              0.006235697088339404
+            ],
+            "logloss": 0.6931471805599453,
+            "mean_over": 0.5,
+            "observed_over": 0.471130084686936,
+            "week95": [
+              0.0009738221569652207,
+              0.004168062139868775
+            ]
+          },
+          "paired-book-no-vig": {
+            "brier": 0.24739646356604317,
+            "delta_from_market": 0.0,
+            "directions_by_presentation": {
+              "abstain": 835,
+              "abstain_correct": 0,
+              "over": 296,
+              "over_correct": 130,
+              "under": 273,
+              "under_correct": 160
+            },
+            "game95": [
+              0.0,
+              0.0
+            ],
+            "logloss": 0.6861691583324667,
+            "mean_over": 0.49335584048596387,
+            "observed_over": 0.471130084686936,
+            "week95": [
+              0.0,
+              0.0
+            ]
+          },
+          "player-shrink8": {
+            "brier": 0.26287866585737046,
+            "delta_from_market": 0.015482202291327296,
+            "directions_by_presentation": {
+              "over": 377,
+              "over_correct": 200,
+              "under": 1027,
+              "under_correct": 582
+            },
+            "game95": [
+              0.00016092076866578163,
+              0.03058354312306916
+            ],
+            "logloss": 0.7218644852849636,
+            "mean_over": 0.409445815833134,
+            "observed_over": 0.471130084686936,
+            "week95": [
+              0.011725046530919728,
+              0.01908907182131859
+            ]
+          }
+        },
+        "outcomes": {
+          "dnp": 23,
+          "over": 645,
+          "under": 759,
+          "unknown": 11
+        },
+        "pairs": 1438,
+        "players": 211,
+        "weeks": [
+          2,
+          3
+        ]
+      },
+      "rush_yd": {
+        "books": 11,
+        "distinct_outcomes": 175,
+        "games": 30,
+        "metrics": {
+          "league-2025": {
+            "brier": 0.25576492933177436,
+            "delta_from_market": 0.0070565958760516745,
+            "directions_by_presentation": {
+              "over": 161,
+              "over_correct": 93,
+              "under": 472,
+              "under_correct": 306
+            },
+            "game95": [
+              -0.023864588758438488,
+              0.040179076871411326
+            ],
+            "logloss": 0.7217714918565974,
+            "mean_over": 0.3777720535779328,
+            "observed_over": 0.4114285714285714,
+            "week95": [
+              -0.015807767222903363,
+              0.029661136667064113
+            ]
+          },
+          "neutral": {
+            "brier": 0.25,
+            "delta_from_market": 0.0012916665442773145,
+            "directions_by_presentation": {
+              "abstain": 633,
+              "abstain_correct": 0
+            },
+            "game95": [
+              -0.0016700666090654509,
+              0.004539338654075443
+            ],
+            "logloss": 0.6931471805599453,
+            "mean_over": 0.5,
+            "observed_over": 0.4114285714285714,
+            "week95": [
+              -8.92010172257845e-05,
+              0.0026884061467172286
+            ]
+          },
+          "paired-book-no-vig": {
+            "brier": 0.24870833345572269,
+            "delta_from_market": 0.0,
+            "directions_by_presentation": {
+              "abstain": 358,
+              "abstain_correct": 0,
+              "over": 142,
+              "over_correct": 49,
+              "under": 133,
+              "under_correct": 72
+            },
+            "game95": [
+              0.0,
+              0.0
+            ],
+            "logloss": 0.6887789238823869,
+            "mean_over": 0.49261345696060915,
+            "observed_over": 0.4114285714285714,
+            "week95": [
+              0.0,
+              0.0
+            ]
+          },
+          "player-shrink8": {
+            "brier": 0.25239851480106706,
+            "delta_from_market": 0.003690181345344379,
+            "directions_by_presentation": {
+              "over": 209,
+              "over_correct": 87,
+              "under": 424,
+              "under_correct": 252
+            },
+            "game95": [
+              -0.025013666560031674,
+              0.03270978780671943
+            ],
+            "logloss": 0.7026815673377912,
+            "mean_over": 0.4335608644675545,
+            "observed_over": 0.4114285714285714,
+            "week95": [
+              -0.018792979724476775,
+              0.025917851948463036
+            ]
+          }
+        },
+        "outcomes": {
+          "dnp": 13,
+          "over": 259,
+          "under": 374,
+          "unknown": 4
+        },
+        "pairs": 650,
+        "players": 108,
+        "weeks": [
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "source": {
+    "exchange_manifest_sha256": "d0a41f3f349a481c826ed0917250c26f83ed9cff8a3d9dd50068f3d5717fb7e2",
+    "labels_sha256": "6acaa129be87244fbc1936e9ac81f679fb2c51c0d58134a40c28ae01c609bc37",
+    "orders_sha256": "9f2a500644d0a2fb145024161d8504fd6dd8f18fc26e1729571d194d9a2269b9",
+    "prediction_sha256": "a63c478f739da3ab060c20dafe165e69329571c327e69740a8c902de92e78342",
+    "registration_sha256": "51275daea438edbd8cbbfa3fdfd0a735a07672d9b7a5833d62f5a3dcf7f0f992"
+  },
+  "status": "Secondary statistical development, 2026 Weeks 2 and 3. Distinct separate 2026 Week 15 Website input inventory.",
+  "website_inputs": {
+    "events": 16,
+    "external_rows_by_primary_source": {
+      "dk": 622,
+      "sleeper": 14
+    },
+    "generated_at": "2026-12-17T23:10:26.748059+00:00",
+    "pre_game_players": 855,
+    "rec": {
+      "by_primary_source": {
+        "dk": 161,
+        "sleeper": 7
+      },
+      "provider_last_update_times": 0,
+      "report_age_24h_or_less": 20,
+      "report_age_over_72h": 101,
+      "report_status": {
+        "Active": 141,
+        "Questionable": 18
+      },
+      "rows": 168,
+      "same_numeric_sleeper_line": 160,
+      "snap_history_states": {
+        "KNOWN_SUBSET": 168
+      },
+      "status_timeline": 126,
+      "with_present_provider_target_component": 168,
+      "without_report": 9
+    },
+    "revision": "42ec4e04dc96ed9aec63ee480c4f1bb3b079c148",
+    "same_time_executable_two_way_price_pairs": 0,
+    "sha256": "7361de24ffb9182b0ad8e97806db823d653e343ee4e1855007c3ebaa94199639"
+  },
+  "weekly_terms": 3680
+}

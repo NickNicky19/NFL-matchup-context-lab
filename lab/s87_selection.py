@@ -95,6 +95,15 @@ def make(board, revision, schedule, issued):
 
 def commit(packet):
     ranked = packet['ranked']
+    check(packet['registration_sha256']==REG and
+          instant(packet['issued_at']) < instant(packet['first_kickoff']), 'Invalid registration or clock')
+    check([(g['side'],g['capacity'],g['selective']) for g in packet['lists']]==
+          [(s,k,f) for s in SIDES for k in CAPS for f in (False,True)], 'List panel changed')
+    check(len({r['id'] for r in ranked})==len(ranked) and
+          all(r['side'] in SIDES and policy.direction(r['full'],r['line'],0)==r['side']
+              for r in ranked), 'Repeated or redirected selection')
+    check(len({r['id'] for r in packet['receptions']})==len(packet['receptions']) and
+          all(r['category']=='rec' for r in packet['receptions']), 'Invalid reception population')
     decisions=[]
     for g in packet['lists']:
         s,k,f = g['side'],g['capacity'],g['selective']
@@ -141,12 +150,66 @@ def freeze(owner, capture, week):
 
 
 def validate_witness(doc, proof):
+    check(doc['registration_sha256']==REG and doc['season']==2026 and 15<=doc['week']<=18,
+          'Registration or cohort mismatch')
     check(proof['sha256']==proof['contents']['document_sha256']==proof['raw']['response_sha256']
           ==policy.digest(doc) and proof['path']==f"reports/section87/2026-w{doc['week']}-issue.json",
           'Different issue')
+    rev, path = proof['commit'], proof['path']
+    check(len(rev)==40 and all(c in '0123456789abcdef' for c in rev), 'Non-canonical commit')
+    repo = 'NickNicky19/NFL-matchup-context-lab'
+    urls = {'raw': f'https://raw.githubusercontent.com/{repo}/{rev}/{path}',
+            'contents': f'https://api.github.com/repos/{repo}/contents/{path}?ref={rev}'}
     for kind in ('raw','contents'):
         r=proof[kind]
-        check(r['http_status']==200 and proof['commit'] in r['url'] and proof['path'] in r['url']
+        check(r['http_status']==200 and r['url']==urls[kind]
+              and instant(doc['issued_at'])<=instant(r['read_started'])<=instant(r['read_completed'])
               and all(instant(doc['issued_at'])<=t<instant(doc['first_kickoff'])
                       for t in (parsedate_to_datetime(r['http_date']),instant(r['read_completed']))),
               'Late or unbound witness')
+
+
+def summarize(ranked, weeks):
+    """Score previously joined statistical labels, retaining original requested slots."""
+    check(set(weeks)=={r['week'] for r in ranked} and len(weeks)==len(set(weeks)), 'Mismatched weeks')
+    check(len({r['id'] for r in ranked})==len(ranked),'Repeated selection')
+    output=[]
+    for side in SIDES:
+        for cap in CAPS:
+            for filter_on in (False,True):
+                used=[]
+                missed=0
+                unfilled=0
+                perfect=0
+                rec=Counter()
+                for week in weeks:
+                    panel=[r for r in ranked if r['week']==week]
+                    order=slots(panel,side,cap,filter_on)
+                    base=slots(panel,side,cap,False)
+                    missed+=order.count(None)-base.count(None)
+                    unfilled+=base.count(None)
+                    subset=[r for r in panel if r['id'] in order]
+                    check(all(r['label'] in {'win','loss','push','dnp','unknown'} for r in subset),'Unknown grade state')
+                    perfect+=sum(r['label']=='win' for r in subset)==cap
+                    used.extend(subset)
+                    rec.update(r['label'] for r in subset if r['category']=='rec')
+                counts=Counter(r['label'] for r in used)
+                decided=counts['win']+counts['loss']
+                requested=cap*len(weeks)
+                check(len(used)+missed+unfilled==requested, 'Slot conservation failed')
+                output.append(dict(side=side, capacity=cap,agreement_only=filter_on,weeks=len(weeks),requested=requested,
+                                   filled=len(used),abstained=missed,original_unfilled=unfilled,
+                                   wins=counts['win'],losses=counts['loss'],push=counts['push'],dnp=counts['dnp'],
+                                   unknown=counts['unknown'],all_hit=perfect,decided=decided,
+                                   accuracy=counts['win']/decided if decided else None,wins_per_slot=counts['win']/requested,
+                                   receptions=dict(rec)))
+    return output
+
+
+def label(row, value, state):
+    if value is None:
+        return 'dnp' if state in {'statistical DNP','did not play','dnp'} else 'unknown'
+    check(policy.number(value) and state in {'known','qualified offensive appearance',
+           'known statistical outcome; offensive use unconfirmed'}, 'No credit on inactive or unknown')
+    side=policy.direction(value,row['line'],0)
+    return 'push' if side=='abstain' else 'win' if side==row['side'] else 'loss'

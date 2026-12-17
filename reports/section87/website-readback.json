@@ -1,0 +1,145 @@
+{
+  "artifacts": [
+    {
+      "created_at": "2026-12-17T23:11:41Z",
+      "digest": "sha256:7987a69f06d8afe6e2f96b85e2777e5be8861d1e033172728703b2a7afb700f1",
+      "id": 17175301259,
+      "name": "context-shadow-50180106332-1",
+      "size_in_bytes": 222699,
+      "updated_at": "2026-12-17T23:11:41Z"
+    },
+    {
+      "created_at": "2026-12-17T23:11:18Z",
+      "digest": "sha256:a692c8b206d09fa47b3967ec55b138ca4be2b7fc408f93501c57187c3660afc0",
+      "id": 17175255720,
+      "name": "weekly-comparison-proof-50180106332-1",
+      "size_in_bytes": 3011,
+      "updated_at": "2026-12-17T23:11:18Z"
+    }
+  ],
+  "checked_utc": "2026-12-17T23:24:35.721112+00:00",
+  "comparison": {
+    "over": {
+      "first_six_same": true,
+      "receptions_in_top12": 0,
+      "retained_board_positions_differ": 2,
+      "shared": [
+        {
+          "alpha": 0,
+          "first6": 2,
+          "top12": 3
+        },
+        {
+          "alpha": 0.5,
+          "first6": 4,
+          "top12": 8
+        },
+        {
+          "alpha": 1,
+          "first6": 6,
+          "top12": 12
+        }
+      ]
+    },
+    "under": {
+      "first_six_same": true,
+      "receptions_in_top12": 3,
+      "retained_board_positions_differ": 0,
+      "shared": [
+        {
+          "alpha": 0,
+          "first6": 4,
+          "top12": 6
+        },
+        {
+          "alpha": 0.5,
+          "first6": 5,
+          "top12": 10
+        },
+        {
+          "alpha": 1,
+          "first6": 6,
+          "top12": 12
+        }
+      ]
+    }
+  },
+  "coverage": {
+    "book_price_inference": false,
+    "declared_offered_side_sets": 0,
+    "external_by_source": {
+      "dk": 622,
+      "sleeper": 14
+    },
+    "external_primary": 636,
+    "games": 16,
+    "players": 855
+  },
+  "historical_grading": {
+    "archive_same_as_prior_review": true,
+    "head": "6572a421ae96d20f07b236173ea3ef7046a59efe",
+    "merge_status": "dirty",
+    "pr31": "open",
+    "public_cumulative": {
+      "hit": 2183,
+      "miss": 1724,
+      "unresolved": 570
+    },
+    "reported_base": "c7708345b171184cc67788d40654d5c0f97aef48",
+    "w14_retained": {
+      "leans": {
+        "hit": 221,
+        "miss": 171,
+        "unresolved": 62
+      },
+      "top_over": {
+        "hit": 9,
+        "miss": 3,
+        "unresolved": 0
+      },
+      "top_under": {
+        "hit": 6,
+        "miss": 6,
+        "unresolved": 0
+      }
+    }
+  },
+  "note": "Prekickoff Website shadow and selection readback only. Stored board generation precedes some acquisition. A witnessed late comparison cannot replace the original prescribed clock. Membership includes game, player, category, line, source and direction. No new fit or native settlement.",
+  "origin": {
+    "deadline": "2026-12-16T16:00:00Z",
+    "four_way_primary": false,
+    "issued": "2026-12-17T23:11:02.424267Z",
+    "o1_points": 0,
+    "o1_track": "OUTSIDE_REGISTERED_FORECAST_ORIGIN",
+    "season": 2026,
+    "strength_issue": "2026-12-17T23:11:02.359794Z",
+    "strength_points_each": 1752,
+    "strength_primary": false,
+    "verified_persistence": "2026-12-17T23:11:17Z",
+    "week": 15,
+    "weekly_state": "LATE_ORIGIN_SHADOW"
+  },
+  "schema": "section87-website-w15-readback/1",
+  "source": {
+    "board_generated_at": "2026-12-17T23:10:26.748059+00:00",
+    "checkout": "83ad346f352b29b6d2d4f6eba4b6e464377ac0f4",
+    "completed_at": "2026-12-17T23:11:45Z",
+    "conclusion": "success",
+    "event": "push",
+    "first_kickoff": "2026-12-18T01:15:00+00:00",
+    "head": "42ec4e04dc96ed9aec63ee480c4f1bb3b079c148",
+    "owner": "NickNicky19/nicks-expert-nfl-picks",
+    "run": 50180106332,
+    "served_sha256": {
+      "meta": "6bf6cd7b4b63d957d8e20b311a54d053959a3adb1d6a97d460709799ccc31570",
+      "ranking": "de8d3b0d4bc1a52c5672a20883c2f8b40f59570435b70dbc2753f24812c4a454",
+      "ranking_pointer": "b00de4a443bed819a3f98e34f4654bf9f43344f96fa73657fdced3502924e039",
+      "reference": "fd1a0362d5b4ade3798111bf3e0c1444d9396a126e3ed4d1ee7fd99fe7acf315",
+      "strength": "ffe5f89538d57f9e135d449917159de87dfcdae57aef44119d60e2bd403ea5c6",
+      "track_record": "0fbce94cac8a40330f161cb19536cbd36613619b3b4a80516a3777d07f6a40cb",
+      "week": "7361de24ffb9182b0ad8e97806db823d653e343ee4e1855007c3ebaa94199639",
+      "week14": "b2632a33be7d8cfe1a0ff9827af4e18a44b00dbcff6ff6cf6a3f00e4f31a1d53"
+    },
+    "website_commit_utc": "2026-12-17T23:11:12Z"
+  }
+}
