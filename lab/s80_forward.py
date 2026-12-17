@@ -267,7 +267,7 @@ def stage(evidence, season, week):
         raise ValueError(
             "Annual source contracts are currently qualified for 2026 W14–18 only"
         )
-    p = public(season, week)
+    release_dir = public(season, week)
     owner = owner_dir(evidence, season, week)
     with ledger.locked_folder(owner):
         issued = owner / "issued.json.gz"
@@ -276,11 +276,11 @@ def stage(evidence, season, week):
             if (packet["season"], packet["week"]) != (season, week):
                 raise ValueError("Foreign retained issue")
             info = public_issue(packet)
-            if not (p / "issue.json").exists() and instant(shared.now()) >= instant(
+            if not (release_dir / "issue.json").exists() and instant(shared.now()) >= instant(
                 info["cohort_first_kickoff"]
             ):
                 raise ValueError("Original public commitment missed kickoff")
-            immutable_write(p / "issue.json", encoded(info))
+            immutable_write(release_dir / "issue.json", encoded(info))
             return {"state": "Original retained", "issue_sha256": digest(info)}
         board_check = previous.weekly.preflight(season, week)
         if not board_check["qualified"]:
@@ -384,7 +384,7 @@ def stage(evidence, season, week):
         immutable_write(issued, gzip.compress(encoded(packet), mtime=0))
         if instant(shared.now()) >= instant(info["cohort_first_kickoff"]):
             raise ValueError("Private issue persistence missed kickoff")
-        immutable_write(p / "issue.json", encoded(info))
+        immutable_write(release_dir / "issue.json", encoded(info))
         return {
             "state": "Private packet and public commitment staged; independent pregame readback pending",
             "issue_sha256": digest(info),
