@@ -56,7 +56,9 @@ class W14GradePointers(unittest.TestCase):
         for n in (78, 79, 84):
             self.assertTrue(audit.pointer_path(f"releases/section{n}/forward/2026/w14/grades/current.json"))
         self.assertFalse(audit.pointer_path("releases/section80/forward/2026/w14/grades/current.json"))
-        self.assertFalse(audit.pointer_path("releases/section79/forward/2026/w15/grades/current.json"))
+        self.assertTrue(audit.pointer_path("releases/section79/forward/2026/w15/grades/current.json"))
+        self.assertFalse(audit.pointer_path("releases/section79/forward/2026/w16/grades/current.json"))
+        self.assertFalse(audit.pointer_path("releases/section80/forward/2026/w15/grades/current.json"))
         self.write(self.new)
         self.commit()
         evidence = audit.release_file_evidence(self.root, audit.first_changes(self.root))
@@ -102,3 +104,40 @@ class W14GradePointers(unittest.TestCase):
         self.commit()
         with self.assertRaisesRegex(ValueError, "Missing W14 outcome"):
             audit.first_changes(self.root)
+
+    def test_original_intakes_are_bound_to_earlier_receipts(self):
+        from unittest.mock import patch
+        from lab import verify_forward_pointers as weekly
+        for (week, revision), (_, receipt, _, _) in weekly.INTAKES.items():
+            grade_path = ROOT / f"releases/section79/forward/2026/w{week}/grades/current.json"
+            row = audit.parse(grade_path.read_bytes())
+            self.assertEqual(row["source_revision"], revision)
+            receipt_path = self.root / receipt
+            receipt_path.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / receipt, receipt_path)
+            self.commit()
+            origin = self.git("rev-parse", "HEAD").decode().strip()
+            intake = self.root / f"reports/section92/intake-w{week}.json"
+            intake.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / intake.relative_to(self.root), intake)
+            binding = (origin,) + weekly.INTAKES[week, revision][1:]
+            with patch.dict(weekly.INTAKES, {(week, revision): binding}):
+                def verify(r):
+                    return weekly.verify_progress(self.root, r, None, None, origin, {})
+                self.assertEqual(verify(row)["revision"], revision)
+                with self.assertRaisesRegex(ValueError, "chronology"):
+                    verify(dict(row, observed_at="2026-12-01T01:00:00Z"))
+                with self.assertRaisesRegex(ValueError, "finals"):
+                    verify(dict(row, qualified_final_games=["2026_13_DAL_SEA"]))
+                with self.assertRaisesRegex(ValueError, "Missing W"):
+                    verify(dict(row, week=29-week))
+                intake.unlink()
+                self.assertEqual(verify(row)["revision"], revision)
+                shutil.copyfile(ROOT / intake.relative_to(self.root), intake)
+                # Changing the working receipt as well cannot rewrite the original Git commitment.
+                damaged = intake.read_bytes() + b" "
+                intake.write_bytes(damaged)
+                receipt_path.write_bytes(audit.canonical({binding[-1]: audit.sha(damaged),
+                                                          binding[-2]: revision}))
+                with self.assertRaisesRegex(ValueError, "original commitment"):
+                    verify(row)
