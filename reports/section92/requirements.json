@@ -1,0 +1,29 @@
+{
+  "prior_matrix": "reports/section91/requirements.json",
+  "prior_matrix_sha256": "315ee3b4b75289bdf503a73d5ee8eddca1f4e3ad1d0b850841c444369c587d8e",
+  "prior_requirements": 408,
+  "carried": "Earlier registrations, audit scopes and budgets unchanged.",
+  "section92": [
+    {
+      "id": "92.1",
+      "requirement": "Grade eligible future evidence on original memberships and controls",
+      "status": "PARTIAL_WEEK_15",
+      "evidence": [
+        "reports/section92/progress.json",
+        "reports/section92/sides.json",
+        "reports/section92/raw-control.json"
+      ]
+    },
+    {
+      "id": "92.2",
+      "requirement": "Assess prospective decision eligibility and betting evidence",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "evidence": [
+        "reports/section92/README.md",
+        "reports/section92/coverage.json",
+        "reports/section92/mixture.json"
+      ]
+    }
+  ],
+  "total_requirements": 410
+}
