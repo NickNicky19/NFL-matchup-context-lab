@@ -1,0 +1,84 @@
+{
+  "confirmed_at": "2026-12-18T23:09:12.630017+00:00",
+  "source": {
+    "receipt_sha256": "e5c7aaf78c1382b59534b452a2a11953fd4e99b20ebf571ece4f2d6bfb2dc5da",
+    "revision": "4722106eae0334dd661b15f6a7f1342c5c52f6a50bd2072968db4d6cb9ab5c6b"
+  },
+  "original": "2cd7e380785c6a9b83d66fdd5951f2a78a596b9279059a611833c0b9823b81d9",
+  "finals": [
+    "2026_15_SF_LAC"
+  ],
+  "changed_assets": [
+    "games.csv.gz"
+  ],
+  "claims": {
+    "over": 27,
+    "under": 20,
+    "unresolved": 584
+  },
+  "changed_credits": 0,
+  "ledger_editions_appended": 0,
+  "game_check": {
+    "bytes": 287959,
+    "end": "2026-12-18T23:05:34.811684+00:00",
+    "http_date": "Fri, 18 Dec 2026 23:05:34 GMT",
+    "sha256": "011101e344210079f3bd8a6105f66731a305d8d82ddb298731779d4daff4fdcf",
+    "start": "2026-12-18T23:05:34.288660+00:00",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=15&dates=2026"
+  },
+  "fresh_asset_hashes": {
+    "games.csv.gz": "a4c0eac9d7f9427f39e4c5e437163777ae9231329c683e8b1a1c53c91279a6ab",
+    "play_by_play_2026.csv.gz": "89d5c0f416dc1485bd6ee2634d140426344be95b3008af39ef2354980f1b262b",
+    "play_stats_2026.rds": "b76e8ee26128495eeefbfb5051598cc051f1fbed08656d021a7d6074b945dea1",
+    "players.csv.gz": "168d14018e95d9e8cf83fd6c0ec628acb76100e84574f94e40abbc2d0f8060bc",
+    "roster_weekly_2026.csv.gz": "899bc5fa8bfd369f099276583080ae58c975bf5878d1dbc363a3befcc82de5f3",
+    "snap_counts_2026.csv.gz": "72dba0a43ca548fa48c7ed8c2d3312d225bbfb1ee4d582c8c0a193c0951f0e66",
+    "stats_player_week_2026.csv.gz": "575b4a2a5644739d45eee5a766737d8ef26b5166830bfe10a8ebddf1fc98cfa7",
+    "stats_team_week_2026.csv.gz": "cace3d8c5e6cf14da007361523415a654c43fbeb26ce6c4c60994dc8b46dcd07"
+  },
+  "private_study_controls": {
+    "78": {
+      "issue": "2aa06870ff05187ceae63c2b15eb0dde53d7b283e94ccf1a2a6fb4dd54df3233",
+      "witness": "15ed99d9b1a0d9252f5bcfc590723267ca9e31b5f203b8ae2ee3a9d9a158d166"
+    },
+    "79": {
+      "issue": "dbbd150d784bad281df10e9365cfe456b0467459f8f62013f5ab890aaca5c42e",
+      "witness": "03cb4f5df4dc6ff83cbfe7fded96f6b1c779b187ca4e10eb9fd7cab5abf693a6"
+    },
+    "80": {
+      "issue": "660cb878182279a748530a4ce2218b3f413d0d3dbc2610ea076363e2c66edff2",
+      "witness": "5d3899ea31371a599db4b0d740363bd60e9dc75bf453d9311f5ffd7148e3d357"
+    },
+    "84": {
+      "issue": "ad4b96a9d81e9c842372afa71d60df31cd3ab6bc5a329916843a7b20c0f011fd",
+      "witness": "dfd1ad8f834aa2a9fa5a2e96e5f7a99ad49a9cdf67353231d1eaf5f962a8fc6a"
+    }
+  },
+  "registrations": {
+    "section78/forward-registration": "f09c4f77e60ce1e4d71c627f2f9f4d6adda6c8715da2c3489f1fdb9a80ba1f05",
+    "section79/forward-registration": "21ccac639965d8ca59836a009b0a7386959f274baec6af7e72be8973ad095498",
+    "section80/registration": "8949fd5cb5e60aaab9adc6e0ae7705167d32d80bfef153a9553b29de19a3d41e",
+    "section83/future-registration": "21b6c9909c45f1d40dc937fe8ffb22147817f1377d9d6d3954c8f64bfa4f7763",
+    "section84/forward-registration": "7a782a51ba11f22ac803cf02ccb8079d117d0749ee22b3e2920229a86cc110b2",
+    "section89/forward-protocol": "edab6b88cf9f93384b0eb6e0813859709d9f533d0ed6c1d83eebc83f23d5c3ee",
+    "section90/registration": "53f65c97239ed5d63f4955c4d8912a52c8714c3b7445243f9c23b16a31774964"
+  },
+  "pending_games": 15,
+  "pending_terms": 582,
+  "statistical_inactive_separate_review": 2,
+  "s83_time_check": {
+    "window_utc": "2026-12-20T04:18:00Z",
+    "eligible_by_clock": 13,
+    "elapsed_by_clock": 3,
+    "issued": false
+  },
+  "execution": {
+    "current-final": "b327a28d021c23c740974df3dc144242ad5f581e6922bdd80bd5ed4972724f07",
+    "summary": "2a6a33ee0434d97dbcc91a56c947a434b62914063a6c38c1968519b41e9fc60e",
+    "switch": "25119f4343f8fb6c67965dd90ca724734ae84d2b974732613e524480dfc3ab67",
+    "fixed": "eca669b2ffac6d2f8e2af285112e4d638fad9ee3d243e740fde9179ca9957ab4",
+    "preview": "fff3028f84dfcd022bf9a438c4b9dc5270b5802d2aa264817134db2a8bc6f62d",
+    "slot": "bd0c0e34307cca98ccab51ebd9ac427b5cefc0c9be955c804768f9d0bc7b16cb",
+    "check_preview": "c1ff59ca0bb458aa0560bc2e233c2298dcd0d4633bfecaefc84f06b76272415d"
+  }
+}

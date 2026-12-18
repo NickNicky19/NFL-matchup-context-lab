@@ -1,0 +1,33 @@
+{
+  "prior_matrix": "reports/section92/requirements.json",
+  "prior_matrix_sha256": "48f42c497efd50d56fcacc16f9a67f88f5bbf87d3afb7b31475f85cf5a4f4b20",
+  "prior_requirements": 410,
+  "carried": "Earlier registrations, audit scopes, incumbent, fit and execution budgets unchanged.",
+  "section93": [
+    {
+      "id": "93.1",
+      "requirement": "Collect witnessed future grades on both sides and compare with provider on matched support including first six",
+      "status": "W15_PARTIAL_15_GAMES_PENDING",
+      "evidence": [
+        "reports/section93/progress.json",
+        "reports/section93/calls.json",
+        "reports/section93/pairs.json",
+        "reports/section93/disagreements.json",
+        "reports/section93/ranking.json",
+        "reports/section93/lists.json",
+        "reports/section93/reconstructed.json",
+        "reports/section93/operations.json"
+      ]
+    },
+    {
+      "id": "93.2",
+      "requirement": "Qualify authentic PrizePicks options and entry payouts separately",
+      "status": "NO_NEW_QUALIFIED_TERMS_OR_PAYOUTS",
+      "evidence": [
+        "reports/section93/markets.json",
+        "reports/section93/README.md"
+      ]
+    }
+  ],
+  "total_requirements": 412
+}

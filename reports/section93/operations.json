@@ -1,0 +1,64 @@
+{
+  "schedule": {
+    "headSha": "b0a1c34f6a4198b7cb0dbcd50ea1cab783e4fbeb",
+    "event": "schedule",
+    "conclusion": "success",
+    "createdAt": "2026-12-18T23:01:26Z",
+    "updatedAt": "2026-12-18T23:08:52Z",
+    "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/50406664249"
+  },
+  "verification": {
+    "headSha": "120a539d64fc12bd7e93a7e926f21e1b83c54b19",
+    "event": "workflow_run",
+    "conclusion": "success",
+    "createdAt": "2026-12-18T23:08:53Z",
+    "updatedAt": "2026-12-18T23:10:28Z",
+    "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/50407765610"
+  },
+  "artifact": [
+    {
+      "digest": "sha256:4a3ec7070b83f51e3d8deafc712ddc5d03cbc31a645329b94bbe87ce5d611292",
+      "expired": false,
+      "id": 17274509605,
+      "name": "verified-refresh-50406664249-audit-attempt-1"
+    }
+  ],
+  "artifact_digest_source": "GitHub metadata and verifier upload log. Independent archive byte download unavailable.",
+  "site_tree": "138a0e6eb0721a50b085d2d4a7036d35b199fc20",
+  "pages": "26136a37035cc906c46dd9b92a1f5adbfa27f366",
+  "served": {
+    "data/section78/history_confirmation/2026-w15-010.json": {
+      "bytes": 127,
+      "end": "2026-12-18T23:13:45.896030+00:00",
+      "http_date": "Fri, 18 Dec 2026 23:13:45 GMT",
+      "sha256": "bb2ce51855848dc684516ceb5bdf475344b4eecf5b8b9f9b390e658f061dff84",
+      "start": "2026-12-18T23:13:45.591071+00:00",
+      "url": "https://nicknicky19.github.io/NFL-matchup-context-lab/data/section78/history_confirmation/2026-w15-010.json?release=26136a37035cc906c46dd9b92a1f5adbfa27f366"
+    },
+    "data/section79/pick_confirmation/2026-w15-006.json": {
+      "bytes": 5,
+      "end": "2026-12-18T23:13:46.074361+00:00",
+      "http_date": "Fri, 18 Dec 2026 23:13:46 GMT",
+      "sha256": "a930ec39e7339fde7af6a7f1009d621c595aab52ec9324dde1e8387212ae64aa",
+      "start": "2026-12-18T23:13:45.897567+00:00",
+      "url": "https://nicknicky19.github.io/NFL-matchup-context-lab/data/section79/pick_confirmation/2026-w15-006.json?release=26136a37035cc906c46dd9b92a1f5adbfa27f366"
+    },
+    "data/section81a/index.json": {
+      "bytes": 146229,
+      "end": "2026-12-18T23:13:45.590246+00:00",
+      "http_date": "Fri, 18 Dec 2026 23:13:45 GMT",
+      "sha256": "c0293a0e5a3a636e98c0564870bfc2af957c0c89b4b0b3047aecee554033627f",
+      "start": "2026-12-18T23:13:45.413636+00:00",
+      "url": "https://nicknicky19.github.io/NFL-matchup-context-lab/data/section81a/index.json?release=26136a37035cc906c46dd9b92a1f5adbfa27f366"
+    },
+    "data/status.json": {
+      "bytes": 124714,
+      "end": "2026-12-18T23:13:45.412746+00:00",
+      "http_date": "Fri, 18 Dec 2026 23:13:45 GMT",
+      "sha256": "412580212b101e7937785ea71af77b1c6e25af9ff6902b87c984cc8283ad11af",
+      "start": "2026-12-18T23:13:45.089480+00:00",
+      "url": "https://nicknicky19.github.io/NFL-matchup-context-lab/data/status.json?release=26136a37035cc906c46dd9b92a1f5adbfa27f366"
+    }
+  },
+  "test_log_sha256": "02621585babc8344a0e9bfdd70d975417e1edff543f65ec03c26b16e4b4bfb39"
+}

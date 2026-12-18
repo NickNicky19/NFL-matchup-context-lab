@@ -1,0 +1,207 @@
+{
+  "at": "2026-12-18T23:06:01.461159+00:00",
+  "scope": "Retained producer and owner-local recheck. Historical source bindings only. No new prospective issue or new platform-verified settlement. Prior clocks and eligibility unchanged. Earlier W15 snapshot and subsequent board recheck are separate editions.",
+  "licensed": {
+    "attribution": "PropLine via andyt338, CC BY 4.0, historical, NFL September 2026, Weeks 2 and 3",
+    "source": "e6694d240553b221806c6f9c8cd655997699017a3b4a8c0b3a91f07ea77396c2",
+    "mirrors_are_same": true,
+    "raw": 20202,
+    "nonempty_payout_multiplier": 0,
+    "indicative_price_fields": 20202,
+    "normalized": 20876,
+    "normalized_sha256": "b6718a5e6bd331f05779feffdc08823b046935096483be7cadcd271f6d6652a2",
+    "sides": {
+      "over": 13502,
+      "under": 7374
+    },
+    "phase_links": {
+      "closing": 19934,
+      "opening": 19942
+    },
+    "paired_same_instant_standard": 1140,
+    "terms_by_frame": {
+      "weekly-standard": 189,
+      "game-K30-side": 1099
+    },
+    "side_links": {
+      "weekly-standard": 378,
+      "game-K30-side": 1643
+    },
+    "links_by_side": {
+      "weekly-standard/over": 189,
+      "weekly-standard/under": 189,
+      "game-K30-side/over": 925,
+      "game-K30-side/under": 718
+    },
+    "term_categories": {
+      "weekly-standard/rec_yd": 124,
+      "weekly-standard/pass_yd": 5,
+      "weekly-standard/rec": 18,
+      "weekly-standard/rush_yd": 42,
+      "game-K30-side/rec_yd": 600,
+      "game-K30-side/pass_yd": 86,
+      "game-K30-side/rush_yd": 244,
+      "game-K30-side/rec": 169
+    },
+    "two_sided_time_status": {
+      "weekly-standard/same_time": 189,
+      "game-K30-side/same_time": 540,
+      "game-K30-side/different_time": 4
+    },
+    "amended_packet_sha256": "e45a7e6d66af01b36e95dcdb5573250a20b3969fcc16fedd4f11e1e64b63451f",
+    "scope": "Each qualified phase maps to supplier event, player, category, tier, clock, line and side. Reconstructed forecasts rechecked against normalized statistical terms. Separate overlapping frames. Do not infer uninterrupted availability."
+  },
+  "w13_punter_transcriptions": {
+    "count": 26,
+    "sides": {
+      "['Less', 'More']": 23,
+      "['More']": 3
+    },
+    "native_grade": 0,
+    "chosen": 0,
+    "recorded_action_rules": 0,
+    "quote_clock": 0,
+    "publication": "Aggregate only."
+  },
+  "w15_website": {
+    "board_sha256": "7361de24ffb9182b0ad8e97806db823d653e343ee4e1855007c3ebaa94199639",
+    "term_source_counts": {
+      "dk": 622,
+      "ours": 1116,
+      "fixed": 725,
+      "sleeper": 14
+    },
+    "explicit_PrizePicks": 0,
+    "board_receipt": "af39c5b36212baa9afb051f5d5950f080b6edf54c096256737d4c0d611ccfd75",
+    "published_coverage_scans_by_week": {
+      "14": 6,
+      "13": 4,
+      "15": 1
+    },
+    "all_scans_explicit_PrizePicks": 0,
+    "market_size": null
+  },
+  "live_board_recheck": {
+    "board_blob": "5fccb3f2a031c33044dfb468f7051e9bffe066c1",
+    "board_generated_at": "2026-12-18T18:46:01.992400+00:00",
+    "board_sha256": "56b8965d5b453df7b705d72f6bd01579495c8a820c96c808e02e1065d9528e94",
+    "board_terms": {
+      "DraftKings": 678,
+      "Fixed research threshold": 724,
+      "House": 1047,
+      "Sleeper": 27
+    },
+    "explicit_prizepicks_candidates": {},
+    "inspected_at": "2026-12-18T23:06:10.883408+00:00",
+    "market_size": null,
+    "observed_statistical_offers": 2476,
+    "origin": "20f2f70fcaefccf947c3704583ff2880e74725fd",
+    "permitted_source": "Canonical cached Website board. Published source revision retains term identity. No direct automated access to PrizePicks.",
+    "qualified_prizepicks_offers": 0,
+    "schema": "s81a-canonical-market-coverage/1",
+    "season": 2026,
+    "status": "No explicitly identified PrizePicks primary line on this producer board.",
+    "week": 15
+  },
+  "ages": {
+    "packet_sha256": "e45a7e6d66af01b36e95dcdb5573250a20b3969fcc16fedd4f11e1e64b63451f",
+    "scope": "Source-clock diagnostic only. Weekly PrizePicks standard sample from PropLine (CC BY 4.0). Last observed pair age in minutes at historical weekly cutoff. No later selectable availability inferred.",
+    "groups": {
+      "2": {
+        "terms": 84,
+        "min": 5.413184116666667,
+        "median": 120.0691812,
+        "max": 1395.67698705,
+        "at_cutoff": 0,
+        "within_hour": 28
+      },
+      "3": {
+        "terms": 105,
+        "min": 0.8383290166666666,
+        "median": 201.76342951666666,
+        "max": 1420.05317065,
+        "at_cutoff": 0,
+        "within_hour": 37
+      },
+      "pooled": {
+        "terms": 189,
+        "min": 0.8383290166666666,
+        "median": 148.94311629999999,
+        "max": 1420.05317065,
+        "at_cutoff": 0,
+        "within_hour": 65
+      }
+    }
+  },
+  "first_party_information_only": {
+    "nflrules": {
+      "url": "https://www.prizepicks.com/playbook-article/how-to-play-nfl-dfs-on-prizepicks",
+      "observed": "2026-12-05T11:47:05.229295+00:00",
+      "sha256": "9f61548be47251370ada5e6cc6a5ad2031838e605295f73748ec272aa4a128b4"
+    },
+    "dnp": {
+      "url": "https://www.prizepicks.com/help-center/dnps-reboots-and-ties",
+      "observed": "2026-12-05T11:47:04.928594+00:00",
+      "sha256": "ceed7b946d774abff524f9c81806653a429128b3300309622a5c438c4905256d"
+    },
+    "reboots": {
+      "url": "https://www.prizepicks.com/reboots",
+      "observed": "2026-12-05T11:47:05.166066+00:00",
+      "sha256": "606b8b4ba228916f263a9444266703cf60cb821d846f5235af05b6b4ee1c2015"
+    },
+    "corrections": {
+      "url": "https://www.prizepicks.com/help-center/official-scoring-providers",
+      "observed": "2026-12-05T11:47:04.980260+00:00",
+      "sha256": "03fb0f631d1a83729ee1ed2483b6dadabb4430931717456dfa1ee60b7c92c734"
+    }
+  },
+  "third_party_only": {
+    "publisher": {
+      "bytes": 202569,
+      "end": "2026-12-18T23:05:34.852306+00:00",
+      "http_date": "Fri, 18 Dec 2026 22:59:07 GMT",
+      "sha256": "8d5c7b52b20f9445218a51f10bf3da20b0ec86e815129da5e52539d1a5d74e24",
+      "start": "2026-12-18T23:05:34.292506+00:00",
+      "url": "https://prizepicksapi.com/props/nfl"
+    },
+    "prices": {
+      "bytes": 222411,
+      "end": "2026-12-18T23:06:10.951250+00:00",
+      "http_date": "Fri, 18 Dec 2026 23:06:10 GMT",
+      "sha256": "b4341b482777ca9e84ef9a561d3f2e1dc0e6bc521c6d892596cbf43e02f58254",
+      "start": "2026-12-18T23:06:10.250299+00:00",
+      "url": "https://prizepicksapi.com/pricing"
+    },
+    "calc": {
+      "bytes": 115550,
+      "end": "2026-12-18T23:07:05.641264+00:00",
+      "http_date": "Fri, 18 Dec 2026 23:07:05 GMT",
+      "sha256": "2e347c3ae65f6171034f21cfbda45866e90f768d389324eca495889304aa8a17",
+      "start": "2026-12-18T23:07:05.187296+00:00",
+      "url": "https://prizepicksapi.com/prizepicks-calculator"
+    },
+    "use": {
+      "bytes": 106811,
+      "end": "2026-12-18T23:06:10.764610+00:00",
+      "http_date": "Fri, 18 Dec 2026 23:06:10 GMT",
+      "sha256": "2caf207e530894421acba094bc4f21e8a1fa29ebea81a4e8d4134b7ce136c6f0",
+      "start": "2026-12-18T23:06:10.249695+00:00",
+      "url": "https://prizepicksapi.com/terms"
+    },
+    "docs": {
+      "bytes": 547598,
+      "end": "2026-12-18T23:06:10.913537+00:00",
+      "http_date": "Fri, 18 Dec 2026 23:06:10 GMT",
+      "sha256": "a98b907346d97df1da01d219c6d4a9c6972dffe8f1f69e4db9f02503f6bd7fd0",
+      "start": "2026-12-18T23:06:10.251866+00:00",
+      "url": "https://prizepicksapi.com/docs"
+    }
+  },
+  "sample_attempts": {
+    "free_history_csv": 503,
+    "player_pages": {
+      "429": 10
+    },
+    "accepted": 0
+  }
+}
