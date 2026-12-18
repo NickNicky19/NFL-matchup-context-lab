@@ -272,7 +272,38 @@ function statusHeader() {
     '<nav class="note-links" aria-label="December 14 statistical readback">'+
     link(route('leaderboard',{dataset:'grade_editions',week:14,arm:'original'}),'Week 14 Website grades','btn small')+
     link(route('leaderboard',{dataset:'frozen_outcomes'}),'Week 14 Lab lists','btn small')+
-    link(route('leaderboard',{dataset:'grade_editions',week:13,arm:'original'}),'Week 13 corrections','btn small')+'</nav>'+balancedPicks()+receptionControls()+selectionReadback();
+    link(route('leaderboard',{dataset:'grade_editions',week:13,arm:'original'}),'Week 13 corrections','btn small')+'</nav>'+weeklyReplication()+balancedPicks()+receptionControls()+selectionReadback();
+}
+function weeklyReplication() {
+  const dir=repo+'/blob/main/reports/section90/';
+  return '<aside class="notes"><h3>Weekly comparison · Weeks 13 and 14</h3>'+
+    '<p><strong>Rushing yards Under</strong> · The equal mix earned 2 then 3 wins against 4 then 4 for raw. Reordering the raw Under pool by the mix earned 4 then 3. Interception Overs earned 8 of 12 with player history versus 7 with raw.</p>'+
+    '<p>Each pair shows confirmed wins in Week 13 and Week 14, with six requested per week. These category lists were reconstructed from pregame Sleeper forecasts on 447 and 478 common lines. They were never issued as tickets.</p>'+
+    '<details><summary>Over · Week 13 / Week 14</summary><div style="overflow-x:auto"><table><thead><tr><th>Category</th><th>Raw</th><th>Player</th><th>Defense</th><th>Equal mix</th></tr></thead><tbody>'+
+    '<tr><td>Passing yards</td><td>3 / 3</td><td>4 / 4</td><td>4 / 6</td><td>4 / 5</td></tr>'+
+    '<tr><td>Passing TDs</td><td>4 / 2</td><td>3 / 4</td><td>4 / 3</td><td>4 / 3</td></tr>'+
+    '<tr><td>Completions</td><td>2 / 4</td><td>3 / 4</td><td>2 / 3</td><td>1 / 3</td></tr>'+
+    '<tr><td>Pass attempts</td><td>2 / 5</td><td>3 / 2</td><td>3 / 3</td><td>2 / 2</td></tr>'+
+    '<tr><td>INT thrown</td><td>2 / 5</td><td>3 / 5</td><td>2 / 4</td><td>4 / 5</td></tr>'+
+    '<tr><td>Rush yards</td><td>5 / 0</td><td>2 / 3</td><td>4 / 4</td><td>4 / 5</td></tr>'+
+    '<tr><td>Rush attempts</td><td>3 / 1</td><td>2 / 0</td><td>2 / 1</td><td>4 / 0</td></tr>'+
+    '<tr><td>Receptions</td><td>2 / 5</td><td>4 / 1</td><td>3 / 3</td><td>6 / 2</td></tr>'+
+    '<tr><td>Receiving yards</td><td>2 / 2</td><td>6 / 4</td><td>4 / 4</td><td>5 / 3</td></tr>'+
+    '<tr><td>Rush + receiving</td><td>4 / 2</td><td>4 / 2</td><td>3 / 1</td><td>4 / 1</td></tr>'+
+    '</tbody></table></div></details>'+
+    '<details><summary>Under · Week 13 / Week 14</summary><div style="overflow-x:auto"><table><thead><tr><th>Category</th><th>Raw</th><th>Player</th><th>Defense</th><th>Equal mix</th></tr></thead><tbody>'+
+    '<tr><td>Passing yards</td><td>2 / 1</td><td>3 / 1</td><td>1 / 3</td><td>2 / 3</td></tr>'+
+    '<tr><td>Passing TDs</td><td>2 / 3</td><td>4 / 2</td><td>4 / 3</td><td>4 / 3</td></tr>'+
+    '<tr><td>Completions</td><td>3 / 3</td><td>3 / 3</td><td>4 / 3</td><td>5 / 3</td></tr>'+
+    '<tr><td>Pass attempts</td><td>3 / 3</td><td>2 / 1</td><td>4 / 4</td><td>4 / 3</td></tr>'+
+    '<tr><td>INT thrown</td><td>2 / 1</td><td>4 / 4</td><td>2 / 3</td><td>2 / 3</td></tr>'+
+    '<tr><td>Rush yards</td><td>4 / 4</td><td>1 / 5</td><td>5 / 2</td><td>2 / 3</td></tr>'+
+    '<tr><td>Rush attempts</td><td>4 / 5</td><td>4 / 5</td><td>3 / 4</td><td>2 / 4</td></tr>'+
+    '<tr><td>Receptions</td><td>3 / 4</td><td>5 / 4</td><td>4 / 3</td><td>4 / 4</td></tr>'+
+    '<tr><td>Receiving yards</td><td>2 / 5</td><td>2 / 5</td><td>2 / 3</td><td>2 / 3</td></tr>'+
+    '<tr><td>Rush + receiving</td><td>5 / 3</td><td>3 / 4</td><td>3 / 3</td><td>1 / 2</td></tr>'+
+    '</tbody></table></div></details>'+
+    '<p>'+link(dir+'README.md','Results and limitations')+' · '+link(dir+'historical.md','Earlier weeks')+' · '+link(dir+'status.md','Week 15 source check')+'</p></aside>';
 }
 function balancedPicks() {
   const dir=repo+'/blob/main/reports/section89/';
