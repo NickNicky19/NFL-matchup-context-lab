@@ -172,6 +172,9 @@ def update(root,cache_root,revision,origin,*,private_root,output=None,outcomes=N
                    public_persistence_at=gate.get('public_persistence_at'),persistence_evidence_url=gate.get('persistence_evidence_url'))
         if packet is None:
             packet=realize(root,cache_root,private,seal)
+        if ledger_stage and seal["season"]==2026 and 16<=seal["week"]<=18:
+            from . import s89_forward
+            s89_forward.update(root,folder,write_folder,private,seal,packet,gate,outcomes,utc)
         grade=sealed_grade(folder,write_folder,private,packet,seal,outcomes,utc(),gate)
         rows.extend({**r,'first_git_state':gate['state'],'grade_revision':grade['grade_revision'],
                      'grade_observed_at':grade['evaluated_at']} for r in grade['rows'])

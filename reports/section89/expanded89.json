@@ -1,0 +1,1636 @@
+{
+  "asset_hashes": {
+    "games.csv.gz": "faa740843e592cb416d6e1537fc0e91f524612505311a5a5d91d3acedf8004b6",
+    "play_by_play_2026.csv.gz": "f73f5c951a71e3fc366307be3d69ca1d2fb89b3ee2efeb4a597e38bfe65f842b",
+    "play_stats_2026.rds": "7ca3cc772aa17728aedc6da2989187483692c155bf51702e788eaab254e20b76",
+    "players.csv.gz": "55da7378ef0df5c0eb1e75972551cf304dc946e38f1ff775ca111ad6bee5a11f",
+    "roster_weekly_2026.csv.gz": "5fa4f252b85badc54ddea1774259db8746939d2e707582d2724d0aeb12b3abdf",
+    "snap_counts_2026.csv.gz": "9d574846b30420c2c171e7a4527f81b6ce9074bf0bcf5b96b575ad7575a45dac",
+    "stats_player_week_2026.csv.gz": "8025e5a9114e564fb7892a68fbd4d0666a9938bcca02e6f3dd7896211e1b658b",
+    "stats_team_week_2026.csv.gz": "8fc89ce74492b9a956880396524fd1658cc831f9e0f11c2f9617c4676dbd4e14"
+  },
+  "asset_revision": "dec38cf57edaa7ef396352e06550a0f2bf90b271843e66f1b6e785d1ddd79e4a",
+  "extremes": {
+    "all_original_groups": 110,
+    "arms": [
+      {
+        "available": 107,
+        "model": "league",
+        "scored": 104,
+        "scores": {
+          "catch_three_class_brier": {
+            "avg": 0.5075991569085199,
+            "infinite": 0,
+            "n": 97
+          },
+          "catch_three_class_log_loss": {
+            "avg": 0.7028309806254467,
+            "infinite": 0,
+            "n": 97
+          },
+          "decisive_binary_brier": {
+            "avg": 0.25379957845425993,
+            "infinite": 0,
+            "n": 97
+          },
+          "decisive_log_loss": {
+            "avg": 0.7028309806254469,
+            "infinite": 0,
+            "n": 97
+          },
+          "direction_correct": {
+            "avg": 0.5670103092783505,
+            "infinite": 0,
+            "n": 97
+          },
+          "four_class_brier": {
+            "avg": 0.6663236491897458,
+            "infinite": 0,
+            "n": 104
+          },
+          "four_class_log_loss": {
+            "avg": 1.1087078658990754,
+            "infinite": 0,
+            "n": 104
+          }
+        }
+      },
+      {
+        "available": 107,
+        "model": "player",
+        "scored": 104,
+        "scores": {
+          "catch_three_class_brier": {
+            "avg": 0.5892551780162237,
+            "infinite": 0,
+            "n": 97
+          },
+          "catch_three_class_log_loss": {
+            "avg": null,
+            "infinite": 2,
+            "n": 97
+          },
+          "decisive_binary_brier": {
+            "avg": 0.29462758900811187,
+            "infinite": 0,
+            "n": 97
+          },
+          "decisive_log_loss": {
+            "avg": null,
+            "infinite": 2,
+            "n": 97
+          },
+          "direction_correct": {
+            "avg": 0.4931506849315068,
+            "infinite": 0,
+            "n": 73
+          },
+          "four_class_brier": {
+            "avg": 0.6197209685156113,
+            "infinite": 0,
+            "n": 104
+          },
+          "four_class_log_loss": {
+            "avg": null,
+            "infinite": 2,
+            "n": 104
+          }
+        }
+      },
+      {
+        "available": 107,
+        "model": "player_league",
+        "scored": 104,
+        "scores": {
+          "catch_three_class_brier": {
+            "avg": 0.5428146613932995,
+            "infinite": 0,
+            "n": 97
+          },
+          "catch_three_class_log_loss": {
+            "avg": 0.7498038707088533,
+            "infinite": 0,
+            "n": 97
+          },
+          "decisive_binary_brier": {
+            "avg": 0.27140733069664974,
+            "infinite": 0,
+            "n": 97
+          },
+          "decisive_log_loss": {
+            "avg": 0.7498038707088533,
+            "infinite": 0,
+            "n": 97
+          },
+          "direction_correct": {
+            "avg": 0.5463917525773195,
+            "infinite": 0,
+            "n": 97
+          },
+          "four_class_brier": {
+            "avg": 0.587511088332594,
+            "infinite": 0,
+            "n": 104
+          },
+          "four_class_log_loss": {
+            "avg": 0.943462265972422,
+            "infinite": 0,
+            "n": 104
+          }
+        }
+      },
+      {
+        "available": 107,
+        "model": "opportunity",
+        "scored": 104,
+        "scores": {
+          "catch_three_class_brier": {
+            "avg": 0.5386430377309618,
+            "infinite": 0,
+            "n": 97
+          },
+          "catch_three_class_log_loss": {
+            "avg": 0.7428540085296234,
+            "infinite": 0,
+            "n": 97
+          },
+          "decisive_binary_brier": {
+            "avg": 0.2693215188654809,
+            "infinite": 0,
+            "n": 97
+          },
+          "decisive_log_loss": {
+            "avg": 0.7428540085296234,
+            "infinite": 0,
+            "n": 97
+          },
+          "direction_correct": {
+            "avg": 0.5567010309278351,
+            "infinite": 0,
+            "n": 97
+          },
+          "four_class_brier": {
+            "avg": 0.5772415439053243,
+            "infinite": 0,
+            "n": 104
+          },
+          "four_class_log_loss": {
+            "avg": 0.8997458906811704,
+            "infinite": 0,
+            "n": 104
+          }
+        }
+      },
+      {
+        "available": 107,
+        "model": "opponent",
+        "scored": 104,
+        "scores": {
+          "catch_three_class_brier": {
+            "avg": 0.527033855496923,
+            "infinite": 0,
+            "n": 97
+          },
+          "catch_three_class_log_loss": {
+            "avg": 0.7316594730904267,
+            "infinite": 0,
+            "n": 97
+          },
+          "decisive_binary_brier": {
+            "avg": 0.2635169277484615,
+            "infinite": 0,
+            "n": 97
+          },
+          "decisive_log_loss": {
+            "avg": 0.7316594730904267,
+            "infinite": 0,
+            "n": 97
+          },
+          "direction_correct": {
+            "avg": 0.5670103092783505,
+            "infinite": 0,
+            "n": 97
+          },
+          "four_class_brier": {
+            "avg": 0.5656917947030524,
+            "infinite": 0,
+            "n": 104
+          },
+          "four_class_log_loss": {
+            "avg": 0.8873808640594407,
+            "infinite": 0,
+            "n": 104
+          }
+        }
+      },
+      {
+        "available": 107,
+        "model": "provider_opportunity",
+        "scored": 104,
+        "scores": {
+          "catch_three_class_brier": {
+            "avg": 0.5385850072339653,
+            "infinite": 0,
+            "n": 97
+          },
+          "catch_three_class_log_loss": {
+            "avg": 0.7429340166158287,
+            "infinite": 0,
+            "n": 97
+          },
+          "decisive_binary_brier": {
+            "avg": 0.26929250361698265,
+            "infinite": 0,
+            "n": 97
+          },
+          "decisive_log_loss": {
+            "avg": 0.7429340166158287,
+            "infinite": 0,
+            "n": 97
+          },
+          "direction_correct": {
+            "avg": 0.5463917525773195,
+            "infinite": 0,
+            "n": 97
+          },
+          "four_class_brier": {
+            "avg": 0.5809870712983375,
+            "infinite": 0,
+            "n": 104
+          },
+          "four_class_log_loss": {
+            "avg": 0.9004999673880931,
+            "infinite": 0,
+            "n": 104
+          }
+        }
+      }
+    ],
+    "comparisons": [
+      {
+        "delta": -0.005804591117019331,
+        "game_ci95": [
+          -0.011437117529510939,
+          -4.006388853889325e-06
+        ],
+        "matched": 97,
+        "metric": "decisive_binary_brier"
+      },
+      {
+        "delta": -0.011549749202271883,
+        "game_ci95": [
+          -0.021815334138325353,
+          -0.0018836385453917756
+        ],
+        "matched": 104,
+        "metric": "four_class_brier"
+      }
+    ],
+    "states": {
+      "Unresolved final or appearance": 3,
+      "absent from original same-role cohort": 2,
+      "known_no_catch": 7,
+      "stable player ID unavailable": 1,
+      "statistical_over": 60,
+      "statistical_under": 37
+    },
+    "venue_settlement_verified": 0
+  },
+  "extremes_offer": "b8d5cca5c10f2979889b8f49862acc8bda34d778d814ecf118c1ee94eae7fbc9",
+  "observed": "2026-12-18T01:36:44.973670+00:00",
+  "period": {
+    "eligible_source_thresholds": 1647,
+    "issued_nonconstant": 1569,
+    "known_statistical_outcomes": 1647,
+    "matched_scoring": 1569,
+    "priced_opportunities": 0,
+    "qualified_whole_ticket_probabilities": 0,
+    "score_panels": [
+      {
+        "arm": "defense8",
+        "binary_brier": 0.252141931,
+        "contract": "inclusive milestone statistical",
+        "mean_positive_probability": 0.368841318,
+        "n": 545,
+        "natural_log_loss": 0.729467919,
+        "observed_threshold_frequency": 0.436697248,
+        "period": "H1",
+        "target": "qb_pass"
+      },
+      {
+        "arm": "league",
+        "binary_brier": 0.229248851,
+        "contract": "inclusive milestone statistical",
+        "mean_positive_probability": 0.343475535,
+        "n": 545,
+        "natural_log_loss": 0.681248713,
+        "observed_threshold_frequency": 0.436697248,
+        "period": "H1",
+        "target": "qb_pass"
+      },
+      {
+        "arm": "mix",
+        "binary_brier": 0.243364312,
+        "contract": "inclusive milestone statistical",
+        "mean_positive_probability": 0.401418833,
+        "n": 545,
+        "natural_log_loss": 0.682619016,
+        "observed_threshold_frequency": 0.436697248,
+        "period": "H1",
+        "target": "qb_pass"
+      },
+      {
+        "arm": "neutral",
+        "binary_brier": 0.25,
+        "contract": "inclusive milestone statistical",
+        "mean_positive_probability": 0.5,
+        "n": 545,
+        "natural_log_loss": 0.693147181,
+        "observed_threshold_frequency": 0.436697248,
+        "period": "H1",
+        "target": "qb_pass"
+      },
+      {
+        "arm": "opportunity",
+        "binary_brier": 0.276650258,
+        "contract": "inclusive milestone statistical",
+        "mean_positive_probability": 0.433307849,
+        "n": 545,
+        "natural_log_loss": 0.787987631,
+        "observed_threshold_frequency": 0.436697248,
+        "period": "H1",
+        "target": "qb_pass"
+      },
+      {
+        "arm": "own8",
+        "binary_brier": 0.28871142,
+        "contract": "inclusive milestone statistical",
+        "mean_positive_probability": 0.407293578,
+        "n": 545,
+        "natural_log_loss": 0.82959261,
+        "observed_threshold_frequency": 0.436697248,
+        "period": "H1",
+        "target": "qb_pass"
+      },
+      {
+        "arm": "defense8",
+        "binary_brier": 0.153292181,
+        "contract": "normal half-line statistical",
+        "mean_positive_probability": 0.450617284,
+        "n": 9,
+        "natural_log_loss": 0.49509496,
+        "observed_threshold_frequency": 0.333333333,
+        "period": "H1",
+        "target": "qb_pass"
+      },
+      {
+        "arm": "league",
+        "binary_brier": 0.156256126,
+        "contract": "normal half-line statistical",
+        "mean_positive_probability": 0.437273663,
+        "n": 9,
+        "natural_log_loss": 0.495431941,
+        "observed_threshold_frequency": 0.333333333,
+        "period": "H1",
+        "target": "qb_pass"
+      },
+      {
+        "arm": "mix",
+        "binary_brier": 0.221863024,
+        "contract": "normal half-line statistical",
+        "mean_positive_probability": 0.468132716,
+        "n": 9,
+        "natural_log_loss": 0.635334919,
+        "observed_threshold_frequency": 0.333333333,
+        "period": "H1",
+        "target": "qb_pass"
+      },
+      {
+        "arm": "neutral",
+        "binary_brier": 0.25,
+        "contract": "normal half-line statistical",
+        "mean_positive_probability": 0.5,
+        "n": 9,
+        "natural_log_loss": 0.693147181,
+        "observed_threshold_frequency": 0.333333333,
+        "period": "H1",
+        "target": "qb_pass"
+      },
+      {
+        "arm": "opportunity",
+        "binary_brier": 0.304830247,
+        "contract": "normal half-line statistical",
+        "mean_positive_probability": 0.490123457,
+        "n": 9,
+        "natural_log_loss": 0.809451676,
+        "observed_threshold_frequency": 0.333333333,
+        "period": "H1",
+        "target": "qb_pass"
+      },
+      {
+        "arm": "own8",
+        "binary_brier": 0.296599794,
+        "contract": "normal half-line statistical",
+        "mean_positive_probability": 0.477777778,
+        "n": 9,
+        "natural_log_loss": 0.792782013,
+        "observed_threshold_frequency": 0.333333333,
+        "period": "H1",
+        "target": "qb_pass"
+      },
+      {
+        "arm": "defense8",
+        "binary_brier": 0.246474686,
+        "contract": "inclusive milestone statistical",
+        "mean_positive_probability": 0.383027523,
+        "n": 436,
+        "natural_log_loss": 0.723861049,
+        "observed_threshold_frequency": 0.53440367,
+        "period": "Q1",
+        "target": "qb_pass"
+      },
+      {
+        "arm": "league",
+        "binary_brier": 0.237860166,
+        "contract": "inclusive milestone statistical",
+        "mean_positive_probability": 0.376828067,
+        "n": 436,
+        "natural_log_loss": 0.692620593,
+        "observed_threshold_frequency": 0.53440367,
+        "period": "Q1",
+        "target": "qb_pass"
+      },
+      {
+        "arm": "mix",
+        "binary_brier": 0.244559256,
+        "contract": "inclusive milestone statistical",
+        "mean_positive_probability": 0.413573323,
+        "n": 436,
+        "natural_log_loss": 0.694057078,
+        "observed_threshold_frequency": 0.53440367,
+        "period": "Q1",
+        "target": "qb_pass"
+      },
+      {
+        "arm": "neutral",
+        "binary_brier": 0.25,
+        "contract": "inclusive milestone statistical",
+        "mean_positive_probability": 0.5,
+        "n": 436,
+        "natural_log_loss": 0.693147181,
+        "observed_threshold_frequency": 0.53440367,
+        "period": "Q1",
+        "target": "qb_pass"
+      },
+      {
+        "arm": "opportunity",
+        "binary_brier": 0.273094853,
+        "contract": "inclusive milestone statistical",
+        "mean_positive_probability": 0.441462793,
+        "n": 436,
+        "natural_log_loss": 0.790133458,
+        "observed_threshold_frequency": 0.53440367,
+        "period": "Q1",
+        "target": "qb_pass"
+      },
+      {
+        "arm": "own8",
+        "binary_brier": 0.276283882,
+        "contract": "inclusive milestone statistical",
+        "mean_positive_probability": 0.430976045,
+        "n": 436,
+        "natural_log_loss": 0.796741023,
+        "observed_threshold_frequency": 0.53440367,
+        "period": "Q1",
+        "target": "qb_pass"
+      },
+      {
+        "arm": "defense8",
+        "binary_brier": 0.298148148,
+        "contract": "normal half-line statistical",
+        "mean_positive_probability": 0.422222222,
+        "n": 10,
+        "natural_log_loss": 0.796124393,
+        "observed_threshold_frequency": 0.7,
+        "period": "Q1",
+        "target": "qb_pass"
+      },
+      {
+        "arm": "league",
+        "binary_brier": 0.263679385,
+        "contract": "normal half-line statistical",
+        "mean_positive_probability": 0.467361111,
+        "n": 10,
+        "natural_log_loss": 0.7214335,
+        "observed_threshold_frequency": 0.7,
+        "period": "Q1",
+        "target": "qb_pass"
+      },
+      {
+        "arm": "mix",
+        "binary_brier": 0.272443697,
+        "contract": "normal half-line statistical",
+        "mean_positive_probability": 0.427222222,
+        "n": 10,
+        "natural_log_loss": 0.739726696,
+        "observed_threshold_frequency": 0.7,
+        "period": "Q1",
+        "target": "qb_pass"
+      },
+      {
+        "arm": "neutral",
+        "binary_brier": 0.25,
+        "contract": "normal half-line statistical",
+        "mean_positive_probability": 0.5,
+        "n": 10,
+        "natural_log_loss": 0.693147181,
+        "observed_threshold_frequency": 0.7,
+        "period": "Q1",
+        "target": "qb_pass"
+      },
+      {
+        "arm": "opportunity",
+        "binary_brier": 0.273557099,
+        "contract": "normal half-line statistical",
+        "mean_positive_probability": 0.431666667,
+        "n": 10,
+        "natural_log_loss": 0.78281853,
+        "observed_threshold_frequency": 0.7,
+        "period": "Q1",
+        "target": "qb_pass"
+      },
+      {
+        "arm": "own8",
+        "binary_brier": 0.295779321,
+        "contract": "normal half-line statistical",
+        "mean_positive_probability": 0.409444444,
+        "n": 10,
+        "natural_log_loss": 0.828017042,
+        "observed_threshold_frequency": 0.7,
+        "period": "Q1",
+        "target": "qb_pass"
+      },
+      {
+        "arm": "defense8",
+        "binary_brier": 0.152191764,
+        "contract": "inclusive milestone statistical",
+        "mean_positive_probability": 0.217025386,
+        "n": 302,
+        "natural_log_loss": 0.480545056,
+        "observed_threshold_frequency": 0.248344371,
+        "period": "H1",
+        "target": "rb_rush"
+      },
+      {
+        "arm": "league",
+        "binary_brier": 0.156046817,
+        "contract": "inclusive milestone statistical",
+        "mean_positive_probability": 0.188293738,
+        "n": 302,
+        "natural_log_loss": 0.482090577,
+        "observed_threshold_frequency": 0.248344371,
+        "period": "H1",
+        "target": "rb_rush"
+      },
+      {
+        "arm": "mix",
+        "binary_brier": 0.151449267,
+        "contract": "inclusive milestone statistical",
+        "mean_positive_probability": 0.2962302,
+        "n": 302,
+        "natural_log_loss": 0.471238791,
+        "observed_threshold_frequency": 0.248344371,
+        "period": "H1",
+        "target": "rb_rush"
+      },
+      {
+        "arm": "neutral",
+        "binary_brier": 0.25,
+        "contract": "inclusive milestone statistical",
+        "mean_positive_probability": 0.5,
+        "n": 302,
+        "natural_log_loss": 0.693147181,
+        "observed_threshold_frequency": 0.248344371,
+        "period": "H1",
+        "target": "rb_rush"
+      },
+      {
+        "arm": "opportunity",
+        "binary_brier": 0.18757251,
+        "contract": "inclusive milestone statistical",
+        "mean_positive_probability": 0.373120335,
+        "n": 302,
+        "natural_log_loss": 0.560044151,
+        "observed_threshold_frequency": 0.248344371,
+        "period": "H1",
+        "target": "rb_rush"
+      },
+      {
+        "arm": "own8",
+        "binary_brier": 0.200660002,
+        "contract": "inclusive milestone statistical",
+        "mean_positive_probability": 0.384452197,
+        "n": 302,
+        "natural_log_loss": 0.603645189,
+        "observed_threshold_frequency": 0.248344371,
+        "period": "H1",
+        "target": "rb_rush"
+      },
+      {
+        "arm": "defense8",
+        "binary_brier": 0.252878074,
+        "contract": "normal half-line statistical",
+        "mean_positive_probability": 0.278186275,
+        "n": 17,
+        "natural_log_loss": 0.722138807,
+        "observed_threshold_frequency": 0.411764706,
+        "period": "H1",
+        "target": "rb_rush"
+      },
+      {
+        "arm": "league",
+        "binary_brier": 0.261679834,
+        "contract": "normal half-line statistical",
+        "mean_positive_probability": 0.265694055,
+        "n": 17,
+        "natural_log_loss": 0.727871828,
+        "observed_threshold_frequency": 0.411764706,
+        "period": "H1",
+        "target": "rb_rush"
+      },
+      {
+        "arm": "mix",
+        "binary_brier": 0.264458339,
+        "contract": "normal half-line statistical",
+        "mean_positive_probability": 0.370149101,
+        "n": 17,
+        "natural_log_loss": 0.734940231,
+        "observed_threshold_frequency": 0.411764706,
+        "period": "H1",
+        "target": "rb_rush"
+      },
+      {
+        "arm": "neutral",
+        "binary_brier": 0.25,
+        "contract": "normal half-line statistical",
+        "mean_positive_probability": 0.5,
+        "n": 17,
+        "natural_log_loss": 0.693147181,
+        "observed_threshold_frequency": 0.411764706,
+        "period": "H1",
+        "target": "rb_rush"
+      },
+      {
+        "arm": "opportunity",
+        "binary_brier": 0.311326903,
+        "contract": "normal half-line statistical",
+        "mean_positive_probability": 0.46014239,
+        "n": 17,
+        "natural_log_loss": 0.841660773,
+        "observed_threshold_frequency": 0.411764706,
+        "period": "H1",
+        "target": "rb_rush"
+      },
+      {
+        "arm": "own8",
+        "binary_brier": 0.303658058,
+        "contract": "normal half-line statistical",
+        "mean_positive_probability": 0.481057423,
+        "n": 17,
+        "natural_log_loss": 0.832606533,
+        "observed_threshold_frequency": 0.411764706,
+        "period": "H1",
+        "target": "rb_rush"
+      },
+      {
+        "arm": "defense8",
+        "binary_brier": 0.13831382,
+        "contract": "inclusive milestone statistical",
+        "mean_positive_probability": 0.199298417,
+        "n": 227,
+        "natural_log_loss": 0.44069892,
+        "observed_threshold_frequency": 0.207048458,
+        "period": "Q1",
+        "target": "rb_rush"
+      },
+      {
+        "arm": "league",
+        "binary_brier": 0.13406067,
+        "contract": "inclusive milestone statistical",
+        "mean_positive_probability": 0.167295294,
+        "n": 227,
+        "natural_log_loss": 0.416961162,
+        "observed_threshold_frequency": 0.207048458,
+        "period": "Q1",
+        "target": "rb_rush"
+      },
+      {
+        "arm": "mix",
+        "binary_brier": 0.144828402,
+        "contract": "inclusive milestone statistical",
+        "mean_positive_probability": 0.260904122,
+        "n": 227,
+        "natural_log_loss": 0.460232672,
+        "observed_threshold_frequency": 0.207048458,
+        "period": "Q1",
+        "target": "rb_rush"
+      },
+      {
+        "arm": "neutral",
+        "binary_brier": 0.25,
+        "contract": "inclusive milestone statistical",
+        "mean_positive_probability": 0.5,
+        "n": 227,
+        "natural_log_loss": 0.693147181,
+        "observed_threshold_frequency": 0.207048458,
+        "period": "Q1",
+        "target": "rb_rush"
+      },
+      {
+        "arm": "opportunity",
+        "binary_brier": 0.175530731,
+        "contract": "inclusive milestone statistical",
+        "mean_positive_probability": 0.320193518,
+        "n": 227,
+        "natural_log_loss": 0.544127355,
+        "observed_threshold_frequency": 0.207048458,
+        "period": "Q1",
+        "target": "rb_rush"
+      },
+      {
+        "arm": "own8",
+        "binary_brier": 0.171542615,
+        "contract": "inclusive milestone statistical",
+        "mean_positive_probability": 0.334075414,
+        "n": 227,
+        "natural_log_loss": 0.528517955,
+        "observed_threshold_frequency": 0.207048458,
+        "period": "Q1",
+        "target": "rb_rush"
+      },
+      {
+        "arm": "defense8",
+        "binary_brier": 0.221853194,
+        "contract": "normal half-line statistical",
+        "mean_positive_probability": 0.259863124,
+        "n": 23,
+        "natural_log_loss": 0.633785162,
+        "observed_threshold_frequency": 0.304347826,
+        "period": "Q1",
+        "target": "rb_rush"
+      },
+      {
+        "arm": "league",
+        "binary_brier": 0.230644389,
+        "contract": "normal half-line statistical",
+        "mean_positive_probability": 0.25865712,
+        "n": 23,
+        "natural_log_loss": 0.6475605,
+        "observed_threshold_frequency": 0.304347826,
+        "period": "Q1",
+        "target": "rb_rush"
+      },
+      {
+        "arm": "mix",
+        "binary_brier": 0.252686256,
+        "contract": "normal half-line statistical",
+        "mean_positive_probability": 0.333026189,
+        "n": 23,
+        "natural_log_loss": 0.724425041,
+        "observed_threshold_frequency": 0.304347826,
+        "period": "Q1",
+        "target": "rb_rush"
+      },
+      {
+        "arm": "neutral",
+        "binary_brier": 0.25,
+        "contract": "normal half-line statistical",
+        "mean_positive_probability": 0.5,
+        "n": 23,
+        "natural_log_loss": 0.693147181,
+        "observed_threshold_frequency": 0.304347826,
+        "period": "Q1",
+        "target": "rb_rush"
+      },
+      {
+        "arm": "opportunity",
+        "binary_brier": 0.318546007,
+        "contract": "normal half-line statistical",
+        "mean_positive_probability": 0.404675638,
+        "n": 23,
+        "natural_log_loss": 0.913681063,
+        "observed_threshold_frequency": 0.304347826,
+        "period": "Q1",
+        "target": "rb_rush"
+      },
+      {
+        "arm": "own8",
+        "binary_brier": 0.314758844,
+        "contract": "normal half-line statistical",
+        "mean_positive_probability": 0.470669427,
+        "n": 23,
+        "natural_log_loss": 0.860049916,
+        "observed_threshold_frequency": 0.304347826,
+        "period": "Q1",
+        "target": "rb_rush"
+      }
+    ],
+    "source_states": {
+      "known statistical yardage": 1647
+    },
+    "statistical_ordered_capacities": [
+      {
+        "arm": "defense8",
+        "capacity": 1,
+        "losses": 0,
+        "selected": 1,
+        "side": "over",
+        "ticket": "all statistical legs hit",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 1
+      },
+      {
+        "arm": "defense8",
+        "capacity": 3,
+        "losses": 1,
+        "selected": 3,
+        "side": "over",
+        "ticket": "at least one statistical loss",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 2
+      },
+      {
+        "arm": "defense8",
+        "capacity": 6,
+        "losses": 1,
+        "selected": 5,
+        "side": "over",
+        "ticket": "unfilled capacity",
+        "unfilled": 1,
+        "unknown": 0,
+        "wins": 4
+      },
+      {
+        "arm": "defense8",
+        "capacity": 12,
+        "losses": 1,
+        "selected": 5,
+        "side": "over",
+        "ticket": "unfilled capacity",
+        "unfilled": 7,
+        "unknown": 0,
+        "wins": 4
+      },
+      {
+        "arm": "defense8",
+        "capacity": 1,
+        "losses": 0,
+        "selected": 1,
+        "side": "under",
+        "ticket": "all statistical legs hit",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 1
+      },
+      {
+        "arm": "defense8",
+        "capacity": 3,
+        "losses": 1,
+        "selected": 3,
+        "side": "under",
+        "ticket": "at least one statistical loss",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 2
+      },
+      {
+        "arm": "defense8",
+        "capacity": 6,
+        "losses": 3,
+        "selected": 6,
+        "side": "under",
+        "ticket": "at least one statistical loss",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 3
+      },
+      {
+        "arm": "defense8",
+        "capacity": 12,
+        "losses": 4,
+        "selected": 12,
+        "side": "under",
+        "ticket": "at least one statistical loss",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 8
+      },
+      {
+        "arm": "league",
+        "capacity": 1,
+        "losses": 0,
+        "selected": 1,
+        "side": "over",
+        "ticket": "all statistical legs hit",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 1
+      },
+      {
+        "arm": "league",
+        "capacity": 3,
+        "losses": 0,
+        "selected": 3,
+        "side": "over",
+        "ticket": "all statistical legs hit",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 3
+      },
+      {
+        "arm": "league",
+        "capacity": 6,
+        "losses": 2,
+        "selected": 5,
+        "side": "over",
+        "ticket": "unfilled capacity",
+        "unfilled": 1,
+        "unknown": 0,
+        "wins": 3
+      },
+      {
+        "arm": "league",
+        "capacity": 12,
+        "losses": 2,
+        "selected": 5,
+        "side": "over",
+        "ticket": "unfilled capacity",
+        "unfilled": 7,
+        "unknown": 0,
+        "wins": 3
+      },
+      {
+        "arm": "league",
+        "capacity": 1,
+        "losses": 0,
+        "selected": 1,
+        "side": "under",
+        "ticket": "all statistical legs hit",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 1
+      },
+      {
+        "arm": "league",
+        "capacity": 3,
+        "losses": 0,
+        "selected": 3,
+        "side": "under",
+        "ticket": "all statistical legs hit",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 3
+      },
+      {
+        "arm": "league",
+        "capacity": 6,
+        "losses": 1,
+        "selected": 6,
+        "side": "under",
+        "ticket": "at least one statistical loss",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 5
+      },
+      {
+        "arm": "league",
+        "capacity": 12,
+        "losses": 5,
+        "selected": 12,
+        "side": "under",
+        "ticket": "at least one statistical loss",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 7
+      },
+      {
+        "arm": "mix",
+        "capacity": 1,
+        "losses": 0,
+        "selected": 1,
+        "side": "over",
+        "ticket": "all statistical legs hit",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 1
+      },
+      {
+        "arm": "mix",
+        "capacity": 3,
+        "losses": 1,
+        "selected": 3,
+        "side": "over",
+        "ticket": "at least one statistical loss",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 2
+      },
+      {
+        "arm": "mix",
+        "capacity": 6,
+        "losses": 4,
+        "selected": 6,
+        "side": "over",
+        "ticket": "at least one statistical loss",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 2
+      },
+      {
+        "arm": "mix",
+        "capacity": 12,
+        "losses": 5,
+        "selected": 8,
+        "side": "over",
+        "ticket": "unfilled capacity",
+        "unfilled": 4,
+        "unknown": 0,
+        "wins": 3
+      },
+      {
+        "arm": "mix",
+        "capacity": 1,
+        "losses": 1,
+        "selected": 1,
+        "side": "under",
+        "ticket": "at least one statistical loss",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 0
+      },
+      {
+        "arm": "mix",
+        "capacity": 3,
+        "losses": 3,
+        "selected": 3,
+        "side": "under",
+        "ticket": "at least one statistical loss",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 0
+      },
+      {
+        "arm": "mix",
+        "capacity": 6,
+        "losses": 4,
+        "selected": 6,
+        "side": "under",
+        "ticket": "at least one statistical loss",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 2
+      },
+      {
+        "arm": "mix",
+        "capacity": 12,
+        "losses": 5,
+        "selected": 12,
+        "side": "under",
+        "ticket": "at least one statistical loss",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 7
+      },
+      {
+        "arm": "neutral",
+        "capacity": 1,
+        "losses": 0,
+        "selected": 0,
+        "side": "over",
+        "ticket": "unfilled capacity",
+        "unfilled": 1,
+        "unknown": 0,
+        "wins": 0
+      },
+      {
+        "arm": "neutral",
+        "capacity": 3,
+        "losses": 0,
+        "selected": 0,
+        "side": "over",
+        "ticket": "unfilled capacity",
+        "unfilled": 3,
+        "unknown": 0,
+        "wins": 0
+      },
+      {
+        "arm": "neutral",
+        "capacity": 6,
+        "losses": 0,
+        "selected": 0,
+        "side": "over",
+        "ticket": "unfilled capacity",
+        "unfilled": 6,
+        "unknown": 0,
+        "wins": 0
+      },
+      {
+        "arm": "neutral",
+        "capacity": 12,
+        "losses": 0,
+        "selected": 0,
+        "side": "over",
+        "ticket": "unfilled capacity",
+        "unfilled": 12,
+        "unknown": 0,
+        "wins": 0
+      },
+      {
+        "arm": "neutral",
+        "capacity": 1,
+        "losses": 0,
+        "selected": 0,
+        "side": "under",
+        "ticket": "unfilled capacity",
+        "unfilled": 1,
+        "unknown": 0,
+        "wins": 0
+      },
+      {
+        "arm": "neutral",
+        "capacity": 3,
+        "losses": 0,
+        "selected": 0,
+        "side": "under",
+        "ticket": "unfilled capacity",
+        "unfilled": 3,
+        "unknown": 0,
+        "wins": 0
+      },
+      {
+        "arm": "neutral",
+        "capacity": 6,
+        "losses": 0,
+        "selected": 0,
+        "side": "under",
+        "ticket": "unfilled capacity",
+        "unfilled": 6,
+        "unknown": 0,
+        "wins": 0
+      },
+      {
+        "arm": "neutral",
+        "capacity": 12,
+        "losses": 0,
+        "selected": 0,
+        "side": "under",
+        "ticket": "unfilled capacity",
+        "unfilled": 12,
+        "unknown": 0,
+        "wins": 0
+      },
+      {
+        "arm": "opportunity",
+        "capacity": 1,
+        "losses": 1,
+        "selected": 1,
+        "side": "over",
+        "ticket": "at least one statistical loss",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 0
+      },
+      {
+        "arm": "opportunity",
+        "capacity": 3,
+        "losses": 3,
+        "selected": 3,
+        "side": "over",
+        "ticket": "at least one statistical loss",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 0
+      },
+      {
+        "arm": "opportunity",
+        "capacity": 6,
+        "losses": 5,
+        "selected": 6,
+        "side": "over",
+        "ticket": "at least one statistical loss",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 1
+      },
+      {
+        "arm": "opportunity",
+        "capacity": 12,
+        "losses": 9,
+        "selected": 12,
+        "side": "over",
+        "ticket": "at least one statistical loss",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 3
+      },
+      {
+        "arm": "opportunity",
+        "capacity": 1,
+        "losses": 1,
+        "selected": 1,
+        "side": "under",
+        "ticket": "at least one statistical loss",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 0
+      },
+      {
+        "arm": "opportunity",
+        "capacity": 3,
+        "losses": 3,
+        "selected": 3,
+        "side": "under",
+        "ticket": "at least one statistical loss",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 0
+      },
+      {
+        "arm": "opportunity",
+        "capacity": 6,
+        "losses": 5,
+        "selected": 6,
+        "side": "under",
+        "ticket": "at least one statistical loss",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 1
+      },
+      {
+        "arm": "opportunity",
+        "capacity": 12,
+        "losses": 5,
+        "selected": 12,
+        "side": "under",
+        "ticket": "at least one statistical loss",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 7
+      },
+      {
+        "arm": "own8",
+        "capacity": 1,
+        "losses": 1,
+        "selected": 1,
+        "side": "over",
+        "ticket": "at least one statistical loss",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 0
+      },
+      {
+        "arm": "own8",
+        "capacity": 3,
+        "losses": 3,
+        "selected": 3,
+        "side": "over",
+        "ticket": "at least one statistical loss",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 0
+      },
+      {
+        "arm": "own8",
+        "capacity": 6,
+        "losses": 5,
+        "selected": 6,
+        "side": "over",
+        "ticket": "at least one statistical loss",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 1
+      },
+      {
+        "arm": "own8",
+        "capacity": 12,
+        "losses": 6,
+        "selected": 12,
+        "side": "over",
+        "ticket": "at least one statistical loss",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 6
+      },
+      {
+        "arm": "own8",
+        "capacity": 1,
+        "losses": 1,
+        "selected": 1,
+        "side": "under",
+        "ticket": "at least one statistical loss",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 0
+      },
+      {
+        "arm": "own8",
+        "capacity": 3,
+        "losses": 2,
+        "selected": 3,
+        "side": "under",
+        "ticket": "at least one statistical loss",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 1
+      },
+      {
+        "arm": "own8",
+        "capacity": 6,
+        "losses": 5,
+        "selected": 6,
+        "side": "under",
+        "ticket": "at least one statistical loss",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 1
+      },
+      {
+        "arm": "own8",
+        "capacity": 12,
+        "losses": 7,
+        "selected": 12,
+        "side": "under",
+        "ticket": "at least one statistical loss",
+        "unfilled": 0,
+        "unknown": 0,
+        "wins": 5
+      }
+    ],
+    "unavailable_statistical_outcomes": 0,
+    "venue_settlements": 0
+  },
+  "period_packet": "63f74aad22843896e8963ae2c7ea97f0e945c19e050d54d99dee98f2b4206e1c",
+  "scope": "Supplemental statistical review, W13 2026, frozen ranking supplement, source and lock receipts. Period sides are statistical only. No recognized pricing or venue treatment.",
+  "statistical_direction": {
+    "longest league over": {
+      "loss": 10,
+      "no_catch": 6,
+      "unknown": 2,
+      "win": 28
+    },
+    "longest league under": {
+      "loss": 32,
+      "no_catch": 1,
+      "unknown": 1,
+      "win": 27
+    },
+    "longest opponent over": {
+      "loss": 20,
+      "no_catch": 5,
+      "unknown": 2,
+      "win": 38
+    },
+    "longest opponent under": {
+      "loss": 22,
+      "no_catch": 2,
+      "unknown": 1,
+      "win": 17
+    },
+    "longest opportunity over": {
+      "loss": 20,
+      "no_catch": 5,
+      "unknown": 2,
+      "win": 37
+    },
+    "longest opportunity under": {
+      "loss": 23,
+      "no_catch": 2,
+      "unknown": 1,
+      "win": 17
+    },
+    "longest player abstain": {
+      "abstain": 24,
+      "no_catch": 4
+    },
+    "longest player over": {
+      "loss": 17,
+      "no_catch": 1,
+      "unknown": 1,
+      "win": 28
+    },
+    "longest player under": {
+      "loss": 20,
+      "no_catch": 2,
+      "unknown": 2,
+      "win": 8
+    },
+    "longest player_league over": {
+      "loss": 18,
+      "no_catch": 5,
+      "unknown": 1,
+      "win": 34
+    },
+    "longest player_league under": {
+      "loss": 26,
+      "no_catch": 2,
+      "unknown": 2,
+      "win": 19
+    },
+    "longest provider_opportunity over": {
+      "loss": 20,
+      "no_catch": 5,
+      "unknown": 1,
+      "win": 36
+    },
+    "longest provider_opportunity under": {
+      "loss": 24,
+      "no_catch": 2,
+      "unknown": 2,
+      "win": 17
+    },
+    "qb_pass H1 defense8 over": {
+      "win": 3
+    },
+    "qb_pass H1 defense8 under": {
+      "win": 6
+    },
+    "qb_pass H1 league over": {
+      "win": 2
+    },
+    "qb_pass H1 league under": {
+      "loss": 1,
+      "win": 6
+    },
+    "qb_pass H1 mix over": {
+      "loss": 1,
+      "win": 1
+    },
+    "qb_pass H1 mix tie_abstain": {
+      "abstain": 1
+    },
+    "qb_pass H1 mix under": {
+      "loss": 2,
+      "win": 4
+    },
+    "qb_pass H1 neutral tie_abstain": {
+      "abstain": 9
+    },
+    "qb_pass H1 opportunity over": {
+      "loss": 2,
+      "win": 1
+    },
+    "qb_pass H1 opportunity tie_abstain": {
+      "abstain": 3
+    },
+    "qb_pass H1 opportunity under": {
+      "loss": 2,
+      "win": 1
+    },
+    "qb_pass H1 own8 over": {
+      "loss": 3,
+      "win": 1
+    },
+    "qb_pass H1 own8 under": {
+      "loss": 2,
+      "win": 3
+    },
+    "qb_pass Q1 defense8 over": {
+      "win": 2
+    },
+    "qb_pass Q1 defense8 under": {
+      "loss": 5,
+      "win": 3
+    },
+    "qb_pass Q1 league over": {
+      "loss": 1,
+      "win": 3
+    },
+    "qb_pass Q1 league under": {
+      "loss": 4,
+      "win": 2
+    },
+    "qb_pass Q1 mix over": {
+      "loss": 1,
+      "win": 2
+    },
+    "qb_pass Q1 mix tie_abstain": {
+      "abstain": 1
+    },
+    "qb_pass Q1 mix under": {
+      "loss": 4,
+      "win": 2
+    },
+    "qb_pass Q1 neutral tie_abstain": {
+      "abstain": 10
+    },
+    "qb_pass Q1 opportunity over": {
+      "loss": 1,
+      "win": 4
+    },
+    "qb_pass Q1 opportunity under": {
+      "loss": 3,
+      "win": 2
+    },
+    "qb_pass Q1 own8 over": {
+      "loss": 1,
+      "win": 3
+    },
+    "qb_pass Q1 own8 under": {
+      "loss": 4,
+      "win": 2
+    },
+    "rb_rush H1 defense8 under": {
+      "loss": 7,
+      "win": 10
+    },
+    "rb_rush H1 league over": {
+      "loss": 1
+    },
+    "rb_rush H1 league under": {
+      "loss": 7,
+      "win": 9
+    },
+    "rb_rush H1 mix over": {
+      "loss": 2,
+      "win": 1
+    },
+    "rb_rush H1 mix under": {
+      "loss": 6,
+      "win": 8
+    },
+    "rb_rush H1 neutral tie_abstain": {
+      "abstain": 17
+    },
+    "rb_rush H1 opportunity over": {
+      "loss": 3,
+      "win": 1
+    },
+    "rb_rush H1 opportunity tie_abstain": {
+      "abstain": 3
+    },
+    "rb_rush H1 opportunity under": {
+      "loss": 4,
+      "win": 6
+    },
+    "rb_rush H1 own8 over": {
+      "loss": 3,
+      "win": 2
+    },
+    "rb_rush H1 own8 tie_abstain": {
+      "abstain": 4
+    },
+    "rb_rush H1 own8 under": {
+      "loss": 3,
+      "win": 5
+    },
+    "rb_rush Q1 defense8 over": {
+      "loss": 1
+    },
+    "rb_rush Q1 defense8 under": {
+      "loss": 7,
+      "win": 15
+    },
+    "rb_rush Q1 league over": {
+      "loss": 1
+    },
+    "rb_rush Q1 league under": {
+      "loss": 7,
+      "win": 15
+    },
+    "rb_rush Q1 mix over": {
+      "loss": 2,
+      "win": 1
+    },
+    "rb_rush Q1 mix under": {
+      "loss": 6,
+      "win": 14
+    },
+    "rb_rush Q1 neutral tie_abstain": {
+      "abstain": 23
+    },
+    "rb_rush Q1 opportunity over": {
+      "loss": 5,
+      "win": 1
+    },
+    "rb_rush Q1 opportunity tie_abstain": {
+      "abstain": 3
+    },
+    "rb_rush Q1 opportunity under": {
+      "loss": 5,
+      "win": 9
+    },
+    "rb_rush Q1 own8 over": {
+      "loss": 6,
+      "win": 2
+    },
+    "rb_rush Q1 own8 tie_abstain": {
+      "abstain": 5
+    },
+    "rb_rush Q1 own8 under": {
+      "loss": 3,
+      "win": 7
+    }
+  }
+}
