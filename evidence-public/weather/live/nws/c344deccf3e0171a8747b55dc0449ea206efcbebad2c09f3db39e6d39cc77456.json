@@ -1,0 +1,112 @@
+{
+    "@context": [
+        "https://geojson.org/geojson-ld/geojson-context.jsonld",
+        {
+            "@version": "1.1",
+            "wx": "https://api.weather.gov/ontology#",
+            "s": "https://schema.org/",
+            "geo": "http://www.opengis.net/ont/geosparql#",
+            "unit": "http://codes.wmo.int/common/unit/",
+            "@vocab": "https://api.weather.gov/ontology#",
+            "geometry": {
+                "@id": "s:GeoCoordinates",
+                "@type": "geo:wktLiteral"
+            },
+            "city": "s:addressLocality",
+            "state": "s:addressRegion",
+            "distance": {
+                "@id": "s:Distance",
+                "@type": "s:QuantitativeValue"
+            },
+            "bearing": {
+                "@type": "s:QuantitativeValue"
+            },
+            "value": {
+                "@id": "s:value"
+            },
+            "unitCode": {
+                "@id": "s:unitCode",
+                "@type": "@id"
+            },
+            "forecastOffice": {
+                "@type": "@id"
+            },
+            "forecastGridData": {
+                "@type": "@id"
+            },
+            "publicZone": {
+                "@type": "@id"
+            },
+            "county": {
+                "@type": "@id"
+            }
+        }
+    ],
+    "id": "https://api.weather.gov/points/42.773,-78.7922",
+    "type": "Feature",
+    "geometry": {
+        "type": "Point",
+        "coordinates": [
+            -78.7922,
+            42.773
+        ]
+    },
+    "properties": {
+        "@id": "https://api.weather.gov/points/42.773,-78.7922",
+        "@type": "wx:Point",
+        "cwa": "BUF",
+        "type": "land",
+        "forecastOffice": "https://api.weather.gov/offices/BUF",
+        "gridId": "BUF",
+        "gridX": 39,
+        "gridY": 42,
+        "forecast": "https://api.weather.gov/gridpoints/BUF/39,42/forecast",
+        "forecastHourly": "https://api.weather.gov/gridpoints/BUF/39,42/forecast/hourly",
+        "forecastGridData": "https://api.weather.gov/gridpoints/BUF/39,42",
+        "observationStations": "https://api.weather.gov/gridpoints/BUF/39,42/stations",
+        "relativeLocation": {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -78.7413665,
+                    42.7621982
+                ]
+            },
+            "properties": {
+                "city": "Orchard Park",
+                "state": "NY",
+                "distance": {
+                    "unitCode": "wmoUnit:m",
+                    "value": 3057.1789194792
+                },
+                "bearing": {
+                    "unitCode": "wmoUnit:degree_(angle)",
+                    "value": 286
+                }
+            }
+        },
+        "forecastZone": "https://api.weather.gov/zones/forecast/NYZ085",
+        "county": "https://api.weather.gov/zones/county/NYC029",
+        "fireWeatherZone": "https://api.weather.gov/zones/fire/NYZ200",
+        "timeZone": "America/New_York",
+        "radarStation": "KBUF",
+        "astronomicalData": {
+            "sunrise": "2026-12-17T07:40:06-05:00",
+            "sunset": "2026-12-17T16:42:37-05:00",
+            "transit": "2026-12-17T12:11:22-05:00",
+            "civilTwilightBegin": "2026-12-17T07:08:00-05:00",
+            "civilTwilightEnd": "2026-12-17T17:14:43-05:00",
+            "nauticalTwilightBegin": "2026-12-17T06:32:17-05:00",
+            "nauticalTwilightEnd": "2026-12-17T17:50:26-05:00",
+            "astronomicalTwilightBegin": "2026-12-17T05:57:52-05:00",
+            "astronomicalTwilightEnd": "2026-12-17T18:24:51-05:00"
+        },
+        "nwr": {
+            "transmitter": "KEB98",
+            "sameCode": "036029",
+            "areaBroadcast": "https://api.weather.gov/radio/KEB98/broadcast",
+            "pointBroadcast": "https://api.weather.gov/points/42.773,-78.7922/radio"
+        }
+    }
+}
