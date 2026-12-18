@@ -272,7 +272,17 @@ function statusHeader() {
     '<nav class="note-links" aria-label="December 14 statistical readback">'+
     link(route('leaderboard',{dataset:'grade_editions',week:14,arm:'original'}),'Week 14 Website grades','btn small')+
     link(route('leaderboard',{dataset:'frozen_outcomes'}),'Week 14 Lab lists','btn small')+
-    link(route('leaderboard',{dataset:'grade_editions',week:13,arm:'original'}),'Week 13 corrections','btn small')+'</nav>'+selectionReadback();
+    link(route('leaderboard',{dataset:'grade_editions',week:13,arm:'original'}),'Week 13 corrections','btn small')+'</nav>'+receptionControls()+selectionReadback();
+}
+function receptionControls() {
+  const dir=repo+'/blob/main/reports/section88/';
+  return '<aside class="notes"><h3>Reception comparisons · Weeks 5–14</h3>'+
+    '<p><strong>First six</strong> · Ten of 12 original reception Unders had comparable lines in other games. Seven won, two lost and one remains unknown. That is 70.0% confirmed, against 69.5% for comparable Unders.</p>'+
+    '<p><strong>Top 12</strong> · On 21 of 26 matched Unders the Website recorded 16 wins, four losses and one unknown. The 12.35 percentage point lead over peers has a 95% week interval from −6.45 to +32.48 points. Four of five Overs matched, with two wins against 52.2% for peers.</p>'+
+    '<details><summary>What did we hold constant?</summary><p>Each pick has equal weight. Comparison lines came from other games in the same week with the same book, threshold and forecast direction. One unknown earns no confirmed win. The first six are part of the Top 12. These exposed historical results do not establish a future advantage.</p>'+
+    '<p>Of the 19 Unders with verified history, requiring a projected decline in targets kept 13 wins and three losses. It removed three winners and zero losses. The two-venue check found no simultaneous reception snapshots in the September sample.</p>'+
+    '<p>Week 15 · All three original reception Unders have pregame comparisons. No original reception Over was selected. Results await verified final credit.</p></details>'+
+    '<p>'+link(dir+'README.md','Evidence and limitations')+' · '+link(dir+'w15-readback.json','Week 15 witness')+'</p></aside>';
 }
 function selectionReadback() {
   const dir=repo+'/blob/main/reports/section87/';
