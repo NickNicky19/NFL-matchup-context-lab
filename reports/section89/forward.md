@@ -1,6 +1,6 @@
 # Original Lab selections · Weeks 13 and 14
 
-**One hard test is maintaining six wins when every slot counts.** None of the 104 original first-six Over or Under arms below won all six. The arms overlap in players, outcomes and often the exact order. They represent only two NFL weeks. The Website’s own published Top Picks are separate.
+**One hard test is maintaining six wins when every slot counts.** Of 104 original first-six arms, 92 had all six decisions. None of those 92 went 6–0. Six arms had five decisions, four had four decisions and two filled zero. The arms overlap in players, outcomes and often the exact order. They represent only two NFL weeks. The Website’s own published Top Picks are separate.
 
 [Grade and order detail](forward.json) includes all 104 arms with category composition plus 58 alternate views of those orders under narrower source rules. Each list’s capacity is six **across categories**. A category absent from a list occupies zero positions. The 814 ordinary rows include side-specific wins, losses, coverage, abstentions or missing directions combined, DNP, unknown, no offensive snaps, zeros, pushes and distinct games. Never sum the “all” rows with individual categories. These are statistical comparisons only.
 

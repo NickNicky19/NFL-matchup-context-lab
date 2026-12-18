@@ -1,0 +1,11 @@
+# Section 89 · Release evidence
+
+[Registration](https://github.com/NickNicky19/NFL-matchup-context-lab/commit/1eb76804cec98c71deeeaf38ff8e67c43440aaf6) · [Implementation and future design](https://github.com/NickNicky19/NFL-matchup-context-lab/commit/1e9a253a1e614b53f7b8d2c86366d65dbff81642) · [Pages](https://github.com/NickNicky19/NFL-matchup-context-lab/commit/dd87974b87c8612735bb5364908e89bb35e29eeb) · [Site](https://nicknicky19.github.io/NFL-matchup-context-lab/#/status)
+
+[Push 50203365935](https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/50203365935) completed on December 18 at 01:47:14 UTC, December 17 at 7:47:14 p.m. Central. [Follow-on 50204042850](https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/50204042850) skipped under the push rule. Existing scheduled writer unchanged in cadence. The earlier scheduled upload recovery and failures keep their [Section 88 disposition](../section88/verification.md). The push skipped dynamic data collection. The main data release remained W14. W15 private commitments are separate.
+
+[Receipt and SHA-256 bindings](release.json). Local and hosted runs passed 1,006 tests each. Browser checks exercised 297 registered tables. Local publication checked 5,177 files across 40 packs. The hosted release checked 84 live files. A second HTTPS readback compared 98 distinct paths, including files rendered by Chromium at 390 and 1366 px. Both direction panels opened, with ten rows each and no page overflow. This checks publication and sampled interactions.
+
+The owner-local replay reformed historical orders and regenerated the scorecard byte for byte. It matched 240 weekly orderings on historical W13/14 boards with the new extraction code. A temporary rehearsal using simulated eligibility, Git proofs and grades verified the original week exclusion, deadline, commitment, transition to numeric zero, source regression and deduplication checks. No Week 15 backfill. Only W16–18 are enabled for the remainder of 2026. Later regular seasons require source requalification. No hosted evidence for a future issue is claimed here.
+
+These producer checks do not confer independent recipient acceptance, identify profitable bets, authorize a fit or replace the incumbent.

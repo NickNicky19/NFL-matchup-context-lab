@@ -122,3 +122,5 @@ W–L excludes DNP, unknown and push. The rate uses decisions. The last column d
 ## Scope of checks
 
 One integration writer reconciled the inputs. redo89 independently re-enumerated 4,652 terms, 1,200 weekly orders and 60 primary scores using the same sources. controls89 reopened probability, side support and matched selection studies. forward89 checked issued orders and grade editions. coverage89 reopened two Week 13 expanded issues and reviewed non-NFL source gaps. These producer checks leave upstream completeness, the recipient’s outstanding reviews and future confirmation open. The earlier Section 80 recipient replay retains its original scope.
+
+[Release evidence](verification.md) · [Aggregates and served hashes](release.json)
