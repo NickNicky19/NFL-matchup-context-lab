@@ -4,7 +4,7 @@
 
 ## Where the 20–5 came from
 
-In 2026 Weeks 5–14 we recovered 1,159 original primary full-game reception lines. The Website’s mixed Top 12 included 26 Unders with 20 wins, five losses and one unknown. That is 80% among decisions, or 76.92% confirmed. Its first six contained 12 of these picks with nine wins, two losses and one unknown. There were five reception Overs in the Top 12 and two in the first six. These are the positions actually occupied by receptions across ten weeks. Each prefix overlaps its parent.
+In 2026 Weeks 5–14 we recovered 1,159 original primary full-game reception lines. All 31 selected reception terms used DraftKings-labelled primary lines. The Website’s mixed Top 12 included 26 Unders with 20 wins, five losses and one unknown. That is 80% among decisions, or 76.92% confirmed. Its first six contained 12 of these picks with nine wins, two losses and one unknown. There were five reception Overs in the Top 12 and two in the first six. These are the positions actually occupied by receptions across ten weeks. Each prefix overlaps its parent.
 
 [Registration](registration.json) · [Registration readback](registration-readback.json) · [Counts, weekly records, input commitments and uncertainty](development.json)
 
@@ -45,3 +45,5 @@ Next useful acquisition is an authorized simultaneous snapshot of standard both-
 [Weekly recovery](weekly-recovery.json) preserves the original independent upload for 16 games, 32 team sides and 477 supported of 784 player cases. The initial metadata read returned HTTP 404. [Scheduled writer](https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/50193336134) and [follow-on verifier](https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/50193824667) failed. Only the original artifact is recovered. The lost temporary directory was never reconstructed. The exception pins the exact manifest, witness, earlier Website readback and event clocks. New uploads retry only a transient 404 on their own ID. Other receipts and post-commit grading checks remain mandatory.
 
 **Verification scope.** One integration writer joined preserved credit to frozen groups. review88 separately recomputed 24 contrasts from the same evidence, including complete-case variants. All agreed within 1e−10. prices88 checked paired clocks and grades, opportunity88 traced target and revision fields, and witness88 authenticated the uploaded archive against the Website board. These producer checks leave independent recipient review, upstream completeness, venue settlement, six-leg probabilities and prospective superiority open. [Requirement history](requirements.json).
+
+[Release and verification scope](verification.md) · [Served hashes](release.json)
