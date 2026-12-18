@@ -1,0 +1,11 @@
+# Section 90 · Evidence and release
+
+[Rules](https://github.com/NickNicky19/NFL-matchup-context-lab/commit/3420cc5ce4731086cd28cf2a9ccc47a4508538a7) were recorded before this comparison. Both later historical weeks had already been examined. This protects the reconstruction rules but cannot remove prior exposure.
+
+[Implementation 55f6307](https://github.com/NickNicky19/NFL-matchup-context-lab/commit/55f6307fbbdbddbdcea77950230270b6da50a555) reached [Pages 140c72a](https://github.com/NickNicky19/NFL-matchup-context-lab/commit/140c72ae49b18d1ff3db9e8e9dbca0b6e4260a17) through the [existing push workflow](https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/50210235117) on December 18, 2026 at 02:36 UTC. The [follow-on](https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/50210768592) skipped as expected for this event. The main data snapshot remained at W14. The [W15 issue evidence](status.md) is separate. No new scheduled observation or private source refresh is claimed.
+
+The local and hosted suites each passed 1,012 tests and exercised 297 registered tables. The publication audit covered 5,177 files in 40 packs. The hosted writer verified 84 live files. A separate producer check compared 98 served paths against the implementation, including browser dependencies. Chromium opened the comparison, both directions and all 20 category rows at 390 and 1,366 pixels using the verified responses. The two live checks overlap. See the [release receipt and path hashes](release.json).
+
+The producer reopened 7,653 historical terms, retained 6,401 on common support, reproduced 960 weekly orders and reconciled 1,080 weekly and cumulative cells. A separate calculation checked all 240 W13–14 selected count tuples including DNPs and unresolved positions. The owner replay rebuilt historical.json and transfer.json byte for byte using retained private sources, including narrower native grades. It did not rerun a model fit. The W15 comparison covers availability only. A future list must meet the supplement's own pregame witness rule.
+
+These checks establish the scope of this release. Independent recipient review, source completeness, future forecast improvement and venue settlement have separate evidence requirements. Earlier audit identities and decision gates remain in force.

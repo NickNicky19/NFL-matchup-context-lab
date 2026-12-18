@@ -2,7 +2,7 @@
 
 **The 32–10 rushing Under result weakened.** On the next two Sleeper boards the equal mix picked five winners in 12 requested positions, against eight for raw. Player history on interception Overs picked eight winners against seven for raw. Neither result establishes a persistent edge.
 
-[Weekly history and sensitivity](historical.md) · [All category records](transfer.json) · [Week 15 status](status.md) · [Protocol](registration.json) · [Requirement chain](requirements.json)
+[Weekly history and sensitivity](historical.md) · [All category records](transfer.json) · [Week 15 status](status.md) · [Protocol](registration.json) · [Requirement chain](requirements.json) · [Release verification](verification.md)
 
 ## Tracking the five earlier recommendations
 
