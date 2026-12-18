@@ -272,7 +272,39 @@ function statusHeader() {
     '<nav class="note-links" aria-label="December 14 statistical readback">'+
     link(route('leaderboard',{dataset:'grade_editions',week:14,arm:'original'}),'Week 14 Website grades','btn small')+
     link(route('leaderboard',{dataset:'frozen_outcomes'}),'Week 14 Lab lists','btn small')+
-    link(route('leaderboard',{dataset:'grade_editions',week:13,arm:'original'}),'Week 13 corrections','btn small')+'</nav>'+receptionControls()+selectionReadback();
+    link(route('leaderboard',{dataset:'grade_editions',week:13,arm:'original'}),'Week 13 corrections','btn small')+'</nav>'+balancedPicks()+receptionControls()+selectionReadback();
+}
+function balancedPicks() {
+  const dir=repo+'/blob/main/reports/section89/';
+  return '<aside class="notes"><h3>First six by category · Weeks 5–14</h3>'+
+    '<p>Ten ordinary categories, both sides and 4,648 comparable lines. Each policy could fill six slots per week on each side. Counts are confirmed wins in 60 requested slots. Missing outcomes and empty slots earn no win. Each method chooses its own side and order.</p>'+
+    '<p><strong>Receptions</strong> · Full adjustment earned 37 wins on each side. Raw also earned 37 on interception Overs. No method cleared the adjusted comparison across categories.</p>'+
+    '<details><summary>Over · confirmed wins out of 60</summary><div style="overflow-x:auto"><table><thead><tr><th>Category</th><th>Raw</th><th>Half</th><th>Full</th></tr></thead><tbody>'+
+    '<tr><td>Passing yards</td><td>34</td><td>33</td><td>34</td></tr>'+
+    '<tr><td>Passing TDs</td><td>27</td><td>27</td><td>25</td></tr>'+
+    '<tr><td>Completions</td><td>27</td><td>33</td><td>30</td></tr>'+
+    '<tr><td>Pass attempts</td><td>25</td><td>22</td><td>22</td></tr>'+
+    '<tr><td>Interceptions thrown</td><td>37</td><td>34</td><td>35</td></tr>'+
+    '<tr><td>Rushing yards</td><td>24</td><td>26</td><td>23</td></tr>'+
+    '<tr><td>Rush attempts</td><td>22</td><td>24</td><td>22</td></tr>'+
+    '<tr><td>Receptions</td><td>34</td><td>36</td><td>37</td></tr>'+
+    '<tr><td>Receiving yards</td><td>30</td><td>26</td><td>27</td></tr>'+
+    '<tr><td>Rush + receiving</td><td>20</td><td>19</td><td>20</td></tr>'+
+    '</tbody></table></div></details>'+
+    '<details><summary>Under · confirmed wins out of 60</summary><div style="overflow-x:auto"><table><thead><tr><th>Category</th><th>Raw</th><th>Half</th><th>Full</th></tr></thead><tbody>'+
+    '<tr><td>Passing yards</td><td>26</td><td>25</td><td>32</td></tr>'+
+    '<tr><td>Passing TDs</td><td>36</td><td>36</td><td>34</td></tr>'+
+    '<tr><td>Completions</td><td>28</td><td>27</td><td>28</td></tr>'+
+    '<tr><td>Pass attempts</td><td>27</td><td>33</td><td>33</td></tr>'+
+    '<tr><td>Interceptions thrown</td><td>20</td><td>20</td><td>22</td></tr>'+
+    '<tr><td>Rushing yards</td><td>35</td><td>31</td><td>30</td></tr>'+
+    '<tr><td>Rush attempts</td><td>27</td><td>29</td><td>29</td></tr>'+
+    '<tr><td>Receptions</td><td>35</td><td>35</td><td>37</td></tr>'+
+    '<tr><td>Receiving yards</td><td>34</td><td>30</td><td>34</td></tr>'+
+    '<tr><td>Rush + receiving</td><td>26</td><td>31</td><td>32</td></tr>'+
+    '</tbody></table></div></details>'+
+    '<p>These are historical category reconstructions at Website lines. Raw uses the provider. Half and Full use the existing matchup adjustment. Original mixed selections remain separate. Anytime TD and chart-PPR still lack comparable contracts.</p>'+
+    '<p>'+link(dir+'README.md','Hit rates and coverage')+' · '+link(dir+'probability.md','Probability methods')+' · '+link(dir+'forward.md','Issued results')+'</p></aside>';
 }
 function receptionControls() {
   const dir=repo+'/blob/main/reports/section88/';
