@@ -2,7 +2,7 @@
 
 **Keep both reception directions under prospective review.** The full Website method picked 37 winners per 60 requested slots on each side over 10 weeks. When the same players qualified for the same direction, replacing full ordering with raw ordering reduced Over wins from 37 to 33 and Under wins from 37 to 35. Half adjustment was close, with 36 and 35. Allowing each method its own side choices gave raw 34 and 35.
 
-[Rules fixed before this calculation](https://github.com/NickNicky19/NFL-matchup-context-lab/commit/70d9bddd3867c685debc0f0ea322e005ff01b218) · [Results by week and method](attribution.json) · [Current issues](status.md) · [Cumulative dispositions](requirements.json)
+[Rules fixed before this calculation](https://github.com/NickNicky19/NFL-matchup-context-lab/commit/70d9bddd3867c685debc0f0ea322e005ff01b218) · [Results by week and method](attribution.json) · [Current issues](status.md) · [Cumulative dispositions](requirements.json) · [Release scope](verification.md)
 
 ## An equal hit count can hide different signals
 
@@ -18,7 +18,9 @@ For interception Overs, simply sampling the entire category board on that side w
 
 For reception Overs, full ordering beat a random order in six weeks, trailed in three and tied once. For Unders it led in seven and trailed in three. Dropping any one week left +4.34 to +8.59 Over wins and +2.08 to +6.31 Under wins versus random. Dropping one game left +5.47 to +7.73 and +2.33 to +4.87. Even resolving all unknown terms adversely leaves +5.01 and +2.82 respectively at fixed DNP status. These are sensitivity ranges. They do not establish a future gain against a competitive provider.
 
-The [original matched controls](../section89/README.md) were much closer. In just W13–14 full won 7 vs raw 6 for reception Overs and 8 vs 9 for Unders. No matched challenger cleared the prior 40-comparison check. Retain the original 36-week confirmation requirements with the first eligible capture in W16. No interim test or policy switch.
+The [original matched controls](../section89/README.md) were much closer. With each method choosing its own side, full beat raw by 5.0 percentage points per requested Over slot and 3.3 points per Under slot. Section 89’s paired 95% ranges for full minus raw were −6.7 to +16.7 and −6.7 to +11.7 points by week. By game they were −15.0 to +25.0 and −10.0 to +16.7. Both comparisons remain compatible with deterioration. The arms shared 34 of the 60 Over picks and 38 Under picks.
+
+In just W13–14 full won 7 vs raw 6 for reception Overs and 8 vs 9 for Unders. No matched challenger cleared the prior 40-comparison check. Retain the original 36-week confirmation requirements with the first eligible capture in W16. No interim test or policy switch.
 
 ## All Website categories
 

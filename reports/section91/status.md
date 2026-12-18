@@ -22,3 +22,5 @@ The first invocation verifies inputs. The second runs the same checks and can ap
 ## Scope
 
 The integration writer reconciled all 2,400 weekly attribution records with earlier statistics. The separate producer calculation by audit91 reproduced 1,200 Website orders and all 120 cumulative reference and win vectors. readiness91 checked aligned cases, receipt paths and Thursday exposure and identified the Week 14 constant. operations91 traced the failures and recovery. These checks establish no independent recipient acceptance, source completeness, venue settlement, financial return or production eligibility.
+
+[Later opener check](opener.json) at 03:47:25 UTC still showed the fourth quarter in progress. No live score entered any outcome or order.
