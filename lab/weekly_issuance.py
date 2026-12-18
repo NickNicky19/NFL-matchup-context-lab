@@ -340,7 +340,7 @@ def prepare(root, cache, stage, output=None):
 
 
 def receive(root, artifact_id):
-    ref = ev.fetch_json(f"/actions/artifacts/{int(artifact_id)}")
+    ref = ev.uploaded_metadata(artifact_id)
     import re
 
     match = re.fullmatch(r"weekly-play-issue-([0-9]{4})-w([0-9]{2})-v1", ref["name"])

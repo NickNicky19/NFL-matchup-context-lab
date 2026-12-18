@@ -1,0 +1,69 @@
+{
+  "scope": "W13 adjacent retained pregame Website snapshots. Same player, event, kickoff, team, opponent, position, primary book, reception threshold and full-game period. Outcomes not consulted. No native offer or news continuity inferred. Absence of a designation means unflagged. Target only means projected targets changed, projected catches unchanged. Counts overlap across transitions.",
+  "sources": [
+    {
+      "git_committed": "2026-12-02T12:24:38Z",
+      "git_tree": "6f6c9a49d399914446b1753aff59e76fbbfceb43",
+      "path": "output/data/week.json",
+      "revision": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+      "sha256": "37e907a800133ccdb52f3a0794023746aea91eb28bef9dfda257e63f3301c133"
+    },
+    {
+      "git_committed": "2026-12-02T23:48:10Z",
+      "git_tree": "f5ad6d916ac253154a0711eca43e96ed6274a3ce",
+      "path": "output/data/week.json",
+      "revision": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f",
+      "sha256": "d53e6a9ac763bfe3f956aa591222e6daab50abbc529104194d3918bdd1c55527"
+    },
+    {
+      "git_committed": "2026-12-04T21:57:12Z",
+      "git_tree": "30f179537fe489be0ee5e73a72cb5470220d2717",
+      "path": "output/data/week.json",
+      "revision": "d4b0aa80acc2bf6e18baae929434bf7d23f01707",
+      "sha256": "cff596b07115998892bf4afd5c562d0223376cdabeb17c13b4d6fefeeeb87ec2"
+    }
+  ],
+  "transitions": [
+    {
+      "followup": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f",
+      "initial": "6894e30222fd6523c31a4bcc726deadd91375fb3",
+      "pregame_identical_players": 734,
+      "primary_terms_in_first": 104,
+      "primary_terms_in_second": 112,
+      "same_exact_primary": {
+        "common": 93,
+        "complete": 93,
+        "designation_switched": 10,
+        "designation_switched_catch_changed": 5,
+        "designation_switched_complete": 10,
+        "designation_switched_target_changed": 7,
+        "designation_switched_target_only": 2,
+        "designation_unchanged": 83,
+        "designation_unchanged_catch_changed": 42,
+        "designation_unchanged_complete": 83,
+        "designation_unchanged_target_changed": 50,
+        "designation_unchanged_target_only": 12
+      }
+    },
+    {
+      "followup": "d4b0aa80acc2bf6e18baae929434bf7d23f01707",
+      "initial": "f6238136ac4ea4c9d5c0e94d8244eba7e4ddbb0f",
+      "pregame_identical_players": 682,
+      "primary_terms_in_first": 95,
+      "primary_terms_in_second": 145,
+      "same_exact_primary": {
+        "common": 72,
+        "complete": 72,
+        "designation_switched": 5,
+        "designation_switched_catch_changed": 5,
+        "designation_switched_complete": 5,
+        "designation_switched_target_changed": 5,
+        "designation_unchanged": 67,
+        "designation_unchanged_catch_changed": 62,
+        "designation_unchanged_complete": 67,
+        "designation_unchanged_target_changed": 64,
+        "designation_unchanged_target_only": 3
+      }
+    }
+  ]
+}

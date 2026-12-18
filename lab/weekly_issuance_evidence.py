@@ -5,6 +5,7 @@ from io import BytesIO
 import json
 from pathlib import Path
 import re
+import time
 from zipfile import ZipFile
 from urllib.error import HTTPError
 
@@ -61,11 +62,48 @@ def bodies(issue):
     }
 
 
+# The writer lost its ephemeral source directory after the 2026 W15 upload.
+# The canonical issue cannot be regenerated. Bind these original bytes only
+# to the exact, separately witnessed Website revision and event/kickoff census.
+W15_MANIFEST = "5b5dfc2a542f4a17c835bf3988f477e424d595245f0c07da6dae1f6885f30295"
+W15_PROOF = "8336f5ddc34d0b78fafe328b6867e3ec9e8d6b47b471d521136ad84cc2c7ae85"
+W15_READBACK = "f79d75b47e84c376b00ba982879fc8b378b7652830eb5ad134a073ffb717824e"
+W15_EVENTS = "b47edc5be7b22ee69c68ee6b7e0df91f5774d5ec2c559be5690f171574ed194a"
+
+
+def check_recovery_proof(meta, proof):
+    if digest(encode(meta)) == W15_MANIFEST and digest(encode(proof)) != W15_PROOF:
+        raise ValueError("W15 independent archive or witness changed")
+
+
+def verify_recovery_source(root, meta, team_rows):
+    raw = (root / "reports/section87/website-readback.json").read_bytes()
+    if digest(raw) != W15_READBACK or digest(encode(meta)) != W15_MANIFEST:
+        raise ValueError("W15 original producer readback or packet changed")
+    receipt = json.loads(raw)
+    src = receipt["source"]
+    if (
+        src["owner"] != sources.REPO
+        or src["head"] != meta["source_board"]
+        or src["served_sha256"]["week"] != meta["board_sha256"]
+        or src["board_generated_at"] != meta["producer_issued_utc"]
+        or not instant(src["completed_at"]) <= instant(receipt["checked_utc"])
+        <= instant(meta["producer_first_capture"])
+        or digest(encode(sorted({(r["event"], r["kickoff"]) for r in team_rows}))) != W15_EVENTS
+    ):
+        raise ValueError("W15 source board or event clocks disagree")
+
+
 def verify_producer(root, meta, team_rows):
     # Every reopen is bound to the exact Website commit, original issue, clocks,
     # board blob and source scope already authenticated by the canonical writer.
     rev = sources.immutable_revision(meta["source_board"])
     release = root / "releases" / str(meta["season"]) / f"w{meta['week']:02}" / rev
+    recovered = (meta["season"], meta["week"]) == (2026, 15)
+    if recovered:
+        verify_recovery_source(root, meta, team_rows)
+        if not release.exists():
+            return
     if not (release / "origin.json").is_file() or not (release / "sources.json").is_file():
         raise ValueError("No canonical frozen producer and manifest at this revision")
     native = json.loads((release / "origin.json").read_bytes())
@@ -76,8 +114,11 @@ def verify_producer(root, meta, team_rows):
         or source["source_repository"] != sources.REPO
         or source["revision"] != rev
         or (native["season"], native["week"], native["revision"]) != (meta["season"], meta["week"], rev)
-        or (native["issued_at"], native["first_captured_at"], native["board_blob"])
-        != (meta["producer_issued_utc"], meta["producer_first_capture"], meta["board_blob"])
+        or (native["issued_at"], native["board_blob"]) != (meta["producer_issued_utc"], meta["board_blob"])
+        or (
+            native["first_captured_at"] != meta["producer_first_capture"]
+            and not (recovered and instant(native["first_captured_at"]) > instant(meta["producer_first_capture"]))
+        )
         or (matches[0]["sha256"], matches[0]["git_blob"]) != (meta["board_sha256"], meta["board_blob"])
     ):
         raise ValueError("Original Website board, source identity or origin clocks disagree")
@@ -264,6 +305,22 @@ def fetch_json(path):
     return json.loads(sources.read_url(API + path))
 
 
+def uploaded_metadata(artifact_id):
+    """Retry visibility of the exact just-uploaded ID only, never the issue itself."""
+    target = int(artifact_id)
+    for wait in (1, 2, 4, 8, None):
+        try:
+            ref = fetch_json(f"/actions/artifacts/{target}")
+        except HTTPError as exc:
+            if exc.code != 404 or wait is None:
+                raise
+            time.sleep(wait)
+            continue
+        if ref["id"] != target:
+            raise ValueError("Unexpected weekly upload ID")
+        return ref
+
+
 def artifacts(season, week, fetch=None):
     fetch = fetch or fetch_json
     result = []
@@ -334,12 +391,14 @@ def witness_archive(root, ref, season, week, *, fetch=None, read=None):
         archive_url=url,
         state="PREGAME" if finished < instant(m["expected_first_kickoff"]) else "LATE",
     )
+    check_recovery_proof(m, proof)
     return raw, proof
 
 
 def persist(root, season, week, raw, proof):
     rel = folder(season, week)
-    validate_issue(root, raw, expected_week=(season, week))
+    packet = validate_issue(root, raw, expected_week=(season, week))
+    check_recovery_proof(packet["meta"], proof)
     for f, data in raw.items():
         sources.immutable_write(root / rel / f, data)
     sources.immutable_write(root / rel / "witness.json", encode(proof))
@@ -353,6 +412,7 @@ def admitted(root, rel, issue):
         raise ValueError("Weekly issue lacks its independent GitHub artifact receipt")
     p = json.loads(w.read_bytes())
     m = issue["meta"]
+    check_recovery_proof(m, p)
     if (
         p["schema"] != "weekly-github-artifact-witness-v1"
         or type(p["artifact_id"]) is not int
