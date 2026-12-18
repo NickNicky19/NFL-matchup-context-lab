@@ -364,6 +364,8 @@ def run(private_path, public_path, witness_path, out, cache=None, *, observation
             asset_readbacks=traces,
         )
         immutable_write(out / "checks" / (digest(receipt) + ".json"), encoded(receipt))
+        from .s90_forward import grade
+        grade(private_path,public_path,packet,pub,witness,out,labels,receipt)
     return value
 
 

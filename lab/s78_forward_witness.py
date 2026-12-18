@@ -19,6 +19,7 @@ def observe(commit, path, out):
     pub = json.loads(raw)
     if pub.get("schema") in (
         "s78-public-issue/1",
+        "s90-category-orders/1",
         "s78-blinded-aggregate-commitment/1",
     ):
         kickoff, order, count = (
@@ -79,6 +80,10 @@ def observe(commit, path, out):
         result["feature_array_sha256"] = pub["features_sha256"]
         result["ordered_case_sha256"] = pub["case_identity_sha256"]
     immutable_write(out, encoded(result))
+    if pub.get("schema")=="s78-public-issue/1" and path.name=="issue.json":
+        from .s90_forward import eligible, ISSUE, PROOF
+        if eligible(pub) and path.with_name(ISSUE).is_file() and not out.with_name(PROOF).exists():
+            observe(commit,path.with_name(ISSUE),out.with_name(PROOF))
     return result
 
 

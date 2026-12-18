@@ -365,6 +365,8 @@ def stage(season, week, owner, public_out, cache, *, probe=preflight):
             ):
                 raise ValueError("Original public issue is missing after kickoff")
             immutable_write(public_out, encoded(pub))
+            from .s90_forward import attach
+            attach(target,pack,pub,public_out)
             return dict(
                 state="Original weekly issue retained",
                 exploratory_grid=stage_grid(target, pack, pub),
@@ -422,6 +424,8 @@ def stage(season, week, owner, public_out, cache, *, probe=preflight):
             ),
         )
         write_issue(packet_file, public_out, packet, pub)
+        from .s90_forward import attach
+        attach(target,packet,pub,public_out)
         return dict(
             state="Staged; independent GitHub pregame witness required",
             exploratory_grid=stage_grid(target, packet, pub),

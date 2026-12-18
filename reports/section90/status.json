@@ -1,0 +1,238 @@
+{
+  "started": "2026-12-18T02:27:52.158105+00:00",
+  "completed": "2026-12-18T02:27:54.405015+00:00",
+  "source": "Current public endpoint readback with internal timing and private source lock checks. Scoreboard interim only. No grading or offer persistence.",
+  "receipts": {
+    "lab": {
+      "start": "2026-12-18T02:27:52.159444+00:00",
+      "end": "2026-12-18T02:27:52.618940+00:00",
+      "url": "https://api.github.com/repos/NickNicky19/NFL-matchup-context-lab/commits/main",
+      "server_date": null,
+      "sha256": "326d696cd573043c546feda699effbcc20c7707c27f3c1b6a6e3ff6ec47118bc",
+      "bytes": 7415
+    },
+    "writer_latest": {
+      "start": "2026-12-18T02:27:52.164560+00:00",
+      "end": "2026-12-18T02:27:52.788965+00:00",
+      "url": "https://api.github.com/repos/NickNicky19/NFL-matchup-context-lab/actions/workflows/research.yml/runs?branch=main&per_page=3",
+      "server_date": null,
+      "sha256": "46df9e31d89c40b69830998d75ad19c8d52a9960193d383ffcf0b868ba7de623",
+      "bytes": 41122
+    },
+    "scoreboard": {
+      "start": "2026-12-18T02:27:52.159983+00:00",
+      "end": "2026-12-18T02:27:52.935229+00:00",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=15&dates=2026",
+      "server_date": "Fri, 18 Dec 2026 02:27:52 GMT",
+      "sha256": "89db48e944fcc0e393130a2c3c778eda5624e517194f95fd75e936cda036824a",
+      "bytes": 279881
+    },
+    "website": {
+      "start": "2026-12-18T02:27:52.158567+00:00",
+      "end": "2026-12-18T02:27:52.992548+00:00",
+      "url": "https://api.github.com/repos/NickNicky19/nicks-expert-nfl-picks/commits/main",
+      "server_date": null,
+      "sha256": "6ff7a360b908495d8c0458f45380c2c5931df224ada31c9df15f726ff759a04c",
+      "bytes": 1352579
+    },
+    "writer_schedules": {
+      "start": "2026-12-18T02:27:52.163598+00:00",
+      "end": "2026-12-18T02:27:53.014155+00:00",
+      "url": "https://api.github.com/repos/NickNicky19/NFL-matchup-context-lab/actions/workflows/research.yml/runs?branch=main&event=schedule&per_page=2",
+      "server_date": null,
+      "sha256": "0aa017f2695117cd366041ffa5fefea82d0ee318367d5a5d85dc5e67e4728cce",
+      "bytes": 27331
+    },
+    "lab_served": {
+      "start": "2026-12-18T02:27:52.939638+00:00",
+      "end": "2026-12-18T02:27:53.050091+00:00",
+      "url": "https://nicknicky19.github.io/NFL-matchup-context-lab/data/status.json",
+      "server_date": "Fri, 18 Dec 2026 02:27:53 GMT",
+      "sha256": "25c108298375dadf1551607035f163ea0877cc9eb3c0c222e9ab80486dbe7078",
+      "bytes": 110775
+    },
+    "verifier_latest": {
+      "start": "2026-12-18T02:27:52.619139+00:00",
+      "end": "2026-12-18T02:27:53.135434+00:00",
+      "url": "https://api.github.com/repos/NickNicky19/NFL-matchup-context-lab/actions/workflows/verify-refresh.yml/runs?branch=main&per_page=3",
+      "server_date": null,
+      "sha256": "1d5cd181e436d3945d7864f4a108dba2a7ea88ef86bdfcd15f2c41d6c241aedc",
+      "bytes": 41052
+    },
+    "website_served": {
+      "start": "2026-12-18T02:27:52.789416+00:00",
+      "end": "2026-12-18T02:27:53.161134+00:00",
+      "url": "https://nicknicky19.github.io/nicks-expert-nfl-picks/data/week.json",
+      "server_date": "Fri, 18 Dec 2026 02:27:52 GMT",
+      "sha256": "7361de24ffb9182b0ad8e97806db823d653e343ee4e1855007c3ebaa94199639",
+      "bytes": 6996507
+    },
+    "pinned_week": {
+      "start": "2026-12-18T02:27:53.016472+00:00",
+      "end": "2026-12-18T02:27:53.635127+00:00",
+      "url": "https://raw.githubusercontent.com/NickNicky19/nicks-expert-nfl-picks/42ec4e04dc96ed9aec63ee480c4f1bb3b079c148/output/data/week.json",
+      "server_date": "Fri, 18 Dec 2026 02:27:53 GMT",
+      "sha256": "7361de24ffb9182b0ad8e97806db823d653e343ee4e1855007c3ebaa94199639",
+      "bytes": 6996507
+    },
+    "week_index": {
+      "start": "2026-12-18T02:27:53.015209+00:00",
+      "end": "2026-12-18T02:27:54.335876+00:00",
+      "url": "https://api.github.com/repos/NickNicky19/nicks-expert-nfl-picks/git/trees/42ec4e04dc96ed9aec63ee480c4f1bb3b079c148?recursive=1",
+      "server_date": null,
+      "sha256": "d7bb0b035586632045d1c29a5ae7bfba288132ba874b2c1c594c809617628738",
+      "bytes": 2191150
+    }
+  },
+  "website_head": "42ec4e04dc96ed9aec63ee480c4f1bb3b079c148",
+  "lab_head": "3420cc5ce4731086cd28cf2a9ccc47a4508538a7",
+  "website_week": 15,
+  "board_issued": "2026-12-17T23:10:26.748059+00:00",
+  "board_labels": {
+    "dk": 622,
+    "ours": 1116,
+    "none": 725,
+    "sleeper": 14
+  },
+  "prizepicks_labels": 0,
+  "verified_executable_pairs": 0,
+  "weekly_outcome_path": "output/data/weeks/2026_w15.json",
+  "outcome_file_present": false,
+  "game_states": {
+    "in": 1,
+    "pre": 15
+  },
+  "game_teams_and_kickoffs_matched": 16,
+  "observed_live_game": [
+    {
+      "event": "401873124",
+      "kickoff": "2026-12-18T01:15Z",
+      "team_scores": {
+        "LAC": 7,
+        "SF": 21
+      },
+      "state": "in",
+      "completed": false,
+      "detail": "2:56 - 2nd"
+    }
+  ],
+  "lab_served_week": 14,
+  "witness": {
+    "78": {
+      "sha256": "2aa06870ff05187ceae63c2b15eb0dde53d7b283e94ccf1a2a6fb4dd54df3233",
+      "issued_at": "2026-12-17T23:26:09.766295+00:00",
+      "readback": "2026-12-17T23:26:25.326973+00:00",
+      "cohort": "2839079fb00869031f7bd1c24f81aeed749c190568f4e9771c1335fb15efa214",
+      "first_kickoff": "2026-12-18T01:15Z",
+      "grade_files": 0
+    },
+    "79": {
+      "sha256": "dbbd150d784bad281df10e9365cfe456b0467459f8f62013f5ab890aaca5c42e",
+      "issued_at": "2026-12-17T23:26:45.436465+00:00",
+      "readback": "2026-12-17T23:27:35.152252+00:00",
+      "cohort": "2839079fb00869031f7bd1c24f81aeed749c190568f4e9771c1335fb15efa214",
+      "first_kickoff": "2026-12-18T01:15Z",
+      "grade_files": 0
+    },
+    "80": {
+      "sha256": "660cb878182279a748530a4ce2218b3f413d0d3dbc2610ea076363e2c66edff2",
+      "issued_at": "2026-12-17T23:27:53.021334+00:00",
+      "readback": "2026-12-17T23:31:29.491989+00:00",
+      "cohort": "2839079fb00869031f7bd1c24f81aeed749c190568f4e9771c1335fb15efa214",
+      "first_kickoff": "2026-12-18T01:15Z",
+      "grade_files": 0
+    },
+    "84": {
+      "sha256": "ad4b96a9d81e9c842372afa71d60df31cd3ab6bc5a329916843a7b20c0f011fd",
+      "issued_at": "2026-12-17T23:28:16.256494+00:00",
+      "readback": "2026-12-17T23:31:30.551015+00:00",
+      "cohort": "2839079fb00869031f7bd1c24f81aeed749c190568f4e9771c1335fb15efa214",
+      "first_kickoff": "2026-12-18T01:15Z",
+      "grade_files": 0
+    }
+  },
+  "scheduled_runs": [
+    {
+      "id": 50193336134,
+      "event": "schedule",
+      "head_sha": "f3bb51d314f4a15d6c68782eb2caae26abe4832b",
+      "created_at": "2026-12-18T00:33:03Z",
+      "updated_at": "2026-12-18T00:36:14Z",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 50178653371,
+      "event": "schedule",
+      "head_sha": "ed4523faec105d4a6a06b6427cd08db0c302a38b",
+      "created_at": "2026-12-17T23:00:20Z",
+      "updated_at": "2026-12-17T23:05:24Z",
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  ],
+  "latest_runs": [
+    {
+      "id": 50203365935,
+      "event": "push",
+      "head_sha": "1e9a253a1e614b53f7b8d2c86366d65dbff81642",
+      "created_at": "2026-12-18T01:42:18Z",
+      "updated_at": "2026-12-18T01:47:14Z",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50196579917,
+      "event": "push",
+      "head_sha": "01e2f95f8e2676d35bdbc74549ba979e464b842d",
+      "created_at": "2026-12-18T00:54:41Z",
+      "updated_at": "2026-12-18T00:58:23Z",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50193336134,
+      "event": "schedule",
+      "head_sha": "f3bb51d314f4a15d6c68782eb2caae26abe4832b",
+      "created_at": "2026-12-18T00:33:03Z",
+      "updated_at": "2026-12-18T00:36:14Z",
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  ],
+  "followons": [
+    {
+      "id": 50204042850,
+      "event": "workflow_run",
+      "head_sha": "1e9a253a1e614b53f7b8d2c86366d65dbff81642",
+      "created_at": "2026-12-18T01:47:15Z",
+      "updated_at": "2026-12-18T01:47:16Z",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 50197103487,
+      "event": "workflow_run",
+      "head_sha": "01e2f95f8e2676d35bdbc74549ba979e464b842d",
+      "created_at": "2026-12-18T00:58:25Z",
+      "updated_at": "2026-12-18T00:58:34Z",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 50193824667,
+      "event": "workflow_run",
+      "head_sha": "f3bb51d314f4a15d6c68782eb2caae26abe4832b",
+      "created_at": "2026-12-18T00:36:16Z",
+      "updated_at": "2026-12-18T00:36:38Z",
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  ],
+  "s83": {
+    "supporting_files": 11,
+    "additional_donors": 942,
+    "slot": "2026-12-20T04:18:00Z",
+    "attempt": false
+  }
+}
