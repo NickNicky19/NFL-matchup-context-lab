@@ -1,0 +1,46 @@
+{
+  "base": "ddafcd40e84b2a4975ac0bbbaba0b6079b74324a",
+  "runs": {
+    "50178653371": {
+      "conclusion": "failure",
+      "createdAt": "2026-12-17T23:00:20Z",
+      "event": "schedule",
+      "headSha": "ed4523faec105d4a6a06b6427cd08db0c302a38b",
+      "status": "completed",
+      "updatedAt": "2026-12-17T23:05:24Z",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/50178653371",
+      "failed_steps": [
+        "Surface degraded upstream health after publishing retained research"
+      ],
+      "persist_step": "success",
+      "causes": [
+        "Latest completed Website production run has no successful conclusion",
+        "A previously qualified weekly ranking lost historical support"
+      ]
+    },
+    "50193336134": {
+      "conclusion": "failure",
+      "createdAt": "2026-12-18T00:33:03Z",
+      "event": "schedule",
+      "headSha": "f3bb51d314f4a15d6c68782eb2caae26abe4832b",
+      "status": "completed",
+      "updatedAt": "2026-12-18T00:36:14Z",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/actions/runs/50193336134",
+      "failed_steps": [
+        "Read back the independent artifact hash, scope, deadline and exact forecast contents"
+      ],
+      "persist_step": "skipped",
+      "causes": [
+        "HTTP 404 on artifact detail after upload, before persistence"
+      ],
+      "board": "42ec4e04dc96ed9aec63ee480c4f1bb3b079c148",
+      "points": 1752,
+      "uploaded_artifact": 17179044747
+    }
+  },
+  "weekly_recovery_sha256": "0b9f4e689324cb4d63c5fe6061b1df50f70885cbb2152f5fba3fde0824b0353e",
+  "weekly_play_manifest": "5b5dfc2a542f4a17c835bf3988f477e424d595245f0c07da6dae1f6885f30295",
+  "w15_canonical_selection_pregame_freeze": false,
+  "w15_separate_s78_witness_sha256": "15ed99d9b1a0d9252f5bcfc590723267ca9e31b5f203b8ae2ee3a9d9a158d166",
+  "source_review": "Read-only GitHub runs and local source at recorded base, no dispatch. The existing W15 weekly-play artifact and the S78 witness do not witness a canonical selection parent. Preserve a missed parent after first kickoff. W16 pregame guards remain required."
+}

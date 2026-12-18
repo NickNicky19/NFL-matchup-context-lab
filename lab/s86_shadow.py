@@ -1,6 +1,8 @@
-"""Grade the December 9 frozen shadows. No forecast generation, optimization or decision look."""
+"""Grade frozen Section 84 shadows using the original witnessed issue week. No forecast generation, optimization or decision look."""
 
 from collections import Counter
+from email.utils import parsedate_to_datetime
+from .sources import git_blob
 from math import fsum, log, sqrt
 from . import s86_credit, s85_fit_shadow as shadow, s79_residual
 from .s86_grades import (
@@ -24,8 +26,23 @@ from .s86_grades import (
 )
 
 
+def issue_week(packet, pub):
+    week = packet["week"]
+    require(
+        type(week) is int and 14 <= week <= 18
+        and packet["season"] == pub["season"] == 2026
+        and week == pub["week"] and packet["cases"]
+        and all((r["season"], r["week"]) == (2026, week) for r in packet["cases"]),
+        "Mixed, mismatched or unsupported fitted issue",
+    )
+    return week
+
+
 def verify(owner, packet, pub, w):
-    base = public(84)
+    week = issue_week(packet, pub)
+    def location(n):
+        return g.ROOT / f"releases/section{n}/forward/2026/w{week:02d}"
+    base = location(84)
     require(
         w["path"] == (base / "issue.json").relative_to(g.ROOT).as_posix(),
         "Incorrect witness path",
@@ -40,6 +57,11 @@ def verify(owner, packet, pub, w):
         body == encoded(pub)
         and proof == encoded(w)
         and digest(pub) == w["sha256"]
+        and w["git_blob"] == git_blob(body)
+        and w["registration_sha256"] == shadow.REG
+        and all(instant(pub["issued_at"]) <= parsedate_to_datetime(w[k])
+                < instant(pub["cohort_first_kickoff"])
+                for k in ("github_contents_date","github_raw_date"))
         and pub == shadow.public(packet)
         and w["private_packet_sha256"] == digest(packet)
         and instant(pub["issued_at"])
@@ -50,7 +72,7 @@ def verify(owner, packet, pub, w):
     )
     for n in [78, 79]:
         for kind in ("public", "witness"):
-            file = public(n) / ("issue.json" if kind == "public" else "witness.json")
+            file = location(n) / ("issue.json" if kind == "public" else "witness.json")
             require(
                 pub["source"][f"parent{n}_{kind}_sha256"] == shadow.sha(file),
                 "Unmatched parent",
@@ -262,6 +284,7 @@ def evaluate(pairs, finals):
 
 
 def score(packet, pub, units, src, finals, at):
+    week = issue_week(packet, pub)
     cases = packet["cases"]
     pairs = list(zip(cases, units, strict=True))
     by_id = {r["offer_id"]: (r, u) for r, u in pairs}
@@ -318,7 +341,7 @@ def score(packet, pub, units, src, finals, at):
     return dict(
         schema="s84-shadow-statistical-grade/1",
         season=2026,
-        week=14,
+        week=week,
         observed_at=at,
         forecast_issue_sha256=digest(pub),
         grade_input_sha256=pub["private_packet_sha256"],

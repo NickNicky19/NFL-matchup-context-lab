@@ -93,6 +93,7 @@ class FrozenChecks(TestCase):
     def test_exact_line(self):
         at = "2026-12-14T11:00:00Z"
         row = dict(
+            season=2026, week=14,
             offer_id="a",
             option_commitment="a",
             game="g",
@@ -105,8 +106,8 @@ class FrozenChecks(TestCase):
 
         def observe(unit, finals=("g",)):
             return fit.score(
-                dict(cases=[row], lists=[]),
-                dict(private_packet_sha256="a", ordered_membership_sha256="x"),
+                dict(season=2026, week=14, cases=[row], lists=[]),
+                dict(season=2026, week=14, private_packet_sha256="a", ordered_membership_sha256="x"),
                 [unit],
                 dict(revision="source", assets={}),
                 finals,

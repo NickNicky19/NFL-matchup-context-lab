@@ -1,0 +1,26 @@
+{
+  "prior_matrix": "reports/section90/requirements.json",
+  "prior_matrix_sha256": "017e43e78408ef99187839274a0a74191855565d498234593e268bda9b2d0332",
+  "prior_requirements": 406,
+  "carried": "Earlier editions, controls, registrations, scopes and fit budgets unchanged.",
+  "total_requirements": 408,
+  "section91": [
+    {
+      "id": "91.1",
+      "requirement": "Check ranking versus underlying side frequency, coverage and alternative quotes",
+      "status": "DEVELOPMENT",
+      "evidence": [
+        "reports/section91/attribution.json"
+      ]
+    },
+    {
+      "id": "91.2",
+      "requirement": "Protect prospective grading, original issue identity and calendar weeks",
+      "status": "VERIFIED_INPUTS_AWAIT_FINAL_SOURCE",
+      "evidence": [
+        "reports/section91/status.md",
+        "reports/section91/fitted.json"
+      ]
+    }
+  ]
+}

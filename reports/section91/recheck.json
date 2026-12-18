@@ -1,0 +1,20 @@
+{
+  "w14_fitted_verification": "a5fb3ce20e7fe65ecaec082ee386775cd5ef909a0ea41e3b9734a5ad3253bd8b",
+  "w15_paired_verification": "660cb878182279a748530a4ce2218b3f413d0d3dbc2610ea076363e2c66edff2",
+  "w15_paired_witness": "5d3899ea31371a599db4b0d740363bd60e9dc75bf453d9311f5ffd7148e3d357",
+  "observed": "2026-12-18T03:40:54.530954+00:00",
+  "opener_terms": {
+    "rush_att": 6,
+    "rec_yd": 12,
+    "rush_yd": 6,
+    "rec": 12,
+    "pass_cmp": 2,
+    "pass_int": 2,
+    "pass_yd": 2,
+    "pass_td": 2,
+    "rush_rec_yd": 3,
+    "pass_att": 2
+  },
+  "s80_trials": 1056,
+  "s78_lists": 72
+}

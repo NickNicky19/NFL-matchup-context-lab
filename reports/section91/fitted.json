@@ -1,0 +1,17 @@
+{
+  "week": 15,
+  "observed_at": "2026-12-18T03:37:29.638844+00:00",
+  "main": "70d9bddd3867c685debc0f0ea322e005ff01b218",
+  "issue": "ad4b96a9d81e9c842372afa71d60df31cd3ab6bc5a329916843a7b20c0f011fd",
+  "witness": "dfd1ad8f834aa2a9fa5a2e96e5f7a99ad49a9cdf67353231d1eaf5f962a8fc6a",
+  "source": "dec38cf57edaa7ef396352e06550a0f2bf90b271843e66f1b6e785d1ddd79e4a",
+  "receipt": "789d10f738f7ef0ac1ef697cbab404831776bddce72062426e41e92bae22545e",
+  "assets": 8,
+  "events": 208,
+  "terms": 631,
+  "ordered": "042ba3bab07bc93b21412ea162c3313452f206c894fde942e33d69b6a828e772",
+  "solver_calls": 0,
+  "appended": false,
+  "accepted_games": 0,
+  "held_games": 0
+}
