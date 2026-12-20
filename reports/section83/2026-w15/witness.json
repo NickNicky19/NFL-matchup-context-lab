@@ -1,0 +1,16 @@
+{
+  "commit": "688a0d8668c2b5ae048904399d799736c1fe7e73",
+  "readback_utc": "2026-12-20T04:18:37.807743+00:00",
+  "readback_america_chicago": "2026-12-19T22:18:37.807743-06:00",
+  "evidence": "GitHub Contents and raw bytes reopened independently by Codex. Scientific recipient acceptance is separate.",
+  "files": [
+    {
+      "path": "reports/section83/2026-w15/issue.json",
+      "raw_url": "https://raw.githubusercontent.com/NickNicky19/NFL-matchup-context-lab/688a0d8668c2b5ae048904399d799736c1fe7e73/reports/section83/2026-w15/issue.json",
+      "url": "https://github.com/NickNicky19/NFL-matchup-context-lab/blob/688a0d8668c2b5ae048904399d799736c1fe7e73/reports/section83/2026-w15/issue.json",
+      "sha256": "80df0794a255e9fb36cd52648b317c60a0baa08de1dbf4711bb35a920d1f70a2",
+      "git_blob": "7a52e7a4fccc71616c43e30add62a62b05c61dad",
+      "bytes": 10558
+    }
+  ]
+}
