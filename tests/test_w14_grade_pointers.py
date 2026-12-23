@@ -110,7 +110,28 @@ class W14GradePointers(unittest.TestCase):
         from lab import verify_forward_pointers as weekly
         for (week, revision), (_, receipt, _, _) in weekly.INTAKES.items():
             grade_path = ROOT / f"releases/section79/forward/2026/w{week}/grades/current.json"
+            # The current pointer advances. Follow its immutable chain to the original intake.
             row = audit.parse(grade_path.read_bytes())
+            by_private = {}
+            for edition in grade_path.parent.glob("*.json"):
+                if edition == grade_path:
+                    continue
+                body = edition.read_bytes()
+                self.assertEqual(edition.stem, audit.sha(body))
+                saved = audit.parse(body)
+                self.assertNotIn(saved["private_grade_sha256"], by_private)
+                by_private[saved["private_grade_sha256"]] = saved
+            self.assertEqual(row, by_private[row["private_grade_sha256"]])
+            seen = set()
+            while row["source_revision"] != revision:
+                self.assertNotIn(row["private_grade_sha256"], seen)
+                seen.add(row["private_grade_sha256"])
+                prior = by_private[row["previous_grade_sha256"]]
+                self.assertEqual(row["forecast_issue_sha256"], prior["forecast_issue_sha256"])
+                self.assertGreaterEqual(row["known"], prior["known"])
+                self.assertTrue(set(prior["qualified_final_games"]) <= set(row["qualified_final_games"]))
+                self.assertLessEqual(audit.instant(prior["observed_at"]), audit.instant(row["observed_at"]))
+                row = prior
             self.assertEqual(row["source_revision"], revision)
             receipt_path = self.root / receipt
             receipt_path.parent.mkdir(parents=True, exist_ok=True)
