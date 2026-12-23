@@ -498,6 +498,34 @@ def release_file_evidence(root, changes):
     return result
 
 
+def category_issue(root, name, commit):
+    """Verify the registered Website supplement without widening the generic ledger paths."""
+    from . import s89_forward as protocol
+
+    match = re.fullmatch(r"releases/selections/2026/w(16|17|18)/category-89/issue\.json", name)
+    if not match:
+        return False
+    path = root / name
+    parent = path.parent.parent / "freeze.json"
+    first = selection_git.verified_history(root, parent.relative_to(root))
+    require(first and first["commit"] == commit, "Late category supplement")
+    seal, body = parse(parent.read_bytes()), parse(path.read_bytes())
+    require((seal["season"], seal["week"], seal["state"]) == (2026, int(match[1]), "FROZEN_PREGAME")
+            and body["parent"] == packet_digest(seal)
+            and body["protocol"] == protocol.PROTOCOL == sha((root / "reports/section89/forward-protocol.json").read_bytes())
+            and instant(seal["persisted_at"]) <= instant(body["issued"]) < instant(seal["slate_deadline"]),
+            "Changed category registration, parent or clock")
+    keys = {"/".join([cat, side, arm, mode]) for cat in protocol.CATS for side in protocol.SIDES
+            for arm in protocol.ARMS for mode in ("own", "fixed")}
+    require(set(body) == {"issued", "lists", "order", "parent", "private_packet", "protocol", "supported", "terms"}
+            and set(body["lists"]) == keys and 0 <= body["supported"] <= body["terms"] <= seal["primary_real_offers"]
+            and all(weekly.SHA.fullmatch(body[k]) for k in ("order", "private_packet"))
+            and all(set(row) == {"eligible", "filled", "ordered"} and weekly.SHA.fullmatch(row["ordered"])
+                    and 0 <= row["eligible"] <= body["terms"] and row["filled"] == min(6, row["eligible"])
+                    for row in body["lists"].values()), "Invalid category order commitments")
+    return True
+
+
 def first_changes(root):
     """Check append-only Git history including paths deleted before the selected checkout."""
     origins.check_full_history(root)
@@ -557,7 +585,7 @@ def first_changes(root):
             require(
                 re.fullmatch(
                     r"releases/selections/\d{4}/w\d{2}/(?:freeze|first_git|grades/[0-9a-f]{64})\.json", name
-                ),
+                ) or category_issue(root, name, commit),
                 "Unexpected selection ledger path",
             )
         result[name] = commit
