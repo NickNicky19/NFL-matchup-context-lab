@@ -37,7 +37,7 @@ export const extendedColumns = {
   history_future_grid:['season','week','category','clock','player_window','defense_window','eligible','player_available','defense_available','comparable_available','supported','status'],
   history_football_grid:['season','category','clock','player_window','defense_window','eligible','scored','matched','binary_brier','baseline_brier','delta_brier','mae','games'],
   history_contracts:['category','objective','status','eligible','known','conclusion'],
-  history_confirmation:['season','week','cohort','objective','method','side','capacity','eligible','supported','abstentions','scored','known','issued_at','status'],
+  history_confirmation:['season','week','cohort','objective','method','side','capacity','eligible','supported','abstentions','issued','selected','wins','losses','dnp','unknown','unfilled','scored','known','issued_at','status'],
 };
 export const extendedControls = {
   history_interactions:['category','archive','clock','player_window','defense_window','status'],
