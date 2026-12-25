@@ -163,7 +163,7 @@ function releaseClocks() {
     clock('Witnessed issue'+(latest?' · W'+latest.week:''),latest?.issued_at)+
     clock('Grade observation'+(graded?' · W'+graded.week:''),graded?.observed_at)+'</div>'+
     '<p class="state-detail">Section 78 grade observations can include unresolved cases. The separate Website readback on Dec 25, 00:06 UTC found a board issued Dec 24, 19:55 UTC. That snapshot may differ from the retained board.</p>'+
-    '<nav class="note-links"><a class="btn small" href="./market-review.html">Market comparison &amp; grades</a>'+
+    '<nav class="note-links"><a class="btn small" href="./confidence.html">Confidence &amp; first six</a><a class="btn small" href="./market-review.html">Market comparison &amp; grades</a>'+
     study(latest,'Issued directions','Issued ordinary directions')+study(graded,'Last graded lists','Frozen selection list')+
     link(route('status',{dataset:'ranking_updates'}),'Rank coverage','btn small')+'</nav></section>';
 }

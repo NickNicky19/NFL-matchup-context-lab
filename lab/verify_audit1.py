@@ -943,6 +943,28 @@ def verify_witness(root, folder, seal, authority, reg, local):
     return selection_git.witness(root,folder,local,seal,reg)
 
 
+def selection_seals(root, changes):
+    """Group already validated ledger paths by their exact owning slate."""
+    seals = set((root / "releases/selections").glob("*/w*/freeze.json"))
+    owners = set()
+    for name, commit in changes.items():
+        if not name.startswith("releases/selections/"):
+            continue
+        path = root / name
+        if path.parent.name == "category-89":
+            require(category_issue(root, name, commit), "Unexpected category supplement")
+            owners.add(path.parents[1])
+        elif re.fullmatch(r"releases/selections/\d{4}/w\d{2}/grades/[0-9a-f]{64}\.json", name):
+            owners.add(path.parents[1])
+        else:
+            require(path.name in ("first_git.json", "freeze.json"), "Unexpected selection witness")
+            owners.add(path.parent)
+    require({s.parent for s in seals} == owners and
+            all(p.relative_to(root).as_posix() in changes for p in seals),
+            "Orphan selection grades or Git witnesses")
+    return seals
+
+
 def verify_selections(root, cache, book, by_revision, authority, changes, status):
     private = freeze.guarded_private(root,cache/'independent-selections')
     reg = selection_git.check_ledger(root)
@@ -950,9 +972,7 @@ def verify_selections(root, cache, book, by_revision, authority, changes, status
     index = root/'site/data/selections/index.json'
     require(sha(index.read_bytes()) == status['selection_manifest_sha256'], 'Selection manifest differs from run status')
     packs = pack_rows(root,'selections/index.json')
-    seals = set((root/'releases/selections').glob('*/w*/freeze.json'))
-    require({s.parent for s in seals} == {(root/key).parents[1] if '/grades/' in key else (root/key).parent
-            for key in changes if key.startswith('releases/selections/')}, 'Orphan selection grades or Git witnesses')
+    seals = selection_seals(root, changes)
     for path in sorted(seals):
         seal = parse(path.read_bytes())
         folder = path.parent
