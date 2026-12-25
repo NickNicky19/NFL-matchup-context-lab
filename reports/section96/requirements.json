@@ -1,0 +1,43 @@
+{
+  "prior_matrix": "reports/section95/requirements.json",
+  "prior_matrix_sha256": "228aa1f4f099be08db5fd674ef56bf2784f0b1446bb8e6791ea6f67485138f01",
+  "prior_requirements": 424,
+  "section96": [
+    {
+      "disposition": "Two archives and three source groups. 28,636 schedule and roster links on the first. Zero price matches admissible at the frozen clocks. See findings.md and price-coverage.json.",
+      "id": "96.1",
+      "requirement": "Check free sportsbook sources"
+    },
+    {
+      "disposition": "Mirror verified against master. 1,146 before kickoff at readback. No native side or entry evidence. See mirror.json.",
+      "id": "96.2",
+      "requirement": "Check new PrizePicks editions"
+    },
+    {
+      "disposition": "Depth release verified, unchanged injury digest. Prior targets and snaps linked, W15 clock caveat retained. See role.md.",
+      "id": "96.3",
+      "requirement": "Check pregame role and injury inputs"
+    },
+    {
+      "disposition": "One development diagnostic, 3,569 pairs. Both sides lost confirmed wins at fixed capacity. No promotion or fit. See design.md, screen.json and verification.md.",
+      "id": "96.4",
+      "requirement": "Test price, freshness and abstention"
+    },
+    {
+      "disposition": "W16 context and ten time-eligible games verified as a preliminary check only. No attempt or issue. All original gates unchanged. See preflight.json.",
+      "id": "96.5",
+      "requirement": "Preserve Sunday and other registered origins"
+    },
+    {
+      "disposition": "Offline field checks and receipt defined in sample.md. Approved access and a real qualified NFL sample pending.",
+      "id": "96.6",
+      "requirement": "Prepare a private free-feed sample"
+    },
+    {
+      "disposition": "Scheduled degradation preserved, hosted follow-on passed. Public aggregates only. Deployment and offline replay receipts supplied separately. No independent recipient or production approval implied.",
+      "id": "96.7",
+      "requirement": "Keep a single public writer and audit scope"
+    }
+  ],
+  "total_requirements": 431
+}
