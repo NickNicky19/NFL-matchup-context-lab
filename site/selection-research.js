@@ -13,7 +13,7 @@ export const pickColumns = {
   pick_residual_ranks: ['method','category','mask','side','capacity','filled','wins','losses','dnp','unknown','unfilled','accuracy','wins_per_slot','all_hit_lists'],
   pick_confidence: ['method','category','group','issued','graded','games','wins','accuracy','mean_confidence','gap','game_low','game_high','week_low','week_high'],
   pick_scoring: ['method','category','side','eligible','available','graded','wins','accuracy','binary_brier','log_loss','log_loss_state','auc','calibration_intercept','calibration_slope'],
-  pick_confirmation: ['origin','objective','candidate','reference','status','eligible','known','graded','mask','differential'],
+  pick_confirmation: ['origin','objective','candidate','reference','status','eligible','known','method','list_id','filled','win','loss','dnp','unresolved','unfilled','wins_per_slot','mask','differential'],
 };
 export const pickLinks = [
   ['Top Picks by capacity','pick_capacity'],

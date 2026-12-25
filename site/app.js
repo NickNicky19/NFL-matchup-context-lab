@@ -548,6 +548,7 @@ async function explorer(name,params,token) {
     for (const [k,v] of Object.entries(defaults[active.id] || {})) params.set(k,v);
   }
   const specialRank=active && ['sequence_rankings','period_rankings'].includes(active.pack);
+  if (active?.id==='history_confirmation' && params.has('week') && params.get('week')!=='*' && !new URLSearchParams(location.hash.split('?')[1]).has('objective')) params.delete('objective');
   if (['pick_confirmation','history_confirmation','grade_editions'].includes(active?.id) && !params.has('week')) params.set('week','*');
   if (specialRank && !params.has('week')) params.set('week','0');
   const profileField=gsisProfile?'gsis_id':'player_id';
@@ -556,7 +557,8 @@ async function explorer(name,params,token) {
   const titleText=isTeam ? params.get('team')+' team profile' : isProfile ? ('Player '+params.get(profileField)) : title;
   const noteBlocks=(['rankings','experiments','players'].includes(name)?rankingStudies():'')+(name==='sources'?sourceNotes():'')+(name==='coverage'||name==='status'?packErrors():'');
   const identity=isProfile?'<div class="identity">'+icon('players')+(gsisProfile?'GSIS':'Sleeper')+' player ID <code>'+esc(params.get(profileField))+'</code></div>':'';
-  const header=sectionHeader(name,titleText,description)+identity+(name==='status'?statusHeader():'');
+  const review=['status','coverage','leaderboard'].includes(name)?'<nav class="note-links" aria-label="Market comparison"><a class="btn small" href="./market-review.html">Sportsbook comparison · Over &amp; Under scorecards</a>'+link(route('history-length',{dataset:'history_confirmation',week:'16',objective:'Issued ordinary directions'}),'W16 issued directions','btn small')+link(route('history-length',{dataset:'history_confirmation',week:'15',objective:'Frozen selection list'}),'W15 frozen lists','btn small')+'</nav>':'';
+  const header=sectionHeader(name,titleText,description)+identity+review+(name==='status'?statusHeader():'');
   if (!active) {
     page.innerHTML=header+'<section class="panel unavailable"><span class="eyebrow">Coverage</span><h2>No public dataset available</h2><p>'+esc(extraNotes[name] || 'Qualified records for this section are awaiting a public release.')+'</p>'+
       link(route('coverage'),'Inspect coverage','btn small')+'</section>'+noteBlocks;
