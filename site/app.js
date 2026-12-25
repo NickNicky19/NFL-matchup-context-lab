@@ -149,6 +149,25 @@ function stagedStatus() {
   if (health.kind!=='warning') return '';
   return '<aside class="alert">'+icon('info')+'<span><b>'+esc(health.text)+'</b> '+esc(health.text==='Refresh overdue'?'The last verified source check was more than the ten-hour monitoring interval ago.':health.text==='Source issuance stale'?'The latest board was issued more than 36 hours ago.':refresh.detail||'Displaying the most recent retained release.')+'</span>'+link(route('status'),'Refresh history','text-link')+'</aside>';
 }
+function releaseClocks() {
+  const ds=datasets.get('history_confirmation');
+  const snapshots=(ds?.partitions||[]).map(p=>p.constant_fields||{})
+    .filter(p=>p.status==='Witnessed prospective' && p.objective==='Issued ordinary directions')
+    .sort((a,b)=>String(b.issued_at).localeCompare(String(a.issued_at)));
+  const latest=snapshots[0], graded=snapshots.find(p=>p.observed_at);
+  const rank=manifests.get('sequence_rankings');
+  const clock=(title,at)=>'<div><small>'+esc(title)+'</small><b>'+esc(at?issued(at):'Unavailable')+'</b></div>';
+  const study=(r,title,obj)=>r?link(route('history-length',{dataset:'history_confirmation',week:r.week,season:r.season,objective:obj}),title+' · W'+esc(r.week),'btn small'):'';
+  return '<section class="panel" aria-label="Source and study clocks"><div class="status-grid">'+
+    clock('Lab retained board',refresh?.issued_at)+clock('Ranking release check',rank?.as_of)+
+    clock('Witnessed issue'+(latest?' · W'+latest.week:''),latest?.issued_at)+
+    clock('Grade observation'+(graded?' · W'+graded.week:''),graded?.observed_at)+'</div>'+
+    '<p class="state-detail">Section 78 grade observations can include unresolved cases. The separate Website readback on Dec 25, 00:06 UTC found a board issued Dec 24, 19:55 UTC. That snapshot may differ from the retained board.</p>'+
+    '<nav class="note-links"><a class="btn small" href="./market-review.html">Market comparison &amp; grades</a>'+
+    study(latest,'Issued directions','Issued ordinary directions')+study(graded,'Last graded lists','Frozen selection list')+
+    link(route('status',{dataset:'ranking_updates'}),'Rank coverage','btn small')+'</nav></section>';
+}
+
 async function overview(token) {
   const primary=manifests.get('research');
   const base=primary || manifests.get('reviewed');
@@ -163,7 +182,7 @@ async function overview(token) {
   page.innerHTML='<section class="hero"><div class="hero-inner"><div class="hero-meta"><span class="live-line"></span>'+esc(line)+'</div>'+
     '<h1>Research dashboard</h1><p>Explore NFL player matchups, team rankings and the evidence behind each adjustment.</p><div class="hero-buttons">'+
     link(route('players'),icon('grid')+'Explore player matchups','btn accent')+link(route('sources'),icon('source')+'Methodology','btn ghost')+
-    '</div></div>'+(base?.as_of?'<div class="hero-stamp">'+icon('clock')+'Board issued · '+esc(issued(base.board_issued||base.as_of))+'</div>':'')+'</section>'+stagedStatus()+
+    '</div></div>'+(base?.as_of?'<div class="hero-stamp">'+icon('clock')+'Board issued · '+esc(issued(base.board_issued||base.as_of))+'</div>':'')+'</section>'+stagedStatus()+releaseClocks()+
     '<section class="metrics" aria-label="Research coverage">'+metric('Numerical forecasts',numForecasts,'players','grid','Current player board')+
     metric('Team coverage',numTeams,'defense','shield','Teams on the ranking board')+metric('Player-game history',numGames,'profiles','database','Retained player appearances')+
     metric('Source offers',numOffers,'offers','layers','Current offer records')+'</section>'+
@@ -557,7 +576,7 @@ async function explorer(name,params,token) {
   const titleText=isTeam ? params.get('team')+' team profile' : isProfile ? ('Player '+params.get(profileField)) : title;
   const noteBlocks=(['rankings','experiments','players'].includes(name)?rankingStudies():'')+(name==='sources'?sourceNotes():'')+(name==='coverage'||name==='status'?packErrors():'');
   const identity=isProfile?'<div class="identity">'+icon('players')+(gsisProfile?'GSIS':'Sleeper')+' player ID <code>'+esc(params.get(profileField))+'</code></div>':'';
-  const review=['status','coverage','leaderboard'].includes(name)?'<nav class="note-links" aria-label="Market comparison"><a class="btn small" href="./market-review.html">Sportsbook comparison · Over &amp; Under scorecards</a>'+link(route('history-length',{dataset:'history_confirmation',week:'16',objective:'Issued ordinary directions'}),'W16 issued directions','btn small')+link(route('history-length',{dataset:'history_confirmation',week:'15',objective:'Frozen selection list'}),'W15 frozen lists','btn small')+'</nav>':'';
+  const review=['status','coverage','leaderboard'].includes(name)?releaseClocks():'';
   const header=sectionHeader(name,titleText,description)+identity+review+(name==='status'?statusHeader():'');
   if (!active) {
     page.innerHTML=header+'<section class="panel unavailable"><span class="eyebrow">Coverage</span><h2>No public dataset available</h2><p>'+esc(extraNotes[name] || 'Qualified records for this section are awaiting a public release.')+'</p>'+

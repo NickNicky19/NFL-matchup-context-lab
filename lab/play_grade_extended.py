@@ -45,9 +45,26 @@ def acquire(name, cache, *, template=None):
         sha256=item["digest"][7:],
         bytes=item["size"],
     )
+    from re import fullmatch as matches
+    if not matches("[0-9a-f]{64}", spec["sha256"]) or type(item["id"]) is not int or item["id"] <= 0:
+        raise ValueError("Invalid catalog identity")
     p = cache / spec["sha256"] / name
     if not p.exists():
-        sources.immutable_write(p, src.check(sources.read_url(url), spec))
+        body = sources.read_url(url)
+        try:
+            src.check(body, spec)
+        except ValueError:
+            # A mutable release filename can race the asset catalog. Retain the
+            # exact catalog selection and the original cache identity or fail.
+            from .s77_owner_refresh import fetch
+            fixed = f"https://api.github.com/repos/{repo}/releases/assets/{item['id']}"
+            if item.get("url") != fixed or not 0 < item["size"] <= 64 * 1024 * 1024:
+                raise ValueError(f"Unbound asset endpoint for {name}")
+            print(f"Release digest mismatch for {name} at {spec['updated_at']}. "
+                  f"Checking only catalog asset {item['id']} against {spec['sha256']}.")
+            body, _ = fetch(fixed, maximum=spec["bytes"], accept="application/octet-stream")
+            src.check(body, spec)
+        sources.immutable_write(p, body)
     src.check(p.read_bytes(), spec)
     return spec, p
 
